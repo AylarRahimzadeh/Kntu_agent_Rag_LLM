@@ -1,0 +1,635 @@
+{
+  "label": "v1",
+  "mode": "local",
+  "build_id": null,
+  "top_k": 8,
+  "degree_filtered": true,
+  "work_dir": "D:\\Thesis\\final_match\\dataset-audit\\knowledge\\phase3_index",
+  "collection": "persian_rag__phase3_local",
+  "remote_status": null,
+  "summary": {
+    "questions": 30,
+    "successful": 30,
+    "errors": 0,
+    "error_rate": 0.0,
+    "sources_mean": 8,
+    "latency_ms": {
+      "n": 30,
+      "mean": 222.59,
+      "p50": 214.37,
+      "p95": 372.04,
+      "min": 36.76,
+      "max": 376.04
+    },
+    "recall@1": 0.1333,
+    "recall@3": 0.5,
+    "recall@5": 0.8,
+    "recall@8": 0.9,
+    "mrr": 0.3973,
+    "citation_precision": 0.35,
+    "degree_leakage": 0.0,
+    "page_accuracy": 1.0
+  },
+  "per_question": [
+    {
+      "question": "مدت مجاز تحصیل در دوره کارشناسی ارشد چند نیمسال است و تحصیل در این دوره به چه صورت است؟",
+      "expected_doc_id": "all-regulation-001",
+      "expected_article_no": 26,
+      "degree": "master",
+      "ok": true,
+      "error": null,
+      "latency_ms": 188.63,
+      "source_ids": [
+        "master-guide-008:s011",
+        "all-regulation-001:a26",
+        "master-curriculum-001:s015",
+        "all-regulation-001:a39",
+        "all-guide-003:s002",
+        "master-guide-003:s001:p2",
+        "all-guide-003:s001",
+        "all-regulation-001:a9"
+      ],
+      "source_count": 8
+    },
+    {
+      "question": "مدت مجاز تحصیل در دوره دکتری تخصصی حداقل و حداکثر چند نیمسال است؟",
+      "expected_doc_id": "all-regulation-001",
+      "expected_article_no": 39,
+      "degree": "doctorate",
+      "ok": true,
+      "error": null,
+      "latency_ms": 124.56,
+      "source_ids": [
+        "all-regulation-001:a26:n1",
+        "all-regulation-001:a26",
+        "all-regulation-001:a14:n4",
+        "doctorate-guide-001:s016",
+        "all-regulation-001:a39",
+        "doctorate-guide-001:s015",
+        "doctorate-regulation-001:a5",
+        "all-guide-003:s002"
+      ],
+      "source_count": 8
+    },
+    {
+      "question": "مدت مجاز تحصیل در دوره کارشناسی پیوسته چند نیمسال است؟",
+      "expected_doc_id": "all-regulation-001",
+      "expected_article_no": 14,
+      "degree": "bachelor",
+      "ok": true,
+      "error": null,
+      "latency_ms": 158.14,
+      "source_ids": [
+        "all-regulation-001:a14:n4",
+        "all-regulation-001:a26",
+        "all-regulation-001:a26:n1",
+        "all-guide-003:s002",
+        "all-regulation-001:a14",
+        "all-guide-003:s001",
+        "all-regulation-001:a14:n1",
+        "all-guide-003:s003"
+      ],
+      "source_count": 8
+    },
+    {
+      "question": "حداقل نمره قبولی در هر درس و میانگین قابل قبول در هر نیمسال برای دوره کارشناسی ارشد چقدر است؟",
+      "expected_doc_id": "all-regulation-001",
+      "expected_article_no": 29,
+      "degree": "master",
+      "ok": true,
+      "error": null,
+      "latency_ms": 202.37,
+      "source_ids": [
+        "master-curriculum-002:s015",
+        "all-regulation-001:a16",
+        "master-curriculum-002:s004",
+        "all-regulation-001:a29",
+        "master-curriculum-002:s017",
+        "all-regulation-001:a40",
+        "master-curriculum-002:s029",
+        "all-regulation-001:a11"
+      ],
+      "source_count": 8
+    },
+    {
+      "question": "دانشجوی کارشناسی ارشد در هر نیمسال حداقل و حداکثر چند واحد می‌تواند اخذ کند؟",
+      "expected_doc_id": "all-regulation-001",
+      "expected_article_no": 30,
+      "degree": "master",
+      "ok": true,
+      "error": null,
+      "latency_ms": 194.11,
+      "source_ids": [
+        "master-curriculum-001:s049",
+        "all-regulation-001:a12",
+        "master-curriculum-001:s032",
+        "all-regulation-001:a30",
+        "master-curriculum-001:s031",
+        "all-regulation-001:a23",
+        "master-curriculum-001:s046",
+        "all-regulation-001:a39:n6"
+      ],
+      "source_count": 8
+    },
+    {
+      "question": "حداقل نمره قبولی در هر درس و میانگین قابل قبول در هر نیمسال در دوره کارشناسی چقدر است؟",
+      "expected_doc_id": "all-regulation-001",
+      "expected_article_no": 16,
+      "degree": "bachelor",
+      "ok": true,
+      "error": null,
+      "latency_ms": 166.65,
+      "source_ids": [
+        "bachelor-curriculum-003:s010",
+        "all-regulation-001:a16",
+        "bachelor-curriculum-003:s015",
+        "all-regulation-001:a29",
+        "all-guide-003:b001",
+        "all-regulation-001:a40",
+        "bachelor-curriculum-007:s077",
+        "all-regulation-001:a11"
+      ],
+      "source_count": 8
+    },
+    {
+      "question": "برای تغییر رشته داخلی در دوره کارشناسی، دانشجو باید حداقل چند واحد گذرانده باشد و میانگین کل او چقدر باشد؟",
+      "expected_doc_id": "bachelor-regulation-001",
+      "expected_article_no": 1,
+      "degree": "bachelor",
+      "ok": true,
+      "error": null,
+      "latency_ms": 138.88,
+      "source_ids": [
+        "all-guide-003:s002",
+        "bachelor-regulation-001:a1",
+        "all-guide-003:s001",
+        "all-regulation-001:a12",
+        "all-guide-003:s003",
+        "all-regulation-001:a23",
+        "all-guide-003:s004",
+        "all-regulation-001:a20"
+      ],
+      "source_count": 8
+    },
+    {
+      "question": "اگر دانشجوی کارشناسی در یک درس بیش از ۳/۱۶ جلسات کلاسی غیبت کند، چه اتفاقی می‌افتد؟",
+      "expected_doc_id": "bachelor-regulation-002",
+      "expected_article_no": 4,
+      "degree": "bachelor",
+      "ok": true,
+      "error": null,
+      "latency_ms": 232.63,
+      "source_ids": [
+        "all-regulation-001:a7",
+        "bachelor-curriculum-003:s019",
+        "bachelor-regulation-002:a4",
+        "bachelor-curriculum-003:s020",
+        "all-regulation-001:a7:n1",
+        "bachelor-curriculum-003:s003",
+        "all-regulation_amendment-001:m08",
+        "bachelor-curriculum-003:s005"
+      ],
+      "source_count": 8
+    },
+    {
+      "question": "اگر دانشجوی کارشناسی «فرم ارائه پروژه» را در موعد مقرر تحویل ندهد، چه نمره‌ای برای درس پروژه ثبت می‌شود؟",
+      "expected_doc_id": "bachelor-regulation-003",
+      "expected_article_no": 3,
+      "degree": "bachelor",
+      "ok": true,
+      "error": null,
+      "latency_ms": 313.1,
+      "source_ids": [
+        "all-guide-003:s002",
+        "bachelor-regulation-003:a5",
+        "all-guide-003:s001",
+        "bachelor-regulation-003:a3",
+        "all-guide-003:s004",
+        "all-guide-002:s002",
+        "all-guide-003:s003",
+        "bachelor-regulation-003:a3:p2"
+      ],
+      "source_count": 8
+    },
+    {
+      "question": "دانشجوی دکتری در صورت موافقت استاد راهنما، گروه آموزشی و شورای دانشکده، چند نیمسال مرخصی تحصیلی با احتساب در سنوات می‌تواند استفاده کند؟",
+      "expected_doc_id": "doctorate-regulation-001",
+      "expected_article_no": 7,
+      "degree": "doctorate",
+      "ok": true,
+      "error": null,
+      "latency_ms": 257.0,
+      "source_ids": [
+        "doctorate-guide-001:s003",
+        "doctorate-regulation-001:a7",
+        "doctorate-guide-001:s002",
+        "all-regulation-001:a19",
+        "doctorate-guide-001:s007",
+        "all-regulation-001:a27",
+        "doctorate-guide-001:s001",
+        "doctorate-regulation-001:a7:n1"
+      ],
+      "source_count": 8
+    },
+    {
+      "question": "آزمون جامع دکتری در چه نیمسالی و با چه شرایطی برگزار می‌شود؟",
+      "expected_doc_id": "doctorate-regulation-001",
+      "expected_article_no": 22,
+      "degree": "doctorate",
+      "ok": true,
+      "error": null,
+      "latency_ms": 254.36,
+      "source_ids": [
+        "all-regulation-001:a30:n3",
+        "doctorate-guide-005:s003",
+        "all-regulation-001:a7",
+        "all-guide-002:s002",
+        "all-regulation-001:a17",
+        "doctorate-regulation-001:a23",
+        "all-guide-003:s002",
+        "doctorate-regulation-001:a22:n6"
+      ],
+      "source_count": 8
+    },
+    {
+      "question": "دستیار آموزشی تحت نظر چه کسی فعالیت می‌کند و اولویت برگزاری کلاس حل تمرین با چه دروسی است؟",
+      "expected_doc_id": "all-regulation-002",
+      "expected_article_no": 3,
+      "degree": "all",
+      "ok": true,
+      "error": null,
+      "latency_ms": 74.93,
+      "source_ids": [
+        "doctorate-guide-001:s016",
+        "all-regulation-002:a3",
+        "doctorate-guide-001:s006",
+        "all-regulation-002:a6",
+        "doctorate-guide-001:s010",
+        "all-regulation-002:a1",
+        "doctorate-guide-001:s015",
+        "all-regulation-002:a5"
+      ],
+      "source_count": 8
+    },
+    {
+      "question": "برگزیدگان المپیادهای دانش‌آموزی برای ورود به دوره کارشناسی چه شرطی دارند؟",
+      "expected_doc_id": "bachelor-master-regulation-001",
+      "expected_article_no": 1,
+      "degree": "bachelor",
+      "ok": true,
+      "error": null,
+      "latency_ms": 317.54,
+      "source_ids": [
+        "all-regulation-001:a14:n4",
+        "all-regulation-001:a26",
+        "all-regulation-001:a17",
+        "bachelor-master-regulation-001:a1",
+        "bachelor-master-regulation-001:a5",
+        "all-regulation-001:a30",
+        "all-guide-001:b001",
+        "all-regulation-001:a30:n3"
+      ],
+      "source_count": 8
+    },
+    {
+      "question": "برای اخذ مجوز دفاع از رساله دکتری، دانشجو باید چه تعداد مقاله علمی پژوهشی داشته باشد؟",
+      "expected_doc_id": "all-regulation-001",
+      "expected_article_no": 47,
+      "degree": "doctorate",
+      "ok": true,
+      "error": null,
+      "latency_ms": 255.8,
+      "source_ids": [
+        "doctorate-guide-001:s001",
+        "doctorate-regulation-001:a25",
+        "doctorate-guide-001:s016",
+        "all-regulation-001:a47:n1",
+        "doctorate-guide-001:s013",
+        "doctorate-regulation-001:a25:n3",
+        "doctorate-guide-001:s004",
+        "all-regulation-001:a47:n7"
+      ],
+      "source_count": 8
+    },
+    {
+      "question": "فرم مهمانی تک‌درس برای کدام مقطع است و کدام دروس را شامل نمی‌شود؟",
+      "expected_doc_id": "master-form-005",
+      "expected_article_no": null,
+      "degree": "master",
+      "ok": true,
+      "error": null,
+      "latency_ms": 368.64,
+      "source_ids": [
+        "master-syllabus-001:s001",
+        "master-form-005:s001",
+        "master-curriculum-007:s001",
+        "all-regulation-001:a52:p2",
+        "master-guide-014:s001",
+        "master-guide-009:s002",
+        "master-guide-014:s023",
+        "all-regulation-001:a30:n7"
+      ],
+      "source_count": 8
+    },
+    {
+      "question": "فرم خروج از کشور مربوط به کدام مقطع تحصیلی است و برای چه درخواستی استفاده می‌شود؟",
+      "expected_doc_id": "doctorate-form-008",
+      "expected_article_no": null,
+      "degree": "doctorate",
+      "ok": true,
+      "error": null,
+      "latency_ms": 260.7,
+      "source_ids": [
+        "doctorate-form-008:s001",
+        "all-guide-003:b005",
+        "doctorate-guide-001:s001",
+        "all-regulation-001:a7",
+        "doctorate-regulation-001:a6",
+        "all-regulation-001:a30:n3",
+        "doctorate-guide-005:s003",
+        "all-regulation-001:a17:n7"
+      ],
+      "source_count": 8
+    },
+    {
+      "question": "در بازبینه پیشنهاد عنوان پایان‌نامه کارشناسی ارشد، چه فونتی برای متن فارسی و چه فونتی برای متن انگلیسی توصیه شده است؟",
+      "expected_doc_id": "master-form-009",
+      "expected_article_no": null,
+      "degree": "master",
+      "ok": true,
+      "error": null,
+      "latency_ms": 372.04,
+      "source_ids": [
+        "master-curriculum-001:s056",
+        "master-form-009:s001",
+        "master-curriculum-001:s039",
+        "master-guide-014:b001",
+        "master-curriculum-001:s059",
+        "master-form-007:s001",
+        "master-guide-008:s011",
+        "master-guide-011:b004"
+      ],
+      "source_count": 8
+    },
+    {
+      "question": "فرم دفاع از پروژه کارشناسی حداکثر چند روز قبل از دفاع باید به دفتر گروه‌ها تحویل شود؟",
+      "expected_doc_id": "bachelor-form-001",
+      "expected_article_no": null,
+      "degree": "bachelor",
+      "ok": true,
+      "error": null,
+      "latency_ms": 203.2,
+      "source_ids": [
+        "all-regulation-001:a49:n1",
+        "all-regulation-001:a37:n5",
+        "all-regulation-001:a27:n1",
+        "all-regulation-001:a30:n3",
+        "bachelor-form-001:s001",
+        "all-guide-003:s001",
+        "bachelor-regulation-003:a4",
+        "all-guide-003:s003"
+      ],
+      "source_count": 8
+    },
+    {
+      "question": "درس «سیستم‌های کنترل مدرن» در دوره کارشناسی چند واحد است و پیش‌نیاز و هم‌نیاز آن چیست؟",
+      "expected_doc_id": "bachelor-curriculum-001",
+      "expected_article_no": null,
+      "degree": "bachelor",
+      "ok": true,
+      "error": null,
+      "latency_ms": 164.6,
+      "source_ids": [
+        "bachelor-curriculum-007:s033",
+        "all-regulation-001:a52:p5",
+        "bachelor-curriculum-007:s032",
+        "all-regulation-001:a52:p3",
+        "bachelor-curriculum-007:s029",
+        "all-regulation-001:a52:p4",
+        "all-guide-003:s001",
+        "all-regulation-001:a30:n2"
+      ],
+      "source_count": 8
+    },
+    {
+      "question": "درس «اصول کنترل مدرن» در برنامه دروس جبرانی کارشناسی ارشد چند واحد است؟",
+      "expected_doc_id": "master-curriculum-006",
+      "expected_article_no": null,
+      "degree": "master",
+      "ok": true,
+      "error": null,
+      "latency_ms": 199.82,
+      "source_ids": [
+        "master-curriculum-003:s004",
+        "master-curriculum-007:s001",
+        "master-guide-014:b001",
+        "master-curriculum-003:s029",
+        "master-curriculum-012:s001",
+        "all-regulation_amendment-001:m32:p2",
+        "master-curriculum-003:s028",
+        "all-regulation-001:a52:p5"
+      ],
+      "source_count": 8
+    },
+    {
+      "question": "سرفصل‌های اصلی درس «تشخیص و شناسایی خطا» شامل چه موضوعاتی است؟",
+      "expected_doc_id": "master-syllabus-002",
+      "expected_article_no": null,
+      "degree": "master",
+      "ok": true,
+      "error": null,
+      "latency_ms": 224.45,
+      "source_ids": [
+        "master-curriculum-003:s033",
+        "master-curriculum-001:s054",
+        "master-syllabus-085:b003",
+        "master-guide-011:s001",
+        "master-syllabus-085:b002",
+        "master-guide-011:s003",
+        "master-syllabus-057:s001",
+        "master-guide-011:s002"
+      ],
+      "source_count": 8
+    },
+    {
+      "question": "درس «ریاضی ۱» در جدول دروس پیشنهادی کارشناسی چند واحد است؟",
+      "expected_doc_id": "bachelor-curriculum-002",
+      "expected_article_no": null,
+      "degree": "bachelor",
+      "ok": true,
+      "error": null,
+      "latency_ms": 194.34,
+      "source_ids": [
+        "bachelor-curriculum-002:s001",
+        "bachelor-curriculum-002:s006",
+        "all-guide-002:s001",
+        "bachelor-curriculum-007:s024",
+        "bachelor-curriculum-007:s023",
+        "bachelor-curriculum-002:s015",
+        "bachelor-curriculum-007:s025",
+        "bachelor-curriculum-002:s002"
+      ],
+      "source_count": 8
+    },
+    {
+      "question": "بازه «حذف و اضافه» نیمسال اول سال تحصیلی ۱۴۰۵-۱۴۰۶ از چه تاریخی تا چه تاریخی است؟",
+      "expected_doc_id": "master-calendar-001",
+      "expected_article_no": null,
+      "degree": "master",
+      "ok": true,
+      "error": null,
+      "latency_ms": 214.37,
+      "source_ids": [
+        "master-calendar-001:c004",
+        "master-calendar-001:c005",
+        "master-calendar-001:c014",
+        "master-calendar-001:c006",
+        "master-calendar-001:c010",
+        "master-calendar-001:c016",
+        "master-calendar-001:c007",
+        "master-calendar-001:c015"
+      ],
+      "source_count": 8
+    },
+    {
+      "question": "راهنمای پرداخت شهریه با کارت بانکی چه نوع سندی است و چه الزاماتی برای کارت بانکی ذکر کرده است؟",
+      "expected_doc_id": "all-guide-004",
+      "expected_article_no": null,
+      "degree": "all",
+      "ok": true,
+      "error": null,
+      "latency_ms": 40.55,
+      "source_ids": [
+        "doctorate-guide-001:s001",
+        "all-guide-004:s001",
+        "master-curriculum-007:s001",
+        "bachelor-regulation-002:a2",
+        "doctorate-guide-001:s013",
+        "master-guide-004:s004",
+        "master-curriculum-001:s049",
+        "doctorate-regulation-001:a8"
+      ],
+      "source_count": 8
+    },
+    {
+      "question": "پرداخت الکترونیکی شهریه دانشجویان نوبت دوم و مهمان از طریق کدام سامانه انجام می‌شود؟",
+      "expected_doc_id": "all-guide-004",
+      "expected_article_no": null,
+      "degree": "all",
+      "ok": true,
+      "error": null,
+      "latency_ms": 36.76,
+      "source_ids": [
+        "all-regulation-001:a17",
+        "all-guide-004:s001",
+        "master-curriculum-001:s027",
+        "doctorate-regulation-001:a8",
+        "master-curriculum-001:s039",
+        "doctorate-guide-002:s002",
+        "master-curriculum-001:s037",
+        "all-regulation-002:a4:n1"
+      ],
+      "source_count": 8
+    },
+    {
+      "question": "طبق راهنمای دانشجویان کارشناسی ارشد ورودی ۱۴۰۵ و ماده ۲۶ شیوه‌نامه اجرایی آموزش، مدت مجاز تحصیل در دوره کارشناسی ارشد چند نیمسال است و تحصیل در آن چگونه است؟",
+      "expected_doc_id": "all-regulation-001",
+      "expected_article_no": 26,
+      "degree": "master",
+      "ok": true,
+      "error": null,
+      "latency_ms": 254.94,
+      "source_ids": [
+        "master-curriculum-003:s024",
+        "master-guide-003:s001:p2",
+        "master-curriculum-003:s004",
+        "all-regulation-001:a26",
+        "master-curriculum-002:s013",
+        "all-regulation-001:a39",
+        "master-curriculum-002:s007",
+        "all-regulation-001:a9"
+      ],
+      "source_count": 8
+    },
+    {
+      "question": "برای تغییر رشته داخلی کارشناسی، شیوه‌نامه اجرایی آموزش به کدام آیین‌نامه ارجاع می‌دهد و آن آیین‌نامه چه شرط واحدی را تعیین کرده است؟",
+      "expected_doc_id": "bachelor-regulation-001",
+      "expected_article_no": 1,
+      "degree": "bachelor",
+      "ok": true,
+      "error": null,
+      "latency_ms": 306.43,
+      "source_ids": [
+        "all-regulation-001:a3",
+        "all-guide-003:s001",
+        "all-regulation-001:a20",
+        "all-guide-003:s002",
+        "all-regulation-001:a12",
+        "all-guide-003:s004",
+        "bachelor-regulation-001:a1",
+        "all-guide-003:s003"
+      ],
+      "source_count": 8
+    },
+    {
+      "question": "شیوه‌نامه اجرایی آموزش برای پذیرش داوطلبان غیرایرانی و بورسیه به کدام آیین‌نامه ارجاع می‌دهد و آن آیین‌نامه چه حدنصاب علمی برای برگزیدگان علمی تعیین کرده است؟",
+      "expected_doc_id": "bachelor-master-regulation-001",
+      "expected_article_no": 1,
+      "degree": "bachelor",
+      "ok": true,
+      "error": null,
+      "latency_ms": 317.79,
+      "source_ids": [
+        "all-regulation-001:a30",
+        "bachelor-master-regulation-001:a5",
+        "bachelor-curriculum-001:s075:p2",
+        "all-regulation-001:a2:n1",
+        "all-regulation-001:a14:n4",
+        "bachelor-master-regulation-001:a1",
+        "all-regulation-001:a17",
+        "all-regulation-001:a52:p2"
+      ],
+      "source_count": 8
+    },
+    {
+      "question": "اگر دانشجو در یک نیمسال مشروط بی‌اثر شود، این وضعیت چگونه در محاسبهٔ میانگین و مشروطی تجمیعی لحاظ می‌شود؟",
+      "expected_doc_id": "all-regulation-001",
+      "expected_article_no": 30,
+      "degree": "master",
+      "ok": true,
+      "error": null,
+      "latency_ms": 376.04,
+      "source_ids": [
+        "master-curriculum-001:s010",
+        "all-regulation-001:a29:n1",
+        "master-curriculum-001:s015",
+        "all-regulation-001:a30:n1",
+        "master-curriculum-001:s049",
+        "all-regulation-001:a18:n5",
+        "master-curriculum-001:s014",
+        "all-regulation-001:a18:n3"
+      ],
+      "source_count": 8
+    },
+    {
+      "question": "ترکیب هیئت داوران جلسه دفاع از رسالهٔ دکتری، طبق مادهٔ ۴۷ و مادهٔ ۴۴ شیوه‌نامهٔ اجرایی آموزش، چگونه است؟",
+      "expected_doc_id": "all-regulation-001",
+      "expected_article_no": 47,
+      "degree": "doctorate",
+      "ok": true,
+      "error": null,
+      "latency_ms": 264.42,
+      "source_ids": [
+        "doctorate-guide-001:s001",
+        "all-regulation-001:a47:n8",
+        "all-regulation-001:a30:n3",
+        "all-regulation-001:a35",
+        "doctorate-guide-001:s013",
+        "all-regulation-001:a47",
+        "all-regulation-001:a17",
+        "all-regulation-001:a47:n8:p2"
+      ],
+      "source_count": 8
+    }
+  ]
+}

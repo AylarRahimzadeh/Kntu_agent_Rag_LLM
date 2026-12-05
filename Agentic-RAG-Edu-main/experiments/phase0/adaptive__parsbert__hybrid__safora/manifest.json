@@ -1,0 +1,17 @@
+{
+  "run_id": "adaptive__parsbert__hybrid__safora",
+  "created_at": "2026-10-12T19:53:11+0330",
+  "migration": "evaluation/stats/migrate.py (Phase 0.4, no re-run)",
+  "source_files": [
+    {
+      "path": "D:\\Thesis\\final_match\\Agentic-RAG-Edu-main\\Agentic-RAG-Edu-main\\evaluation\\results\\adaptive__parsbert__hybrid__safora.json",
+      "sha256": "5aa4f9e43310665f36f1067c4a0f2dbbac00ad987f03782552dc8d4434e40568"
+    }
+  ],
+  "system_id": "adaptive+parsbert+hybrid+safora",
+  "split": "dev",
+  "generated_at_original": "2026-06-21T13:19:52.009730+00:00",
+  "dataset_original": "/kaggle/working/project/evaluation/dataset/resolved_gold.jsonl",
+  "n_records": 62,
+  "n_scored": 57
+}

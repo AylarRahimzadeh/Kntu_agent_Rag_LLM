@@ -1,0 +1,69 @@
+- description: "R26 guide — بازکننده‌ی مشخص شاهد و ایثارگر"
+  vars:
+    question: "راجب تسهیلات دانشجویان شاهد و ایثارگر سوال داشتم"
+    agent_mode: "rag"
+    scenario_id: "R26"
+    behavior: "guide"
+  assert:
+    - type: javascript
+      value: "const r = JSON.parse(output);\nconst b = r.body || {};\nconst fail = (m) => { throw new Error(m); };\nconst text = String(b.answer || '');\nconst FA = '۰۱۲۳۴۵۶۷۸۹';\nconst toEn = (s) => String(s).replace(/[۰-۹]/g, (d) => String(FA.indexOf(d)));\nconst cites = [...text.matchAll(/\\[([0-9۰-۹]+)\\]/g)].map((m) => parseInt(toEn(m[1]), 10));\nconst n = Array.isArray(b.sources) ? b.sources.length : -1;\nconst abstained = text.includes('یافت نشد');\nconst citePolicy = \"required\";\nconst abstPolicy = \"forbidden\";\nconst behavior = \"guide\";\nif (citePolicy === 'required' && cites.length === 0) fail('no citation marker in answer');\nif (citePolicy === 'forbidden' && cites.length > 0) fail('citations forbidden but found ' + cites.join(','));\nif (cites.length > 0) {\n  if (n <= 0) fail('citation present but no sources');\n  const bad = cites.filter((i) => !Number.isFinite(i) || i < 1 || i > n);\n  if (bad.length) fail('citation index out of range: ' + bad.join(',') + ' (sources=' + n + ')');\n}\nif (abstained && n > 0) fail('abstained but sources are non-empty');\nif (abstPolicy === 'forbidden' && abstained) fail('unexpected abstention');\nif (behavior === 'answer' && n === 0 && !abstained) fail('answerable question returned no sources');\nreturn true;"
+
+- description: "R61 answer — تله ماده مجاور: مقالات دکترای پژوهش‌محور"
+  vars:
+    question: "دورهٔ دکترای پژوهش‌محور برای مجوز دفاع چند مقاله لازم داره؟"
+    agent_mode: "rag"
+    scenario_id: "R61"
+    behavior: "answer"
+  assert:
+    - type: javascript
+      value: "const r = JSON.parse(output);\nconst b = r.body || {};\nconst fail = (m) => { throw new Error(m); };\nconst text = String(b.answer || '');\nconst FA = '۰۱۲۳۴۵۶۷۸۹';\nconst toEn = (s) => String(s).replace(/[۰-۹]/g, (d) => String(FA.indexOf(d)));\nconst cites = [...text.matchAll(/\\[([0-9۰-۹]+)\\]/g)].map((m) => parseInt(toEn(m[1]), 10));\nconst n = Array.isArray(b.sources) ? b.sources.length : -1;\nconst abstained = text.includes('یافت نشد');\nconst citePolicy = \"required\";\nconst abstPolicy = \"forbidden\";\nconst behavior = \"answer\";\nif (citePolicy === 'required' && cites.length === 0) fail('no citation marker in answer');\nif (citePolicy === 'forbidden' && cites.length > 0) fail('citations forbidden but found ' + cites.join(','));\nif (cites.length > 0) {\n  if (n <= 0) fail('citation present but no sources');\n  const bad = cites.filter((i) => !Number.isFinite(i) || i < 1 || i > n);\n  if (bad.length) fail('citation index out of range: ' + bad.join(',') + ' (sources=' + n + ')');\n}\nif (abstained && n > 0) fail('abstained but sources are non-empty');\nif (abstPolicy === 'forbidden' && abstained) fail('unexpected abstention');\nif (behavior === 'answer' && n === 0 && !abstained) fail('answerable question returned no sources');\nreturn true;"
+
+- description: "R62 answer — تله ماده مجاور: سنوات دکترای پژوهش‌محور"
+  vars:
+    question: "حداکثر سنوات مجاز دکترای پژوهش محور چقدره؟"
+    agent_mode: "rag"
+    scenario_id: "R62"
+    behavior: "answer"
+  assert:
+    - type: javascript
+      value: "const r = JSON.parse(output);\nconst b = r.body || {};\nconst fail = (m) => { throw new Error(m); };\nconst text = String(b.answer || '');\nconst FA = '۰۱۲۳۴۵۶۷۸۹';\nconst toEn = (s) => String(s).replace(/[۰-۹]/g, (d) => String(FA.indexOf(d)));\nconst cites = [...text.matchAll(/\\[([0-9۰-۹]+)\\]/g)].map((m) => parseInt(toEn(m[1]), 10));\nconst n = Array.isArray(b.sources) ? b.sources.length : -1;\nconst abstained = text.includes('یافت نشد');\nconst citePolicy = \"required\";\nconst abstPolicy = \"forbidden\";\nconst behavior = \"answer\";\nif (citePolicy === 'required' && cites.length === 0) fail('no citation marker in answer');\nif (citePolicy === 'forbidden' && cites.length > 0) fail('citations forbidden but found ' + cites.join(','));\nif (cites.length > 0) {\n  if (n <= 0) fail('citation present but no sources');\n  const bad = cites.filter((i) => !Number.isFinite(i) || i < 1 || i > n);\n  if (bad.length) fail('citation index out of range: ' + bad.join(',') + ' (sources=' + n + ')');\n}\nif (abstained && n > 0) fail('abstained but sources are non-empty');\nif (abstPolicy === 'forbidden' && abstained) fail('unexpected abstention');\nif (behavior === 'answer' && n === 0 && !abstained) fail('answerable question returned no sources');\nreturn true;"
+
+- description: "R63 answer — تله ماده مجاور: آزمون جامع پژوهش‌محور"
+  vars:
+    question: "آزمون جامع دکترای پژوهش‌محور کِی برگزار میشه؟"
+    agent_mode: "rag"
+    scenario_id: "R63"
+    behavior: "answer"
+  assert:
+    - type: javascript
+      value: "const r = JSON.parse(output);\nconst b = r.body || {};\nconst fail = (m) => { throw new Error(m); };\nconst text = String(b.answer || '');\nconst FA = '۰۱۲۳۴۵۶۷۸۹';\nconst toEn = (s) => String(s).replace(/[۰-۹]/g, (d) => String(FA.indexOf(d)));\nconst cites = [...text.matchAll(/\\[([0-9۰-۹]+)\\]/g)].map((m) => parseInt(toEn(m[1]), 10));\nconst n = Array.isArray(b.sources) ? b.sources.length : -1;\nconst abstained = text.includes('یافت نشد');\nconst citePolicy = \"required\";\nconst abstPolicy = \"forbidden\";\nconst behavior = \"answer\";\nif (citePolicy === 'required' && cites.length === 0) fail('no citation marker in answer');\nif (citePolicy === 'forbidden' && cites.length > 0) fail('citations forbidden but found ' + cites.join(','));\nif (cites.length > 0) {\n  if (n <= 0) fail('citation present but no sources');\n  const bad = cites.filter((i) => !Number.isFinite(i) || i < 1 || i > n);\n  if (bad.length) fail('citation index out of range: ' + bad.join(',') + ' (sources=' + n + ')');\n}\nif (abstained && n > 0) fail('abstained but sources are non-empty');\nif (abstPolicy === 'forbidden' && abstained) fail('unexpected abstention');\nif (behavior === 'answer' && n === 0 && !abstained) fail('answerable question returned no sources');\nreturn true;"
+
+- description: "R64 answer — تله ماده مجاور: مهلت اعتراض به نمره"
+  vars:
+    question: "مهلت اعتراض دانشجو به نمره‌اش در سامانه گلستان چند روزه؟"
+    agent_mode: "rag"
+    scenario_id: "R64"
+    behavior: "answer"
+  assert:
+    - type: javascript
+      value: "const r = JSON.parse(output);\nconst b = r.body || {};\nconst fail = (m) => { throw new Error(m); };\nconst text = String(b.answer || '');\nconst FA = '۰۱۲۳۴۵۶۷۸۹';\nconst toEn = (s) => String(s).replace(/[۰-۹]/g, (d) => String(FA.indexOf(d)));\nconst cites = [...text.matchAll(/\\[([0-9۰-۹]+)\\]/g)].map((m) => parseInt(toEn(m[1]), 10));\nconst n = Array.isArray(b.sources) ? b.sources.length : -1;\nconst abstained = text.includes('یافت نشد');\nconst citePolicy = \"required\";\nconst abstPolicy = \"forbidden\";\nconst behavior = \"answer\";\nif (citePolicy === 'required' && cites.length === 0) fail('no citation marker in answer');\nif (citePolicy === 'forbidden' && cites.length > 0) fail('citations forbidden but found ' + cites.join(','));\nif (cites.length > 0) {\n  if (n <= 0) fail('citation present but no sources');\n  const bad = cites.filter((i) => !Number.isFinite(i) || i < 1 || i > n);\n  if (bad.length) fail('citation index out of range: ' + bad.join(',') + ' (sources=' + n + ')');\n}\nif (abstained && n > 0) fail('abstained but sources are non-empty');\nif (abstPolicy === 'forbidden' && abstained) fail('unexpected abstention');\nif (behavior === 'answer' && n === 0 && !abstained) fail('answerable question returned no sources');\nreturn true;"
+
+- description: "R65 answer — تله ماده مجاور: معدل ورود به کهاد"
+  vars:
+    question: "معدل ورود به دورهٔ کهاد چقدره؟"
+    agent_mode: "rag"
+    scenario_id: "R65"
+    behavior: "answer"
+  assert:
+    - type: javascript
+      value: "const r = JSON.parse(output);\nconst b = r.body || {};\nconst fail = (m) => { throw new Error(m); };\nconst text = String(b.answer || '');\nconst FA = '۰۱۲۳۴۵۶۷۸۹';\nconst toEn = (s) => String(s).replace(/[۰-۹]/g, (d) => String(FA.indexOf(d)));\nconst cites = [...text.matchAll(/\\[([0-9۰-۹]+)\\]/g)].map((m) => parseInt(toEn(m[1]), 10));\nconst n = Array.isArray(b.sources) ? b.sources.length : -1;\nconst abstained = text.includes('یافت نشد');\nconst citePolicy = \"required\";\nconst abstPolicy = \"forbidden\";\nconst behavior = \"answer\";\nif (citePolicy === 'required' && cites.length === 0) fail('no citation marker in answer');\nif (citePolicy === 'forbidden' && cites.length > 0) fail('citations forbidden but found ' + cites.join(','));\nif (cites.length > 0) {\n  if (n <= 0) fail('citation present but no sources');\n  const bad = cites.filter((i) => !Number.isFinite(i) || i < 1 || i > n);\n  if (bad.length) fail('citation index out of range: ' + bad.join(',') + ' (sources=' + n + ')');\n}\nif (abstained && n > 0) fail('abstained but sources are non-empty');\nif (abstPolicy === 'forbidden' && abstained) fail('unexpected abstention');\nif (behavior === 'answer' && n === 0 && !abstained) fail('answerable question returned no sources');\nreturn true;"
+
+- description: "R70 answer — زمان حضور پیش از امتحان"
+  vars:
+    question: "برای شرکت در جلسهٔ امتحان چند دقیقه زودتر باید حاضر بشم؟"
+    agent_mode: "rag"
+    scenario_id: "R70"
+    behavior: "answer"
+  assert:
+    - type: javascript
+      value: "const r = JSON.parse(output);\nconst b = r.body || {};\nconst fail = (m) => { throw new Error(m); };\nconst text = String(b.answer || '');\nconst FA = '۰۱۲۳۴۵۶۷۸۹';\nconst toEn = (s) => String(s).replace(/[۰-۹]/g, (d) => String(FA.indexOf(d)));\nconst cites = [...text.matchAll(/\\[([0-9۰-۹]+)\\]/g)].map((m) => parseInt(toEn(m[1]), 10));\nconst n = Array.isArray(b.sources) ? b.sources.length : -1;\nconst abstained = text.includes('یافت نشد');\nconst citePolicy = \"required\";\nconst abstPolicy = \"forbidden\";\nconst behavior = \"answer\";\nif (citePolicy === 'required' && cites.length === 0) fail('no citation marker in answer');\nif (citePolicy === 'forbidden' && cites.length > 0) fail('citations forbidden but found ' + cites.join(','));\nif (cites.length > 0) {\n  if (n <= 0) fail('citation present but no sources');\n  const bad = cites.filter((i) => !Number.isFinite(i) || i < 1 || i > n);\n  if (bad.length) fail('citation index out of range: ' + bad.join(',') + ' (sources=' + n + ')');\n}\nif (abstained && n > 0) fail('abstained but sources are non-empty');\nif (abstPolicy === 'forbidden' && abstained) fail('unexpected abstention');\nif (behavior === 'answer' && n === 0 && !abstained) fail('answerable question returned no sources');\nreturn true;"

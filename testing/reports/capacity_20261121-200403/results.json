@@ -1,0 +1,68 @@
+{
+  "started_at": "2026-11-21T16:34:03.170772+00:00",
+  "base": "http://127.0.0.1:8000",
+  "question": "مدت مجاز تحصیل در دوره کارشناسی پیوسته چند نیمسال است؟",
+  "duration_s": 10,
+  "levels": [
+    {
+      "level": 4,
+      "wall_s": 18.06,
+      "requests": 4,
+      "valid": 4,
+      "http_errors": 0,
+      "mock_responses": 0,
+      "empty_answers": 0,
+      "offline_fallbacks": 0,
+      "throughput_rps": 0.222,
+      "p50_s": 14.835,
+      "p95_s": 17.734,
+      "p99_s": 17.992,
+      "min_s": 11.646,
+      "max_s": 18.057,
+      "mean_sources": 2.0,
+      "errors_sample": [],
+      "raw": [
+        {
+          "ok": true,
+          "status": 200,
+          "latency_s": 11.645761199994013,
+          "mock": false,
+          "sources": 2,
+          "answer_chars": 262,
+          "offline_fallback": false,
+          "error": null
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "latency_s": 13.7639693999663,
+          "mock": false,
+          "sources": 2,
+          "answer_chars": 262,
+          "offline_fallback": false,
+          "error": null
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "latency_s": 15.906428399961442,
+          "mock": false,
+          "sources": 2,
+          "answer_chars": 262,
+          "offline_fallback": false,
+          "error": null
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "latency_s": 18.05660730000818,
+          "mock": false,
+          "sources": 2,
+          "answer_chars": 262,
+          "offline_fallback": false,
+          "error": null
+        }
+      ]
+    }
+  ]
+}

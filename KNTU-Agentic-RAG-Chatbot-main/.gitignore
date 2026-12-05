@@ -1,0 +1,35 @@
+# --- Python (backend) ---
+__pycache__/
+*.pyc
+venv/
+.venv/
+.venv-310/
+*.egg-info/
+
+# --- Node (frontend) ---
+node_modules/
+frontend/dist/
+frontend/.vite/
+npm-debug.log*
+
+# --- Secrets ---
+.env
+backend/.env
+
+# --- Runtime state / local data (never commit live app data) ---
+backend/kntu_rag.db
+backend/uploaded_docs/
+backend/index_state.json
+backend/users_state.json
+backend/rag_settings.json
+
+# --- Session scratch notes (not project documentation) ---
+Claude_Response.md
+MASTER_PROJECT_STATE.md
+debug_out*.txt
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

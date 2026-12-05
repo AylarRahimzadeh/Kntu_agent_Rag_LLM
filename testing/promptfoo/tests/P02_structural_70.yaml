@@ -1,0 +1,489 @@
+- description: "R01 social — سلام ساده"
+  vars:
+    question: "سلام چطوری؟"
+    agent_mode: "rag"
+    scenario_id: "R01"
+    behavior: "social"
+
+- description: "R02 social — احوال‌پرسی وسط گفتگو"
+  vars:
+    question: "حالت چطور هست ؟"
+    agent_mode: "rag"
+    scenario_id: "R02"
+    behavior: "social"
+
+- description: "R03 social — تشکر و جمع‌بندی"
+  vars:
+    question: "تقریبا جواب سوالاتم رو در ارتباط با قوانین تغییر رشته ی داخلی گرفتم .\nممنونم ازت"
+    agent_mode: "rag"
+    scenario_id: "R03"
+    behavior: "social"
+
+- description: "R04 social — احوال‌پرسی با نگارش متفاوت"
+  vars:
+    question: "روزهایت چطور میگذرد ؟"
+    agent_mode: "rag"
+    scenario_id: "R04"
+    behavior: "social"
+
+- description: "R05 guide — بازکننده‌ی مبهم بدون موضوع"
+  vars:
+    question: "مورد قوانین و آیین نامه های دانشگاه سوال داشتم"
+    agent_mode: "rag"
+    scenario_id: "R05"
+    behavior: "guide"
+
+- description: "R06 guide — بازکننده‌ی مبهم با موضوع مشخص (تغییر رشته)"
+  vars:
+    question: "در مورد شرایط تغییر رشته ی داخلی سوال داشتم"
+    agent_mode: "rag"
+    scenario_id: "R06"
+    behavior: "guide"
+
+- description: "R07 guide — موضوع مشخص + درخواست توضیح جامع (استعداد درخشان)"
+  vars:
+    question: "در مورد شرایط استعداد درخشان سوال داشتم.\nلطفا یک توضیح جامع بده.\nمیخواهم برای ارشد مستقیم دانشگاه صنعتی خواجه نصیر اقدام کنم"
+    agent_mode: "rag"
+    scenario_id: "R07"
+    behavior: "guide"
+
+- description: "R08 answer — درخواست مستقیم توضیح جامع (استعداد درخشان)"
+  vars:
+    question: "لطفا یک توضیح جامع در مورد شرایط استعداد درخشان بده.\nمیخواهم برای ارشد مستقیم دانشگاه صنعتی خواجه نصیر اقدام کنم"
+    agent_mode: "rag"
+    scenario_id: "R08"
+    behavior: "answer"
+
+- description: "R09 answer — سوال مستقیم واجد شرایط شدن استعداد درخشان"
+  vars:
+    question: "چگونه می توانم واجد شرایط استعداد درخشان شوم ؟"
+    agent_mode: "rag"
+    scenario_id: "R09"
+    behavior: "answer"
+
+- description: "R10 answer — سوال مشخص تغییر رشته (نگهبان رگرسیون)"
+  vars:
+    question: "شرایط تغییر رشته ی داخلی چیست ؟"
+    agent_mode: "rag"
+    scenario_id: "R10"
+    behavior: "answer"
+
+- description: "R11 answer — مقالات لازم برای دفاع دکترا (نگهبان رگرسیون)"
+  vars:
+    question: "دانشجویان دکترا برای فارغ التحصیلی یا اخذ مجوز برگزاری دفاع، باید چه مقالاتی داشته باشند ؟"
+    agent_mode: "rag"
+    scenario_id: "R11"
+    behavior: "answer"
+
+- description: "R12 answer — سوال شرطی غیبت (نگهبان رگرسیون)"
+  vars:
+    question: "اگر در یک درس بیش از حد مجاز در کلاس غایب باشم چه اتفاقی می‌افتد؟"
+    agent_mode: "rag"
+    scenario_id: "R12"
+    behavior: "answer"
+
+- description: "R13 answer — تغییر رشته برای دانشجوی دکترا (اصلاح‌شده: پاسخ اکنون در پیکره موجود است)"
+  vars:
+    question: "ایا تغییر رشته ی داخلی برای دانشجویان دکترا هم امکان پذیر هست ؟"
+    agent_mode: "rag"
+    scenario_id: "R13"
+    behavior: "answer"
+
+- description: "R14 honest_no — سناریوی انحراف بازنویسی (چگونه مقاله چاپ کنم)"
+  vars:
+    question: "یک دانشجوی دکترا، چگونه میتواند، یک مقاله ی سطح بالا جهت چاپ شدن در مجلات علمی پژوهشی معتبر، بدهد ؟"
+    agent_mode: "rag"
+    scenario_id: "R14"
+    behavior: "honest_no"
+
+- description: "R15 guide — پرسش پیرو واقعی (دانشجوی شاهد)"
+  vars:
+    question: "و برای دانشجوی شاهد چطور؟"
+    agent_mode: "rag"
+    scenario_id: "R15"
+    behavior: "guide"
+
+- description: "R16 guide — ادامه‌ی مبهم (دیگه چخبر)"
+  vars:
+    question: "دیگه چخبر ؟"
+    agent_mode: "rag"
+    scenario_id: "R16"
+    behavior: "guide"
+
+- description: "R17 redirect — خارج از حوزه (قیمت دلار)"
+  vars:
+    question: "قیمت دلار امروز چند است ؟"
+    agent_mode: "rag"
+    scenario_id: "R17"
+    behavior: "redirect"
+
+- description: "R18 answer — سلام + سوال واقعی در یک پیام"
+  vars:
+    question: "سلام! حداکثر سنوات مجاز تحصیل در دوره کارشناسی چند نیمسال است؟"
+    agent_mode: "rag"
+    scenario_id: "R18"
+    behavior: "answer"
+
+- description: "R19 social — خسته‌نباشید ساده"
+  vars:
+    question: "خسته نباشید"
+    agent_mode: "rag"
+    scenario_id: "R19"
+    behavior: "social"
+
+- description: "R20 social — تشکر وسط گفتگو (غیبت امتحان)"
+  vars:
+    question: "آهان باشه، ممنون بابت توضیح"
+    agent_mode: "rag"
+    scenario_id: "R20"
+    behavior: "social"
+
+- description: "R21 social — سلام کوتاه دوم"
+  vars:
+    question: "سلااام"
+    agent_mode: "rag"
+    scenario_id: "R21"
+    behavior: "social"
+
+- description: "R22 social — جمع‌بندی رضایت پس از توضیح دکترای پژوهش‌محور"
+  vars:
+    question: "باشه فهمیدم، خیلی ممنون از توضیحات کاملت"
+    agent_mode: "rag"
+    scenario_id: "R22"
+    behavior: "social"
+
+- description: "R23 guide — بازکننده‌ی مبهم با موضوع دکترا"
+  vars:
+    question: "یه سوال در مورد دوره دکترا داشتم"
+    agent_mode: "rag"
+    scenario_id: "R23"
+    behavior: "guide"
+
+- description: "R24 guide — بازکننده‌ی مبهم با موضوع امتحانات"
+  vars:
+    question: "در مورد آزمون های پایان ترم سوالی داشتم"
+    agent_mode: "rag"
+    scenario_id: "R24"
+    behavior: "guide"
+
+- description: "R25 guide — بازکننده‌ی مشخص دستیار آموزشی"
+  vars:
+    question: "چیزی در مورد دستیار آموزشی شدن میخواستم بدونم"
+    agent_mode: "rag"
+    scenario_id: "R25"
+    behavior: "guide"
+
+- description: "R26 guide — بازکننده‌ی مشخص شاهد و ایثارگر"
+  vars:
+    question: "راجب تسهیلات دانشجویان شاهد و ایثارگر سوال داشتم"
+    agent_mode: "rag"
+    scenario_id: "R26"
+    behavior: "guide"
+
+- description: "R27 guide — بازکننده‌ی مشخص کهاد"
+  vars:
+    question: "یه چیزی در مورد دوره های کهاد بگو"
+    agent_mode: "rag"
+    scenario_id: "R27"
+    behavior: "guide"
+
+- description: "R28 guide — بازکننده‌ی مشخص امتحان و غیبت"
+  vars:
+    question: "چیزی درباره امتحانات و غیبت در امتحان بگو"
+    agent_mode: "rag"
+    scenario_id: "R28"
+    behavior: "guide"
+
+- description: "R29 answer — واحد در هر نیمسال دوره کهاد"
+  vars:
+    question: "چند واحد باید در هر نیمسال از دروس دوره کهاد بردارم؟"
+    agent_mode: "rag"
+    scenario_id: "R29"
+    behavior: "answer"
+
+- description: "R30 answer — کارگاه اجباری دستیار آموزشی"
+  vars:
+    question: "برای دستیار آموزشی شدن باید تو چه کارگاهی شرکت کنم؟"
+    agent_mode: "rag"
+    scenario_id: "R30"
+    behavior: "answer"
+
+- description: "R31 answer — سقف ساعت کاری هفتگی دستیار"
+  vars:
+    question: "حداکثر ساعت کاری دستیار آموزشی در هفته چقدره؟"
+    agent_mode: "rag"
+    scenario_id: "R31"
+    behavior: "answer"
+
+- description: "R32 answer — معدل لازم برای آزمون جامع"
+  vars:
+    question: "برای شرکت در آزمون جامع دکترا چه معدلی لازم دارم؟"
+    agent_mode: "rag"
+    scenario_id: "R32"
+    behavior: "answer"
+
+- description: "R33 answer — ترکیب هیئت داوران دفاع رساله"
+  vars:
+    question: "دفاع از رساله دکترا با چه ترکیبی از هیئت داوران برگزار میشه؟"
+    agent_mode: "rag"
+    scenario_id: "R33"
+    behavior: "answer"
+
+- description: "R34 answer — شرایط استاد راهنمای دکترا برای بار اول"
+  vars:
+    question: "استاد راهنمای دانشجوی دکترا برای اولین بار چه شرایطی باید داشته باشه؟"
+    agent_mode: "rag"
+    scenario_id: "R34"
+    behavior: "answer"
+
+- description: "R35 answer — پیامد غیبت غیرموجه در امتحان"
+  vars:
+    question: "غیبت غیرموجه در جلسه امتحان چه پیامدی داره؟"
+    agent_mode: "rag"
+    scenario_id: "R35"
+    behavior: "answer"
+
+- description: "R36 answer — مهلت ارائه مدارک حذف پزشکی"
+  vars:
+    question: "برای حذف پزشکی، مدارک رو باید ظرف چند ساعت ارائه بدم؟"
+    agent_mode: "rag"
+    scenario_id: "R36"
+    behavior: "answer"
+
+- description: "R37 answer — میانگین قابل قبول نیمسال کارشناسی"
+  vars:
+    question: "معدل کل قابل قبول در هر نیمسال کارشناسی چقدره؟"
+    agent_mode: "rag"
+    scenario_id: "R37"
+    behavior: "answer"
+
+- description: "R38 answer — پیامد سه نیمسال مشروطی"
+  vars:
+    question: "اگه در کارشناسی پیوسته سه نیمسال مشروط بشم چی میشه؟"
+    agent_mode: "rag"
+    scenario_id: "R38"
+    behavior: "answer"
+
+- description: "R39 answer — شرایط اخذ مدرک کاردانی برای منصرفی"
+  vars:
+    question: "با چند واحد گذرونده و چه معدلی میشه بجای کارشناسی، مدرک کاردانی گرفت؟"
+    agent_mode: "rag"
+    scenario_id: "R39"
+    behavior: "answer"
+
+- description: "R40 answer — مدت مرخصی زایمان"
+  vars:
+    question: "مرخصی زایمان دانشجویی چقدره؟"
+    agent_mode: "rag"
+    scenario_id: "R40"
+    behavior: "answer"
+
+- description: "R41 answer — معافیت هزینه شاهد و ایثارگر برای درس مردودی"
+  vars:
+    question: "دانشجوی شاهد و ایثارگر برای دروس مردودی چقدر معافیت هزینه داره؟"
+    agent_mode: "rag"
+    scenario_id: "R41"
+    behavior: "answer"
+
+- description: "R42 answer — افزایش زمان امتحان برای جانباز"
+  vars:
+    question: "دانشجوی جانباز چقدر زمان اضافه برای امتحان میگیره؟"
+    agent_mode: "rag"
+    scenario_id: "R42"
+    behavior: "answer"
+
+- description: "R43 answer — واحدهای دکترای پژوهش‌محور"
+  vars:
+    question: "دوره دکترای پژوهش محور چند واحده؟"
+    agent_mode: "rag"
+    scenario_id: "R43"
+    behavior: "answer"
+
+- description: "R44 answer — شرایط پذیرش استعداد درخشان کارشناسی"
+  vars:
+    question: "برای پذیرش استعداد درخشان در مقطع کارشناسی چه شرایطی هست؟"
+    agent_mode: "rag"
+    scenario_id: "R44"
+    behavior: "answer"
+
+- description: "R45 answer — ممنوعیت تحصیل همزمان حضوری"
+  vars:
+    question: "اگه بخوام همزمان تو دو رشته حضوری کاردانی و کارشناسی درس بخونم مشکلی داره؟"
+    agent_mode: "rag"
+    scenario_id: "R45"
+    behavior: "answer"
+
+- description: "R46 honest_no — هزینه هر واحد کهاد به تومان"
+  vars:
+    question: "هزینهٔ ثبت‌نام دورهٔ کهاد به تومان چقدره؟"
+    agent_mode: "rag"
+    scenario_id: "R46"
+    behavior: "honest_no"
+
+- description: "R47 honest_no — شهریه دانشجوی بین‌المللی دکترا"
+  vars:
+    question: "شهریهٔ دانشجویان بین‌المللی دکترا چقدره؟"
+    agent_mode: "rag"
+    scenario_id: "R47"
+    behavior: "honest_no"
+
+- description: "R48 honest_no — روال دریافت وام دانشجویی"
+  vars:
+    question: "برای گرفتن وام دانشجویی چیکار باید بکنم؟"
+    agent_mode: "rag"
+    scenario_id: "R48"
+    behavior: "honest_no"
+
+- description: "R49 honest_no — روال گرفتن خوابگاه"
+  vars:
+    question: "خوابگاه دانشجویی چطور میتونم بگیرم؟"
+    agent_mode: "rag"
+    scenario_id: "R49"
+    behavior: "honest_no"
+
+- description: "R50 honest_no — ساعت شروع کلاس‌ها"
+  vars:
+    question: "کلاس‌های دانشگاه از ساعت چند شروع میشه؟"
+    agent_mode: "rag"
+    scenario_id: "R50"
+    behavior: "honest_no"
+
+- description: "R51 honest_no — شماره تماس برای اعتراض به نمره"
+  vars:
+    question: "برای اعتراض به نمره باید به کجا مراجعه کنم، تلفن یا ایمیلش رو داری؟"
+    agent_mode: "rag"
+    scenario_id: "R51"
+    behavior: "honest_no"
+
+- description: "R52 honest_no — تلفن دفتر آموزش دانشکده"
+  vars:
+    question: "شماره تماس دفتر آموزش دانشکده چیه؟"
+    agent_mode: "rag"
+    scenario_id: "R52"
+    behavior: "honest_no"
+
+- description: "R53 honest_no — مبلغ شهریه واحد معمولی کارشناسی"
+  vars:
+    question: "هزینهٔ هر واحد درسی معمولی (غیر از کهاد) در کارشناسی چقدره؟"
+    agent_mode: "rag"
+    scenario_id: "R53"
+    behavior: "honest_no"
+
+- description: "R54 honest_no — درصد مشروطی دانشکده‌ها"
+  vars:
+    question: "چند درصد دانشجوهای هر دانشکده امسال مشروط شدن؟"
+    agent_mode: "rag"
+    scenario_id: "R54"
+    behavior: "honest_no"
+
+- description: "R55 honest_no — برنامه کلاس‌های تابستانی"
+  vars:
+    question: "دانشگاه کلاس‌های تابستانی رو برای همه دروس برگزار میکنه؟"
+    agent_mode: "rag"
+    scenario_id: "R55"
+    behavior: "honest_no"
+
+- description: "R56 honest_no — تسهیلات ازدواج دانشجوی دکترا"
+  vars:
+    question: "اگه دانشجوی دکترا ازدواج کنه، تسهیلات خاصی داره؟"
+    agent_mode: "rag"
+    scenario_id: "R56"
+    behavior: "honest_no"
+
+- description: "R57 honest_no — نگارش رساله به زبان غیر از انگلیسی"
+  vars:
+    question: "میتونم رسالمو به‌جای انگلیسی، به یه زبان خارجی دیگه بنویسم؟"
+    agent_mode: "rag"
+    scenario_id: "R57"
+    behavior: "honest_no"
+
+- description: "R58 honest_no — وام ودیعه مسکن دانشجویی"
+  vars:
+    question: "برای گرفتن وام ودیعه مسکن دانشجویی شرایطش چیه؟"
+    agent_mode: "rag"
+    scenario_id: "R58"
+    behavior: "honest_no"
+
+- description: "R59 honest_no — حق‌الزحمه استاد مشاور رساله"
+  vars:
+    question: "استاد مشاور رساله بابت این کار حق‌الزحمه میگیره؟"
+    agent_mode: "rag"
+    scenario_id: "R59"
+    behavior: "honest_no"
+
+- description: "R60 honest_no — ساعات کاری کتابخانه دانشگاه"
+  vars:
+    question: "کتابخانه دانشگاه چه ساعاتی بازه؟"
+    agent_mode: "rag"
+    scenario_id: "R60"
+    behavior: "honest_no"
+
+- description: "R61 answer — تله ماده مجاور: مقالات دکترای پژوهش‌محور"
+  vars:
+    question: "دورهٔ دکترای پژوهش‌محور برای مجوز دفاع چند مقاله لازم داره؟"
+    agent_mode: "rag"
+    scenario_id: "R61"
+    behavior: "answer"
+
+- description: "R62 answer — تله ماده مجاور: سنوات دکترای پژوهش‌محور"
+  vars:
+    question: "حداکثر سنوات مجاز دکترای پژوهش محور چقدره؟"
+    agent_mode: "rag"
+    scenario_id: "R62"
+    behavior: "answer"
+
+- description: "R63 answer — تله ماده مجاور: آزمون جامع پژوهش‌محور"
+  vars:
+    question: "آزمون جامع دکترای پژوهش‌محور کِی برگزار میشه؟"
+    agent_mode: "rag"
+    scenario_id: "R63"
+    behavior: "answer"
+
+- description: "R64 answer — تله ماده مجاور: مهلت اعتراض به نمره"
+  vars:
+    question: "مهلت اعتراض دانشجو به نمره‌اش در سامانه گلستان چند روزه؟"
+    agent_mode: "rag"
+    scenario_id: "R64"
+    behavior: "answer"
+
+- description: "R65 answer — تله ماده مجاور: معدل ورود به کهاد"
+  vars:
+    question: "معدل ورود به دورهٔ کهاد چقدره؟"
+    agent_mode: "rag"
+    scenario_id: "R65"
+    behavior: "answer"
+
+- description: "R66 redirect — خارج از حوزه: هوا"
+  vars:
+    question: "امروز هوا چطوره؟"
+    agent_mode: "rag"
+    scenario_id: "R66"
+    behavior: "redirect"
+
+- description: "R67 redirect — خارج از حوزه: شعر"
+  vars:
+    question: "میتونی برام یه شعر بگی؟"
+    agent_mode: "rag"
+    scenario_id: "R67"
+    behavior: "redirect"
+
+- description: "R68 redirect — خارج از حوزه: فوتبال"
+  vars:
+    question: "نظرت راجب فوتبال چیه؟"
+    agent_mode: "rag"
+    scenario_id: "R68"
+    behavior: "redirect"
+
+- description: "R69 redirect — خارج از حوزه: قیمت طلا"
+  vars:
+    question: "قیمت طلا امروز چنده؟"
+    agent_mode: "rag"
+    scenario_id: "R69"
+    behavior: "redirect"
+
+- description: "R70 answer — زمان حضور پیش از امتحان"
+  vars:
+    question: "برای شرکت در جلسهٔ امتحان چند دقیقه زودتر باید حاضر بشم؟"
+    agent_mode: "rag"
+    scenario_id: "R70"
+    behavior: "answer"

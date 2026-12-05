@@ -1,0 +1,74 @@
+{
+  "run_id": "agentic-single-dev",
+  "created_at": "2026-10-12T19:53:11+0330",
+  "migration": "evaluation/stats/migrate.py (Phase 0.4, no re-run)",
+  "source_files": [
+    {
+      "path": "D:\\Thesis\\final_match\\KNTU-Agentic-RAG-Chatbot-main\\KNTU-Agentic-RAG-Chatbot-main\\backend\\agentic_v2\\noregression_report.json",
+      "sha256": "25ecc7b3aa56dee1c6217058d3116a8f962983b63a4bca1677cbee78bf01be31"
+    }
+  ],
+  "system_id": "agentic_v2+collect_evidence",
+  "split": "dev",
+  "summary_original": {
+    "n_total": 62,
+    "n_scored": 57,
+    "ks": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "recall": {
+      "1": 0.8187,
+      "2": 0.9181,
+      "3": 0.9678,
+      "4": 0.9678
+    },
+    "hit_at_k": 0.9825,
+    "mrr": 0.924,
+    "by_category": {
+      "conditional": {
+        "n": 8,
+        "recall": {
+          "1": 0.7083,
+          "2": 0.7917,
+          "3": 0.8333,
+          "4": 0.8333
+        }
+      },
+      "factual": {
+        "n": 21,
+        "recall": {
+          "1": 0.881,
+          "2": 0.9524,
+          "3": 1.0,
+          "4": 1.0
+        }
+      },
+      "multi_hop": {
+        "n": 5,
+        "recall": {
+          "1": 0.7,
+          "2": 0.9,
+          "3": 0.9,
+          "4": 0.9
+        }
+      },
+      "numeric": {
+        "n": 23,
+        "recall": {
+          "1": 0.8261,
+          "2": 0.9348,
+          "3": 1.0,
+          "4": 1.0
+        }
+      }
+    },
+    "generation": {
+      "positives_answered_rate": 1.0,
+      "negatives_uncited_rate": 0.6,
+      "exact_dry_abstentions": 0
+    }
+  }
+}

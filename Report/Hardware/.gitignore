@@ -1,0 +1,3 @@
+# generated preview images and temporary docx files
+_preview/
+*.docx.tmp

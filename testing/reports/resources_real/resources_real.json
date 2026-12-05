@@ -1,0 +1,52 @@
+{
+  "base_url": "http://127.0.0.1:8000",
+  "mode": "real",
+  "pid": 16528,
+  "duration_per_level_s": 45.0,
+  "levels": [
+    {
+      "concurrency": 1,
+      "duration_s": 47.57,
+      "requests": 14,
+      "throughput_rps": 0.294,
+      "errors": 0,
+      "last_error": null,
+      "invalid": 14,
+      "mock_responses": 0,
+      "offline_responses": 14,
+      "latency_p50_ms": 3150.4,
+      "latency_p95_ms": 4757.0,
+      "latency_p99_ms": 4854.3,
+      "cpu_s_total": 1.344,
+      "cpu_s_per_request": 0.095982,
+      "cpu_pct_one_core": 2.8,
+      "ws_start_mb": 116.2,
+      "ws_end_mb": 117.3,
+      "ws_peak_mb": 117.3,
+      "private_start_mb": 97.1,
+      "private_end_mb": 97.9
+    },
+    {
+      "concurrency": 8,
+      "duration_s": 76.89,
+      "requests": 8,
+      "throughput_rps": 0.104,
+      "errors": 0,
+      "last_error": null,
+      "invalid": 8,
+      "mock_responses": 0,
+      "offline_responses": 1,
+      "latency_p50_ms": 74684.6,
+      "latency_p95_ms": 76120.9,
+      "latency_p99_ms": 76738.9,
+      "cpu_s_total": 0.125,
+      "cpu_s_per_request": 0.015625,
+      "cpu_pct_one_core": 0.2,
+      "ws_start_mb": 117.3,
+      "ws_end_mb": 116.0,
+      "ws_peak_mb": 117.7,
+      "private_start_mb": 97.9,
+      "private_end_mb": 98.1
+    }
+  ]
+}

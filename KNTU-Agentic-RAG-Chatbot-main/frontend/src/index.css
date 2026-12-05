@@ -1,0 +1,537 @@
+@import './design/tokens.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root { --track: #DEE2E6; }
+  .dark { --track: #22324F; }
+
+  * {
+    direction: rtl;
+    font-family: 'Vazirmatn', 'Tahoma', 'Segoe UI', Arial, sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-page text-kntu-gray-900 antialiased transition-colors duration-200;
+  }
+
+  .dark body {
+    @apply bg-night-950 text-night-text;
+  }
+
+  /* Visible keyboard focus everywhere (12.6 / 15.6 a11y) */
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 0.375rem;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-kntu-gray-200 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-kntu-gray-300;
+  }
+  .dark ::-webkit-scrollbar-thumb {
+    @apply bg-night-700;
+  }
+  .dark ::-webkit-scrollbar-thumb:hover {
+    @apply bg-night-600;
+  }
+
+  /* Numeric/latin runs render left-to-right inside RTL text */
+  bdi, .ltr {
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+
+  /* Motion off for users who ask for it (12.4): keep fades, kill movement */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* ---- Skip link (roadmap 0.5) ----
+     Hidden off the top edge until keyboard focus, then visible above every
+     sticky bar (TopBar z-30, drawer/modal z-50). Uses logical `start` so it
+     sits on the right in RTL and the left in LTR. */
+  .skip-link {
+    @apply fixed top-3 start-3 z-[100] inline-flex min-h-11 items-center rounded-lg px-4 py-2.5 text-sm font-semibold text-white shadow-cardHover;
+    background-color: var(--color-primary-solid);
+    transform: translateY(-150%);
+    transition: transform var(--hover-duration) var(--hover-ease);
+  }
+  .skip-link:focus-visible {
+    transform: translateY(0);
+  }
+
+  /* ---- Typing indicator dots ---- */
+  .typing-dot {
+    @apply inline-block h-1.5 w-1.5 rounded-full bg-current;
+    animation: dot 1.2s infinite ease-in-out;
+  }
+  .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+  .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+  /* ---- Range slider thumb ---- */
+  .kntu-range { outline: none; }
+  .kntu-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 18px;
+    width: 18px;
+    border-radius: 9999px;
+    background: #fff;
+    border: 3px solid #1B3A6B;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    margin-top: -1px;
+  }
+  .kntu-range::-moz-range-thumb {
+    height: 16px;
+    width: 16px;
+    border-radius: 9999px;
+    background: #fff;
+    border: 3px solid #1B3A6B;
+    cursor: pointer;
+  }
+  .dark .kntu-range::-webkit-slider-thumb { border-color: #5B8AC9; background: #13213A; }
+  .dark .kntu-range::-moz-range-thumb { border-color: #5B8AC9; background: #13213A; }
+
+  /* ---- Skeleton shimmer ---- */
+  .skeleton {
+    @apply relative overflow-hidden bg-kntu-gray-200 rounded;
+  }
+  .dark .skeleton { @apply bg-night-700; }
+  .skeleton::after {
+    content: '';
+    @apply absolute inset-0;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+    animation: shimmer 1.6s infinite;
+  }
+  .dark .skeleton::after {
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.06), transparent);
+  }
+
+  /* ---- MotionCard (12.4): staggered fade-and-rise, hover lift, press feedback.
+        Entrance runs once on mount via `backwards` fill so the final state is
+        the element's own styles — this keeps hover transforms working. Delay
+        comes from --stagger set inline by the component. ---- */
+  .motion-card {
+    opacity: 1;
+    animation: fadeInUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: var(--stagger, 0ms);
+  }
+  .motion-fade { opacity: 1; animation: fadeIn 0.3s ease-out backwards; animation-delay: var(--stagger, 0ms); }
+  /* Expand/collapse (MotionCard expandable): grid-rows trick, no height JS */
+  .motion-expand {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+    opacity: 0;
+  }
+  .motion-expand[data-open="true"] { grid-template-rows: 1fr; opacity: 1; }
+  .motion-expand > div { overflow: hidden; }
+
+  /* Hamburger bars morph (12.3) */
+  .ham-bar {
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.15s ease;
+    transform-origin: center;
+  }
+
+  /* ---- Rendered markdown (assistant answers) ---- */
+  .md-content { @apply text-sm leading-relaxed; }
+  .md-content > *:first-child { @apply mt-0; }
+  .md-content > *:last-child { @apply mb-0; }
+  .md-content h1, .md-content h2, .md-content h3 {
+    @apply font-bold text-kntu-gray-900 mt-4 mb-2 leading-snug;
+  }
+  .dark .md-content h1, .dark .md-content h2, .dark .md-content h3 { @apply text-night-text; }
+  .md-content h1 { @apply text-base; }
+  .md-content h2 { @apply text-[15px]; }
+  .md-content h3 { @apply text-sm; }
+  .md-content p { @apply my-2; }
+  .md-content p, .md-content li { text-wrap: pretty; }
+  .md-content strong { @apply font-bold text-kntu-navy; }
+  .dark .md-content strong { @apply text-kntu-navyLight; }
+  .md-content em { @apply italic; }
+  .md-content ul { @apply list-disc pr-5 my-2 space-y-1; }
+  .md-content ol { @apply list-decimal pr-5 my-2 space-y-1; }
+  .md-content li { @apply marker:text-kntu-navy; }
+  .dark .md-content li { @apply marker:text-kntu-navyLight; }
+  .md-content blockquote {
+    @apply border-r-4 border-kntu-navy/40 bg-kntu-gray-50 pr-3 py-1 my-2 text-kntu-gray-700 rounded;
+  }
+  .dark .md-content blockquote { @apply bg-night-800 border-kntu-navyLight/40 text-night-muted; }
+  .md-content code {
+    @apply bg-kntu-gray-100 text-kntu-navy px-1.5 py-0.5 rounded text-xs;
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+  .dark .md-content code { @apply bg-night-800 text-kntu-navyLight; }
+  .md-content pre {
+    @apply bg-kntu-gray-900 text-kntu-gray-50 p-3 rounded-lg my-2 overflow-x-auto text-xs;
+    direction: ltr;
+  }
+  .dark .md-content pre { @apply bg-night-950; }
+  .md-content pre code { @apply bg-transparent text-inherit p-0; }
+  .md-content a { @apply text-kntu-navy underline; }
+  .dark .md-content a { @apply text-kntu-navyLight; }
+  .md-content hr { @apply my-3 border-kntu-gray-200; }
+  .dark .md-content hr { @apply border-night-border; }
+}
+
+/* ==========================================================================
+   Unified hover language (roadmap 0.2)
+   One vocabulary for every interactive surface. Use these classes instead of
+   ad-hoc hover:bg-* / hover:shadow-xl / hover:scale-* combinations.
+   ========================================================================== */
+@layer utilities {
+  .ui-hover-surface,
+  .ui-hover-row,
+  .ui-hover-icon,
+  .ui-hover-danger,
+  .ui-hover-danger-solid,
+  .ui-hover-on-dark,
+  .ui-hover-border,
+  .ui-hover-shadow,
+  .ui-hover-primary {
+    transition-property: background-color, color, border-color, opacity, transform, box-shadow;
+    transition-duration: var(--hover-duration);
+    transition-timing-function: var(--hover-ease);
+  }
+
+  /* Rows, list items and menu entries: tint only, no movement. */
+  .ui-hover-row.ui-hover-row:hover,
+  .ui-hover-surface.ui-hover-surface:hover {
+    background-color: var(--hover-surface);
+  }
+
+  /* Icon-only buttons: stronger tint + text darkens (lightens in dark mode). */
+  .ui-hover-icon.ui-hover-icon:hover {
+    background-color: var(--hover-surface-strong);
+    color: var(--color-text);
+  }
+
+  /* Destructive icon buttons keep the red semantic. */
+  .ui-hover-danger.ui-hover-danger:hover {
+    background-color: var(--hover-danger-bg);
+    color: var(--color-danger);
+  }
+
+  /* Filled destructive buttons darken one step (mirror of ui-hover-primary). */
+  .ui-hover-danger-solid.ui-hover-danger-solid:hover {
+    background-color: var(--hover-danger-strong);
+  }
+
+  /* Navigation on the navy drawer: white 10% tint, consistent everywhere. */
+  .ui-hover-on-dark.ui-hover-on-dark:hover {
+    background-color: var(--hover-on-dark);
+    color: #fff;
+  }
+
+  /* Interactive cards: lift exactly 2px and use the one floating shadow. */
+  .ui-hover-lift {
+    transition-property: transform, box-shadow, border-color;
+    transition-duration: var(--hover-duration);
+    transition-timing-function: var(--hover-ease);
+  }
+  .ui-hover-lift.ui-hover-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-card-hover);
+  }
+  .ui-hover-lift.ui-hover-lift:active {
+    transform: translateY(0);
+  }
+
+  /* Cards animated by JS (e.g. motion) can own the transform; only the
+     shadow is handled here so the two systems never fight. */
+  .ui-hover-shadow.ui-hover-shadow:hover {
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  .ui-hover-border.ui-hover-border:hover {
+    border-color: var(--hover-border);
+  }
+
+  /* Filled primary buttons: darken one step. Never scale or change shadow. */
+  .ui-hover-primary.ui-hover-primary:hover {
+    background-color: var(--hover-primary);
+  }
+
+  /* Every button/card press uses the same 0.98 scale. */
+  .ui-press {
+    transition-property: color, background-color, border-color, box-shadow, transform, opacity;
+    transition-duration: var(--hover-duration);
+    transition-timing-function: var(--hover-ease);
+  }
+  .ui-press.ui-press:active {
+    transform: scale(0.98);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-hover-lift.ui-hover-lift:hover,
+  .ui-hover-lift.ui-hover-lift:active,
+  .ui-press.ui-press:active {
+    transform: none;
+  }
+  .skip-link {
+    transition: none;
+  }
+}
+
+/* Landing hero backdrop (roadmap 1.4): one quiet grid, no blurred blobs.
+   Lines use the semantic border token so light/dark mode stay in sync. */
+.landing-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--color-border) 60%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--color-border) 60%, transparent) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 0%, #000 18%, transparent 78%);
+  mask-image: radial-gradient(ellipse 75% 70% at 50% 0%, #000 18%, transparent 78%);
+  opacity: 0.75;
+}
+.dark .landing-grid {
+  opacity: 0.5;
+}
+
+/* Login brand panel (roadmap 1.5): one quiet grid on the fixed navy panel,
+   no blurred blobs. White hairlines keep the pattern subtle in both modes. */
+.auth-brand-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.075) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.075) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 80% at 35% 25%, #000 20%, transparent 82%);
+  mask-image: radial-gradient(ellipse 90% 80% at 35% 25%, #000 20%, transparent 82%);
+  opacity: 0.85;
+}
+
+/* Expands a small inline control to a 44px touch target without changing the
+   visual line height (citation chips). */
+.tap-target {
+  position: relative;
+}
+.tap-target::after {
+  content: '';
+  position: absolute;
+  inset: -10px;
+}
+
+/* Token-only tint helpers. Semantic colours are plain CSS variables, so
+   Tailwind's `bg-primary/10` would not produce a valid alpha value; these
+   classes keep the light/dark values in one place instead of hard-coding. */
+.tone-primary {
+  background-color: color-mix(in srgb, var(--color-primary) 6%, transparent);
+  border-color: color-mix(in srgb, var(--color-primary) 22%, transparent);
+}
+.tone-accent {
+  background-color: color-mix(in srgb, var(--color-accent) 10%, transparent);
+  border-color: color-mix(in srgb, var(--color-accent) 35%, transparent);
+}
+.tone-warning {
+  background-color: color-mix(in srgb, var(--color-warning) 10%, transparent);
+  border-color: color-mix(in srgb, var(--color-warning) 35%, transparent);
+}
+
+/* ==========================================================================
+   Component support (roadmap 0.4)
+   ========================================================================== */
+
+/* Toast progress: duration comes from the inline style on .toast-progress.
+   Shrinks from the reading start (right in RTL) to zero. */
+.toast-progress {
+  transform-origin: right;
+  animation-name: toastProgress;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+@keyframes toastProgress {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+
+/* Table → stacked cards below md. Every cell that should show a label passes
+   `label` to <TD>, which becomes data-label. */
+@media (max-width: 767.98px) {
+  .table-to-cards thead {
+    display: none;
+  }
+
+  .table-to-cards tbody {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.5rem;
+  }
+
+  .table-to-cards tbody > tr {
+    display: block;
+    height: auto;
+    overflow: hidden;
+    border: 1px solid var(--color-border-subtle);
+    border-radius: 0.75rem;
+    background: var(--color-surface);
+  }
+
+  .table-to-cards tbody > tr + tr {
+    border-top-width: 1px;
+  }
+
+  .table-to-cards td {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    width: 100%;
+    padding: 0.5rem 0.875rem;
+    text-align: start;
+  }
+
+  .table-to-cards td[data-label]::before {
+    content: attr(data-label);
+    flex: 0 0 auto;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--color-text-muted);
+  }
+
+  .table-to-cards td[data-label=""]::before {
+    content: none;
+  }
+
+  .table-to-cards td[colspan] {
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast-progress {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Print / PDF (roadmap 1.1)
+   Chat export prints a dedicated transcript; app chrome is removed so the
+   output does not depend on scroll position, open panels or theme.
+   ========================================================================== */
+@media print {
+  @page {
+    margin: 18mm;
+  }
+
+  .app-topbar,
+  .app-sidebar,
+  #app-nav-drawer,
+  [role="dialog"],
+  .skip-link,
+  .no-print {
+    display: none !important;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  main#main {
+    display: block !important;
+  }
+
+  .print-document {
+    display: block !important;
+    color: #000 !important;
+    background: #fff !important;
+  }
+
+  .print-document .md-content {
+    font-size: 11pt;
+    line-height: 1.9;
+    color: #000;
+  }
+
+  .print-document .md-content strong,
+  .print-document .md-content h1,
+  .print-document .md-content h2,
+  .print-document .md-content h3 {
+    color: #000;
+  }
+
+  .print-document .md-content a {
+    color: #000;
+    text-decoration: underline;
+  }
+
+  /* Admin dashboard print report (roadmap 1.3): force legible ink-on-paper
+     even when the screen is in dark mode, and give the tables real borders. */
+  .print-report,
+  .print-report * {
+    color: #000 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  .print-report table {
+    border-collapse: collapse;
+  }
+
+  .print-report th,
+  .print-report td {
+    border: 1px solid #9ca3af;
+  }
+
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Calendar (roadmap 2.2): print the month/week grid with its type colours,
+     but without toolbars, the sticky day panel or app chrome. */
+  .calendar-print-layout {
+    display: block !important;
+  }
+
+  .calendar-print-area {
+    width: 100% !important;
+    max-width: none !important;
+    color: #000 !important;
+    background: #fff !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .calendar-print-area * {
+    box-shadow: none !important;
+  }
+
+  .calendar-print-area button {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

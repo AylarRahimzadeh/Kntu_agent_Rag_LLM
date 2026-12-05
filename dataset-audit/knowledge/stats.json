@@ -1,0 +1,25 @@
+{
+  "article_docs": 8,
+  "outline_docs": 174,
+  "articles": 123,
+  "notes": 197,
+  "chunks": 1861,
+  "skipped": 1,
+  "by_policy": {
+    "guide": 29,
+    "regulation": 8,
+    "regulation_amendment": 2,
+    "curriculum": 22,
+    "form": 27,
+    "instruction": 2,
+    "calendar": 1,
+    "syllabus": 91
+  },
+  "unique_chunk_ids": 1861,
+  "phase3_fixes": {
+    "duplicate_chunk_ids": 2,
+    "page_fixes": 4,
+    "image_urls": 1,
+    "backup": "knowledge\\backups\\phase3-20261203-123426"
+  }
+}

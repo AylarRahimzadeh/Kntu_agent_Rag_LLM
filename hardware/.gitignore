@@ -1,0 +1,21 @@
+# generated corpus, stats, OCR probes and test vectors
+data/
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+
+# Vivado / xsim
+xsim.dir/
+*.jou
+*.log
+*.wdb
+*.pb
+*.str
+*.xpr
+*.dcp
+*.rpt
+*.vcd
+*.fst
+XilinxSim/

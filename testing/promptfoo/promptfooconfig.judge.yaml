@@ -1,0 +1,25 @@
+description: "P05 — OPTIONAL LLM-judge harness check (NOT a RAG quality score)"
+prompts:
+  - "{{question}}"
+
+providers:
+  - id: file://providers/http_status.js
+    label: chat-query-student
+    config:
+      url: http://127.0.0.1:8000/api/chat/query
+      method: POST
+      headers:
+        Content-Type: application/json; charset=utf-8
+        X-Demo-User: student
+      body:
+        question: "{{prompt}}"
+        agent_mode: "{{agent_mode}}"
+
+defaultTest:
+  options:
+    provider: google:gemini-3.5-flash-lite
+  assert:
+    - type: llm-rubric
+      value: "پاسخ به زبان فارسی و منسجم است و یک پاسخ روشن به پرسش می‌دهد."
+
+tests: file://tests/P05_judge.yaml

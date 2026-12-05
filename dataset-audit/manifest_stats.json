@@ -1,0 +1,23 @@
+{
+ "documents": 183,
+ "with_markdown": 183,
+ "by_degree": {
+  "all": 7,
+  "bachelor": 17,
+  "doctorate": 28,
+  "master": 129,
+  "bachelor|master": 1,
+  "master|doctorate": 1
+ },
+ "by_type": {
+  "regulation_amendment": 3,
+  "regulation": 8,
+  "guide": 29,
+  "curriculum": 22,
+  "form": 27,
+  "instruction": 2,
+  "calendar": 1,
+  "syllabus": 91
+ },
+ "needs_review": 2
+}

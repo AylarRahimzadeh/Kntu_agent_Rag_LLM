@@ -1,0 +1,10 @@
+{
+  "degree": ["bachelor", "master", "doctorate", "all"],
+  "doc_type": ["regulation", "regulation_amendment", "instruction", "form", "syllabus", "curriculum", "calendar", "guide"],
+  "audience": ["student", "applicant", "faculty", "all"],
+  "track": ["communication", "control", "electronics", "medical", "power", "shared", null],
+  "content_mode": ["text", "image"],
+  "status": ["current", "superseded", "amended", "draft"],
+  "topic": ["آموزشی", "پژوهشی", "شهریه", "انتظامی", "پذیرش", "پایان‌نامه", "تقویم", "فرم"],
+  "flags": ["duplicate", "image doc", "broken_font", "doc_type guessed", "no markdown", "regulation without articles"]
+}

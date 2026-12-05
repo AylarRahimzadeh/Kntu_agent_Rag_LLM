@@ -1,0 +1,29 @@
+{
+  "journal_mode": "delete",
+  "busy_timeout": 5000,
+  "integrity_check": "ok",
+  "foreign_key_check": null,
+  "documents": 6,
+  "chat_sessions": 25,
+  "chat_messages": 62,
+  "user_messages": 33,
+  "assistant_messages": 29,
+  "assistant_mock": 26,
+  "assistant_empty": 0,
+  "orphan_messages": 0,
+  "invalid_sources_json": 0,
+  "sessions_by_user": [
+    [
+      "student",
+      25
+    ]
+  ],
+  "messages_by_agent_mode": [
+    [
+      "rag",
+      29
+    ]
+  ],
+  "db_path": "D:\\Thesis\\final_match\\KNTU-Agentic-RAG-Chatbot-main\\backend\\kntu_rag.db",
+  "db_bytes": 290816
+}

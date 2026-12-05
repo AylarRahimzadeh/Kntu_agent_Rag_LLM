@@ -1,0 +1,579 @@
+{
+  "started_at": "2026-11-21T13:18:47.209264+00:00",
+  "base": "http://127.0.0.1:8000",
+  "question": "مدت مجاز تحصیل در دوره کارشناسی پیوسته چند نیمسال است؟",
+  "duration_s": 60,
+  "levels": [
+    {
+      "level": 1,
+      "wall_s": 67.5,
+      "requests": 6,
+      "valid": 6,
+      "http_errors": 0,
+      "mock_responses": 0,
+      "empty_answers": 0,
+      "throughput_rps": 0.089,
+      "p50_s": 10.997,
+      "p95_s": 12.165,
+      "p99_s": 12.2,
+      "min_s": 10.624,
+      "max_s": 12.209,
+      "mean_sources": 2.0,
+      "errors_sample": [],
+      "raw": [
+        {
+          "ok": true,
+          "status": 200,
+          "latency_s": 12.208996799949091,
+          "mock": false,
+          "sources": 2,
+          "answer_chars": 262,
+          "error": null
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "latency_s": 12.031304200005252,
+          "mock": false,
+          "sources": 2,
+          "answer_chars": 207,
+          "error": null
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "latency_s": 10.624452799966093,
+          "mock": false,
+          "sources": 2,
+          "answer_chars": 207,
+          "error": null
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "latency_s": 10.64639690000331,
+          "mock": false,
+          "sources": 2,
+          "answer_chars": 207,
+          "error": null
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "latency_s": 10.851633400015999,
+          "mock": false,
+          "sources": 2,
+          "answer_chars": 275,
+          "error": null
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "latency_s": 11.141605000011623,
+          "mock": false,
+          "sources": 2,
+          "answer_chars": 275,
+          "error": null
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "wall_s": 76.9,
+      "requests": 9,
+      "valid": 9,
+      "http_errors": 0,
+      "mock_responses": 0,
+      "empty_answers": 0,
+      "throughput_rps": 0.117,
+      "p50_s": 13.311,
+      "p95_s": 28.29,
+      "p99_s": 29.198,
+      "min_s": 10.403,
+      "max_s": 29.425,
+      "mean_sources": 2.0,
+      "errors_sample": [],
+      "raw": [
+        {
+          "ok": true,
+          "status": 200,
+          "latency_s": 10.706951200030744,
+          "mock": false,
+          "sources": 2,
+          "answer_chars": 262,
+          "error": null
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "latency_s": 12.81105799996294,
+          "mock": false,
+          "sources": 2,
+          "answer_chars": 262,
+          "error": null
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "latency_s": 10.443532200006302,
+          "mock": false,
+          "sources": 2,
+          "answer_chars": 207,
+          "error": null
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "latency_s": 10.402809099992737,
+          "mock": false,
+          "sources": 2,
+          "answer_chars": 207,
+          "error": null
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "latency_s": 29.424715199973434,
+          "mock": false,
+          "sources": 2,
+          "answer_chars": 207,
+          "error": null
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "latency_s": 16.65681770001538,
+          "mock": false,
+          "sources": 2,
+          "answer_chars": 207,
+          "error": null
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "latency_s": 16.494242599990685,
+          "mock": false,
+          "sources": 2,
+          "answer_chars": 207,
+          "error": null
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "latency_s": 13.311387999972794,
+          "mock": false,
+          "sources": 2,
+          "answer_chars": 207,
+          "error": null
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "latency_s": 26.588627299992368,
+          "mock": false,
+          "sources": 2,
+          "answer_chars": 275,
+          "error": null
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "wall_s": 75.02,
+      "requests": 16,
+      "valid": 16,
+      "http_errors": 0,
+      "mock_responses": 0,
+      "empty_answers": 0,
+      "throughput_rps": 0.213,
+      "p50_s": 16.689,
+      "p95_s": 22.074,
+      "p99_s": 23.337,
+      "min_s": 10.166,
+      "max_s": 23.653,
+      "mean_sources": 2.0,
+      "errors_sample": [],
+      "raw": [
+        {
+          "ok": true,
+          "status": 200,
+          "latency_s": 10.165902700042352,
+          "mock": false,
+          "sources": 2,
+          "answer_chars": 262,
+          "error": null
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "latency_s": 12.267808500037063,
+          "mock": false,
+          "sources": 2,
+          "answer_chars": 262,
+          "error": null
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "latency_s": 14.374430900032166,
+          "mock": false,
+          "sources": 2,
+          "answer_chars": 262,
+          "error": null
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "latency_s": 16.51184969994938,
+          "mock": false,
+          "sources": 2,
+          "answer_chars": 262,
+          "error": null
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "latency_s": 16.092029199993704,
+          "mock": false,
+          "sources": 2,
+          "answer_chars": 207,
+          "error": null
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "latency_s": 15.97799899999518,
+          "mock": false,
+          "sources": 2,
+          "answer_chars": 251,
+          "error": null
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "latency_s": 15.842218100035097,
+          "mock": false,
+          "sources": 2,
+          "answer_chars": 251,
+          "error": null
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "latency_s": 15.694444000022486,
+          "mock": false,
+          "sources": 2,
+          "answer_chars": 251,
+          "error": null
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "latency_s": 16.86699970002519,
+          "mock": false,
+          "sources": 2,
+          "answer_chars": 207,
+          "error": null
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "latency_s": 21.547748799959663,
+          "mock": false,
+          "sources": 2,
+          "answer_chars": 251,
+          "error": null
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "latency_s": 19.64598810003372,
+          "mock": false,
+          "sources": 2,
+          "answer_chars": 251,
+          "error": null
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "latency_s": 23.6532317000092,
+          "mock": false,
+          "sources": 2,
+          "answer_chars": 251,
+          "error": null
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "latency_s": 21.054271700035315,
+          "mock": false,
+          "sources": 2,
+          "answer_chars": 207,
+          "error": null
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "latency_s": 21.170077099988703,
+          "mock": false,
+          "sources": 2,
+          "answer_chars": 251,
+          "error": null
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "latency_s": 21.14766180003062,
+          "mock": false,
+          "sources": 2,
+          "answer_chars": 251,
+          "error": null
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "latency_s": 21.152001999958884,
+          "mock": false,
+          "sources": 2,
+          "answer_chars": 251,
+          "error": null
+        }
+      ]
+    },
+    {
+      "level": 8,
+      "wall_s": 79.9,
+      "requests": 24,
+      "valid": 24,
+      "http_errors": 0,
+      "mock_responses": 0,
+      "empty_answers": 0,
+      "throughput_rps": 0.3,
+      "p50_s": 24.522,
+      "p95_s": 29.106,
+      "p99_s": 35.509,
+      "min_s": 11.486,
+      "max_s": 37.414,
+      "mean_sources": 2.0,
+      "errors_sample": [],
+      "raw": [
+        {
+          "ok": true,
+          "status": 200,
+          "latency_s": 11.486352999985684,
+          "mock": false,
+          "sources": 2,
+          "answer_chars": 262,
+          "error": null
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "latency_s": 13.572155999951065,
+          "mock": false,
+          "sources": 2,
+          "answer_chars": 262,
+          "error": null
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "latency_s": 15.677282900025602,
+          "mock": false,
+          "sources": 2,
+          "answer_chars": 262,
+          "error": null
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "latency_s": 17.81792200001655,
+          "mock": false,
+          "sources": 2,
+          "answer_chars": 262,
+          "error": null
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "latency_s": 19.917896100028884,
+          "mock": false,
+          "sources": 2,
+          "answer_chars": 262,
+          "error": null
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "latency_s": 22.03425219998462,
+          "mock": false,
+          "sources": 2,
+          "answer_chars": 262,
+          "error": null
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "latency_s": 24.15997200005222,
+          "mock": false,
+          "sources": 2,
+          "answer_chars": 262,
+          "error": null
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "latency_s": 26.293302199977916,
+          "mock": false,
+          "sources": 2,
+          "answer_chars": 262,
+          "error": null
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "latency_s": 25.060469699965324,
+          "mock": false,
+          "sources": 2,
+          "answer_chars": 207,
+          "error": null
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "latency_s": 24.932959500001743,
+          "mock": false,
+          "sources": 2,
+          "answer_chars": 251,
+          "error": null
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "latency_s": 22.85070579999592,
+          "mock": false,
+          "sources": 2,
+          "answer_chars": 251,
+          "error": null
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "latency_s": 26.803313300013542,
+          "mock": false,
+          "sources": 2,
+          "answer_chars": 251,
+          "error": null
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "latency_s": 24.56836370000383,
+          "mock": false,
+          "sources": 2,
+          "answer_chars": 251,
+          "error": null
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "latency_s": 24.465988899988588,
+          "mock": false,
+          "sources": 2,
+          "answer_chars": 251,
+          "error": null
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "latency_s": 24.476631800003815,
+          "mock": false,
+          "sources": 2,
+          "answer_chars": 251,
+          "error": null
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "latency_s": 24.24880940001458,
+          "mock": false,
+          "sources": 2,
+          "answer_chars": 251,
+          "error": null
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "latency_s": 24.465427800023463,
+          "mock": false,
+          "sources": 2,
+          "answer_chars": 207,
+          "error": null
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "latency_s": 29.131772399996407,
+          "mock": false,
+          "sources": 2,
+          "answer_chars": 251,
+          "error": null
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "latency_s": 28.961680400010664,
+          "mock": false,
+          "sources": 2,
+          "answer_chars": 251,
+          "error": null
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "latency_s": 27.161819400032982,
+          "mock": false,
+          "sources": 2,
+          "answer_chars": 251,
+          "error": null
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "latency_s": 27.413903299951926,
+          "mock": false,
+          "sources": 2,
+          "answer_chars": 251,
+          "error": null
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "latency_s": 27.06002630002331,
+          "mock": false,
+          "sources": 2,
+          "answer_chars": 251,
+          "error": null
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "latency_s": 27.18788590002805,
+          "mock": false,
+          "sources": 2,
+          "answer_chars": 251,
+          "error": null
+        },
+        {
+          "ok": true,
+          "status": 200,
+          "latency_s": 37.413770199986175,
+          "mock": false,
+          "sources": 2,
+          "answer_chars": 251,
+          "error": null
+        }
+      ]
+    }
+  ]
+}

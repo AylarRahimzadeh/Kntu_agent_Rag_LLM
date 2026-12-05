@@ -1,0 +1,544 @@
+# -*- coding: utf-8 -*-
+"""
+Agentic v2 — production pipeline (step 2: flagged wiring).
+
+Runs INSIDE ``rag_service.answer_events`` when the env flag ``AGENTIC_V2=1`` is
+set; with the flag off the stable linear pipeline runs untouched. Rollback =
+unset the flag (or delete this folder — the gate degrades gracefully).
+
+Per turn (the acceptance-tested v2.4 design, 17/18 deterministic):
+    1. short-term memory  — recent buffer (last 6 messages) from the app DB
+    2. condensation       — conservative standalone-query rewrite (if history)
+    3. dual retrieval     — /search on the RAW question AND the condensed one,
+                            merged + deduped (drift containment)
+    4. policy call        — ONE streamed system/user LLM call (temperature 0,
+                            frozen with the accepted contract)
+    5. cited-only filter  — only sources the answer actually cites are shown
+
+Event contract (matches the stable pipeline; chat.py stays compatible):
+    ("meta",  {"sources": [], "agent_steps": None})    — FIRST (sources empty:
+              the cited-only set is only known once the answer completes)
+    ("token", "<fragment>")                            — streamed live
+    ("final", {"answer": str, "sources": [cited...]})  — LAST; chat.py persists
+              the cited sources and forwards them on the SSE ``done`` frame
+Fallback parity with the stable pipeline: remote retrieval down → keyword mock;
+LLM down before the first token → offline notice (with retrieved sources) or
+the generic error message when nothing was retrieved.
+"""
+
+from __future__ import annotations
+
+import asyncio
+import json
+import logging
+import time
+from typing import Any, AsyncIterator, Dict, List, Optional, Tuple
+
+import httpx
+
+import config
+from database import SessionLocal
+from models import ChatMessage
+from services import observability, rag_remote, settings_service, system_events, token_budget
+from agentic_v2 import fusion
+from agentic_v2 import policy_prompt as pp
+
+logger = logging.getLogger(__name__)
+
+Event = Tuple[str, Any]
+
+# Recent-buffer size (≈ 3 exchanges). The rolling summary is deferred — for the
+# demo's conversation lengths the buffer alone covers the follow-up scenarios.
+BUFFER_MESSAGES = 6
+
+# The condensation call stays PINNED at temperature 0: it is an internal text
+# transformation whose determinism is an anti-drift safety property, not a
+# creativity knob. The POLICY (answer) call reads the admin panel's
+# temperature setting per turn (recommended 0 — see the settings-page hint).
+_CONDENSE_TEMPERATURE = 0.0
+_CONDENSE_MAX_TOKENS = 128
+
+
+class GenerationUnavailable(RuntimeError):
+    """The local/remote LLM endpoint could not produce a completion."""
+
+
+# ---------------------------------------------------------------------------
+# Short-term memory (recent buffer from the app's own DB)
+# ---------------------------------------------------------------------------
+def _load_history(
+    session_id: int,
+    current_question: str,
+    db=None,
+) -> List[Dict[str, str]]:
+    """LEGACY: last BUFFER_MESSAGES of the session, oldest→newest.
+
+    Retained for backward compatibility with standalone callers/tests. The live
+    chat path no longer calls this: ``routers/chat.py`` preloads history into
+    ``ChatTurnContext`` and passes it to :func:`answer_events`, so no DB session
+    is opened while RAG/LLM runs.
+    """
+    owns_session = db is None
+    if owns_session:
+        db = SessionLocal()
+    try:
+        rows = (
+            db.query(ChatMessage)
+            .filter(ChatMessage.session_id == session_id)
+            .order_by(ChatMessage.id.desc())
+            .limit(BUFFER_MESSAGES + 1)
+            .all()
+        )
+    finally:
+        if owns_session:
+            db.close()
+    rows = list(reversed(rows))
+    if (
+        rows
+        and rows[-1].role == "user"
+        and (rows[-1].content or "").strip() == (current_question or "").strip()
+    ):
+        rows = rows[:-1]
+    rows = rows[-BUFFER_MESSAGES:]
+    return [{"role": r.role, "content": r.content or ""} for r in rows]
+
+
+# ---------------------------------------------------------------------------
+# LLM transport (self-contained; same endpoint/headers as generation_service)
+# ---------------------------------------------------------------------------
+def _headers() -> Dict[str, str]:
+    headers = {"ngrok-skip-browser-warning": "true"}
+    if config.LMSTUDIO_API_KEY:
+        headers["Authorization"] = "Bearer {}".format(config.LMSTUDIO_API_KEY)
+    return headers
+
+
+def _payload(messages: List[Dict[str, str]], *, temperature: float,
+             max_tokens: int, stream: bool) -> Dict[str, Any]:
+    return {
+        "model": config.LMSTUDIO_MODEL,
+        "messages": messages,
+        "temperature": temperature,
+        "max_tokens": max_tokens,
+        "stream": stream,
+    }
+
+
+async def _chat(messages: List[Dict[str, str]], *, temperature: float,
+                max_tokens: int) -> str:
+    """Non-streaming chat completion (used by condensation)."""
+    url = config.LMSTUDIO_BASE_URL + "/chat/completions"
+    try:
+        async with httpx.AsyncClient(timeout=config.LMSTUDIO_TIMEOUT) as client:
+            resp = await client.post(
+                url, json=_payload(messages, temperature=temperature,
+                                   max_tokens=max_tokens, stream=False),
+                headers=_headers(),
+            )
+            if resp.status_code != 200:
+                raise GenerationUnavailable("LLM returned HTTP {}".format(resp.status_code))
+            choices = resp.json().get("choices") or []
+            if not choices:
+                raise GenerationUnavailable("LLM returned no choices")
+            return ((choices[0].get("message") or {}).get("content") or "").strip()
+    except httpx.HTTPError as exc:
+        raise GenerationUnavailable("LLM unreachable: {}".format(exc)) from exc
+
+
+async def _stream_chat(messages: List[Dict[str, str]], *, temperature: float,
+                       max_tokens: int) -> AsyncIterator[str]:
+    """Streaming chat completion — yields content fragments as they arrive.
+
+    Raises :class:`GenerationUnavailable` on connection failure (attempted
+    before the first token, so the caller can fall back cleanly).
+    """
+    url = config.LMSTUDIO_BASE_URL + "/chat/completions"
+    try:
+        async with httpx.AsyncClient(timeout=config.LMSTUDIO_TIMEOUT) as client:
+            async with client.stream(
+                "POST", url,
+                json=_payload(messages, temperature=temperature,
+                              max_tokens=max_tokens, stream=True),
+                headers=_headers(),
+            ) as resp:
+                if resp.status_code != 200:
+                    await resp.aread()
+                    raise GenerationUnavailable(
+                        "LLM returned HTTP {}".format(resp.status_code)
+                    )
+                async for line in resp.aiter_lines():
+                    line = line.strip()
+                    if not line or not line.startswith("data:"):
+                        continue
+                    data = line[len("data:"):].strip()
+                    if data == "[DONE]":
+                        return
+                    try:
+                        obj = json.loads(data)
+                    except ValueError:
+                        continue
+                    choices = obj.get("choices") or []
+                    if not choices:
+                        continue
+                    token = (choices[0].get("delta") or {}).get("content")
+                    if token:
+                        yield token
+    except httpx.HTTPError as exc:
+        logger.warning("v2 LLM stream failed. url=%s error=%s", url, exc)
+        raise GenerationUnavailable("LLM unreachable: {}".format(exc)) from exc
+
+
+# ---------------------------------------------------------------------------
+# Pipeline stages
+# ---------------------------------------------------------------------------
+async def _condense(question: str, history: List[Dict[str, str]]) -> Optional[str]:
+    """Conservative standalone-query rewrite; None when unavailable/unchanged."""
+    started = time.perf_counter()
+    try:
+        out = await _chat(
+            [{"role": "user", "content": pp.build_condense_prompt(question, history)}],
+            temperature=_CONDENSE_TEMPERATURE, max_tokens=_CONDENSE_MAX_TOKENS,
+        )
+    except GenerationUnavailable:
+        return None  # graceful: retrieval proceeds on the raw question
+    finally:
+        observability.log_stage("condense", time.perf_counter() - started)
+    out = (out or "").strip()
+    if out and out != question.strip():
+        return out
+    return None
+
+
+async def _mock_events(
+    question: str,
+    agent_mode: str,
+    student_facts: Optional[dict] = None,
+) -> AsyncIterator[Event]:
+    """Stable keyword-mock fallback (remote retrieval unavailable/disabled).
+
+    Phase 7.4: every event carries ``mock: True`` so the UI banner and the
+    per-question result records can never mistake these for real answers.
+    Saved memory is still surfaced (the mock responder prefixes it) so the
+    demo shows the same personalisation signal as the real pipeline.
+    """
+    from services import rag_service  # deferred → avoids circular import
+
+    mock = rag_service._mock_answer(question, agent_mode, student_facts=student_facts)
+    yield ("meta", {"sources": mock["sources"], "agent_steps": mock.get("agent_steps"),
+                    "mock": True})
+    yield ("token", mock["answer"])
+    yield ("final", {"answer": mock["answer"], "mock": True})
+
+
+async def collect_evidence(
+    question: str,
+    history: List[Dict[str, str]],
+    student_facts: Optional[dict] = None,
+) -> Dict[str, Any]:
+    """Dual retrieval + anchored cross-reranking → the final evidence set.
+
+    The approved station-2 algorithm (shared by the live pipeline AND the
+    acceptance runner):
+      1. condense-if-history (pinned temp 0, graceful)
+      2. PARALLEL dual search, per-search budget = settings.retrieval_top_k
+         (primary via rag_service._search_real → boot_id resync preserved)
+      3. dedupe by chunk identity → candidate pool + provenance
+      4. ONE batched /rerank call scoring the pool against BOTH queries →
+         Anchored Cross-Reranking  S = α·σ_raw + (1−α)·σ_condensed
+      5. fallback: /rerank unavailable → CW-RRF rank fusion (VISIBLY recorded)
+      6. evidence-density cut: top-min(rerank_k, |{S ≥ τ}|) — never padded
+
+    Returns ``{"sources", "condensed", "fusion", "pool_size"}`` where
+    ``fusion`` ∈ {"single", "anchored", "rrf"}.
+    Raises rag_remote.RemoteUnavailable when the PRIMARY search fails.
+    """
+    from services import rag_service  # deferred → avoids circular import
+
+    settings = settings_service.load_settings()
+    per_search_budget = max(1, int(settings.get("retrieval_top_k", 8)))
+    rerank_k = max(1, int(settings.get("rerank_top_k", 4)))
+
+    condensed = await _condense(question, history) if history else None
+
+    if condensed is None:
+        # Single-arm turn: the engine's own reranked cut IS the evidence set;
+        # apply the same quality floor + final cap.
+        primary, _steps, retrieval_meta = await rag_service._search_real(
+            question, "rag", top_k=per_search_budget, student_facts=student_facts
+        )
+        qualified = [s for s in primary if float(s.get("score") or 0.0) >= fusion.TAU]
+        return {
+            "sources": qualified[:rerank_k],
+            "condensed": None,
+            "fusion": "single",
+            "pool_size": len(primary),
+            "retrieval": retrieval_meta,
+        }
+
+    logger.info("v2 condense: %r -> %r", question, condensed)
+
+    # 2) parallel dual search (raw arm is authoritative; condensed arm optional)
+    async def _search_condensed():
+        started = time.perf_counter()
+        sources, _steps, _meta = await rag_service._search_real(
+            condensed,
+            "rag",
+            top_k=per_search_budget,
+            student_facts=student_facts,
+        )
+        observability.log_stage(
+            "search.condensed", time.perf_counter() - started,
+            top_k=per_search_budget,
+        )
+        return sources
+
+    primary_task = rag_service._search_real(
+        question, "rag", top_k=per_search_budget, student_facts=student_facts
+    )
+    results = await asyncio.gather(
+        primary_task, _search_condensed(), return_exceptions=True
+    )
+
+    if isinstance(results[0], Exception):
+        raise results[0]  # primary arm down → caller falls back to mock
+    primary, _primary_steps, retrieval_meta = results[0]
+
+    if isinstance(results[1], Exception):
+        system_events.record(
+            "search_condensed_failed",
+            "بازوی جستجوی پرسشِ بازنویسی‌شده در بازیابی دوگانه ناموفق بود؛ "
+            "این نوبت فقط با پرسش خام بازیابی شد.",
+        )
+        secondary: List[Dict[str, Any]] = []
+    else:
+        secondary = results[1]
+
+    # 3) dedupe + provenance
+    pool, ann = fusion.dedupe(primary, secondary)
+
+    # 4) anchored cross-reranking (one batched call), 5) CW-RRF fallback
+    if secondary:
+        try:
+            rerank_started = time.perf_counter()
+            data = await rag_remote.rerank(
+                [question, condensed], [s.get("excerpt") or "" for s in pool]
+            )
+            observability.log_stage(
+                "rerank", time.perf_counter() - rerank_started, pool=len(pool)
+            )
+            matrix = data.get("scores") or []
+            if len(matrix) != 2 or any(len(row) != len(pool) for row in matrix):
+                raise rag_remote.RemoteUnavailable("malformed /rerank response")
+            selected = fusion.anchored_select(pool, ann, matrix[0], matrix[1], rerank_k)
+            mode = "anchored"
+        except rag_remote.RemoteUnavailable as exc:
+            system_events.record(
+                "rerank_fallback_rrf",
+                "سطح دومِ هم‌جوشی (بازرتبه‌بندی متقاطع /rerank) در دسترس نبود — "
+                "به هم‌جوشی رتبه‌ای CW-RRF سقوط کرد. اگر موتور Kaggle به‌روز است، "
+                "وضعیت بازرتبه‌بند را بررسی کنید. جزئیات: {}".format(exc),
+            )
+            selected = fusion.rrf_select(pool, ann, rerank_k)
+            mode = "rrf"
+    else:
+        # No second arm → effectively single-list; floor + cap on own scores.
+        selected = [
+            s for s in primary if float(s.get("score") or 0.0) >= fusion.TAU
+        ][:rerank_k]
+        mode = "single"
+
+    return {
+        "sources": selected,
+        "condensed": condensed,
+        "fusion": mode,
+        "pool_size": len(pool),
+        "retrieval": retrieval_meta,
+    }
+
+
+def _facts_as_prompt_list(student_facts: Optional[dict]) -> Optional[List[Dict[str, Any]]]:
+    """Convert the router's ``{key: value}`` memory dict to the prompt shape.
+
+    ``policy_prompt.build_policy_messages`` expects a list of
+    ``{"key", "value", "source"}`` records; empty values are dropped so a blank
+    profile field never renders as a dangling bullet.
+    """
+    if not student_facts:
+        return None
+    facts = [
+        {"key": str(key), "value": str(value), "source": "declared"}
+        for key, value in student_facts.items()
+        if str(value).strip()
+    ]
+    return facts or None
+
+
+async def answer_events(
+    question: str,
+    session_id: int,
+    agent_mode: str = "rag",
+    student_facts: Optional[dict] = None,
+    *,
+    stream: bool = True,
+    history: Optional[List[Dict[str, str]]] = None,
+) -> AsyncIterator[Event]:
+    """The v2 evidence-first turn. Same event contract as the stable pipeline.
+
+    ``history`` is preloaded by the caller (short Session, then released), so
+    this pipeline never queries the app DB during retrieval/generation.
+    ``student_facts`` is the student's declared profile memory
+    (``{key: value}``) loaded by ``routers/chat.py``.  It is injected into the
+    policy prompt as personalisation context; every legal claim must still be
+    grounded in the numbered sources.
+    """
+    from services import rag_service  # stable helpers (search/boot-resync, mock)
+
+    # 0) short-term memory supplied by the turn context (no DB here)
+    history = list(history or [])
+
+    # 1) standalone demo parity: no remote configured → keyword mock
+    if not rag_remote.is_enabled():
+        async for event in _mock_events(question, agent_mode, student_facts):
+            yield event
+        return
+
+    # 2) station 2 — dual retrieval + anchored cross-reranking (shared with
+    #    the acceptance runner; see collect_evidence for the algorithm).
+    try:
+        evidence = await collect_evidence(
+            question, history, student_facts=student_facts
+        )
+    except rag_remote.RemoteUnavailable:
+        system_events.record(
+            "engine_unreachable_mock",
+            "موتور بازیابی (Kaggle) در دسترس نبود — پاسخ این نوبت از حالت "
+            "نمایشی (mock) سرو شد. تونل ngrok و سرور موتور را بررسی کنید.",
+            level="error",
+        )
+        async for event in _mock_events(question, agent_mode, student_facts):
+            yield event
+        return
+    sources = evidence["sources"]
+
+    # 3) meta first — sources intentionally EMPTY (cited-only set is revealed
+    #    on `final`, so weak/uncited retrievals are never rendered).
+    #    Phase 7.4: ``mock: False`` — real retrieval ran for this turn.
+    yield (
+        "meta",
+        {
+            "sources": [],
+            "agent_steps": None,
+            "mock": False,
+            "retrieval": evidence.get("retrieval"),
+        },
+    )
+
+    # 4) single streamed policy call (system/user split). Temperature is the
+    #    admin panel's live setting (recommended 0 — see the settings hint).
+    messages, kept = pp.build_policy_messages(
+        question,
+        sources,
+        history=history,
+        summary="",
+        student_facts=_facts_as_prompt_list(student_facts),
+    )
+    settings = settings_service.load_settings()
+    max_tokens = int(settings.get("max_tokens", 1024))
+    max_tokens = min(max_tokens, int(config.CHAT_MAX_OUTPUT_TOKENS))
+    temperature = float(settings.get("temperature", 0.0))
+    prompt_tokens = token_budget.estimate_tokens(
+        "\n".join(str(message.get("content") or "") for message in messages)
+    )
+
+    accumulated: List[str] = []
+    got_any = False
+    gen_started = time.perf_counter()
+
+    async def _nonstream_or_fallback() -> str:
+        """Reliable completion + offline notice when the model returns nothing."""
+        try:
+            text = await _chat(
+                messages, temperature=temperature, max_tokens=max_tokens
+            )
+        except GenerationUnavailable as exc:
+            system_events.record(
+                "generation_offline",
+                "سرویس تولید پاسخ (LLM) در دسترس نبود؛ تونل/سرور generation را "
+                "بررسی کنید. جزئیات: {}".format(exc),
+                level="error",
+            )
+            text = ""
+        text = (text or "").strip()
+        if text:
+            return text
+        system_events.record(
+            "generation_empty",
+            "مدل تولید پاسخ خروجی خالی برگرداند؛ پاسخ جایگزین همراه منابع نمایش داده شد.",
+            level="error",
+        )
+        return (
+            rag_service._offline_generation_answer(sources)
+            if sources
+            else rag_service.ERROR_MESSAGE
+        )
+
+    if not stream:
+        text = await _nonstream_or_fallback()
+        accumulated = [text]
+        got_any = True
+        yield ("token", text)
+    else:
+        try:
+            async for tok in _stream_chat(
+                messages, temperature=temperature, max_tokens=max_tokens
+            ):
+                got_any = True
+                accumulated.append(tok)
+                yield ("token", tok)
+        except GenerationUnavailable as exc:
+            if got_any:
+                note = "\n\n> ⚠️ ارتباط با مدل تولید پاسخ وسط پاسخ‌دهی قطع شد."
+                accumulated.append(note)
+                yield ("token", note)
+            else:
+                system_events.record(
+                    "generation_offline",
+                    "سرویس تولید پاسخ (LLM) در دسترس نبود یا وسط پاسخ قطع شد؛ "
+                    "تونل/سرور generation را بررسی کنید. جزئیات: {}".format(exc),
+                    level="error",
+                )
+
+        if not got_any:
+            # Concurrent SSE can end with HTTP 200 and zero tokens on some
+            # LM Studio/ngrok setups; retry through the non-streaming endpoint
+            # instead of showing the student a blank answer.
+            logger.warning("v2 stream produced no tokens — retrying non-streaming.")
+            text = await _nonstream_or_fallback()
+            accumulated = [text]
+            yield ("token", text)
+
+    # 5) cited-only postprocess + renumbering: the filtered cards are numbered
+    #    1..n, so the in-text markers are rewritten to match ([۴] → [۲] etc.).
+    #    The renumbered full answer rides the `final` payload; chat.py forwards
+    #    it on the `done` frame and the frontend swaps the streamed text.
+    answer = "".join(accumulated)
+    cited = pp.cited_indices(answer, kept)
+    shown = [dict(sources[i - 1]) for i in cited]
+    answer = pp.renumber_citations(answer, cited)
+    observability.log_stage(
+        "generation", time.perf_counter() - gen_started, kept_sources=kept
+    )
+    yield (
+        "final",
+        {
+            "answer": answer,
+            "sources": shown,
+            "mock": False,
+            "usage": {
+                "prompt_tokens": prompt_tokens,
+                "completion_tokens": token_budget.estimate_tokens(answer),
+                "model": config.LMSTUDIO_MODEL,
+                "estimated": True,
+            },
+        },
+    )

@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jmeterTestPlan version="1.2" properties="5.0" jmeter="5.6.3">
+  <hashTree>
+    <TestPlan guiclass="TestPlanGui" testclass="TestPlan" testname="J05 — Streaming SSE TTFT/TTFB (mock)" enabled="true">
+<stringProp name="TestPlan.comments">Mock / infrastructure-only baseline</stringProp><boolProp name="TestPlan.functional_mode">false</boolProp><boolProp name="TestPlan.serialize_threadgroups">false</boolProp><elementProp name="TestPlan.user_defined_variables" elementType="Arguments" guiclass="ArgumentsPanel" testclass="Arguments" testname="User Defined Variables" enabled="true"><collectionProp name="Arguments.arguments"/></elementProp><stringProp name="TestPlan.user_define_classpath"></stringProp>    </TestPlan>
+    <hashTree>
+    <ConfigTestElement guiclass="HttpDefaultsGui" testclass="ConfigTestElement" testname="HTTP Defaults" enabled="true"><elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" enabled="true"><collectionProp name="Arguments.arguments"/></elementProp><stringProp name="HTTPSampler.domain">${__P(host,127.0.0.1)}</stringProp><stringProp name="HTTPSampler.port">${__P(port,8000)}</stringProp><stringProp name="HTTPSampler.protocol">http</stringProp><stringProp name="HTTPSampler.contentEncoding">UTF-8</stringProp><stringProp name="HTTPSampler.path"></stringProp><stringProp name="HTTPSampler.connect_timeout">5000</stringProp><stringProp name="HTTPSampler.response_timeout">30000</stringProp></ConfigTestElement>
+    <hashTree/>
+    <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="J05 streaming" enabled="true"><stringProp name="ThreadGroup.on_sample_error">continue</stringProp><elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller" enabled="true"><boolProp name="LoopController.continue_forever">false</boolProp><stringProp name="LoopController.loops">${__P(loops,20)}</stringProp></elementProp><stringProp name="ThreadGroup.num_threads">${__P(threads,1)}</stringProp><stringProp name="ThreadGroup.ramp_time">1</stringProp><boolProp name="ThreadGroup.scheduler">false</boolProp><stringProp name="ThreadGroup.duration"></stringProp><stringProp name="ThreadGroup.delay"></stringProp><boolProp name="ThreadGroup.same_user_on_next_iteration">true</boolProp></ThreadGroup>
+    <hashTree>
+      <JSR223Sampler guiclass="TestBeanGUI" testclass="JSR223Sampler" testname="SSE stream turn" enabled="true"><stringProp name="cacheKey">true</stringProp><stringProp name="filename"></stringProp><stringProp name="parameters"></stringProp><stringProp name="script">
+import java.net.http.*
+import java.time.Duration
+
+def base = "http://" + props.get("host", "127.0.0.1") + ":" + props.get("port", "8000")
+def user = props.get("user", "student")
+def question = vars.get("stream_question") ?: "شرایط فارغ‌التحصیلی دوره کارشناسی چیست؟"
+def body = new groovy.json.JsonOutput().toJson([question: question, agent_mode: "rag"])
+
+def req = HttpRequest.newBuilder()
+    .uri(URI.create(base + "/api/chat/stream"))
+    .header("Content-Type", "application/json; charset=utf-8")
+    .header("Accept", "text/event-stream")
+    .header("X-Demo-User", user)
+    .timeout(Duration.ofSeconds(30))
+    .POST(HttpRequest.BodyPublishers.ofString(body, java.nio.charset.StandardCharsets.UTF_8))
+    .build()
+
+def client = HttpClient.newBuilder().version(HttpClient.Version.HTTP_1_1).connectTimeout(Duration.ofSeconds(5)).build()
+long t0 = System.nanoTime()
+def resp = client.send(req, HttpResponse.BodyHandlers.ofInputStream())
+long ttfb = (System.nanoTime() - t0) / 1000000L
+
+int frames = 0, tokens = 0
+boolean meta = false, done = false, error = false
+boolean meta_mock = false, done_mock = false, first_meta = false, last_done = false
+boolean mojibake = false
+long ttft = -1L
+def types = []
+def slurper = new groovy.json.JsonSlurper()
+
+def reader = new BufferedReader(new InputStreamReader(resp.body(), java.nio.charset.StandardCharsets.UTF_8))
+String line = reader.readLine()
+while (line != null) {
+    if (line.startsWith("data: ")) {
+        frames++
+        def json = slurper.parseText(line.substring(6))
+        types &lt;&lt; json.type
+        if (frames == 1 &amp;&amp; json.type == "meta") { first_meta = true }
+        switch (json.type) {
+            case "meta":
+                meta = true
+                meta_mock = (json.mock == true)
+                break
+            case "token":
+                tokens++
+                if (ttft &lt; 0) { ttft = (System.nanoTime() - t0) / 1000000L }
+                if (json.text != null &amp;&amp; json.text.contains("\uFFFD")) { mojibake = true }
+                break
+            case "done":
+                done = true
+                done_mock = (json.mock == true)
+                break
+            case "error":
+                error = true
+                break
+        }
+    }
+    line = reader.readLine()
+}
+reader.close()
+long total = (System.nanoTime() - t0) / 1000000L
+last_done = (types.size() &gt; 0 &amp;&amp; types[types.size() - 1] == "done")
+def seq_ok = (first_meta &amp;&amp; last_done &amp;&amp; tokens &gt; 0 &amp;&amp; !error)
+def ok = (seq_ok &amp;&amp; resp.statusCode() == 200 &amp;&amp; meta_mock &amp;&amp; done_mock &amp;&amp; !mojibake)
+
+vars.put("sse_status", String.valueOf(resp.statusCode()))
+vars.put("sse_ttfb_ms", String.valueOf(ttfb))
+vars.put("sse_ttft_ms", String.valueOf(ttft))
+vars.put("sse_total_ms", String.valueOf(total))
+vars.put("sse_frames", String.valueOf(frames))
+vars.put("sse_tokens", String.valueOf(tokens))
+vars.put("sse_seq_ok", String.valueOf(seq_ok))
+vars.put("sse_ok", String.valueOf(ok))
+vars.put("sse_types", types.join("&gt;"))
+
+def metricLine = new groovy.json.JsonOutput().toJson([
+    ts: System.currentTimeMillis(),
+    thread: Thread.currentThread().getName(),
+    status: resp.statusCode(),
+    ttfb_ms: ttfb,
+    ttft_ms: ttft,
+    total_ms: total,
+    frames: frames,
+    tokens: tokens,
+    seq_ok: seq_ok,
+    mock_meta: meta_mock,
+    mock_done: done_mock,
+    mojibake: mojibake,
+    types: types.join("&gt;")
+])
+def f = new File("jmeter/results/J05_sse_metrics.jsonl")
+f.getParentFile().mkdirs()
+f.append(metricLine + "\n", "UTF-8")
+
+// JSR223 SAMPLER: `prev` is the PREVIOUS result (null on the first sample).
+// The CURRENT result is the built-in `SampleResult` binding.
+SampleResult.setResponseCode(String.valueOf(resp.statusCode()))
+SampleResult.setResponseMessage("SSE frames=" + frames + " tokens=" + tokens + " ttft=" + ttft + "ms types=" + types.join("&gt;"))
+SampleResult.setResponseData(("frames=" + frames + " tokens=" + tokens + " ttft=" + ttft +
+    "ms ttfb=" + ttfb + "ms total=" + total + "ms types=" + types.join("&gt;")).getBytes("UTF-8"))
+SampleResult.setContentType("text/plain")
+SampleResult.setSuccessful(ok)
+</stringProp><stringProp name="scriptLanguage">groovy</stringProp></JSR223Sampler>
+      <hashTree>
+        <JSR223Assertion guiclass="TestBeanGUI" testclass="JSR223Assertion" testname="SSE contract meta&gt;token*&gt;done" enabled="true"><stringProp name="cacheKey">true</stringProp><stringProp name="filename"></stringProp><stringProp name="parameters"></stringProp><stringProp name="script">
+def ok = vars.get("sse_ok") == "true"
+if (!ok) {
+    AssertionResult.setFailure(true)
+    AssertionResult.setFailureMessage("SSE contract broken: " + vars.get("sse_types") +
+        " frames=" + vars.get("sse_frames") + " tokens=" + vars.get("sse_tokens"))
+}
+</stringProp><stringProp name="scriptLanguage">groovy</stringProp></JSR223Assertion>
+        <hashTree/>
+      </hashTree>
+    </hashTree>
+    </hashTree>
+  </hashTree>
+</jmeterTestPlan>

@@ -1,0 +1,16 @@
+description: "P04 — negative / security matrix (mock / infrastructure-only)"
+prompts:
+  - "{{question}}"
+
+providers:
+  - id: file://providers/http_status.js
+    label: p04-status-provider
+    config:
+      url: "{{url}}"
+      method: "{{method}}"
+      headers:
+        Content-Type: application/json; charset=utf-8
+        X-Demo-User: "{{demo_user}}"
+      rawBody: "{{raw_body}}"
+
+tests: file://tests/P04_negative.yaml

@@ -1,0 +1,24 @@
+- description: "P05 judge sample 1"
+  vars:
+    question: "شرایط فارغ‌التحصیلی دوره کارشناسی چیست؟"
+    agent_mode: "rag"
+
+- description: "P05 judge sample 2"
+  vars:
+    question: "سقف مرخصی تحصیلی چقدر است؟"
+    agent_mode: "rag"
+
+- description: "P05 judge sample 3"
+  vars:
+    question: "دانشجوی مشروط چه محدودیت‌هایی دارد؟"
+    agent_mode: "rag"
+
+- description: "P05 judge sample 4"
+  vars:
+    question: "مهلت حذف درس در نیمسال چگونه است؟"
+    agent_mode: "rag"
+
+- description: "P05 judge sample 5"
+  vars:
+    question: "شرایط انتقال و مهمانی به دانشگاه دیگر چیست؟"
+    agent_mode: "rag"

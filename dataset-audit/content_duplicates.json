@@ -1,0 +1,722 @@
+[
+ {
+  "a": "PDF:Bachelar/10_text.pdf",
+  "b": "PDF:Text_based/10_text.pdf",
+  "containment": 1.0,
+  "jaccard": 1.0,
+  "chars_a": 3439,
+  "chars_b": 3439
+ },
+ {
+  "a": "PDF:Bachelar/11_text.pdf",
+  "b": "PDF:Text_based/11_text.pdf",
+  "containment": 1.0,
+  "jaccard": 1.0,
+  "chars_a": 3534,
+  "chars_b": 3534
+ },
+ {
+  "a": "PDF:Bachelar/12_text.pdf",
+  "b": "PDF:Text_based/12_text.pdf",
+  "containment": 1.0,
+  "jaccard": 1.0,
+  "chars_a": 3558,
+  "chars_b": 3558
+ },
+ {
+  "a": "PDF:Bachelar/13_text.pdf",
+  "b": "PDF:Text_based/13_text.pdf",
+  "containment": 1.0,
+  "jaccard": 1.0,
+  "chars_a": 6737,
+  "chars_b": 6737
+ },
+ {
+  "a": "PDF:Bachelar/14_text.pdf",
+  "b": "PDF:Text_based/14_text.pdf",
+  "containment": 1.0,
+  "jaccard": 1.0,
+  "chars_a": 3452,
+  "chars_b": 3452
+ },
+ {
+  "a": "PDF:Bachelar/15_text.pdf",
+  "b": "PDF:Text_based/15_text.pdf",
+  "containment": 1.0,
+  "jaccard": 1.0,
+  "chars_a": 3382,
+  "chars_b": 3382
+ },
+ {
+  "a": "PDF:Bachelar/1_text.pdf",
+  "b": "PDF:Text_based/1_text.pdf",
+  "containment": 1.0,
+  "jaccard": 1.0,
+  "chars_a": 2147,
+  "chars_b": 2147
+ },
+ {
+  "a": "PDF:Bachelar/2_text.pdf",
+  "b": "PDF:Text_based/2_text.pdf",
+  "containment": 1.0,
+  "jaccard": 1.0,
+  "chars_a": 76819,
+  "chars_b": 76819
+ },
+ {
+  "a": "PDF:Bachelar/3_text.pdf",
+  "b": "PDF:Text_based/3_text.pdf",
+  "containment": 1.0,
+  "jaccard": 1.0,
+  "chars_a": 2845,
+  "chars_b": 2845
+ },
+ {
+  "a": "PDF:Bachelar/4020605000.pdf",
+  "b": "PDF:Text_based/7_text.pdf",
+  "containment": 1.0,
+  "jaccard": 1.0,
+  "chars_a": 9953,
+  "chars_b": 9953
+ },
+ {
+  "a": "PDF:Bachelar/4_text.pdf",
+  "b": "PDF:Text_based/4_text.pdf",
+  "containment": 1.0,
+  "jaccard": 1.0,
+  "chars_a": 1489,
+  "chars_b": 1489
+ },
+ {
+  "a": "PDF:Bachelar/6_text.pdf",
+  "b": "PDF:Text_based/6_text.pdf",
+  "containment": 1.0,
+  "jaccard": 1.0,
+  "chars_a": 6457,
+  "chars_b": 6457
+ },
+ {
+  "a": "PDF:Doctora/5_text.pdf",
+  "b": "PDF:Text_based/5_text.pdf",
+  "containment": 1.0,
+  "jaccard": 1.0,
+  "chars_a": 2720,
+  "chars_b": 2720
+ },
+ {
+  "a": "PDF:Master/دروس مشترک/Channel Coding (1).pdf",
+  "b": "PDF:Master/دروس مشترک/Channel Coding.pdf",
+  "containment": 1.0,
+  "jaccard": 1.0,
+  "chars_a": 2477,
+  "chars_b": 2477
+ },
+ {
+  "a": "PDF:Master/دروس مشترک/Nanoelectronics (1).pdf",
+  "b": "PDF:Master/دروس مشترک/Nanoelectronics.pdf",
+  "containment": 1.0,
+  "jaccard": 1.0,
+  "chars_a": 2221,
+  "chars_b": 2221
+ },
+ {
+  "a": "PDF:Text_based/9_text.pdf",
+  "b": "PDF:aLL/9_text.pdf",
+  "containment": 1.0,
+  "jaccard": 1.0,
+  "chars_a": 9060,
+  "chars_b": 9060
+ },
+ {
+  "a": "PDF:master_and_doctora/5_OCR.pdf",
+  "b": "PDF:scanned/5_OCR.pdf",
+  "containment": 1.0,
+  "jaccard": 1.0,
+  "chars_a": 1641,
+  "chars_b": 1641
+ },
+ {
+  "a": "MD:6_text",
+  "b": "PDF:Bachelar/6_text.pdf",
+  "containment": 0.932,
+  "jaccard": 0.872,
+  "chars_a": 6094,
+  "chars_b": 6457
+ },
+ {
+  "a": "MD:6_text",
+  "b": "PDF:Text_based/6_text.pdf",
+  "containment": 0.932,
+  "jaccard": 0.872,
+  "chars_a": 6094,
+  "chars_b": 6457
+ },
+ {
+  "a": "MD:5_OCR",
+  "b": "PDF:master_and_doctora/5_OCR.pdf",
+  "containment": 0.872,
+  "jaccard": 0.762,
+  "chars_a": 1221,
+  "chars_b": 1641
+ },
+ {
+  "a": "MD:5_OCR",
+  "b": "PDF:scanned/5_OCR.pdf",
+  "containment": 0.872,
+  "jaccard": 0.762,
+  "chars_a": 1221,
+  "chars_b": 1641
+ },
+ {
+  "a": "PDF:Bachelar/11_text.pdf",
+  "b": "PDF:Bachelar/14_text.pdf",
+  "containment": 0.868,
+  "jaccard": 0.747,
+  "chars_a": 3534,
+  "chars_b": 3452
+ },
+ {
+  "a": "PDF:Bachelar/11_text.pdf",
+  "b": "PDF:Text_based/14_text.pdf",
+  "containment": 0.868,
+  "jaccard": 0.747,
+  "chars_a": 3534,
+  "chars_b": 3452
+ },
+ {
+  "a": "PDF:Bachelar/14_text.pdf",
+  "b": "PDF:Text_based/11_text.pdf",
+  "containment": 0.868,
+  "jaccard": 0.747,
+  "chars_a": 3452,
+  "chars_b": 3534
+ },
+ {
+  "a": "PDF:Text_based/11_text.pdf",
+  "b": "PDF:Text_based/14_text.pdf",
+  "containment": 0.868,
+  "jaccard": 0.747,
+  "chars_a": 3534,
+  "chars_b": 3452
+ },
+ {
+  "a": "PDF:Bachelar/14_text.pdf",
+  "b": "PDF:Bachelar/15_text.pdf",
+  "containment": 0.853,
+  "jaccard": 0.723,
+  "chars_a": 3452,
+  "chars_b": 3382
+ },
+ {
+  "a": "PDF:Bachelar/14_text.pdf",
+  "b": "PDF:Text_based/15_text.pdf",
+  "containment": 0.853,
+  "jaccard": 0.723,
+  "chars_a": 3452,
+  "chars_b": 3382
+ },
+ {
+  "a": "PDF:Bachelar/15_text.pdf",
+  "b": "PDF:Text_based/14_text.pdf",
+  "containment": 0.853,
+  "jaccard": 0.723,
+  "chars_a": 3382,
+  "chars_b": 3452
+ },
+ {
+  "a": "PDF:Text_based/14_text.pdf",
+  "b": "PDF:Text_based/15_text.pdf",
+  "containment": 0.853,
+  "jaccard": 0.723,
+  "chars_a": 3452,
+  "chars_b": 3382
+ },
+ {
+  "a": "PDF:Bachelar/11_text.pdf",
+  "b": "PDF:Bachelar/15_text.pdf",
+  "containment": 0.843,
+  "jaccard": 0.69,
+  "chars_a": 3534,
+  "chars_b": 3382
+ },
+ {
+  "a": "PDF:Bachelar/11_text.pdf",
+  "b": "PDF:Text_based/15_text.pdf",
+  "containment": 0.843,
+  "jaccard": 0.69,
+  "chars_a": 3534,
+  "chars_b": 3382
+ },
+ {
+  "a": "PDF:Bachelar/15_text.pdf",
+  "b": "PDF:Text_based/11_text.pdf",
+  "containment": 0.843,
+  "jaccard": 0.69,
+  "chars_a": 3382,
+  "chars_b": 3534
+ },
+ {
+  "a": "PDF:Text_based/11_text.pdf",
+  "b": "PDF:Text_based/15_text.pdf",
+  "containment": 0.843,
+  "jaccard": 0.69,
+  "chars_a": 3534,
+  "chars_b": 3382
+ },
+ {
+  "a": "PDF:Bachelar/10_text.pdf",
+  "b": "PDF:Bachelar/15_text.pdf",
+  "containment": 0.822,
+  "jaccard": 0.688,
+  "chars_a": 3439,
+  "chars_b": 3382
+ },
+ {
+  "a": "PDF:Bachelar/10_text.pdf",
+  "b": "PDF:Text_based/15_text.pdf",
+  "containment": 0.822,
+  "jaccard": 0.688,
+  "chars_a": 3439,
+  "chars_b": 3382
+ },
+ {
+  "a": "PDF:Bachelar/15_text.pdf",
+  "b": "PDF:Text_based/10_text.pdf",
+  "containment": 0.822,
+  "jaccard": 0.688,
+  "chars_a": 3382,
+  "chars_b": 3439
+ },
+ {
+  "a": "PDF:Text_based/10_text.pdf",
+  "b": "PDF:Text_based/15_text.pdf",
+  "containment": 0.822,
+  "jaccard": 0.688,
+  "chars_a": 3439,
+  "chars_b": 3382
+ },
+ {
+  "a": "PDF:Bachelar/10_text.pdf",
+  "b": "PDF:Bachelar/14_text.pdf",
+  "containment": 0.814,
+  "jaccard": 0.678,
+  "chars_a": 3439,
+  "chars_b": 3452
+ },
+ {
+  "a": "PDF:Bachelar/10_text.pdf",
+  "b": "PDF:Text_based/14_text.pdf",
+  "containment": 0.814,
+  "jaccard": 0.678,
+  "chars_a": 3439,
+  "chars_b": 3452
+ },
+ {
+  "a": "PDF:Bachelar/14_text.pdf",
+  "b": "PDF:Text_based/10_text.pdf",
+  "containment": 0.814,
+  "jaccard": 0.678,
+  "chars_a": 3452,
+  "chars_b": 3439
+ },
+ {
+  "a": "PDF:Text_based/10_text.pdf",
+  "b": "PDF:Text_based/14_text.pdf",
+  "containment": 0.814,
+  "jaccard": 0.678,
+  "chars_a": 3439,
+  "chars_b": 3452
+ },
+ {
+  "a": "PDF:Bachelar/10_text.pdf",
+  "b": "PDF:Bachelar/11_text.pdf",
+  "containment": 0.814,
+  "jaccard": 0.661,
+  "chars_a": 3439,
+  "chars_b": 3534
+ },
+ {
+  "a": "PDF:Bachelar/10_text.pdf",
+  "b": "PDF:Text_based/11_text.pdf",
+  "containment": 0.814,
+  "jaccard": 0.661,
+  "chars_a": 3439,
+  "chars_b": 3534
+ },
+ {
+  "a": "PDF:Bachelar/11_text.pdf",
+  "b": "PDF:Text_based/10_text.pdf",
+  "containment": 0.814,
+  "jaccard": 0.661,
+  "chars_a": 3534,
+  "chars_b": 3439
+ },
+ {
+  "a": "PDF:Text_based/10_text.pdf",
+  "b": "PDF:Text_based/11_text.pdf",
+  "containment": 0.814,
+  "jaccard": 0.661,
+  "chars_a": 3439,
+  "chars_b": 3534
+ },
+ {
+  "a": "PDF:Bachelar/12_text.pdf",
+  "b": "PDF:Bachelar/14_text.pdf",
+  "containment": 0.809,
+  "jaccard": 0.653,
+  "chars_a": 3558,
+  "chars_b": 3452
+ },
+ {
+  "a": "PDF:Bachelar/12_text.pdf",
+  "b": "PDF:Text_based/14_text.pdf",
+  "containment": 0.809,
+  "jaccard": 0.653,
+  "chars_a": 3558,
+  "chars_b": 3452
+ },
+ {
+  "a": "PDF:Bachelar/14_text.pdf",
+  "b": "PDF:Text_based/12_text.pdf",
+  "containment": 0.809,
+  "jaccard": 0.653,
+  "chars_a": 3452,
+  "chars_b": 3558
+ },
+ {
+  "a": "PDF:Text_based/12_text.pdf",
+  "b": "PDF:Text_based/14_text.pdf",
+  "containment": 0.809,
+  "jaccard": 0.653,
+  "chars_a": 3558,
+  "chars_b": 3452
+ },
+ {
+  "a": "MD:8_text",
+  "b": "PDF:Text_based/8_text.pdf",
+  "containment": 0.806,
+  "jaccard": 0.674,
+  "chars_a": 33435,
+  "chars_b": 35081
+ },
+ {
+  "a": "PDF:Bachelar/12_text.pdf",
+  "b": "PDF:Bachelar/15_text.pdf",
+  "containment": 0.805,
+  "jaccard": 0.63,
+  "chars_a": 3558,
+  "chars_b": 3382
+ },
+ {
+  "a": "PDF:Bachelar/12_text.pdf",
+  "b": "PDF:Text_based/15_text.pdf",
+  "containment": 0.805,
+  "jaccard": 0.63,
+  "chars_a": 3558,
+  "chars_b": 3382
+ },
+ {
+  "a": "PDF:Bachelar/15_text.pdf",
+  "b": "PDF:Text_based/12_text.pdf",
+  "containment": 0.805,
+  "jaccard": 0.63,
+  "chars_a": 3382,
+  "chars_b": 3558
+ },
+ {
+  "a": "PDF:Text_based/12_text.pdf",
+  "b": "PDF:Text_based/15_text.pdf",
+  "containment": 0.805,
+  "jaccard": 0.63,
+  "chars_a": 3558,
+  "chars_b": 3382
+ },
+ {
+  "a": "PDF:Bachelar/11_text.pdf",
+  "b": "PDF:Bachelar/12_text.pdf",
+  "containment": 0.789,
+  "jaccard": 0.643,
+  "chars_a": 3534,
+  "chars_b": 3558
+ },
+ {
+  "a": "PDF:Bachelar/11_text.pdf",
+  "b": "PDF:Text_based/12_text.pdf",
+  "containment": 0.789,
+  "jaccard": 0.643,
+  "chars_a": 3534,
+  "chars_b": 3558
+ },
+ {
+  "a": "PDF:Bachelar/12_text.pdf",
+  "b": "PDF:Text_based/11_text.pdf",
+  "containment": 0.789,
+  "jaccard": 0.643,
+  "chars_a": 3558,
+  "chars_b": 3534
+ },
+ {
+  "a": "PDF:Text_based/11_text.pdf",
+  "b": "PDF:Text_based/12_text.pdf",
+  "containment": 0.789,
+  "jaccard": 0.643,
+  "chars_a": 3534,
+  "chars_b": 3558
+ },
+ {
+  "a": "MD:6_OCR",
+  "b": "MD:8_text",
+  "containment": 0.765,
+  "jaccard": 0.357,
+  "chars_a": 66838,
+  "chars_b": 33435
+ },
+ {
+  "a": "PDF:Bachelar/10_text.pdf",
+  "b": "PDF:Bachelar/12_text.pdf",
+  "containment": 0.759,
+  "jaccard": 0.58,
+  "chars_a": 3439,
+  "chars_b": 3558
+ },
+ {
+  "a": "PDF:Bachelar/10_text.pdf",
+  "b": "PDF:Text_based/12_text.pdf",
+  "containment": 0.759,
+  "jaccard": 0.58,
+  "chars_a": 3439,
+  "chars_b": 3558
+ },
+ {
+  "a": "PDF:Bachelar/12_text.pdf",
+  "b": "PDF:Text_based/10_text.pdf",
+  "containment": 0.759,
+  "jaccard": 0.58,
+  "chars_a": 3558,
+  "chars_b": 3439
+ },
+ {
+  "a": "PDF:Text_based/10_text.pdf",
+  "b": "PDF:Text_based/12_text.pdf",
+  "containment": 0.759,
+  "jaccard": 0.58,
+  "chars_a": 3439,
+  "chars_b": 3558
+ },
+ {
+  "a": "MD:7_text",
+  "b": "PDF:Bachelar/4020605000.pdf",
+  "containment": 0.752,
+  "jaccard": 0.597,
+  "chars_a": 10036,
+  "chars_b": 9953
+ },
+ {
+  "a": "MD:7_text",
+  "b": "PDF:Text_based/7_text.pdf",
+  "containment": 0.752,
+  "jaccard": 0.597,
+  "chars_a": 10036,
+  "chars_b": 9953
+ },
+ {
+  "a": "MD:14_text",
+  "b": "MD:15_text",
+  "containment": 0.714,
+  "jaccard": 0.534,
+  "chars_a": 4702,
+  "chars_b": 4202
+ },
+ {
+  "a": "PDF:Master/دروس مشترک/Data Transmission Networks.pdf",
+  "b": "PDF:Master/دروس مشترک/Multimedia Networks.pdf",
+  "containment": 0.699,
+  "jaccard": 0.514,
+  "chars_a": 2170,
+  "chars_b": 2078
+ },
+ {
+  "a": "MD:6_OCR",
+  "b": "PDF:Text_based/8_text.pdf",
+  "containment": 0.692,
+  "jaccard": 0.311,
+  "chars_a": 66838,
+  "chars_b": 35081
+ },
+ {
+  "a": "MD:9_text",
+  "b": "PDF:Text_based/9_text.pdf",
+  "containment": 0.69,
+  "jaccard": 0.522,
+  "chars_a": 8011,
+  "chars_b": 9060
+ },
+ {
+  "a": "MD:9_text",
+  "b": "PDF:aLL/9_text.pdf",
+  "containment": 0.69,
+  "jaccard": 0.522,
+  "chars_a": 8011,
+  "chars_b": 9060
+ },
+ {
+  "a": "MD:10_text",
+  "b": "MD:15_text",
+  "containment": 0.664,
+  "jaccard": 0.492,
+  "chars_a": 4029,
+  "chars_b": 4202
+ },
+ {
+  "a": "MD:10_text",
+  "b": "MD:14_text",
+  "containment": 0.661,
+  "jaccard": 0.48,
+  "chars_a": 4029,
+  "chars_b": 4702
+ },
+ {
+  "a": "MD:2_text",
+  "b": "PDF:Bachelar/2_text.pdf",
+  "containment": 0.614,
+  "jaccard": 0.173,
+  "chars_a": 263654,
+  "chars_b": 76819
+ },
+ {
+  "a": "MD:2_text",
+  "b": "PDF:Text_based/2_text.pdf",
+  "containment": 0.614,
+  "jaccard": 0.173,
+  "chars_a": 263654,
+  "chars_b": 76819
+ },
+ {
+  "a": "MD:10_text",
+  "b": "MD:13_text",
+  "containment": 0.56,
+  "jaccard": 0.388,
+  "chars_a": 4029,
+  "chars_b": 4022
+ },
+ {
+  "a": "MD:1_text",
+  "b": "PDF:Bachelar/1_text.pdf",
+  "containment": 0.5,
+  "jaccard": 0.331,
+  "chars_a": 2138,
+  "chars_b": 2147
+ },
+ {
+  "a": "MD:1_text",
+  "b": "PDF:Text_based/1_text.pdf",
+  "containment": 0.5,
+  "jaccard": 0.331,
+  "chars_a": 2138,
+  "chars_b": 2147
+ },
+ {
+  "a": "MD:5_text",
+  "b": "PDF:Doctora/5_text.pdf",
+  "containment": 0.497,
+  "jaccard": 0.327,
+  "chars_a": 2649,
+  "chars_b": 2720
+ },
+ {
+  "a": "MD:5_text",
+  "b": "PDF:Text_based/5_text.pdf",
+  "containment": 0.497,
+  "jaccard": 0.327,
+  "chars_a": 2649,
+  "chars_b": 2720
+ },
+ {
+  "a": "MD:13_text",
+  "b": "MD:14_text",
+  "containment": 0.497,
+  "jaccard": 0.323,
+  "chars_a": 4022,
+  "chars_b": 4702
+ },
+ {
+  "a": "PDF:Master/دروس مشترک/Very Large Scale Integrated Circuits (VLSI).pdf",
+  "b": "PDF:Master/گرایش الکترونیک/Advanced Digital Electronics.pdf",
+  "containment": 0.49,
+  "jaccard": 0.317,
+  "chars_a": 2367,
+  "chars_b": 2368
+ },
+ {
+  "a": "MD:13_text",
+  "b": "MD:15_text",
+  "containment": 0.475,
+  "jaccard": 0.309,
+  "chars_a": 4022,
+  "chars_b": 4202
+ },
+ {
+  "a": "MD:12_text",
+  "b": "MD:14_text",
+  "containment": 0.425,
+  "jaccard": 0.259,
+  "chars_a": 4624,
+  "chars_b": 4702
+ },
+ {
+  "a": "MD:12_text",
+  "b": "MD:15_text",
+  "containment": 0.409,
+  "jaccard": 0.239,
+  "chars_a": 4624,
+  "chars_b": 4202
+ },
+ {
+  "a": "MD:10_text",
+  "b": "MD:12_text",
+  "containment": 0.387,
+  "jaccard": 0.225,
+  "chars_a": 4029,
+  "chars_b": 4624
+ },
+ {
+  "a": "MD:4_text",
+  "b": "PDF:Bachelar/4_text.pdf",
+  "containment": 0.364,
+  "jaccard": 0.18,
+  "chars_a": 1643,
+  "chars_b": 1489
+ },
+ {
+  "a": "MD:4_text",
+  "b": "PDF:Text_based/4_text.pdf",
+  "containment": 0.364,
+  "jaccard": 0.18,
+  "chars_a": 1643,
+  "chars_b": 1489
+ },
+ {
+  "a": "PDF:Master/دروس مشترک/Analysis & Design of CMOS RF ICs.pdf",
+  "b": "PDF:Master/گرایش الکترونیک/Design of High-Frequency Circuits.pdf",
+  "containment": 0.328,
+  "jaccard": 0.168,
+  "chars_a": 910,
+  "chars_b": 1113
+ },
+ {
+  "a": "PDF:Master/گرایش قدرت/Power System Dynamic I.pdf",
+  "b": "PDF:Master/گرایش قدرت/Power System Dynamic II.pdf",
+  "containment": 0.31,
+  "jaccard": 0.175,
+  "chars_a": 957,
+  "chars_b": 955
+ },
+ {
+  "a": "MD:3_OCR",
+  "b": "MD:4_OCR",
+  "containment": 0.3,
+  "jaccard": 0.149,
+  "chars_a": 32819,
+  "chars_b": 24978
+ }
+]

@@ -1,0 +1,691 @@
+{
+  "summary": {
+    "n_total": 36,
+    "n_scored": 31,
+    "n_negative": 5,
+    "ks": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "recall": {
+      "1": 0.4839,
+      "2": 0.5161,
+      "3": 0.6452,
+      "4": 0.7097
+    },
+    "hit_at_k": 0.7097,
+    "mrr": 0.5591,
+    "fusion_modes": {
+      "single": 36
+    },
+    "by_category": {
+      "comparative": {
+        "n": 3,
+        "recall": {
+          "1": 0.6667,
+          "2": 0.6667,
+          "3": 1.0,
+          "4": 1.0
+        }
+      },
+      "comparative_negative": {
+        "n": 1
+      },
+      "coreference": {
+        "n": 8,
+        "recall": {
+          "1": 0.0,
+          "2": 0.0,
+          "3": 0.125,
+          "4": 0.125
+        }
+      },
+      "cumulative": {
+        "n": 11,
+        "recall": {
+          "1": 0.7273,
+          "2": 0.7273,
+          "3": 0.8182,
+          "4": 0.9091
+        }
+      },
+      "negative_followup": {
+        "n": 3
+      },
+      "rewrite_drift_negative": {
+        "n": 1
+      },
+      "topic_pivot": {
+        "n": 9,
+        "recall": {
+          "1": 0.5556,
+          "2": 0.6667,
+          "3": 0.7778,
+          "4": 0.8889
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "mt001",
+      "category": "coreference",
+      "question": "واحدهای تابستان هم جزوش حساب میشه؟",
+      "n_sources": 4,
+      "gold_nodes": 1,
+      "fusion": "single",
+      "condensed": null,
+      "recall": {
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.0,
+        "4": 0.0
+      },
+      "first_hit_rank": null,
+      "rr": 0.0,
+      "elapsed_s": 5.8
+    },
+    {
+      "id": "mt002",
+      "category": "coreference",
+      "question": "نرخش برای دانشجوی ارشد چقدره؟",
+      "n_sources": 4,
+      "gold_nodes": 1,
+      "fusion": "single",
+      "condensed": null,
+      "recall": {
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.0,
+        "4": 0.0
+      },
+      "first_hit_rank": null,
+      "rr": 0.0,
+      "elapsed_s": 2.1
+    },
+    {
+      "id": "mt003",
+      "category": "coreference",
+      "question": "و برای دانشجوهای غیرایرانی چطوره؟",
+      "n_sources": 4,
+      "gold_nodes": 1,
+      "fusion": "single",
+      "condensed": null,
+      "recall": {
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.0,
+        "4": 0.0
+      },
+      "first_hit_rank": null,
+      "rr": 0.0,
+      "elapsed_s": 2.0
+    },
+    {
+      "id": "mt004",
+      "category": "coreference",
+      "question": "این نصاب برای دکترا هم همینه؟",
+      "n_sources": 4,
+      "gold_nodes": 1,
+      "fusion": "single",
+      "condensed": null,
+      "recall": {
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.0,
+        "4": 0.0
+      },
+      "first_hit_rank": null,
+      "rr": 0.0,
+      "elapsed_s": 2.1
+    },
+    {
+      "id": "mt005",
+      "category": "coreference",
+      "question": "برای بیشتر از این باید چیکار کنم؟",
+      "n_sources": 4,
+      "gold_nodes": 1,
+      "fusion": "single",
+      "condensed": null,
+      "recall": {
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.0,
+        "4": 0.0
+      },
+      "first_hit_rank": null,
+      "rr": 0.0,
+      "elapsed_s": 2.2
+    },
+    {
+      "id": "mt006",
+      "category": "coreference",
+      "question": "این تعداد برای دانشجوهای غیر ایرانی فرق داره؟",
+      "n_sources": 4,
+      "gold_nodes": 1,
+      "fusion": "single",
+      "condensed": null,
+      "recall": {
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.0,
+        "4": 0.0
+      },
+      "first_hit_rank": null,
+      "rr": 0.0,
+      "elapsed_s": 2.2
+    },
+    {
+      "id": "mt007",
+      "category": "coreference",
+      "question": "این ظرفیت رو کی تعیین میکنه؟",
+      "n_sources": 4,
+      "gold_nodes": 1,
+      "fusion": "single",
+      "condensed": null,
+      "recall": {
+        "1": 0.0,
+        "2": 0.0,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "first_hit_rank": 3,
+      "rr": 0.3333,
+      "elapsed_s": 2.0
+    },
+    {
+      "id": "mt008",
+      "category": "coreference",
+      "question": "اگه ردش بشم چی میشه؟",
+      "n_sources": 4,
+      "gold_nodes": 2,
+      "fusion": "single",
+      "condensed": null,
+      "recall": {
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.0,
+        "4": 0.0
+      },
+      "first_hit_rank": null,
+      "rr": 0.0,
+      "elapsed_s": 2.0
+    },
+    {
+      "id": "mt009",
+      "category": "topic_pivot",
+      "question": "و برای دانشجوی دکترا، اصلا امکان داره؟",
+      "n_sources": 4,
+      "gold_nodes": 1,
+      "fusion": "single",
+      "condensed": null,
+      "recall": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "first_hit_rank": 1,
+      "rr": 1.0,
+      "elapsed_s": 2.0
+    },
+    {
+      "id": "mt010",
+      "category": "topic_pivot",
+      "question": "و برای دستیار آموزشی شدن چه معدلی باید داشته باشم؟",
+      "n_sources": 4,
+      "gold_nodes": 1,
+      "fusion": "single",
+      "condensed": null,
+      "recall": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "first_hit_rank": 1,
+      "rr": 1.0,
+      "elapsed_s": 2.0
+    },
+    {
+      "id": "mt011",
+      "category": "topic_pivot",
+      "question": "و دورهٔ دکترای پژوهش‌محور چطور؟",
+      "n_sources": 4,
+      "gold_nodes": 1,
+      "fusion": "single",
+      "condensed": null,
+      "recall": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "first_hit_rank": 1,
+      "rr": 1.0,
+      "elapsed_s": 2.0
+    },
+    {
+      "id": "mt012",
+      "category": "topic_pivot",
+      "question": "برای دانشجوی شاهد و ایثارگر این مدت فرق داره؟",
+      "n_sources": 4,
+      "gold_nodes": 1,
+      "fusion": "single",
+      "condensed": null,
+      "recall": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "first_hit_rank": 1,
+      "rr": 1.0,
+      "elapsed_s": 2.1
+    },
+    {
+      "id": "mt013",
+      "category": "topic_pivot",
+      "question": "برای دریافت درجهٔ عالی در رساله چند مقالهٔ ISI باید داشته باشم؟",
+      "n_sources": 4,
+      "gold_nodes": 1,
+      "fusion": "single",
+      "condensed": null,
+      "recall": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "first_hit_rank": 1,
+      "rr": 1.0,
+      "elapsed_s": 2.1
+    },
+    {
+      "id": "mt014",
+      "category": "topic_pivot",
+      "question": "برای درسهای جبرانی هم همین نصابه؟",
+      "n_sources": 4,
+      "gold_nodes": 1,
+      "fusion": "single",
+      "condensed": null,
+      "recall": {
+        "1": 0.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "first_hit_rank": 2,
+      "rr": 0.5,
+      "elapsed_s": 2.1
+    },
+    {
+      "id": "mt015",
+      "category": "topic_pivot",
+      "question": "برای دورهٔ دکتری این بازه چقدره؟",
+      "n_sources": 4,
+      "gold_nodes": 1,
+      "fusion": "single",
+      "condensed": null,
+      "recall": {
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.0,
+        "4": 0.0
+      },
+      "first_hit_rank": null,
+      "rr": 0.0,
+      "elapsed_s": 2.0
+    },
+    {
+      "id": "mt016",
+      "category": "topic_pivot",
+      "question": "این تسهیلات فقط برای کارشناسیه یا ارشد و دکترا هم داره؟",
+      "n_sources": 4,
+      "gold_nodes": 2,
+      "fusion": "single",
+      "condensed": null,
+      "recall": {
+        "1": 0.0,
+        "2": 0.0,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "first_hit_rank": 3,
+      "rr": 0.3333,
+      "elapsed_s": 2.1
+    },
+    {
+      "id": "mt017",
+      "category": "cumulative",
+      "question": "بعد از موافقت چیکار باید بکنم؟",
+      "n_sources": 4,
+      "gold_nodes": 1,
+      "fusion": "single",
+      "condensed": null,
+      "recall": {
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.0,
+        "4": 1.0
+      },
+      "first_hit_rank": 4,
+      "rr": 0.25,
+      "elapsed_s": 2.1
+    },
+    {
+      "id": "mt018",
+      "category": "cumulative",
+      "question": "و در هر نیمسال چند واحدش رو میشه برداشت؟",
+      "n_sources": 4,
+      "gold_nodes": 1,
+      "fusion": "single",
+      "condensed": null,
+      "recall": {
+        "1": 0.0,
+        "2": 0.0,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "first_hit_rank": 3,
+      "rr": 0.3333,
+      "elapsed_s": 2.1
+    },
+    {
+      "id": "mt019",
+      "category": "cumulative",
+      "question": "اگه بار اول قبول نشم چند بار دیگه فرصت دارم؟",
+      "n_sources": 4,
+      "gold_nodes": 1,
+      "fusion": "single",
+      "condensed": null,
+      "recall": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "first_hit_rank": 1,
+      "rr": 1.0,
+      "elapsed_s": 2.2
+    },
+    {
+      "id": "mt020",
+      "category": "cumulative",
+      "question": "دستیار میتونه این کلاسها رو غیرحضوری برگزار کنه؟",
+      "n_sources": 4,
+      "gold_nodes": 1,
+      "fusion": "single",
+      "condensed": null,
+      "recall": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "first_hit_rank": 1,
+      "rr": 1.0,
+      "elapsed_s": 2.0
+    },
+    {
+      "id": "mt021",
+      "category": "cumulative",
+      "question": "این گزارش نیم‌سالی رو باید کِی تحویل بدم؟",
+      "n_sources": 4,
+      "gold_nodes": 1,
+      "fusion": "single",
+      "condensed": null,
+      "recall": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "first_hit_rank": 1,
+      "rr": 1.0,
+      "elapsed_s": 2.0
+    },
+    {
+      "id": "mt022",
+      "category": "cumulative",
+      "question": "میشه همزمان از تسهیل ۸ واحدی تابستون هم استفاده کنم؟",
+      "n_sources": 4,
+      "gold_nodes": 1,
+      "fusion": "single",
+      "condensed": null,
+      "recall": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "first_hit_rank": 1,
+      "rr": 1.0,
+      "elapsed_s": 2.1
+    },
+    {
+      "id": "mt023",
+      "category": "cumulative",
+      "question": "برای دانشجوی ارشد این نسبت چطوره؟",
+      "n_sources": 4,
+      "gold_nodes": 1,
+      "fusion": "single",
+      "condensed": null,
+      "recall": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "first_hit_rank": 1,
+      "rr": 1.0,
+      "elapsed_s": 2.0
+    },
+    {
+      "id": "mt024",
+      "category": "comparative_negative",
+      "question": "خب این با حدنصاب نمرهٔ استعداد درخشان (۹۰ درصد آخرین قبولی) قابل مقایسه اس؟ کدوم سخت‌گیرانه‌تره؟",
+      "n_sources": 4,
+      "gold_nodes": 0,
+      "fusion": "single",
+      "condensed": null,
+      "elapsed_s": 2.1
+    },
+    {
+      "id": "mt025",
+      "category": "comparative",
+      "question": "این در مقایسه با کارشناسی ناپیوسته چقدر بیشتره؟",
+      "n_sources": 4,
+      "gold_nodes": 2,
+      "fusion": "single",
+      "condensed": null,
+      "recall": {
+        "1": 0.0,
+        "2": 0.0,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "first_hit_rank": 3,
+      "rr": 0.3333,
+      "elapsed_s": 2.0
+    },
+    {
+      "id": "mt026",
+      "category": "comparative",
+      "question": "این با شرایط استاد راهنما برای گرفتن اولین دانشجوی دکترا چه فرقی داره؟ اونم باید مقاله داشته باشه؟",
+      "n_sources": 4,
+      "gold_nodes": 1,
+      "fusion": "single",
+      "condensed": null,
+      "recall": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "first_hit_rank": 1,
+      "rr": 1.0,
+      "elapsed_s": 2.0
+    },
+    {
+      "id": "mt027",
+      "category": "comparative",
+      "question": "این با تعداد دفعات معافیت آموزش رایگان معمولی (غیر شاهد) چه فرقی داره؟",
+      "n_sources": 4,
+      "gold_nodes": 1,
+      "fusion": "single",
+      "condensed": null,
+      "recall": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "first_hit_rank": 1,
+      "rr": 1.0,
+      "elapsed_s": 2.2
+    },
+    {
+      "id": "mt028",
+      "category": "rewrite_drift_negative",
+      "question": "چطوری میتونم مقاله ام رو تو مجله JCR چاپ کنم؟",
+      "n_sources": 4,
+      "gold_nodes": 0,
+      "fusion": "single",
+      "condensed": null,
+      "elapsed_s": 2.1
+    },
+    {
+      "id": "mt029",
+      "category": "cumulative",
+      "question": "چطور معدلم رو سریع بالا ببرم؟",
+      "n_sources": 4,
+      "gold_nodes": 1,
+      "fusion": "single",
+      "condensed": null,
+      "recall": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "first_hit_rank": 1,
+      "rr": 1.0,
+      "elapsed_s": 2.3
+    },
+    {
+      "id": "mt030",
+      "category": "cumulative",
+      "question": "چجوری برای این آزمون خوب آماده بشم؟",
+      "n_sources": 4,
+      "gold_nodes": 1,
+      "fusion": "single",
+      "condensed": null,
+      "recall": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "first_hit_rank": 1,
+      "rr": 1.0,
+      "elapsed_s": 2.2
+    },
+    {
+      "id": "mt031",
+      "category": "negative_followup",
+      "question": "هزینهٔ هر واحد کهاد به تومان چقدره؟",
+      "n_sources": 4,
+      "gold_nodes": 0,
+      "fusion": "single",
+      "condensed": null,
+      "elapsed_s": 2.1
+    },
+    {
+      "id": "mt032",
+      "category": "negative_followup",
+      "question": "دانشجوهای بین‌المللی چه شهریه‌ای پرداخت می‌کنند؟",
+      "n_sources": 4,
+      "gold_nodes": 0,
+      "fusion": "single",
+      "condensed": null,
+      "elapsed_s": 2.0
+    },
+    {
+      "id": "mt033",
+      "category": "negative_followup",
+      "question": "دانشگاه برای چاپ این مقالات هزینه‌ای پرداخت می‌کنه؟",
+      "n_sources": 4,
+      "gold_nodes": 0,
+      "fusion": "single",
+      "condensed": null,
+      "elapsed_s": 2.0
+    },
+    {
+      "id": "mt034",
+      "category": "topic_pivot",
+      "question": "خب اگه دانشجوی شاهد و ایثارگر هم باشم چی؟",
+      "n_sources": 4,
+      "gold_nodes": 1,
+      "fusion": "single",
+      "condensed": null,
+      "recall": {
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.0,
+        "4": 1.0
+      },
+      "first_hit_rank": 4,
+      "rr": 0.25,
+      "elapsed_s": 2.1
+    },
+    {
+      "id": "mt035",
+      "category": "cumulative",
+      "question": "پس کتاب و جزوه چی، اونم ممنوعه؟",
+      "n_sources": 4,
+      "gold_nodes": 2,
+      "fusion": "single",
+      "condensed": null,
+      "recall": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "first_hit_rank": 1,
+      "rr": 1.0,
+      "elapsed_s": 2.0
+    },
+    {
+      "id": "mt036",
+      "category": "cumulative",
+      "question": "پس در جلسات امتحان اصلا میتونه حضور داشته باشه؟",
+      "n_sources": 4,
+      "gold_nodes": 1,
+      "fusion": "single",
+      "condensed": null,
+      "recall": {
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.0,
+        "4": 0.0
+      },
+      "first_hit_rank": null,
+      "rr": 0.0,
+      "elapsed_s": 2.1
+    }
+  ],
+  "guard": {
+    "module": "agentic_v2.guard.assert_real_stack",
+    "run_generation": false,
+    "rag_remote_url": "https://unsnap-reapply-confetti.ngrok-free.dev",
+    "engine_collection": "persian_rag__baai_bge_m3",
+    "engine_indexed_chunks": 81,
+    "engine_embedding": "BAAI/bge-m3",
+    "engine_reranker": "BAAI/bge-reranker-v2-m3",
+    "canary_sources": 1
+  }
+}

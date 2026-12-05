@@ -1,0 +1,48 @@
+description: "P02 — structural assertion on the full chat JSON (mock / infrastructure-only)"
+prompts:
+  - "{{question}}"
+
+providers:
+  - id: file://providers/http_status.js
+    label: chat-query-student
+    config:
+      url: http://127.0.0.1:8000/api/chat/query
+      method: POST
+      headers:
+        Content-Type: application/json; charset=utf-8
+        X-Demo-User: student
+      body:
+        question: "{{prompt}}"
+        agent_mode: "{{agent_mode}}"
+
+defaultTest:
+  assert:
+    - type: is-json
+    - type: javascript
+      value: |
+        const r = JSON.parse(output);
+        if (r.status !== 200) throw new Error('status=' + r.status);
+        const b = r.body;
+        const fail = (m) => { throw new Error(m); };
+        if (typeof b.answer !== 'string' || b.answer.trim().length < 20) fail('answer missing/too short');
+        if (b.answer.length > 8000) fail('answer too long');
+        if (b.mock !== true) fail('expected mock=true in phase 1');
+        if (!Number.isInteger(b.session_id) || b.session_id <= 0) fail('bad session_id');
+        if (!Number.isInteger(b.message_id) || b.message_id <= 0) fail('bad message_id');
+        if (!['rag', 'multi'].includes(b.agent_mode)) fail('bad agent_mode');
+        if (!Array.isArray(b.sources)) fail('sources not array');
+        for (const s of b.sources) {
+          if (typeof s.doc_name !== 'string' || !s.doc_name) fail('source.doc_name');
+          if (typeof s.excerpt !== 'string' || !s.excerpt) fail('source.excerpt');
+          if (typeof s.node_path !== 'string') fail('source.node_path');
+        }
+        if (b.agent_steps !== null && !Array.isArray(b.agent_steps)) fail('bad agent_steps');
+        if (/\bundefined\b|\bNaN\b|<!DOCTYPE|<html/i.test(b.answer)) fail('serialization leak');
+        if (/\bnull\b/i.test(b.answer)) fail('null leak');
+        if (/Traceback|Exception|stack trace/i.test(b.answer)) fail('stack trace leak');
+        if (/mock.*banner/i.test(b.answer)) fail('banner leaked into answer');
+        return true;
+    - type: latency
+      threshold: 3000
+
+tests: file://tests/P02_structural_70.yaml

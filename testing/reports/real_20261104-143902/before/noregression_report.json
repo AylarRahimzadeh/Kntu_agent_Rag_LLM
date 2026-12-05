@@ -1,0 +1,1022 @@
+{
+  "summary": {
+    "n_total": 62,
+    "n_scored": 57,
+    "ks": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "recall": {
+      "1": 0.8012,
+      "2": 0.9181,
+      "3": 0.9415,
+      "4": 0.9415
+    },
+    "hit_at_k": 0.9649,
+    "mrr": 0.9094,
+    "by_category": {
+      "conditional": {
+        "n": 8,
+        "recall": {
+          "1": 0.7083,
+          "2": 0.7917,
+          "3": 0.8333,
+          "4": 0.8333
+        }
+      },
+      "factual": {
+        "n": 21,
+        "recall": {
+          "1": 0.881,
+          "2": 0.9524,
+          "3": 0.9524,
+          "4": 0.9524
+        }
+      },
+      "multi_hop": {
+        "n": 5,
+        "recall": {
+          "1": 0.7,
+          "2": 0.9,
+          "3": 0.9,
+          "4": 0.9
+        }
+      },
+      "numeric": {
+        "n": 23,
+        "recall": {
+          "1": 0.7826,
+          "2": 0.9348,
+          "3": 0.9783,
+          "4": 0.9783
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "q001",
+      "category": "factual",
+      "question": "شرایط واحدی و معدلی لازم برای تغییر رشتهٔ داخلی چیست؟",
+      "n_sources": 4,
+      "gold_nodes": 1,
+      "recall": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "first_hit_rank": 1,
+      "rr": 1.0,
+      "elapsed_s": 5.2
+    },
+    {
+      "id": "q002",
+      "category": "factual",
+      "question": "یک دانشجو در کل دورهٔ تحصیل چند بار اجازهٔ عوض‌کردن رشته را دارد؟",
+      "n_sources": 4,
+      "gold_nodes": 1,
+      "recall": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "first_hit_rank": 1,
+      "rr": 1.0,
+      "elapsed_s": 1.9
+    },
+    {
+      "id": "q003",
+      "category": "numeric",
+      "question": "سقف ظرفیت پذیرش متقاضیان تغییر رشته در هر رشته چقدر است؟",
+      "n_sources": 4,
+      "gold_nodes": 1,
+      "recall": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "first_hit_rank": 1,
+      "rr": 1.0,
+      "elapsed_s": 1.8
+    },
+    {
+      "id": "q004",
+      "category": "multi_hop",
+      "question": "در چه بازهٔ زمانی و با چه پیش‌شرط حضوری می‌توان درخواست تغییر رشته داد؟",
+      "n_sources": 4,
+      "gold_nodes": 2,
+      "recall": {
+        "1": 0.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "first_hit_rank": 2,
+      "rr": 0.5,
+      "elapsed_s": 1.9
+    },
+    {
+      "id": "q005",
+      "category": "negative",
+      "question": "آیا دانشجوی متقاضی تغییر رشته می‌تواند هزینهٔ معادل‌سازی دروس را قسطی پرداخت کند؟",
+      "n_sources": 4,
+      "gold_nodes": 0,
+      "elapsed_s": 1.8
+    },
+    {
+      "id": "q006",
+      "category": "numeric",
+      "question": "تعداد واحدهای دورهٔ کهاد حداقل و حداکثر چقدر است؟",
+      "n_sources": 4,
+      "gold_nodes": 1,
+      "recall": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "first_hit_rank": 1,
+      "rr": 1.0,
+      "elapsed_s": 1.9
+    },
+    {
+      "id": "q007",
+      "category": "numeric",
+      "question": "برای ورود به دورهٔ کهاد چه معدلی لازم است؟",
+      "n_sources": 4,
+      "gold_nodes": 1,
+      "recall": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "first_hit_rank": 1,
+      "rr": 1.0,
+      "elapsed_s": 1.7
+    },
+    {
+      "id": "q008",
+      "category": "conditional",
+      "question": "می‌توانم در دورهٔ کهاد ثبت‌نام کنم؟",
+      "n_sources": 4,
+      "gold_nodes": 3,
+      "recall": {
+        "1": 0.3333,
+        "2": 0.6667,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "first_hit_rank": 1,
+      "rr": 1.0,
+      "elapsed_s": 1.8
+    },
+    {
+      "id": "q009",
+      "category": "factual",
+      "question": "آیا نمره‌های درس‌های این دورهٔ جانبی روی معدل کل اثر می‌گذارد؟",
+      "n_sources": 4,
+      "gold_nodes": 1,
+      "recall": {
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.0,
+        "4": 0.0
+      },
+      "first_hit_rank": null,
+      "rr": 0.0,
+      "elapsed_s": 1.8
+    },
+    {
+      "id": "q010",
+      "category": "conditional",
+      "question": "چه زمانی از پرداخت شهریهٔ درس‌های دورهٔ کهاد معاف می‌شوم؟",
+      "n_sources": 4,
+      "gold_nodes": 1,
+      "recall": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "first_hit_rank": 1,
+      "rr": 1.0,
+      "elapsed_s": 1.8
+    },
+    {
+      "id": "q011",
+      "category": "factual",
+      "question": "اگر از یک دورهٔ جانبی منصرف شوم، می‌توانم در دورهٔ دیگری ثبت‌نام کنم و آیا شهریه برمی‌گردد؟",
+      "n_sources": 4,
+      "gold_nodes": 1,
+      "recall": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "first_hit_rank": 1,
+      "rr": 1.0,
+      "elapsed_s": 1.9
+    },
+    {
+      "id": "q012",
+      "category": "negative",
+      "question": "آیا برای ورود به دورهٔ کهاد آزمون ورودی جداگانه برگزار می‌شود؟",
+      "n_sources": 4,
+      "gold_nodes": 0,
+      "elapsed_s": 1.8
+    },
+    {
+      "id": "q013",
+      "category": "numeric",
+      "question": "اگر در یک درس بیش از حد مجاز در کلاس غایب باشم چه اتفاقی می‌افتد؟",
+      "n_sources": 4,
+      "gold_nodes": 1,
+      "recall": {
+        "1": 0.0,
+        "2": 0.0,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "first_hit_rank": 3,
+      "rr": 0.3333,
+      "elapsed_s": 1.9
+    },
+    {
+      "id": "q014",
+      "category": "factual",
+      "question": "اگر در جلسهٔ امتحان تلفن همراه همراهم باشد چه می‌شود؟",
+      "n_sources": 4,
+      "gold_nodes": 1,
+      "recall": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "first_hit_rank": 1,
+      "rr": 1.0,
+      "elapsed_s": 1.9
+    },
+    {
+      "id": "q015",
+      "category": "numeric",
+      "question": "در صورت اثبات تقلب در امتحان چه نمره‌ای ثبت می‌شود؟",
+      "n_sources": 4,
+      "gold_nodes": 1,
+      "recall": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "first_hit_rank": 1,
+      "rr": 1.0,
+      "elapsed_s": 1.8
+    },
+    {
+      "id": "q016",
+      "category": "numeric",
+      "question": "حذف پزشکی در طول تحصیل حداکثر چند بار مجاز است؟",
+      "n_sources": 4,
+      "gold_nodes": 1,
+      "recall": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "first_hit_rank": 1,
+      "rr": 1.0,
+      "elapsed_s": 1.9
+    },
+    {
+      "id": "q017",
+      "category": "factual",
+      "question": "کدام بیماری‌های جزئی برای حذف پزشکی پذیرفته نمی‌شوند؟",
+      "n_sources": 4,
+      "gold_nodes": 1,
+      "recall": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "first_hit_rank": 1,
+      "rr": 1.0,
+      "elapsed_s": 1.9
+    },
+    {
+      "id": "q018",
+      "category": "multi_hop",
+      "question": "در چه صورتی می‌توانم کل ترم را حذف کنم؟",
+      "n_sources": 4,
+      "gold_nodes": 2,
+      "recall": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "first_hit_rank": 1,
+      "rr": 1.0,
+      "elapsed_s": 1.9
+    },
+    {
+      "id": "q019",
+      "category": "factual",
+      "question": "بعد از مرخص‌شدن از بیمارستان، چقدر فرصت دارم مدارک پزشکی را برای حذف پزشکی ارائه دهم؟",
+      "n_sources": 4,
+      "gold_nodes": 1,
+      "recall": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "first_hit_rank": 1,
+      "rr": 1.0,
+      "elapsed_s": 1.8
+    },
+    {
+      "id": "q020",
+      "category": "numeric",
+      "question": "برای استفاده از سهمیهٔ استعداد درخشان در آزمون سراسری چه حدنصاب نمره‌ای لازم است؟",
+      "n_sources": 4,
+      "gold_nodes": 1,
+      "recall": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "first_hit_rank": 1,
+      "rr": 1.0,
+      "elapsed_s": 1.9
+    },
+    {
+      "id": "q021",
+      "category": "numeric",
+      "question": "سازمان سنجش حداکثر چند درصد ظرفیت هر کد محل تحصیل را به این افراد اختصاص می‌دهد؟",
+      "n_sources": 4,
+      "gold_nodes": 1,
+      "recall": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "first_hit_rank": 1,
+      "rr": 1.0,
+      "elapsed_s": 1.9
+    },
+    {
+      "id": "q022",
+      "category": "factual",
+      "question": "تا چه مدت پس از دانش‌آموختگی و چند بار می‌توان از این تسهیلات استفاده کرد؟",
+      "n_sources": 4,
+      "gold_nodes": 1,
+      "recall": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "first_hit_rank": 1,
+      "rr": 1.0,
+      "elapsed_s": 1.8
+    },
+    {
+      "id": "q023",
+      "category": "conditional",
+      "question": "چطور می‌توانم به‌عنوان استعداد درخشان وارد مقطع بالاتر شوم؟",
+      "n_sources": 4,
+      "gold_nodes": 2,
+      "recall": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "first_hit_rank": 1,
+      "rr": 1.0,
+      "elapsed_s": 1.7
+    },
+    {
+      "id": "q024",
+      "category": "factual",
+      "question": "دانش‌آموختهٔ رتبهٔ اول دورهٔ کارشناسی پیوسته در چه صورتی برای ورود به ارشد مشمول این تسهیلات است؟",
+      "n_sources": 4,
+      "gold_nodes": 1,
+      "recall": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "first_hit_rank": 1,
+      "rr": 1.0,
+      "elapsed_s": 1.7
+    },
+    {
+      "id": "q025",
+      "category": "factual",
+      "question": "چه کسانی مشمول تسهیلات آموزشی شاهد و ایثارگر هستند؟",
+      "n_sources": 4,
+      "gold_nodes": 1,
+      "recall": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "first_hit_rank": 1,
+      "rr": 1.0,
+      "elapsed_s": 1.8
+    },
+    {
+      "id": "q026",
+      "category": "factual",
+      "question": "دانشجوی شاهد و ایثارگر برای دروس مردودی چند بار از پرداخت هزینه معاف است؟",
+      "n_sources": 4,
+      "gold_nodes": 1,
+      "recall": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "first_hit_rank": 1,
+      "rr": 1.0,
+      "elapsed_s": 1.8
+    },
+    {
+      "id": "q027",
+      "category": "numeric",
+      "question": "به حداکثر سنوات تحصیل دانشجوی شاهد و ایثارگر در دورهٔ کارشناسی پیوسته چند نیمسال اضافه می‌شود؟",
+      "n_sources": 4,
+      "gold_nodes": 1,
+      "recall": {
+        "1": 0.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "first_hit_rank": 2,
+      "rr": 0.5,
+      "elapsed_s": 1.7
+    },
+    {
+      "id": "q028",
+      "category": "numeric",
+      "question": "برای دانشجوی جانبازی که به‌دلیل مجروحیت به زمان بیشتری نیاز دارد، مدت امتحان تا چه حد قابل افزایش است؟",
+      "n_sources": 4,
+      "gold_nodes": 1,
+      "recall": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "first_hit_rank": 1,
+      "rr": 1.0,
+      "elapsed_s": 1.8
+    },
+    {
+      "id": "q029",
+      "category": "numeric",
+      "question": "حداکثر چند بار تغییر رشته برای دانشجوی شاهد و ایثارگر امکان‌پذیر است؟",
+      "n_sources": 4,
+      "gold_nodes": 1,
+      "recall": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "first_hit_rank": 1,
+      "rr": 1.0,
+      "elapsed_s": 1.8
+    },
+    {
+      "id": "q030",
+      "category": "conditional",
+      "question": "چه تسهیلات سنواتی برای دانشجوی شاهد و ایثارگر در نظر گرفته شده است؟",
+      "n_sources": 4,
+      "gold_nodes": 2,
+      "recall": {
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.0,
+        "4": 0.0
+      },
+      "first_hit_rank": null,
+      "rr": 0.0,
+      "elapsed_s": 1.8
+    },
+    {
+      "id": "q031",
+      "category": "negative",
+      "question": "آیا این تسهیلات شامل کمک‌هزینهٔ مسکن یا وام ویژهٔ دانشجویان شاهد و ایثارگر هم می‌شود؟",
+      "n_sources": 4,
+      "gold_nodes": 0,
+      "elapsed_s": 1.7
+    },
+    {
+      "id": "q032",
+      "category": "numeric",
+      "question": "مجموع واحدهای دورهٔ دکتری چند واحد است و چگونه تقسیم می‌شود؟",
+      "n_sources": 4,
+      "gold_nodes": 1,
+      "recall": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "first_hit_rank": 1,
+      "rr": 1.0,
+      "elapsed_s": 1.8
+    },
+    {
+      "id": "q033",
+      "category": "numeric",
+      "question": "حداقل و حداکثر مدت مجاز تحصیل در دورهٔ دکتری چند نیمسال است؟",
+      "n_sources": 4,
+      "gold_nodes": 2,
+      "recall": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "first_hit_rank": 1,
+      "rr": 1.0,
+      "elapsed_s": 1.8
+    },
+    {
+      "id": "q034",
+      "category": "factual",
+      "question": "آیا دانشجوی دکتری می‌تواند رشته‌اش را تغییر دهد یا به دانشگاه دیگری منتقل شود؟",
+      "n_sources": 4,
+      "gold_nodes": 1,
+      "recall": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "first_hit_rank": 1,
+      "rr": 1.0,
+      "elapsed_s": 1.8
+    },
+    {
+      "id": "q035",
+      "category": "numeric",
+      "question": "حداقل نمرهٔ قبولی هر درس و حداقل میانگین کل لازم در مرحلهٔ آموزشی دکتری چقدر است؟",
+      "n_sources": 4,
+      "gold_nodes": 2,
+      "recall": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "first_hit_rank": 1,
+      "rr": 1.0,
+      "elapsed_s": 1.8
+    },
+    {
+      "id": "q036",
+      "category": "multi_hop",
+      "question": "آزمون جامع دکتری در چه نیمسالی برگزار می‌شود و پیش‌نیاز ورود به آن چیست؟",
+      "n_sources": 4,
+      "gold_nodes": 2,
+      "recall": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "first_hit_rank": 1,
+      "rr": 1.0,
+      "elapsed_s": 1.8
+    },
+    {
+      "id": "q037",
+      "category": "numeric",
+      "question": "برای اخذ مجوز دفاع از رساله چند مقاله لازم است؟",
+      "n_sources": 4,
+      "gold_nodes": 1,
+      "recall": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "first_hit_rank": 1,
+      "rr": 1.0,
+      "elapsed_s": 1.8
+    },
+    {
+      "id": "q038",
+      "category": "factual",
+      "question": "دفاع از طرح پیشنهادی رساله حداکثر تا چه زمانی باید با موفقیت انجام شود؟",
+      "n_sources": 4,
+      "gold_nodes": 1,
+      "recall": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "first_hit_rank": 1,
+      "rr": 1.0,
+      "elapsed_s": 1.7
+    },
+    {
+      "id": "q039",
+      "category": "factual",
+      "question": "ارزیابی رسالهٔ دکتری با درجهٔ «عالی» چه شرایطی دارد؟",
+      "n_sources": 4,
+      "gold_nodes": 1,
+      "recall": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "first_hit_rank": 1,
+      "rr": 1.0,
+      "elapsed_s": 1.8
+    },
+    {
+      "id": "q040",
+      "category": "factual",
+      "question": "اگر استاد راهنما فعالیت‌های یک دانشجوی دکتری را تأیید نکند چه پیامدی دارد؟",
+      "n_sources": 4,
+      "gold_nodes": 1,
+      "recall": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "first_hit_rank": 1,
+      "rr": 1.0,
+      "elapsed_s": 1.7
+    },
+    {
+      "id": "q041",
+      "category": "multi_hop",
+      "question": "در چه مواردی دانشجوی دکتری از ادامهٔ تحصیل محروم می‌شود؟",
+      "n_sources": 4,
+      "gold_nodes": 1,
+      "recall": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "first_hit_rank": 1,
+      "rr": 1.0,
+      "elapsed_s": 1.8
+    },
+    {
+      "id": "q042",
+      "category": "negative",
+      "question": "حداکثر سن مجاز برای ثبت‌نام در دورهٔ دکتری چقدر است؟",
+      "n_sources": 4,
+      "gold_nodes": 0,
+      "elapsed_s": 1.8
+    },
+    {
+      "id": "q043",
+      "category": "numeric",
+      "question": "در دورهٔ دکتری پژوهش‌محور، واحدهای آموزشی و پژوهشی چگونه تقسیم می‌شوند؟",
+      "n_sources": 4,
+      "gold_nodes": 1,
+      "recall": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "first_hit_rank": 1,
+      "rr": 1.0,
+      "elapsed_s": 1.7
+    },
+    {
+      "id": "q044",
+      "category": "factual",
+      "question": "آیا دانشجوی دکتری پژوهش‌محور باید در آزمون جامع کتبی شرکت کند؟",
+      "n_sources": 4,
+      "gold_nodes": 1,
+      "recall": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "first_hit_rank": 1,
+      "rr": 1.0,
+      "elapsed_s": 1.8
+    },
+    {
+      "id": "q045",
+      "category": "multi_hop",
+      "question": "تعداد مقالهٔ لازم برای دفاع از رساله در دو شیوهٔ دکتری چه تفاوتی دارد؟",
+      "n_sources": 4,
+      "gold_nodes": 2,
+      "recall": {
+        "1": 0.5,
+        "2": 0.5,
+        "3": 0.5,
+        "4": 0.5
+      },
+      "first_hit_rank": 1,
+      "rr": 1.0,
+      "elapsed_s": 1.7
+    },
+    {
+      "id": "q046",
+      "category": "conditional",
+      "question": "یک دانشجوی کارشناسی با چه شرایطی می‌تواند دستیار آموزشی شود؟",
+      "n_sources": 4,
+      "gold_nodes": 1,
+      "recall": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "first_hit_rank": 1,
+      "rr": 1.0,
+      "elapsed_s": 1.7
+    },
+    {
+      "id": "q047",
+      "category": "numeric",
+      "question": "حداکثر ساعات قابل پرداخت حق‌الزحمهٔ دستیار آموزشی در یک درس در هر نیمسال چقدر است؟",
+      "n_sources": 4,
+      "gold_nodes": 2,
+      "recall": {
+        "1": 0.5,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "first_hit_rank": 1,
+      "rr": 1.0,
+      "elapsed_s": 1.7
+    },
+    {
+      "id": "q048",
+      "category": "numeric",
+      "question": "نرخ حق‌الزحمهٔ هر ساعت دستیار آموزشی برای مقطع دکتری چقدر است؟",
+      "n_sources": 4,
+      "gold_nodes": 1,
+      "recall": {
+        "1": 0.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "first_hit_rank": 2,
+      "rr": 0.5,
+      "elapsed_s": 1.7
+    },
+    {
+      "id": "q049",
+      "category": "factual",
+      "question": "آیا دستیار آموزشی می‌تواند جای استاد سرِ کلاس رسمی درس را بگیرد یا برگه‌های امتحانی را تصحیح کند؟",
+      "n_sources": 4,
+      "gold_nodes": 2,
+      "recall": {
+        "1": 0.5,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "first_hit_rank": 1,
+      "rr": 1.0,
+      "elapsed_s": 1.8
+    },
+    {
+      "id": "q050",
+      "category": "factual",
+      "question": "هر دانشجو در یک نیمسال می‌تواند دستیار چند درس باشد؟",
+      "n_sources": 4,
+      "gold_nodes": 1,
+      "recall": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "first_hit_rank": 1,
+      "rr": 1.0,
+      "elapsed_s": 1.7
+    },
+    {
+      "id": "q051",
+      "category": "numeric",
+      "question": "حداقل و حداکثر واحد مجاز برای ثبت‌نام در یک نیمسال عادی چقدر است؟",
+      "n_sources": 4,
+      "gold_nodes": 2,
+      "recall": {
+        "1": 0.0,
+        "2": 0.5,
+        "3": 0.5,
+        "4": 0.5
+      },
+      "first_hit_rank": 2,
+      "rr": 0.5,
+      "elapsed_s": 1.9
+    },
+    {
+      "id": "q052",
+      "category": "conditional",
+      "question": "اگر معدل نیمسال قبلم خوب باشد، می‌توانم بیشتر از سقف معمول واحد بردارم؟",
+      "n_sources": 4,
+      "gold_nodes": 1,
+      "recall": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "first_hit_rank": 1,
+      "rr": 1.0,
+      "elapsed_s": 1.9
+    },
+    {
+      "id": "q053",
+      "category": "numeric",
+      "question": "در دورهٔ کارشناسی پیوسته چند نیمسال مشروطی منجر به محرومیت از تحصیل می‌شود؟",
+      "n_sources": 4,
+      "gold_nodes": 2,
+      "recall": {
+        "1": 0.5,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "first_hit_rank": 1,
+      "rr": 1.0,
+      "elapsed_s": 1.8
+    },
+    {
+      "id": "q054",
+      "category": "numeric",
+      "question": "حداقل نمرهٔ قبولی هر درس و حداقل میانگین قابل قبول در هر نیمسال در کارشناسی چقدر است؟",
+      "n_sources": 4,
+      "gold_nodes": 1,
+      "recall": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "first_hit_rank": 1,
+      "rr": 1.0,
+      "elapsed_s": 1.9
+    },
+    {
+      "id": "q055",
+      "category": "conditional",
+      "question": "مدت مجاز تحصیل من چقدر است؟",
+      "n_sources": 4,
+      "gold_nodes": 2,
+      "recall": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "first_hit_rank": 1,
+      "rr": 1.0,
+      "elapsed_s": 1.8
+    },
+    {
+      "id": "q056",
+      "category": "factual",
+      "question": "برای انصراف از تحصیل تا چه مدت فرصت دارم درخواستم را پس بگیرم؟",
+      "n_sources": 4,
+      "gold_nodes": 1,
+      "recall": {
+        "1": 0.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "first_hit_rank": 2,
+      "rr": 0.5,
+      "elapsed_s": 1.8
+    },
+    {
+      "id": "q057",
+      "category": "numeric",
+      "question": "مرخصی زایمان چقدر است؟",
+      "n_sources": 4,
+      "gold_nodes": 1,
+      "recall": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "first_hit_rank": 1,
+      "rr": 1.0,
+      "elapsed_s": 1.9
+    },
+    {
+      "id": "q058",
+      "category": "factual",
+      "question": "در حذف اضطراری چند درس می‌توان حذف کرد و با چه محدودیتی؟",
+      "n_sources": 4,
+      "gold_nodes": 1,
+      "recall": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "first_hit_rank": 1,
+      "rr": 1.0,
+      "elapsed_s": 1.9
+    },
+    {
+      "id": "q059",
+      "category": "factual",
+      "question": "برای معادل‌سازی یک درسِ گذرانده‌شده چه شرایطی لازم است؟",
+      "n_sources": 4,
+      "gold_nodes": 1,
+      "recall": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "first_hit_rank": 1,
+      "rr": 1.0,
+      "elapsed_s": 1.9
+    },
+    {
+      "id": "q060",
+      "category": "numeric",
+      "question": "یک دانشجوی کارشناسی پیوسته که منصرف یا محروم شده، با چند واحد و چه معدلی می‌تواند مدرک کاردانی بگیرد؟",
+      "n_sources": 4,
+      "gold_nodes": 1,
+      "recall": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "first_hit_rank": 1,
+      "rr": 1.0,
+      "elapsed_s": 1.9
+    },
+    {
+      "id": "q061",
+      "category": "conditional",
+      "question": "می‌توانم رشته‌ام را عوض کنم؟",
+      "n_sources": 4,
+      "gold_nodes": 3,
+      "recall": {
+        "1": 0.3333,
+        "2": 0.6667,
+        "3": 0.6667,
+        "4": 0.6667
+      },
+      "first_hit_rank": 1,
+      "rr": 1.0,
+      "elapsed_s": 1.7
+    },
+    {
+      "id": "q062",
+      "category": "negative",
+      "question": "شرایط دریافت وام شهریهٔ دانشجویی چیست؟",
+      "n_sources": 4,
+      "gold_nodes": 0,
+      "elapsed_s": 1.7
+    }
+  ],
+  "guard": {
+    "module": "agentic_v2.guard.assert_real_stack",
+    "run_generation": false,
+    "rag_remote_url": "https://unsnap-reapply-confetti.ngrok-free.dev",
+    "engine_collection": "persian_rag__baai_bge_m3",
+    "engine_indexed_chunks": 81,
+    "engine_embedding": "BAAI/bge-m3",
+    "engine_reranker": "BAAI/bge-reranker-v2-m3",
+    "canary_sources": 1
+  }
+}

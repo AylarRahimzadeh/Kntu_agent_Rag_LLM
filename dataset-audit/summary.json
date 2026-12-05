@@ -1,0 +1,59 @@
+{
+  "files": 141,
+  "distinct_contents": 117,
+  "duplicate_groups": 24,
+  "redundant_copies": 24,
+  "bytes_total": 183284946,
+  "bytes_unique": 122494370,
+  "stem_groups": 17,
+  "stem_conflicts": 0,
+  "md_files": 22,
+  "similar_pairs": 17,
+  "by_top": {
+    "aLL": {
+      "files": 3,
+      "bytes": 17266628,
+      "unique": 17266628
+    },
+    "Bachelar": {
+      "files": 13,
+      "bytes": 25718812,
+      "unique": 25718812
+    },
+    "Doctora": {
+      "files": 33,
+      "bytes": 41064387,
+      "unique": 24146528
+    },
+    "Master": {
+      "files": 67,
+      "bytes": 9047297,
+      "unique": 8779246
+    },
+    "Master and bachelar": {
+      "files": 1,
+      "bytes": 274459,
+      "unique": 274459
+    },
+    "master_and_doctora": {
+      "files": 1,
+      "bytes": 674666,
+      "unique": 674666
+    },
+    "scanned": {
+      "files": 7,
+      "bytes": 81591189,
+      "unique": 44123758
+    },
+    "Text_based": {
+      "files": 15,
+      "bytes": 6613962,
+      "unique": 476727
+    },
+    "VC": {
+      "files": 1,
+      "bytes": 1033546,
+      "unique": 1033546
+    }
+  }
+}

@@ -1,0 +1,18 @@
+description: "P01 — harness smoke + self-test (mock / infrastructure-only)"
+prompts:
+  - "{{question}}"
+
+providers:
+  - id: file://providers/http_status.js
+    label: chat-query-student
+    config:
+      url: http://127.0.0.1:8000/api/chat/query
+      method: POST
+      headers:
+        Content-Type: application/json; charset=utf-8
+        X-Demo-User: student
+      body:
+        question: "{{prompt}}"
+        agent_mode: "{{agent_mode}}"
+
+tests: file://tests/P01_harness_smoke.yaml

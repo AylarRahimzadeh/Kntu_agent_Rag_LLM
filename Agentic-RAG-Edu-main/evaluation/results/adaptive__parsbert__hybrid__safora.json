@@ -1,0 +1,5686 @@
+{
+  "variant": {
+    "label": "adaptive__parsbert__hybrid__safora",
+    "chunker": "adaptive",
+    "embedder": "parsbert",
+    "retriever": "hybrid",
+    "reranker": "safora",
+    "top_k": 10,
+    "ks": [
+      1,
+      3,
+      5,
+      10
+    ],
+    "notes": ""
+  },
+  "generated_at": "2026-06-21T13:19:52.009730+00:00",
+  "dataset": "/kaggle/working/project/evaluation/dataset/resolved_gold.jsonl",
+  "corpus_chunks": 73,
+  "n_records": 62,
+  "n_scored": 57,
+  "n_skipped_no_gold": 5,
+  "n_warnings": 0,
+  "warnings": [],
+  "metrics": {
+    "ks": [
+      1,
+      3,
+      5,
+      10
+    ],
+    "overall": {
+      "n_queries": 57,
+      "recall_node": {
+        "1": 0.6929824561403509,
+        "3": 0.9093567251461989,
+        "5": 0.9356725146198831,
+        "10": 0.9795321637426901
+      },
+      "precision_chunk": {
+        "1": 0.7368421052631579,
+        "3": 0.3333333333333333,
+        "5": 0.20701754385964913,
+        "10": 0.10877192982456141
+      },
+      "recall_chunk": {
+        "1": 0.6900584795321638,
+        "3": 0.9093567251461989,
+        "5": 0.9356725146198831,
+        "10": 0.9795321637426901
+      },
+      "precision_node": {
+        "1": 0.1854794815321131,
+        "3": 0.059411088473723526,
+        "5": 0.03820467388547892,
+        "10": 0.020597518654364776
+      },
+      "hit": {
+        "1": 0.7368421052631579,
+        "3": 0.9298245614035088,
+        "5": 0.9649122807017544,
+        "10": 1.0
+      },
+      "ndcg": {
+        "1": 0.7368421052631579,
+        "3": 0.8330026602277617,
+        "5": 0.8439509149646712,
+        "10": 0.858701890341327
+      },
+      "mrr": 0.8329156223893066
+    },
+    "by_category": {
+      "conditional": {
+        "n_queries": 8,
+        "recall_node": {
+          "1": 0.5,
+          "3": 0.7916666666666666,
+          "5": 0.8541666666666666,
+          "10": 0.9166666666666666
+        },
+        "precision_chunk": {
+          "1": 0.625,
+          "3": 0.3333333333333333,
+          "5": 0.225,
+          "10": 0.125
+        },
+        "recall_chunk": {
+          "1": 0.4791666666666667,
+          "3": 0.7916666666666666,
+          "5": 0.8541666666666666,
+          "10": 0.9166666666666666
+        },
+        "precision_node": {
+          "1": 0.146875,
+          "3": 0.07489385614385614,
+          "5": 0.04817429574782516,
+          "10": 0.02623171732461033
+        },
+        "hit": {
+          "1": 0.625,
+          "3": 0.875,
+          "5": 1.0,
+          "10": 1.0
+        },
+        "ndcg": {
+          "1": 0.625,
+          "3": 0.7000260599492767,
+          "5": 0.7296757740454388,
+          "10": 0.7569767036477093
+        },
+        "mrr": 0.7541666666666667
+      },
+      "factual": {
+        "n_queries": 21,
+        "recall_node": {
+          "1": 0.6904761904761905,
+          "3": 0.9523809523809523,
+          "5": 0.9523809523809523,
+          "10": 1.0
+        },
+        "precision_chunk": {
+          "1": 0.7142857142857143,
+          "3": 0.3333333333333333,
+          "5": 0.2,
+          "10": 0.10476190476190476
+        },
+        "recall_chunk": {
+          "1": 0.6904761904761905,
+          "3": 0.9523809523809523,
+          "5": 0.9523809523809523,
+          "10": 1.0
+        },
+        "precision_node": {
+          "1": 0.10903593760736617,
+          "3": 0.05205748431384452,
+          "5": 0.031169903154806732,
+          "10": 0.017611012439168336
+        },
+        "hit": {
+          "1": 0.7142857142857143,
+          "3": 0.9523809523809523,
+          "5": 0.9523809523809523,
+          "10": 1.0
+        },
+        "ndcg": {
+          "1": 0.7142857142857143,
+          "3": 0.8482147642791695,
+          "5": 0.8482147642791695,
+          "10": 0.8619797560085927
+        },
+        "mrr": 0.8222222222222222
+      },
+      "multi_hop": {
+        "n_queries": 5,
+        "recall_node": {
+          "1": 0.7,
+          "3": 0.8,
+          "5": 0.8,
+          "10": 1.0
+        },
+        "precision_chunk": {
+          "1": 0.8,
+          "3": 0.3333333333333333,
+          "5": 0.2,
+          "10": 0.12000000000000002
+        },
+        "recall_chunk": {
+          "1": 0.7,
+          "3": 0.8,
+          "5": 0.8,
+          "10": 1.0
+        },
+        "precision_node": {
+          "1": 0.3063492063492063,
+          "3": 0.06676470588235295,
+          "5": 0.04526972624798712,
+          "10": 0.029374059277627262
+        },
+        "hit": {
+          "1": 0.8,
+          "3": 0.8,
+          "5": 0.8,
+          "10": 1.0
+        },
+        "ndcg": {
+          "1": 0.8,
+          "3": 0.7839441578296376,
+          "5": 0.7839441578296376,
+          "10": 0.8506108244963041
+        },
+        "mrr": 0.8285714285714286
+      },
+      "numeric": {
+        "n_queries": 23,
+        "recall_node": {
+          "1": 0.7608695652173914,
+          "3": 0.9347826086956522,
+          "5": 0.9782608695652174,
+          "10": 0.9782608695652174
+        },
+        "precision_chunk": {
+          "1": 0.782608695652174,
+          "3": 0.3333333333333333,
+          "5": 0.2086956521739131,
+          "10": 0.10434782608695654
+        },
+        "recall_chunk": {
+          "1": 0.7608695652173914,
+          "3": 0.9347826086956522,
+          "5": 0.9782608695652174,
+          "10": 0.9782608695652174
+        },
+        "precision_node": {
+          "1": 0.24242737938390113,
+          "3": 0.05914132581951704,
+          "5": 0.039624149912992165,
+          "10": 0.01945666378657558
+        },
+        "hit": {
+          "1": 0.782608695652174,
+          "3": 0.9565217391304348,
+          "5": 1.0,
+          "10": 1.0
+        },
+        "ndcg": {
+          "1": 0.782608695652174,
+          "3": 0.8760309701903242,
+          "5": 0.8928506574613913,
+          "10": 0.8928506574613913
+        },
+        "mrr": 0.8710144927536233
+      }
+    }
+  },
+  "per_query": [
+    {
+      "id": "q001",
+      "category": "factual",
+      "question": "شرایط واحدی و معدلی لازم برای تغییر رشتهٔ داخلی چیست؟",
+      "gold_node_ids": [
+        "339a8901-node-0001"
+      ],
+      "total_relevant_chunks": 1,
+      "first_hit_rank": {
+        "339a8901-node-0001": 1
+      },
+      "retrieved_node_ids": [
+        [
+          "339a8901-node-0001",
+          "339a8901-node-0002",
+          "339a8901-node-0003",
+          "339a8901-node-0004",
+          "339a8901-node-0005",
+          "339a8901-node-0006",
+          "339a8901-node-0007",
+          "339a8901-node-0008",
+          "339a8901-node-0009",
+          "339a8901-node-0010",
+          "339a8901-node-0011"
+        ],
+        [
+          "21c1fe7d-node-0079",
+          "21c1fe7d-node-0080",
+          "21c1fe7d-node-0081",
+          "21c1fe7d-node-0082",
+          "21c1fe7d-node-0083"
+        ],
+        [
+          "deda88a2-node-0024",
+          "deda88a2-node-0025",
+          "deda88a2-node-0026",
+          "deda88a2-node-0027",
+          "deda88a2-node-0028",
+          "deda88a2-node-0029",
+          "deda88a2-node-0030",
+          "deda88a2-node-0031"
+        ],
+        [
+          "339a8901-node-0000"
+        ],
+        [
+          "21c1fe7d-node-0033",
+          "21c1fe7d-node-0034",
+          "21c1fe7d-node-0035",
+          "21c1fe7d-node-0036",
+          "21c1fe7d-node-0037"
+        ],
+        [
+          "4007b34c-node-0020",
+          "4007b34c-node-0021",
+          "4007b34c-node-0022",
+          "4007b34c-node-0023"
+        ],
+        [
+          "21c1fe7d-node-0003",
+          "21c1fe7d-node-0004",
+          "21c1fe7d-node-0005",
+          "21c1fe7d-node-0006",
+          "21c1fe7d-node-0007",
+          "21c1fe7d-node-0008",
+          "21c1fe7d-node-0009",
+          "21c1fe7d-node-0010"
+        ],
+        [
+          "4884dedf-node-0026",
+          "4884dedf-node-0027",
+          "4884dedf-node-0028",
+          "4884dedf-node-0029"
+        ],
+        [
+          "80831f2b-node-0022",
+          "80831f2b-node-0023",
+          "80831f2b-node-0024"
+        ],
+        [
+          "4884dedf-node-0031",
+          "4884dedf-node-0032",
+          "4884dedf-node-0033"
+        ]
+      ]
+    },
+    {
+      "id": "q002",
+      "category": "factual",
+      "question": "یک دانشجو در کل دورهٔ تحصیل چند بار اجازهٔ عوض‌کردن رشته را دارد؟",
+      "gold_node_ids": [
+        "339a8901-node-0008"
+      ],
+      "total_relevant_chunks": 1,
+      "first_hit_rank": {
+        "339a8901-node-0008": 2
+      },
+      "retrieved_node_ids": [
+        [
+          "339a8901-node-0000"
+        ],
+        [
+          "339a8901-node-0001",
+          "339a8901-node-0002",
+          "339a8901-node-0003",
+          "339a8901-node-0004",
+          "339a8901-node-0005",
+          "339a8901-node-0006",
+          "339a8901-node-0007",
+          "339a8901-node-0008",
+          "339a8901-node-0009",
+          "339a8901-node-0010",
+          "339a8901-node-0011"
+        ],
+        [
+          "4884dedf-node-0038",
+          "4884dedf-node-0039",
+          "4884dedf-node-0045",
+          "4884dedf-node-0046",
+          "4884dedf-node-0047",
+          "4884dedf-node-0048",
+          "4884dedf-node-0049",
+          "4884dedf-node-0050",
+          "4884dedf-node-0051",
+          "4884dedf-node-0052",
+          "4884dedf-node-0053"
+        ],
+        [
+          "21c1fe7d-node-0084",
+          "21c1fe7d-node-0085",
+          "21c1fe7d-node-0086",
+          "21c1fe7d-node-0087",
+          "21c1fe7d-node-0088",
+          "21c1fe7d-node-0089",
+          "21c1fe7d-node-0090"
+        ],
+        [
+          "21c1fe7d-node-0095",
+          "21c1fe7d-node-0096",
+          "21c1fe7d-node-0097",
+          "21c1fe7d-node-0098",
+          "21c1fe7d-node-0099",
+          "21c1fe7d-node-0100",
+          "21c1fe7d-node-0101",
+          "21c1fe7d-node-0102",
+          "21c1fe7d-node-0103",
+          "21c1fe7d-node-0104",
+          "21c1fe7d-node-0105",
+          "21c1fe7d-node-0106",
+          "21c1fe7d-node-0107",
+          "21c1fe7d-node-0108",
+          "21c1fe7d-node-0109"
+        ],
+        [
+          "4884dedf-node-0003",
+          "4884dedf-node-0004",
+          "4884dedf-node-0005",
+          "4884dedf-node-0006",
+          "4884dedf-node-0007",
+          "4884dedf-node-0008",
+          "4884dedf-node-0009",
+          "4884dedf-node-0010",
+          "4884dedf-node-0011",
+          "4884dedf-node-0012",
+          "4884dedf-node-0013",
+          "4884dedf-node-0014"
+        ],
+        [
+          "21c1fe7d-node-0091",
+          "21c1fe7d-node-0092",
+          "21c1fe7d-node-0093"
+        ],
+        [
+          "deda88a2-node-0044",
+          "deda88a2-node-0045",
+          "deda88a2-node-0046",
+          "deda88a2-node-0047",
+          "deda88a2-node-0048"
+        ],
+        [
+          "21c1fe7d-node-0029",
+          "21c1fe7d-node-0030",
+          "21c1fe7d-node-0031",
+          "21c1fe7d-node-0032"
+        ],
+        [
+          "21c1fe7d-node-0110",
+          "21c1fe7d-node-0111",
+          "21c1fe7d-node-0112",
+          "21c1fe7d-node-0113",
+          "21c1fe7d-node-0114",
+          "21c1fe7d-node-0115",
+          "21c1fe7d-node-0116",
+          "21c1fe7d-node-0117",
+          "21c1fe7d-node-0118"
+        ]
+      ]
+    },
+    {
+      "id": "q003",
+      "category": "numeric",
+      "question": "سقف ظرفیت پذیرش متقاضیان تغییر رشته در هر رشته چقدر است؟",
+      "gold_node_ids": [
+        "339a8901-node-0010"
+      ],
+      "total_relevant_chunks": 1,
+      "first_hit_rank": {
+        "339a8901-node-0010": 1
+      },
+      "retrieved_node_ids": [
+        [
+          "339a8901-node-0001",
+          "339a8901-node-0002",
+          "339a8901-node-0003",
+          "339a8901-node-0004",
+          "339a8901-node-0005",
+          "339a8901-node-0006",
+          "339a8901-node-0007",
+          "339a8901-node-0008",
+          "339a8901-node-0009",
+          "339a8901-node-0010",
+          "339a8901-node-0011"
+        ],
+        [
+          "deda88a2-node-0044",
+          "deda88a2-node-0045",
+          "deda88a2-node-0046",
+          "deda88a2-node-0047",
+          "deda88a2-node-0048"
+        ],
+        [
+          "deda88a2-node-0024",
+          "deda88a2-node-0025",
+          "deda88a2-node-0026",
+          "deda88a2-node-0027",
+          "deda88a2-node-0028",
+          "deda88a2-node-0029",
+          "deda88a2-node-0030",
+          "deda88a2-node-0031"
+        ],
+        [
+          "21c1fe7d-node-0079",
+          "21c1fe7d-node-0080",
+          "21c1fe7d-node-0081",
+          "21c1fe7d-node-0082",
+          "21c1fe7d-node-0083"
+        ],
+        [
+          "339a8901-node-0000"
+        ],
+        [
+          "daf35177-node-0003",
+          "daf35177-node-0004",
+          "daf35177-node-0005",
+          "daf35177-node-0006",
+          "daf35177-node-0007"
+        ],
+        [
+          "21c1fe7d-node-0084",
+          "21c1fe7d-node-0085",
+          "21c1fe7d-node-0086",
+          "21c1fe7d-node-0087",
+          "21c1fe7d-node-0088",
+          "21c1fe7d-node-0089",
+          "21c1fe7d-node-0090"
+        ],
+        [
+          "21c1fe7d-node-0003",
+          "21c1fe7d-node-0004",
+          "21c1fe7d-node-0005",
+          "21c1fe7d-node-0006",
+          "21c1fe7d-node-0007",
+          "21c1fe7d-node-0008",
+          "21c1fe7d-node-0009",
+          "21c1fe7d-node-0010"
+        ],
+        [
+          "4884dedf-node-0038",
+          "4884dedf-node-0039",
+          "4884dedf-node-0045",
+          "4884dedf-node-0046",
+          "4884dedf-node-0047",
+          "4884dedf-node-0048",
+          "4884dedf-node-0049",
+          "4884dedf-node-0050",
+          "4884dedf-node-0051",
+          "4884dedf-node-0052",
+          "4884dedf-node-0053"
+        ],
+        [
+          "4884dedf-node-0026",
+          "4884dedf-node-0027",
+          "4884dedf-node-0028",
+          "4884dedf-node-0029"
+        ]
+      ]
+    },
+    {
+      "id": "q004",
+      "category": "multi_hop",
+      "question": "در چه بازهٔ زمانی و با چه پیش‌شرط حضوری می‌توان درخواست تغییر رشته داد؟",
+      "gold_node_ids": [
+        "339a8901-node-0004",
+        "339a8901-node-0005"
+      ],
+      "total_relevant_chunks": 1,
+      "first_hit_rank": {
+        "339a8901-node-0004": 7,
+        "339a8901-node-0005": 7
+      },
+      "retrieved_node_ids": [
+        [
+          "deda88a2-node-0024",
+          "deda88a2-node-0025",
+          "deda88a2-node-0026",
+          "deda88a2-node-0027",
+          "deda88a2-node-0028",
+          "deda88a2-node-0029",
+          "deda88a2-node-0030",
+          "deda88a2-node-0031"
+        ],
+        [
+          "4884dedf-node-0038",
+          "4884dedf-node-0039",
+          "4884dedf-node-0045",
+          "4884dedf-node-0046",
+          "4884dedf-node-0047",
+          "4884dedf-node-0048",
+          "4884dedf-node-0049",
+          "4884dedf-node-0050",
+          "4884dedf-node-0051",
+          "4884dedf-node-0052",
+          "4884dedf-node-0053"
+        ],
+        [
+          "339a8901-node-0000"
+        ],
+        [
+          "21c1fe7d-node-0084",
+          "21c1fe7d-node-0085",
+          "21c1fe7d-node-0086",
+          "21c1fe7d-node-0087",
+          "21c1fe7d-node-0088",
+          "21c1fe7d-node-0089",
+          "21c1fe7d-node-0090"
+        ],
+        [
+          "21c1fe7d-node-0079",
+          "21c1fe7d-node-0080",
+          "21c1fe7d-node-0081",
+          "21c1fe7d-node-0082",
+          "21c1fe7d-node-0083"
+        ],
+        [
+          "21c1fe7d-node-0033",
+          "21c1fe7d-node-0034",
+          "21c1fe7d-node-0035",
+          "21c1fe7d-node-0036",
+          "21c1fe7d-node-0037"
+        ],
+        [
+          "339a8901-node-0001",
+          "339a8901-node-0002",
+          "339a8901-node-0003",
+          "339a8901-node-0004",
+          "339a8901-node-0005",
+          "339a8901-node-0006",
+          "339a8901-node-0007",
+          "339a8901-node-0008",
+          "339a8901-node-0009",
+          "339a8901-node-0010",
+          "339a8901-node-0011"
+        ],
+        [
+          "21c1fe7d-node-0095",
+          "21c1fe7d-node-0096",
+          "21c1fe7d-node-0097",
+          "21c1fe7d-node-0098",
+          "21c1fe7d-node-0099",
+          "21c1fe7d-node-0100",
+          "21c1fe7d-node-0101",
+          "21c1fe7d-node-0102",
+          "21c1fe7d-node-0103",
+          "21c1fe7d-node-0104",
+          "21c1fe7d-node-0105",
+          "21c1fe7d-node-0106",
+          "21c1fe7d-node-0107",
+          "21c1fe7d-node-0108",
+          "21c1fe7d-node-0109"
+        ],
+        [
+          "21c1fe7d-node-0130",
+          "21c1fe7d-node-0131",
+          "21c1fe7d-node-0132",
+          "21c1fe7d-node-0133",
+          "21c1fe7d-node-0134",
+          "21c1fe7d-node-0135"
+        ],
+        [
+          "80831f2b-node-0022",
+          "80831f2b-node-0023",
+          "80831f2b-node-0024"
+        ]
+      ]
+    },
+    {
+      "id": "q006",
+      "category": "numeric",
+      "question": "تعداد واحدهای دورهٔ کهاد حداقل و حداکثر چقدر است؟",
+      "gold_node_ids": [
+        "39517d36-node-0015"
+      ],
+      "total_relevant_chunks": 1,
+      "first_hit_rank": {
+        "39517d36-node-0015": 1
+      },
+      "retrieved_node_ids": [
+        [
+          "39517d36-node-0001",
+          "39517d36-node-0002",
+          "39517d36-node-0003",
+          "39517d36-node-0014",
+          "39517d36-node-0015",
+          "39517d36-node-0016",
+          "39517d36-node-0017",
+          "39517d36-node-0018",
+          "39517d36-node-0019",
+          "39517d36-node-0020"
+        ],
+        [
+          "21c1fe7d-node-0047",
+          "21c1fe7d-node-0048",
+          "21c1fe7d-node-0049",
+          "21c1fe7d-node-0050",
+          "21c1fe7d-node-0051",
+          "21c1fe7d-node-0052",
+          "21c1fe7d-node-0053"
+        ],
+        [
+          "4884dedf-node-0086",
+          "4884dedf-node-0087",
+          "4884dedf-node-0088"
+        ],
+        [
+          "21c1fe7d-node-0091",
+          "21c1fe7d-node-0092",
+          "21c1fe7d-node-0093"
+        ],
+        [
+          "4884dedf-node-0031",
+          "4884dedf-node-0032",
+          "4884dedf-node-0033"
+        ],
+        [
+          "4884dedf-node-0070",
+          "4884dedf-node-0071",
+          "4884dedf-node-0072",
+          "4884dedf-node-0073",
+          "4884dedf-node-0074",
+          "4884dedf-node-0075",
+          "4884dedf-node-0089",
+          "4884dedf-node-0090",
+          "4884dedf-node-0091",
+          "4884dedf-node-0101",
+          "4884dedf-node-0102",
+          "4884dedf-node-0103",
+          "4884dedf-node-0104"
+        ],
+        [
+          "21c1fe7d-node-0039",
+          "21c1fe7d-node-0040",
+          "21c1fe7d-node-0041",
+          "21c1fe7d-node-0042",
+          "21c1fe7d-node-0043",
+          "21c1fe7d-node-0044",
+          "21c1fe7d-node-0045",
+          "21c1fe7d-node-0046"
+        ],
+        [
+          "4884dedf-node-0035",
+          "4884dedf-node-0036",
+          "4884dedf-node-0037"
+        ],
+        [
+          "4884dedf-node-0082",
+          "4884dedf-node-0083",
+          "4884dedf-node-0084"
+        ],
+        [
+          "21c1fe7d-node-0054",
+          "21c1fe7d-node-0065",
+          "21c1fe7d-node-0066",
+          "21c1fe7d-node-0067",
+          "21c1fe7d-node-0068",
+          "21c1fe7d-node-0069",
+          "21c1fe7d-node-0070",
+          "21c1fe7d-node-0077",
+          "21c1fe7d-node-0078"
+        ]
+      ]
+    },
+    {
+      "id": "q007",
+      "category": "numeric",
+      "question": "برای ورود به دورهٔ کهاد چه معدلی لازم است؟",
+      "gold_node_ids": [
+        "39517d36-node-0016"
+      ],
+      "total_relevant_chunks": 1,
+      "first_hit_rank": {
+        "39517d36-node-0016": 1
+      },
+      "retrieved_node_ids": [
+        [
+          "39517d36-node-0001",
+          "39517d36-node-0002",
+          "39517d36-node-0003",
+          "39517d36-node-0014",
+          "39517d36-node-0015",
+          "39517d36-node-0016",
+          "39517d36-node-0017",
+          "39517d36-node-0018",
+          "39517d36-node-0019",
+          "39517d36-node-0020"
+        ],
+        [
+          "39517d36-node-0021",
+          "39517d36-node-0022",
+          "39517d36-node-0023",
+          "39517d36-node-0024",
+          "39517d36-node-0025",
+          "39517d36-node-0026",
+          "39517d36-node-0027",
+          "39517d36-node-0028"
+        ],
+        [
+          "21c1fe7d-node-0039",
+          "21c1fe7d-node-0040",
+          "21c1fe7d-node-0041",
+          "21c1fe7d-node-0042",
+          "21c1fe7d-node-0043",
+          "21c1fe7d-node-0044",
+          "21c1fe7d-node-0045",
+          "21c1fe7d-node-0046"
+        ],
+        [
+          "21c1fe7d-node-0095",
+          "21c1fe7d-node-0096",
+          "21c1fe7d-node-0097",
+          "21c1fe7d-node-0098",
+          "21c1fe7d-node-0099",
+          "21c1fe7d-node-0100",
+          "21c1fe7d-node-0101",
+          "21c1fe7d-node-0102",
+          "21c1fe7d-node-0103",
+          "21c1fe7d-node-0104",
+          "21c1fe7d-node-0105",
+          "21c1fe7d-node-0106",
+          "21c1fe7d-node-0107",
+          "21c1fe7d-node-0108",
+          "21c1fe7d-node-0109"
+        ],
+        [
+          "daf35177-node-0003",
+          "daf35177-node-0004",
+          "daf35177-node-0005",
+          "daf35177-node-0006",
+          "daf35177-node-0007"
+        ],
+        [
+          "39517d36-node-0004",
+          "39517d36-node-0005",
+          "39517d36-node-0006",
+          "39517d36-node-0007",
+          "39517d36-node-0008",
+          "39517d36-node-0009",
+          "39517d36-node-0010",
+          "39517d36-node-0011",
+          "39517d36-node-0012",
+          "39517d36-node-0013"
+        ],
+        [
+          "21c1fe7d-node-0003",
+          "21c1fe7d-node-0004",
+          "21c1fe7d-node-0005",
+          "21c1fe7d-node-0006",
+          "21c1fe7d-node-0007",
+          "21c1fe7d-node-0008",
+          "21c1fe7d-node-0009",
+          "21c1fe7d-node-0010"
+        ],
+        [
+          "4007b34c-node-0020",
+          "4007b34c-node-0021",
+          "4007b34c-node-0022",
+          "4007b34c-node-0023"
+        ],
+        [
+          "4884dedf-node-0026",
+          "4884dedf-node-0027",
+          "4884dedf-node-0028",
+          "4884dedf-node-0029"
+        ],
+        [
+          "21c1fe7d-node-0091",
+          "21c1fe7d-node-0092",
+          "21c1fe7d-node-0093"
+        ]
+      ]
+    },
+    {
+      "id": "q008",
+      "category": "conditional",
+      "question": "می‌توانم در دورهٔ کهاد ثبت‌نام کنم؟",
+      "gold_node_ids": [
+        "39517d36-node-0016",
+        "39517d36-node-0019",
+        "39517d36-node-0024"
+      ],
+      "total_relevant_chunks": 2,
+      "first_hit_rank": {
+        "39517d36-node-0024": 2,
+        "39517d36-node-0019": 1,
+        "39517d36-node-0016": 1
+      },
+      "retrieved_node_ids": [
+        [
+          "39517d36-node-0001",
+          "39517d36-node-0002",
+          "39517d36-node-0003",
+          "39517d36-node-0014",
+          "39517d36-node-0015",
+          "39517d36-node-0016",
+          "39517d36-node-0017",
+          "39517d36-node-0018",
+          "39517d36-node-0019",
+          "39517d36-node-0020"
+        ],
+        [
+          "39517d36-node-0021",
+          "39517d36-node-0022",
+          "39517d36-node-0023",
+          "39517d36-node-0024",
+          "39517d36-node-0025",
+          "39517d36-node-0026",
+          "39517d36-node-0027",
+          "39517d36-node-0028"
+        ],
+        [
+          "39517d36-node-0004",
+          "39517d36-node-0005",
+          "39517d36-node-0006",
+          "39517d36-node-0007",
+          "39517d36-node-0008",
+          "39517d36-node-0009",
+          "39517d36-node-0010",
+          "39517d36-node-0011",
+          "39517d36-node-0012",
+          "39517d36-node-0013"
+        ],
+        [
+          "21c1fe7d-node-0095",
+          "21c1fe7d-node-0096",
+          "21c1fe7d-node-0097",
+          "21c1fe7d-node-0098",
+          "21c1fe7d-node-0099",
+          "21c1fe7d-node-0100",
+          "21c1fe7d-node-0101",
+          "21c1fe7d-node-0102",
+          "21c1fe7d-node-0103",
+          "21c1fe7d-node-0104",
+          "21c1fe7d-node-0105",
+          "21c1fe7d-node-0106",
+          "21c1fe7d-node-0107",
+          "21c1fe7d-node-0108",
+          "21c1fe7d-node-0109"
+        ],
+        [
+          "21c1fe7d-node-0039",
+          "21c1fe7d-node-0040",
+          "21c1fe7d-node-0041",
+          "21c1fe7d-node-0042",
+          "21c1fe7d-node-0043",
+          "21c1fe7d-node-0044",
+          "21c1fe7d-node-0045",
+          "21c1fe7d-node-0046"
+        ],
+        [
+          "4884dedf-node-0152",
+          "4884dedf-node-0153",
+          "4884dedf-node-0162",
+          "4884dedf-node-0163",
+          "4884dedf-node-0164",
+          "4884dedf-node-0165",
+          "4884dedf-node-0166",
+          "4884dedf-node-0167",
+          "4884dedf-node-0168"
+        ],
+        [
+          "21c1fe7d-node-0130",
+          "21c1fe7d-node-0131",
+          "21c1fe7d-node-0132",
+          "21c1fe7d-node-0133",
+          "21c1fe7d-node-0134",
+          "21c1fe7d-node-0135"
+        ],
+        [
+          "4884dedf-node-0121",
+          "4884dedf-node-0122",
+          "4884dedf-node-0123"
+        ],
+        [
+          "339a8901-node-0001",
+          "339a8901-node-0002",
+          "339a8901-node-0003",
+          "339a8901-node-0004",
+          "339a8901-node-0005",
+          "339a8901-node-0006",
+          "339a8901-node-0007",
+          "339a8901-node-0008",
+          "339a8901-node-0009",
+          "339a8901-node-0010",
+          "339a8901-node-0011"
+        ],
+        [
+          "21c1fe7d-node-0091",
+          "21c1fe7d-node-0092",
+          "21c1fe7d-node-0093"
+        ]
+      ]
+    },
+    {
+      "id": "q009",
+      "category": "factual",
+      "question": "آیا نمره‌های درس‌های این دورهٔ جانبی روی معدل کل اثر می‌گذارد؟",
+      "gold_node_ids": [
+        "39517d36-node-0022"
+      ],
+      "total_relevant_chunks": 1,
+      "first_hit_rank": {
+        "39517d36-node-0022": 2
+      },
+      "retrieved_node_ids": [
+        [
+          "4884dedf-node-0082",
+          "4884dedf-node-0083",
+          "4884dedf-node-0084"
+        ],
+        [
+          "39517d36-node-0021",
+          "39517d36-node-0022",
+          "39517d36-node-0023",
+          "39517d36-node-0024",
+          "39517d36-node-0025",
+          "39517d36-node-0026",
+          "39517d36-node-0027",
+          "39517d36-node-0028"
+        ],
+        [
+          "21c1fe7d-node-0091",
+          "21c1fe7d-node-0092",
+          "21c1fe7d-node-0093"
+        ],
+        [
+          "21c1fe7d-node-0029",
+          "21c1fe7d-node-0030",
+          "21c1fe7d-node-0031",
+          "21c1fe7d-node-0032"
+        ],
+        [
+          "deda88a2-node-0009",
+          "deda88a2-node-0010",
+          "deda88a2-node-0011",
+          "deda88a2-node-0012",
+          "deda88a2-node-0013",
+          "deda88a2-node-0014",
+          "deda88a2-node-0015",
+          "deda88a2-node-0016"
+        ],
+        [
+          "4884dedf-node-0121",
+          "4884dedf-node-0122",
+          "4884dedf-node-0123"
+        ],
+        [
+          "21c1fe7d-node-0054",
+          "21c1fe7d-node-0065",
+          "21c1fe7d-node-0066",
+          "21c1fe7d-node-0067",
+          "21c1fe7d-node-0068",
+          "21c1fe7d-node-0069",
+          "21c1fe7d-node-0070",
+          "21c1fe7d-node-0077",
+          "21c1fe7d-node-0078"
+        ],
+        [
+          "deda88a2-node-0024",
+          "deda88a2-node-0025",
+          "deda88a2-node-0026",
+          "deda88a2-node-0027",
+          "deda88a2-node-0028",
+          "deda88a2-node-0029",
+          "deda88a2-node-0030",
+          "deda88a2-node-0031"
+        ],
+        [
+          "4884dedf-node-0086",
+          "4884dedf-node-0087",
+          "4884dedf-node-0088"
+        ],
+        [
+          "21c1fe7d-node-0110",
+          "21c1fe7d-node-0111",
+          "21c1fe7d-node-0112",
+          "21c1fe7d-node-0113",
+          "21c1fe7d-node-0114",
+          "21c1fe7d-node-0115",
+          "21c1fe7d-node-0116",
+          "21c1fe7d-node-0117",
+          "21c1fe7d-node-0118"
+        ]
+      ]
+    },
+    {
+      "id": "q010",
+      "category": "conditional",
+      "question": "چه زمانی از پرداخت شهریهٔ درس‌های دورهٔ کهاد معاف می‌شوم؟",
+      "gold_node_ids": [
+        "39517d36-node-0021"
+      ],
+      "total_relevant_chunks": 1,
+      "first_hit_rank": {
+        "39517d36-node-0021": 1
+      },
+      "retrieved_node_ids": [
+        [
+          "39517d36-node-0021",
+          "39517d36-node-0022",
+          "39517d36-node-0023",
+          "39517d36-node-0024",
+          "39517d36-node-0025",
+          "39517d36-node-0026",
+          "39517d36-node-0027",
+          "39517d36-node-0028"
+        ],
+        [
+          "21c1fe7d-node-0039",
+          "21c1fe7d-node-0040",
+          "21c1fe7d-node-0041",
+          "21c1fe7d-node-0042",
+          "21c1fe7d-node-0043",
+          "21c1fe7d-node-0044",
+          "21c1fe7d-node-0045",
+          "21c1fe7d-node-0046"
+        ],
+        [
+          "39517d36-node-0001",
+          "39517d36-node-0002",
+          "39517d36-node-0003",
+          "39517d36-node-0014",
+          "39517d36-node-0015",
+          "39517d36-node-0016",
+          "39517d36-node-0017",
+          "39517d36-node-0018",
+          "39517d36-node-0019",
+          "39517d36-node-0020"
+        ],
+        [
+          "21c1fe7d-node-0095",
+          "21c1fe7d-node-0096",
+          "21c1fe7d-node-0097",
+          "21c1fe7d-node-0098",
+          "21c1fe7d-node-0099",
+          "21c1fe7d-node-0100",
+          "21c1fe7d-node-0101",
+          "21c1fe7d-node-0102",
+          "21c1fe7d-node-0103",
+          "21c1fe7d-node-0104",
+          "21c1fe7d-node-0105",
+          "21c1fe7d-node-0106",
+          "21c1fe7d-node-0107",
+          "21c1fe7d-node-0108",
+          "21c1fe7d-node-0109"
+        ],
+        [
+          "4884dedf-node-0038",
+          "4884dedf-node-0039",
+          "4884dedf-node-0045",
+          "4884dedf-node-0046",
+          "4884dedf-node-0047",
+          "4884dedf-node-0048",
+          "4884dedf-node-0049",
+          "4884dedf-node-0050",
+          "4884dedf-node-0051",
+          "4884dedf-node-0052",
+          "4884dedf-node-0053"
+        ],
+        [
+          "21c1fe7d-node-0091",
+          "21c1fe7d-node-0092",
+          "21c1fe7d-node-0093"
+        ],
+        [
+          "21c1fe7d-node-0047",
+          "21c1fe7d-node-0048",
+          "21c1fe7d-node-0049",
+          "21c1fe7d-node-0050",
+          "21c1fe7d-node-0051",
+          "21c1fe7d-node-0052",
+          "21c1fe7d-node-0053"
+        ],
+        [
+          "21c1fe7d-node-0110",
+          "21c1fe7d-node-0111",
+          "21c1fe7d-node-0112",
+          "21c1fe7d-node-0113",
+          "21c1fe7d-node-0114",
+          "21c1fe7d-node-0115",
+          "21c1fe7d-node-0116",
+          "21c1fe7d-node-0117",
+          "21c1fe7d-node-0118"
+        ],
+        [
+          "21c1fe7d-node-0003",
+          "21c1fe7d-node-0004",
+          "21c1fe7d-node-0005",
+          "21c1fe7d-node-0006",
+          "21c1fe7d-node-0007",
+          "21c1fe7d-node-0008",
+          "21c1fe7d-node-0009",
+          "21c1fe7d-node-0010"
+        ],
+        [
+          "4884dedf-node-0001",
+          "4884dedf-node-0002",
+          "4884dedf-node-0015",
+          "4884dedf-node-0016",
+          "4884dedf-node-0017",
+          "4884dedf-node-0018",
+          "4884dedf-node-0019",
+          "4884dedf-node-0020",
+          "4884dedf-node-0021",
+          "4884dedf-node-0022",
+          "4884dedf-node-0023"
+        ]
+      ]
+    },
+    {
+      "id": "q011",
+      "category": "factual",
+      "question": "اگر از یک دورهٔ جانبی منصرف شوم، می‌توانم در دورهٔ دیگری ثبت‌نام کنم و آیا شهریه برمی‌گردد؟",
+      "gold_node_ids": [
+        "39517d36-node-0025"
+      ],
+      "total_relevant_chunks": 1,
+      "first_hit_rank": {
+        "39517d36-node-0025": 1
+      },
+      "retrieved_node_ids": [
+        [
+          "39517d36-node-0021",
+          "39517d36-node-0022",
+          "39517d36-node-0023",
+          "39517d36-node-0024",
+          "39517d36-node-0025",
+          "39517d36-node-0026",
+          "39517d36-node-0027",
+          "39517d36-node-0028"
+        ],
+        [
+          "21c1fe7d-node-0084",
+          "21c1fe7d-node-0085",
+          "21c1fe7d-node-0086",
+          "21c1fe7d-node-0087",
+          "21c1fe7d-node-0088",
+          "21c1fe7d-node-0089",
+          "21c1fe7d-node-0090"
+        ],
+        [
+          "4884dedf-node-0152",
+          "4884dedf-node-0153",
+          "4884dedf-node-0162",
+          "4884dedf-node-0163",
+          "4884dedf-node-0164",
+          "4884dedf-node-0165",
+          "4884dedf-node-0166",
+          "4884dedf-node-0167",
+          "4884dedf-node-0168"
+        ],
+        [
+          "21c1fe7d-node-0095",
+          "21c1fe7d-node-0096",
+          "21c1fe7d-node-0097",
+          "21c1fe7d-node-0098",
+          "21c1fe7d-node-0099",
+          "21c1fe7d-node-0100",
+          "21c1fe7d-node-0101",
+          "21c1fe7d-node-0102",
+          "21c1fe7d-node-0103",
+          "21c1fe7d-node-0104",
+          "21c1fe7d-node-0105",
+          "21c1fe7d-node-0106",
+          "21c1fe7d-node-0107",
+          "21c1fe7d-node-0108",
+          "21c1fe7d-node-0109"
+        ],
+        [
+          "4884dedf-node-0003",
+          "4884dedf-node-0004",
+          "4884dedf-node-0005",
+          "4884dedf-node-0006",
+          "4884dedf-node-0007",
+          "4884dedf-node-0008",
+          "4884dedf-node-0009",
+          "4884dedf-node-0010",
+          "4884dedf-node-0011",
+          "4884dedf-node-0012",
+          "4884dedf-node-0013",
+          "4884dedf-node-0014"
+        ],
+        [
+          "deda88a2-node-0024",
+          "deda88a2-node-0025",
+          "deda88a2-node-0026",
+          "deda88a2-node-0027",
+          "deda88a2-node-0028",
+          "deda88a2-node-0029",
+          "deda88a2-node-0030",
+          "deda88a2-node-0031"
+        ],
+        [
+          "4884dedf-node-0158",
+          "4884dedf-node-0159",
+          "4884dedf-node-0160",
+          "4884dedf-node-0161"
+        ],
+        [
+          "4884dedf-node-0038",
+          "4884dedf-node-0039",
+          "4884dedf-node-0045",
+          "4884dedf-node-0046",
+          "4884dedf-node-0047",
+          "4884dedf-node-0048",
+          "4884dedf-node-0049",
+          "4884dedf-node-0050",
+          "4884dedf-node-0051",
+          "4884dedf-node-0052",
+          "4884dedf-node-0053"
+        ],
+        [
+          "4884dedf-node-0121",
+          "4884dedf-node-0122",
+          "4884dedf-node-0123"
+        ],
+        [
+          "4884dedf-node-0026",
+          "4884dedf-node-0027",
+          "4884dedf-node-0028",
+          "4884dedf-node-0029"
+        ]
+      ]
+    },
+    {
+      "id": "q013",
+      "category": "numeric",
+      "question": "اگر در یک درس بیش از حد مجاز در کلاس غایب باشم چه اتفاقی می‌افتد؟",
+      "gold_node_ids": [
+        "80831f2b-node-0015"
+      ],
+      "total_relevant_chunks": 1,
+      "first_hit_rank": {
+        "80831f2b-node-0015": 3
+      },
+      "retrieved_node_ids": [
+        [
+          "4884dedf-node-0077",
+          "4884dedf-node-0078",
+          "4884dedf-node-0079",
+          "4884dedf-node-0080"
+        ],
+        [
+          "21c1fe7d-node-0011",
+          "21c1fe7d-node-0012",
+          "21c1fe7d-node-0013",
+          "21c1fe7d-node-0014",
+          "21c1fe7d-node-0015"
+        ],
+        [
+          "80831f2b-node-0001",
+          "80831f2b-node-0014",
+          "80831f2b-node-0015",
+          "80831f2b-node-0016",
+          "80831f2b-node-0025",
+          "80831f2b-node-0035",
+          "80831f2b-node-0036"
+        ],
+        [
+          "21c1fe7d-node-0071",
+          "21c1fe7d-node-0072",
+          "21c1fe7d-node-0073",
+          "21c1fe7d-node-0074",
+          "21c1fe7d-node-0075",
+          "21c1fe7d-node-0076"
+        ],
+        [
+          "deda88a2-node-0017",
+          "deda88a2-node-0018",
+          "deda88a2-node-0019",
+          "deda88a2-node-0020",
+          "deda88a2-node-0021",
+          "deda88a2-node-0022",
+          "deda88a2-node-0023"
+        ],
+        [
+          "deda88a2-node-0033",
+          "deda88a2-node-0034",
+          "deda88a2-node-0035",
+          "deda88a2-node-0036",
+          "deda88a2-node-0037",
+          "deda88a2-node-0038",
+          "deda88a2-node-0039"
+        ],
+        [
+          "21c1fe7d-node-0110",
+          "21c1fe7d-node-0111",
+          "21c1fe7d-node-0112",
+          "21c1fe7d-node-0113",
+          "21c1fe7d-node-0114",
+          "21c1fe7d-node-0115",
+          "21c1fe7d-node-0116",
+          "21c1fe7d-node-0117",
+          "21c1fe7d-node-0118"
+        ],
+        [
+          "21c1fe7d-node-0091",
+          "21c1fe7d-node-0092",
+          "21c1fe7d-node-0093"
+        ],
+        [
+          "21c1fe7d-node-0055",
+          "21c1fe7d-node-0056",
+          "21c1fe7d-node-0057",
+          "21c1fe7d-node-0058",
+          "21c1fe7d-node-0059",
+          "21c1fe7d-node-0060",
+          "21c1fe7d-node-0061",
+          "21c1fe7d-node-0062",
+          "21c1fe7d-node-0063",
+          "21c1fe7d-node-0064"
+        ],
+        [
+          "4007b34c-node-0024",
+          "4007b34c-node-0025",
+          "4007b34c-node-0026",
+          "4007b34c-node-0027",
+          "4007b34c-node-0028",
+          "4007b34c-node-0029"
+        ]
+      ]
+    },
+    {
+      "id": "q014",
+      "category": "factual",
+      "question": "اگر در جلسهٔ امتحان تلفن همراه همراهم باشد چه می‌شود؟",
+      "gold_node_ids": [
+        "80831f2b-node-0009"
+      ],
+      "total_relevant_chunks": 1,
+      "first_hit_rank": {
+        "80831f2b-node-0009": 1
+      },
+      "retrieved_node_ids": [
+        [
+          "80831f2b-node-0003",
+          "80831f2b-node-0004",
+          "80831f2b-node-0005",
+          "80831f2b-node-0006",
+          "80831f2b-node-0007",
+          "80831f2b-node-0008",
+          "80831f2b-node-0009",
+          "80831f2b-node-0010",
+          "80831f2b-node-0011",
+          "80831f2b-node-0012",
+          "80831f2b-node-0013"
+        ],
+        [
+          "80831f2b-node-0026",
+          "80831f2b-node-0027",
+          "80831f2b-node-0028",
+          "80831f2b-node-0029",
+          "80831f2b-node-0030",
+          "80831f2b-node-0031",
+          "80831f2b-node-0032",
+          "80831f2b-node-0033",
+          "80831f2b-node-0034"
+        ],
+        [
+          "21c1fe7d-node-0011",
+          "21c1fe7d-node-0012",
+          "21c1fe7d-node-0013",
+          "21c1fe7d-node-0014",
+          "21c1fe7d-node-0015"
+        ],
+        [
+          "80831f2b-node-0018",
+          "80831f2b-node-0019",
+          "80831f2b-node-0020"
+        ],
+        [
+          "4884dedf-node-0077",
+          "4884dedf-node-0078",
+          "4884dedf-node-0079",
+          "4884dedf-node-0080"
+        ],
+        [
+          "80831f2b-node-0001",
+          "80831f2b-node-0014",
+          "80831f2b-node-0015",
+          "80831f2b-node-0016",
+          "80831f2b-node-0025",
+          "80831f2b-node-0035",
+          "80831f2b-node-0036"
+        ],
+        [
+          "deda88a2-node-0017",
+          "deda88a2-node-0018",
+          "deda88a2-node-0019",
+          "deda88a2-node-0020",
+          "deda88a2-node-0021",
+          "deda88a2-node-0022",
+          "deda88a2-node-0023"
+        ],
+        [
+          "21c1fe7d-node-0016",
+          "21c1fe7d-node-0017",
+          "21c1fe7d-node-0018",
+          "21c1fe7d-node-0019",
+          "21c1fe7d-node-0020",
+          "21c1fe7d-node-0021",
+          "21c1fe7d-node-0022"
+        ],
+        [
+          "deda88a2-node-0009",
+          "deda88a2-node-0010",
+          "deda88a2-node-0011",
+          "deda88a2-node-0012",
+          "deda88a2-node-0013",
+          "deda88a2-node-0014",
+          "deda88a2-node-0015",
+          "deda88a2-node-0016"
+        ],
+        [
+          "deda88a2-node-0033",
+          "deda88a2-node-0034",
+          "deda88a2-node-0035",
+          "deda88a2-node-0036",
+          "deda88a2-node-0037",
+          "deda88a2-node-0038",
+          "deda88a2-node-0039"
+        ]
+      ]
+    },
+    {
+      "id": "q015",
+      "category": "numeric",
+      "question": "در صورت اثبات تقلب در امتحان چه نمره‌ای ثبت می‌شود؟",
+      "gold_node_ids": [
+        "80831f2b-node-0014"
+      ],
+      "total_relevant_chunks": 1,
+      "first_hit_rank": {
+        "80831f2b-node-0014": 1
+      },
+      "retrieved_node_ids": [
+        [
+          "80831f2b-node-0001",
+          "80831f2b-node-0014",
+          "80831f2b-node-0015",
+          "80831f2b-node-0016",
+          "80831f2b-node-0025",
+          "80831f2b-node-0035",
+          "80831f2b-node-0036"
+        ],
+        [
+          "80831f2b-node-0003",
+          "80831f2b-node-0004",
+          "80831f2b-node-0005",
+          "80831f2b-node-0006",
+          "80831f2b-node-0007",
+          "80831f2b-node-0008",
+          "80831f2b-node-0009",
+          "80831f2b-node-0010",
+          "80831f2b-node-0011",
+          "80831f2b-node-0012",
+          "80831f2b-node-0013"
+        ],
+        [
+          "4884dedf-node-0155",
+          "4884dedf-node-0156"
+        ],
+        [
+          "21c1fe7d-node-0011",
+          "21c1fe7d-node-0012",
+          "21c1fe7d-node-0013",
+          "21c1fe7d-node-0014",
+          "21c1fe7d-node-0015"
+        ],
+        [
+          "deda88a2-node-0017",
+          "deda88a2-node-0018",
+          "deda88a2-node-0019",
+          "deda88a2-node-0020",
+          "deda88a2-node-0021",
+          "deda88a2-node-0022",
+          "deda88a2-node-0023"
+        ],
+        [
+          "21c1fe7d-node-0016",
+          "21c1fe7d-node-0017",
+          "21c1fe7d-node-0018",
+          "21c1fe7d-node-0019",
+          "21c1fe7d-node-0020",
+          "21c1fe7d-node-0021",
+          "21c1fe7d-node-0022"
+        ],
+        [
+          "80831f2b-node-0018",
+          "80831f2b-node-0019",
+          "80831f2b-node-0020"
+        ],
+        [
+          "4884dedf-node-0077",
+          "4884dedf-node-0078",
+          "4884dedf-node-0079",
+          "4884dedf-node-0080"
+        ],
+        [
+          "21c1fe7d-node-0029",
+          "21c1fe7d-node-0030",
+          "21c1fe7d-node-0031",
+          "21c1fe7d-node-0032"
+        ],
+        [
+          "80831f2b-node-0022",
+          "80831f2b-node-0023",
+          "80831f2b-node-0024"
+        ]
+      ]
+    },
+    {
+      "id": "q016",
+      "category": "numeric",
+      "question": "حذف پزشکی در طول تحصیل حداکثر چند بار مجاز است؟",
+      "gold_node_ids": [
+        "80831f2b-node-0026"
+      ],
+      "total_relevant_chunks": 1,
+      "first_hit_rank": {
+        "80831f2b-node-0026": 1
+      },
+      "retrieved_node_ids": [
+        [
+          "80831f2b-node-0026",
+          "80831f2b-node-0027",
+          "80831f2b-node-0028",
+          "80831f2b-node-0029",
+          "80831f2b-node-0030",
+          "80831f2b-node-0031",
+          "80831f2b-node-0032",
+          "80831f2b-node-0033",
+          "80831f2b-node-0034"
+        ],
+        [
+          "21c1fe7d-node-0011",
+          "21c1fe7d-node-0012",
+          "21c1fe7d-node-0013",
+          "21c1fe7d-node-0014",
+          "21c1fe7d-node-0015"
+        ],
+        [
+          "4884dedf-node-0077",
+          "4884dedf-node-0078",
+          "4884dedf-node-0079",
+          "4884dedf-node-0080"
+        ],
+        [
+          "deda88a2-node-0033",
+          "deda88a2-node-0034",
+          "deda88a2-node-0035",
+          "deda88a2-node-0036",
+          "deda88a2-node-0037",
+          "deda88a2-node-0038",
+          "deda88a2-node-0039"
+        ],
+        [
+          "deda88a2-node-0017",
+          "deda88a2-node-0018",
+          "deda88a2-node-0019",
+          "deda88a2-node-0020",
+          "deda88a2-node-0021",
+          "deda88a2-node-0022",
+          "deda88a2-node-0023"
+        ],
+        [
+          "4884dedf-node-0041",
+          "4884dedf-node-0042",
+          "4884dedf-node-0043",
+          "4884dedf-node-0044"
+        ],
+        [
+          "21c1fe7d-node-0016",
+          "21c1fe7d-node-0017",
+          "21c1fe7d-node-0018",
+          "21c1fe7d-node-0019",
+          "21c1fe7d-node-0020",
+          "21c1fe7d-node-0021",
+          "21c1fe7d-node-0022"
+        ],
+        [
+          "80831f2b-node-0022",
+          "80831f2b-node-0023",
+          "80831f2b-node-0024"
+        ],
+        [
+          "21c1fe7d-node-0054",
+          "21c1fe7d-node-0065",
+          "21c1fe7d-node-0066",
+          "21c1fe7d-node-0067",
+          "21c1fe7d-node-0068",
+          "21c1fe7d-node-0069",
+          "21c1fe7d-node-0070",
+          "21c1fe7d-node-0077",
+          "21c1fe7d-node-0078"
+        ],
+        [
+          "4884dedf-node-0155",
+          "4884dedf-node-0156"
+        ]
+      ]
+    },
+    {
+      "id": "q017",
+      "category": "factual",
+      "question": "کدام بیماری‌های جزئی برای حذف پزشکی پذیرفته نمی‌شوند؟",
+      "gold_node_ids": [
+        "80831f2b-node-0029"
+      ],
+      "total_relevant_chunks": 1,
+      "first_hit_rank": {
+        "80831f2b-node-0029": 1
+      },
+      "retrieved_node_ids": [
+        [
+          "80831f2b-node-0026",
+          "80831f2b-node-0027",
+          "80831f2b-node-0028",
+          "80831f2b-node-0029",
+          "80831f2b-node-0030",
+          "80831f2b-node-0031",
+          "80831f2b-node-0032",
+          "80831f2b-node-0033",
+          "80831f2b-node-0034"
+        ],
+        [
+          "80831f2b-node-0018",
+          "80831f2b-node-0019",
+          "80831f2b-node-0020"
+        ],
+        [
+          "21c1fe7d-node-0071",
+          "21c1fe7d-node-0072",
+          "21c1fe7d-node-0073",
+          "21c1fe7d-node-0074",
+          "21c1fe7d-node-0075",
+          "21c1fe7d-node-0076"
+        ],
+        [
+          "21c1fe7d-node-0011",
+          "21c1fe7d-node-0012",
+          "21c1fe7d-node-0013",
+          "21c1fe7d-node-0014",
+          "21c1fe7d-node-0015"
+        ],
+        [
+          "4884dedf-node-0077",
+          "4884dedf-node-0078",
+          "4884dedf-node-0079",
+          "4884dedf-node-0080"
+        ],
+        [
+          "80831f2b-node-0022",
+          "80831f2b-node-0023",
+          "80831f2b-node-0024"
+        ],
+        [
+          "80831f2b-node-0001",
+          "80831f2b-node-0014",
+          "80831f2b-node-0015",
+          "80831f2b-node-0016",
+          "80831f2b-node-0025",
+          "80831f2b-node-0035",
+          "80831f2b-node-0036"
+        ],
+        [
+          "deda88a2-node-0017",
+          "deda88a2-node-0018",
+          "deda88a2-node-0019",
+          "deda88a2-node-0020",
+          "deda88a2-node-0021",
+          "deda88a2-node-0022",
+          "deda88a2-node-0023"
+        ],
+        [
+          "deda88a2-node-0033",
+          "deda88a2-node-0034",
+          "deda88a2-node-0035",
+          "deda88a2-node-0036",
+          "deda88a2-node-0037",
+          "deda88a2-node-0038",
+          "deda88a2-node-0039"
+        ],
+        [
+          "21c1fe7d-node-0016",
+          "21c1fe7d-node-0017",
+          "21c1fe7d-node-0018",
+          "21c1fe7d-node-0019",
+          "21c1fe7d-node-0020",
+          "21c1fe7d-node-0021",
+          "21c1fe7d-node-0022"
+        ]
+      ]
+    },
+    {
+      "id": "q018",
+      "category": "multi_hop",
+      "question": "در چه صورتی می‌توانم کل ترم را حذف کنم؟",
+      "gold_node_ids": [
+        "80831f2b-node-0022",
+        "80831f2b-node-0023"
+      ],
+      "total_relevant_chunks": 1,
+      "first_hit_rank": {
+        "80831f2b-node-0023": 1,
+        "80831f2b-node-0022": 1
+      },
+      "retrieved_node_ids": [
+        [
+          "80831f2b-node-0022",
+          "80831f2b-node-0023",
+          "80831f2b-node-0024"
+        ],
+        [
+          "deda88a2-node-0033",
+          "deda88a2-node-0034",
+          "deda88a2-node-0035",
+          "deda88a2-node-0036",
+          "deda88a2-node-0037",
+          "deda88a2-node-0038",
+          "deda88a2-node-0039"
+        ],
+        [
+          "21c1fe7d-node-0071",
+          "21c1fe7d-node-0072",
+          "21c1fe7d-node-0073",
+          "21c1fe7d-node-0074",
+          "21c1fe7d-node-0075",
+          "21c1fe7d-node-0076"
+        ],
+        [
+          "4884dedf-node-0121",
+          "4884dedf-node-0122",
+          "4884dedf-node-0123"
+        ],
+        [
+          "21c1fe7d-node-0011",
+          "21c1fe7d-node-0012",
+          "21c1fe7d-node-0013",
+          "21c1fe7d-node-0014",
+          "21c1fe7d-node-0015"
+        ],
+        [
+          "deda88a2-node-0009",
+          "deda88a2-node-0010",
+          "deda88a2-node-0011",
+          "deda88a2-node-0012",
+          "deda88a2-node-0013",
+          "deda88a2-node-0014",
+          "deda88a2-node-0015",
+          "deda88a2-node-0016"
+        ],
+        [
+          "4884dedf-node-0041",
+          "4884dedf-node-0042",
+          "4884dedf-node-0043",
+          "4884dedf-node-0044"
+        ],
+        [
+          "80831f2b-node-0018",
+          "80831f2b-node-0019",
+          "80831f2b-node-0020"
+        ],
+        [
+          "21c1fe7d-node-0091",
+          "21c1fe7d-node-0092",
+          "21c1fe7d-node-0093"
+        ],
+        [
+          "21c1fe7d-node-0054",
+          "21c1fe7d-node-0065",
+          "21c1fe7d-node-0066",
+          "21c1fe7d-node-0067",
+          "21c1fe7d-node-0068",
+          "21c1fe7d-node-0069",
+          "21c1fe7d-node-0070",
+          "21c1fe7d-node-0077",
+          "21c1fe7d-node-0078"
+        ]
+      ]
+    },
+    {
+      "id": "q019",
+      "category": "factual",
+      "question": "بعد از مرخص‌شدن از بیمارستان، چقدر فرصت دارم مدارک پزشکی را برای حذف پزشکی ارائه دهم؟",
+      "gold_node_ids": [
+        "80831f2b-node-0031"
+      ],
+      "total_relevant_chunks": 1,
+      "first_hit_rank": {
+        "80831f2b-node-0031": 1
+      },
+      "retrieved_node_ids": [
+        [
+          "80831f2b-node-0026",
+          "80831f2b-node-0027",
+          "80831f2b-node-0028",
+          "80831f2b-node-0029",
+          "80831f2b-node-0030",
+          "80831f2b-node-0031",
+          "80831f2b-node-0032",
+          "80831f2b-node-0033",
+          "80831f2b-node-0034"
+        ],
+        [
+          "21c1fe7d-node-0011",
+          "21c1fe7d-node-0012",
+          "21c1fe7d-node-0013",
+          "21c1fe7d-node-0014",
+          "21c1fe7d-node-0015"
+        ],
+        [
+          "80831f2b-node-0001",
+          "80831f2b-node-0014",
+          "80831f2b-node-0015",
+          "80831f2b-node-0016",
+          "80831f2b-node-0025",
+          "80831f2b-node-0035",
+          "80831f2b-node-0036"
+        ],
+        [
+          "21c1fe7d-node-0071",
+          "21c1fe7d-node-0072",
+          "21c1fe7d-node-0073",
+          "21c1fe7d-node-0074",
+          "21c1fe7d-node-0075",
+          "21c1fe7d-node-0076"
+        ],
+        [
+          "deda88a2-node-0017",
+          "deda88a2-node-0018",
+          "deda88a2-node-0019",
+          "deda88a2-node-0020",
+          "deda88a2-node-0021",
+          "deda88a2-node-0022",
+          "deda88a2-node-0023"
+        ],
+        [
+          "4884dedf-node-0077",
+          "4884dedf-node-0078",
+          "4884dedf-node-0079",
+          "4884dedf-node-0080"
+        ],
+        [
+          "80831f2b-node-0018",
+          "80831f2b-node-0019",
+          "80831f2b-node-0020"
+        ],
+        [
+          "80831f2b-node-0022",
+          "80831f2b-node-0023",
+          "80831f2b-node-0024"
+        ],
+        [
+          "4884dedf-node-0041",
+          "4884dedf-node-0042",
+          "4884dedf-node-0043",
+          "4884dedf-node-0044"
+        ],
+        [
+          "deda88a2-node-0033",
+          "deda88a2-node-0034",
+          "deda88a2-node-0035",
+          "deda88a2-node-0036",
+          "deda88a2-node-0037",
+          "deda88a2-node-0038",
+          "deda88a2-node-0039"
+        ]
+      ]
+    },
+    {
+      "id": "q020",
+      "category": "numeric",
+      "question": "برای استفاده از سهمیهٔ استعداد درخشان در آزمون سراسری چه حدنصاب نمره‌ای لازم است؟",
+      "gold_node_ids": [
+        "daf35177-node-0003"
+      ],
+      "total_relevant_chunks": 1,
+      "first_hit_rank": {
+        "daf35177-node-0003": 1
+      },
+      "retrieved_node_ids": [
+        [
+          "daf35177-node-0003",
+          "daf35177-node-0004",
+          "daf35177-node-0005",
+          "daf35177-node-0006",
+          "daf35177-node-0007"
+        ],
+        [
+          "21c1fe7d-node-0003",
+          "21c1fe7d-node-0004",
+          "21c1fe7d-node-0005",
+          "21c1fe7d-node-0006",
+          "21c1fe7d-node-0007",
+          "21c1fe7d-node-0008",
+          "21c1fe7d-node-0009",
+          "21c1fe7d-node-0010"
+        ],
+        [
+          "daf35177-node-0000",
+          "daf35177-node-0001",
+          "daf35177-node-0002",
+          "daf35177-node-0008",
+          "daf35177-node-0009"
+        ],
+        [
+          "21c1fe7d-node-0029",
+          "21c1fe7d-node-0030",
+          "21c1fe7d-node-0031",
+          "21c1fe7d-node-0032"
+        ],
+        [
+          "4884dedf-node-0026",
+          "4884dedf-node-0027",
+          "4884dedf-node-0028",
+          "4884dedf-node-0029"
+        ],
+        [
+          "21c1fe7d-node-0079",
+          "21c1fe7d-node-0080",
+          "21c1fe7d-node-0081",
+          "21c1fe7d-node-0082",
+          "21c1fe7d-node-0083"
+        ],
+        [
+          "339a8901-node-0000"
+        ],
+        [
+          "21c1fe7d-node-0039",
+          "21c1fe7d-node-0040",
+          "21c1fe7d-node-0041",
+          "21c1fe7d-node-0042",
+          "21c1fe7d-node-0043",
+          "21c1fe7d-node-0044",
+          "21c1fe7d-node-0045",
+          "21c1fe7d-node-0046"
+        ],
+        [
+          "4884dedf-node-0082",
+          "4884dedf-node-0083",
+          "4884dedf-node-0084"
+        ],
+        [
+          "4884dedf-node-0092",
+          "4884dedf-node-0093",
+          "4884dedf-node-0094",
+          "4884dedf-node-0095",
+          "4884dedf-node-0096",
+          "4884dedf-node-0097",
+          "4884dedf-node-0098",
+          "4884dedf-node-0099",
+          "4884dedf-node-0100"
+        ]
+      ]
+    },
+    {
+      "id": "q021",
+      "category": "numeric",
+      "question": "سازمان سنجش حداکثر چند درصد ظرفیت هر کد محل تحصیل را به این افراد اختصاص می‌دهد؟",
+      "gold_node_ids": [
+        "daf35177-node-0006"
+      ],
+      "total_relevant_chunks": 1,
+      "first_hit_rank": {
+        "daf35177-node-0006": 1
+      },
+      "retrieved_node_ids": [
+        [
+          "daf35177-node-0003",
+          "daf35177-node-0004",
+          "daf35177-node-0005",
+          "daf35177-node-0006",
+          "daf35177-node-0007"
+        ],
+        [
+          "deda88a2-node-0044",
+          "deda88a2-node-0045",
+          "deda88a2-node-0046",
+          "deda88a2-node-0047",
+          "deda88a2-node-0048"
+        ],
+        [
+          "daf35177-node-0000",
+          "daf35177-node-0001",
+          "daf35177-node-0002",
+          "daf35177-node-0008",
+          "daf35177-node-0009"
+        ],
+        [
+          "4884dedf-node-0026",
+          "4884dedf-node-0027",
+          "4884dedf-node-0028",
+          "4884dedf-node-0029"
+        ],
+        [
+          "339a8901-node-0000"
+        ],
+        [
+          "21c1fe7d-node-0079",
+          "21c1fe7d-node-0080",
+          "21c1fe7d-node-0081",
+          "21c1fe7d-node-0082",
+          "21c1fe7d-node-0083"
+        ],
+        [
+          "4884dedf-node-0003",
+          "4884dedf-node-0004",
+          "4884dedf-node-0005",
+          "4884dedf-node-0006",
+          "4884dedf-node-0007",
+          "4884dedf-node-0008",
+          "4884dedf-node-0009",
+          "4884dedf-node-0010",
+          "4884dedf-node-0011",
+          "4884dedf-node-0012",
+          "4884dedf-node-0013",
+          "4884dedf-node-0014"
+        ],
+        [
+          "4884dedf-node-0055",
+          "4884dedf-node-0056",
+          "4884dedf-node-0057",
+          "4884dedf-node-0058",
+          "4884dedf-node-0059",
+          "4884dedf-node-0060"
+        ],
+        [
+          "4884dedf-node-0086",
+          "4884dedf-node-0087",
+          "4884dedf-node-0088"
+        ],
+        [
+          "21c1fe7d-node-0091",
+          "21c1fe7d-node-0092",
+          "21c1fe7d-node-0093"
+        ]
+      ]
+    },
+    {
+      "id": "q022",
+      "category": "factual",
+      "question": "تا چه مدت پس از دانش‌آموختگی و چند بار می‌توان از این تسهیلات استفاده کرد؟",
+      "gold_node_ids": [
+        "daf35177-node-0007"
+      ],
+      "total_relevant_chunks": 1,
+      "first_hit_rank": {
+        "daf35177-node-0007": 10
+      },
+      "retrieved_node_ids": [
+        [
+          "4884dedf-node-0035",
+          "4884dedf-node-0036",
+          "4884dedf-node-0037"
+        ],
+        [
+          "21c1fe7d-node-0091",
+          "21c1fe7d-node-0092",
+          "21c1fe7d-node-0093"
+        ],
+        [
+          "4884dedf-node-0152",
+          "4884dedf-node-0153",
+          "4884dedf-node-0162",
+          "4884dedf-node-0163",
+          "4884dedf-node-0164",
+          "4884dedf-node-0165",
+          "4884dedf-node-0166",
+          "4884dedf-node-0167",
+          "4884dedf-node-0168"
+        ],
+        [
+          "80831f2b-node-0026",
+          "80831f2b-node-0027",
+          "80831f2b-node-0028",
+          "80831f2b-node-0029",
+          "80831f2b-node-0030",
+          "80831f2b-node-0031",
+          "80831f2b-node-0032",
+          "80831f2b-node-0033",
+          "80831f2b-node-0034"
+        ],
+        [
+          "4884dedf-node-0041",
+          "4884dedf-node-0042",
+          "4884dedf-node-0043",
+          "4884dedf-node-0044"
+        ],
+        [
+          "4884dedf-node-0055",
+          "4884dedf-node-0056",
+          "4884dedf-node-0057",
+          "4884dedf-node-0058",
+          "4884dedf-node-0059",
+          "4884dedf-node-0060"
+        ],
+        [
+          "21c1fe7d-node-0029",
+          "21c1fe7d-node-0030",
+          "21c1fe7d-node-0031",
+          "21c1fe7d-node-0032"
+        ],
+        [
+          "4884dedf-node-0126",
+          "4884dedf-node-0127",
+          "4884dedf-node-0128",
+          "4884dedf-node-0129",
+          "4884dedf-node-0130"
+        ],
+        [
+          "deda88a2-node-0017",
+          "deda88a2-node-0018",
+          "deda88a2-node-0019",
+          "deda88a2-node-0020",
+          "deda88a2-node-0021",
+          "deda88a2-node-0022",
+          "deda88a2-node-0023"
+        ],
+        [
+          "daf35177-node-0003",
+          "daf35177-node-0004",
+          "daf35177-node-0005",
+          "daf35177-node-0006",
+          "daf35177-node-0007"
+        ]
+      ]
+    },
+    {
+      "id": "q023",
+      "category": "conditional",
+      "question": "چطور می‌توانم به‌عنوان استعداد درخشان وارد مقطع بالاتر شوم؟",
+      "gold_node_ids": [
+        "daf35177-node-0004",
+        "daf35177-node-0005"
+      ],
+      "total_relevant_chunks": 1,
+      "first_hit_rank": {
+        "daf35177-node-0005": 1,
+        "daf35177-node-0004": 1
+      },
+      "retrieved_node_ids": [
+        [
+          "daf35177-node-0003",
+          "daf35177-node-0004",
+          "daf35177-node-0005",
+          "daf35177-node-0006",
+          "daf35177-node-0007"
+        ],
+        [
+          "daf35177-node-0000",
+          "daf35177-node-0001",
+          "daf35177-node-0002",
+          "daf35177-node-0008",
+          "daf35177-node-0009"
+        ],
+        [
+          "4884dedf-node-0026",
+          "4884dedf-node-0027",
+          "4884dedf-node-0028",
+          "4884dedf-node-0029"
+        ],
+        [
+          "339a8901-node-0000"
+        ],
+        [
+          "deda88a2-node-0044",
+          "deda88a2-node-0045",
+          "deda88a2-node-0046",
+          "deda88a2-node-0047",
+          "deda88a2-node-0048"
+        ],
+        [
+          "21c1fe7d-node-0039",
+          "21c1fe7d-node-0040",
+          "21c1fe7d-node-0041",
+          "21c1fe7d-node-0042",
+          "21c1fe7d-node-0043",
+          "21c1fe7d-node-0044",
+          "21c1fe7d-node-0045",
+          "21c1fe7d-node-0046"
+        ],
+        [
+          "21c1fe7d-node-0029",
+          "21c1fe7d-node-0030",
+          "21c1fe7d-node-0031",
+          "21c1fe7d-node-0032"
+        ],
+        [
+          "39517d36-node-0004",
+          "39517d36-node-0005",
+          "39517d36-node-0006",
+          "39517d36-node-0007",
+          "39517d36-node-0008",
+          "39517d36-node-0009",
+          "39517d36-node-0010",
+          "39517d36-node-0011",
+          "39517d36-node-0012",
+          "39517d36-node-0013"
+        ],
+        [
+          "deda88a2-node-0024",
+          "deda88a2-node-0025",
+          "deda88a2-node-0026",
+          "deda88a2-node-0027",
+          "deda88a2-node-0028",
+          "deda88a2-node-0029",
+          "deda88a2-node-0030",
+          "deda88a2-node-0031"
+        ],
+        [
+          "4884dedf-node-0126",
+          "4884dedf-node-0127",
+          "4884dedf-node-0128",
+          "4884dedf-node-0129",
+          "4884dedf-node-0130"
+        ]
+      ]
+    },
+    {
+      "id": "q024",
+      "category": "factual",
+      "question": "دانش‌آموختهٔ رتبهٔ اول دورهٔ کارشناسی پیوسته در چه صورتی برای ورود به ارشد مشمول این تسهیلات است؟",
+      "gold_node_ids": [
+        "daf35177-node-0005"
+      ],
+      "total_relevant_chunks": 1,
+      "first_hit_rank": {
+        "daf35177-node-0005": 1
+      },
+      "retrieved_node_ids": [
+        [
+          "daf35177-node-0003",
+          "daf35177-node-0004",
+          "daf35177-node-0005",
+          "daf35177-node-0006",
+          "daf35177-node-0007"
+        ],
+        [
+          "daf35177-node-0000",
+          "daf35177-node-0001",
+          "daf35177-node-0002",
+          "daf35177-node-0008",
+          "daf35177-node-0009"
+        ],
+        [
+          "deda88a2-node-0033",
+          "deda88a2-node-0034",
+          "deda88a2-node-0035",
+          "deda88a2-node-0036",
+          "deda88a2-node-0037",
+          "deda88a2-node-0038",
+          "deda88a2-node-0039"
+        ],
+        [
+          "21c1fe7d-node-0091",
+          "21c1fe7d-node-0092",
+          "21c1fe7d-node-0093"
+        ],
+        [
+          "deda88a2-node-0002",
+          "deda88a2-node-0003",
+          "deda88a2-node-0004",
+          "deda88a2-node-0006",
+          "deda88a2-node-0008"
+        ],
+        [
+          "4884dedf-node-0035",
+          "4884dedf-node-0036",
+          "4884dedf-node-0037"
+        ],
+        [
+          "4884dedf-node-0026",
+          "4884dedf-node-0027",
+          "4884dedf-node-0028",
+          "4884dedf-node-0029"
+        ],
+        [
+          "21c1fe7d-node-0000",
+          "21c1fe7d-node-0001",
+          "21c1fe7d-node-0038"
+        ],
+        [
+          "deda88a2-node-0024",
+          "deda88a2-node-0025",
+          "deda88a2-node-0026",
+          "deda88a2-node-0027",
+          "deda88a2-node-0028",
+          "deda88a2-node-0029",
+          "deda88a2-node-0030",
+          "deda88a2-node-0031"
+        ],
+        [
+          "39517d36-node-0001",
+          "39517d36-node-0002",
+          "39517d36-node-0003",
+          "39517d36-node-0014",
+          "39517d36-node-0015",
+          "39517d36-node-0016",
+          "39517d36-node-0017",
+          "39517d36-node-0018",
+          "39517d36-node-0019",
+          "39517d36-node-0020"
+        ]
+      ]
+    },
+    {
+      "id": "q025",
+      "category": "factual",
+      "question": "چه کسانی مشمول تسهیلات آموزشی شاهد و ایثارگر هستند؟",
+      "gold_node_ids": [
+        "deda88a2-node-0004"
+      ],
+      "total_relevant_chunks": 1,
+      "first_hit_rank": {
+        "deda88a2-node-0004": 3
+      },
+      "retrieved_node_ids": [
+        [
+          "deda88a2-node-0000"
+        ],
+        [
+          "deda88a2-node-0033",
+          "deda88a2-node-0034",
+          "deda88a2-node-0035",
+          "deda88a2-node-0036",
+          "deda88a2-node-0037",
+          "deda88a2-node-0038",
+          "deda88a2-node-0039"
+        ],
+        [
+          "deda88a2-node-0002",
+          "deda88a2-node-0003",
+          "deda88a2-node-0004",
+          "deda88a2-node-0006",
+          "deda88a2-node-0008"
+        ],
+        [
+          "deda88a2-node-0044",
+          "deda88a2-node-0045",
+          "deda88a2-node-0046",
+          "deda88a2-node-0047",
+          "deda88a2-node-0048"
+        ],
+        [
+          "deda88a2-node-0024",
+          "deda88a2-node-0025",
+          "deda88a2-node-0026",
+          "deda88a2-node-0027",
+          "deda88a2-node-0028",
+          "deda88a2-node-0029",
+          "deda88a2-node-0030",
+          "deda88a2-node-0031"
+        ],
+        [
+          "deda88a2-node-0032",
+          "deda88a2-node-0040",
+          "deda88a2-node-0041",
+          "deda88a2-node-0042",
+          "deda88a2-node-0043"
+        ],
+        [
+          "deda88a2-node-0009",
+          "deda88a2-node-0010",
+          "deda88a2-node-0011",
+          "deda88a2-node-0012",
+          "deda88a2-node-0013",
+          "deda88a2-node-0014",
+          "deda88a2-node-0015",
+          "deda88a2-node-0016"
+        ],
+        [
+          "deda88a2-node-0017",
+          "deda88a2-node-0018",
+          "deda88a2-node-0019",
+          "deda88a2-node-0020",
+          "deda88a2-node-0021",
+          "deda88a2-node-0022",
+          "deda88a2-node-0023"
+        ],
+        [
+          "21c1fe7d-node-0136",
+          "21c1fe7d-node-0137",
+          "21c1fe7d-node-0138",
+          "21c1fe7d-node-0139",
+          "21c1fe7d-node-0140"
+        ],
+        [
+          "21c1fe7d-node-0000",
+          "21c1fe7d-node-0001",
+          "21c1fe7d-node-0038"
+        ]
+      ]
+    },
+    {
+      "id": "q026",
+      "category": "factual",
+      "question": "دانشجوی شاهد و ایثارگر برای دروس مردودی چند بار از پرداخت هزینه معاف است؟",
+      "gold_node_ids": [
+        "deda88a2-node-0014"
+      ],
+      "total_relevant_chunks": 1,
+      "first_hit_rank": {
+        "deda88a2-node-0014": 1
+      },
+      "retrieved_node_ids": [
+        [
+          "deda88a2-node-0009",
+          "deda88a2-node-0010",
+          "deda88a2-node-0011",
+          "deda88a2-node-0012",
+          "deda88a2-node-0013",
+          "deda88a2-node-0014",
+          "deda88a2-node-0015",
+          "deda88a2-node-0016"
+        ],
+        [
+          "deda88a2-node-0033",
+          "deda88a2-node-0034",
+          "deda88a2-node-0035",
+          "deda88a2-node-0036",
+          "deda88a2-node-0037",
+          "deda88a2-node-0038",
+          "deda88a2-node-0039"
+        ],
+        [
+          "deda88a2-node-0017",
+          "deda88a2-node-0018",
+          "deda88a2-node-0019",
+          "deda88a2-node-0020",
+          "deda88a2-node-0021",
+          "deda88a2-node-0022",
+          "deda88a2-node-0023"
+        ],
+        [
+          "deda88a2-node-0024",
+          "deda88a2-node-0025",
+          "deda88a2-node-0026",
+          "deda88a2-node-0027",
+          "deda88a2-node-0028",
+          "deda88a2-node-0029",
+          "deda88a2-node-0030",
+          "deda88a2-node-0031"
+        ],
+        [
+          "deda88a2-node-0044",
+          "deda88a2-node-0045",
+          "deda88a2-node-0046",
+          "deda88a2-node-0047",
+          "deda88a2-node-0048"
+        ],
+        [
+          "21c1fe7d-node-0029",
+          "21c1fe7d-node-0030",
+          "21c1fe7d-node-0031",
+          "21c1fe7d-node-0032"
+        ],
+        [
+          "deda88a2-node-0032",
+          "deda88a2-node-0040",
+          "deda88a2-node-0041",
+          "deda88a2-node-0042",
+          "deda88a2-node-0043"
+        ],
+        [
+          "39517d36-node-0021",
+          "39517d36-node-0022",
+          "39517d36-node-0023",
+          "39517d36-node-0024",
+          "39517d36-node-0025",
+          "39517d36-node-0026",
+          "39517d36-node-0027",
+          "39517d36-node-0028"
+        ],
+        [
+          "4884dedf-node-0121",
+          "4884dedf-node-0122",
+          "4884dedf-node-0123"
+        ],
+        [
+          "deda88a2-node-0000"
+        ]
+      ]
+    },
+    {
+      "id": "q027",
+      "category": "numeric",
+      "question": "به حداکثر سنوات تحصیل دانشجوی شاهد و ایثارگر در دورهٔ کارشناسی پیوسته چند نیمسال اضافه می‌شود؟",
+      "gold_node_ids": [
+        "deda88a2-node-0015"
+      ],
+      "total_relevant_chunks": 1,
+      "first_hit_rank": {
+        "deda88a2-node-0015": 5
+      },
+      "retrieved_node_ids": [
+        [
+          "deda88a2-node-0033",
+          "deda88a2-node-0034",
+          "deda88a2-node-0035",
+          "deda88a2-node-0036",
+          "deda88a2-node-0037",
+          "deda88a2-node-0038",
+          "deda88a2-node-0039"
+        ],
+        [
+          "deda88a2-node-0032",
+          "deda88a2-node-0040",
+          "deda88a2-node-0041",
+          "deda88a2-node-0042",
+          "deda88a2-node-0043"
+        ],
+        [
+          "deda88a2-node-0017",
+          "deda88a2-node-0018",
+          "deda88a2-node-0019",
+          "deda88a2-node-0020",
+          "deda88a2-node-0021",
+          "deda88a2-node-0022",
+          "deda88a2-node-0023"
+        ],
+        [
+          "deda88a2-node-0044",
+          "deda88a2-node-0045",
+          "deda88a2-node-0046",
+          "deda88a2-node-0047",
+          "deda88a2-node-0048"
+        ],
+        [
+          "deda88a2-node-0009",
+          "deda88a2-node-0010",
+          "deda88a2-node-0011",
+          "deda88a2-node-0012",
+          "deda88a2-node-0013",
+          "deda88a2-node-0014",
+          "deda88a2-node-0015",
+          "deda88a2-node-0016"
+        ],
+        [
+          "deda88a2-node-0024",
+          "deda88a2-node-0025",
+          "deda88a2-node-0026",
+          "deda88a2-node-0027",
+          "deda88a2-node-0028",
+          "deda88a2-node-0029",
+          "deda88a2-node-0030",
+          "deda88a2-node-0031"
+        ],
+        [
+          "21c1fe7d-node-0039",
+          "21c1fe7d-node-0040",
+          "21c1fe7d-node-0041",
+          "21c1fe7d-node-0042",
+          "21c1fe7d-node-0043",
+          "21c1fe7d-node-0044",
+          "21c1fe7d-node-0045",
+          "21c1fe7d-node-0046"
+        ],
+        [
+          "deda88a2-node-0002",
+          "deda88a2-node-0003",
+          "deda88a2-node-0004",
+          "deda88a2-node-0006",
+          "deda88a2-node-0008"
+        ],
+        [
+          "4884dedf-node-0035",
+          "4884dedf-node-0036",
+          "4884dedf-node-0037"
+        ],
+        [
+          "4884dedf-node-0041",
+          "4884dedf-node-0042",
+          "4884dedf-node-0043",
+          "4884dedf-node-0044"
+        ]
+      ]
+    },
+    {
+      "id": "q028",
+      "category": "numeric",
+      "question": "برای دانشجوی جانبازی که به‌دلیل مجروحیت به زمان بیشتری نیاز دارد، مدت امتحان تا چه حد قابل افزایش است؟",
+      "gold_node_ids": [
+        "deda88a2-node-0016"
+      ],
+      "total_relevant_chunks": 1,
+      "first_hit_rank": {
+        "deda88a2-node-0016": 1
+      },
+      "retrieved_node_ids": [
+        [
+          "deda88a2-node-0009",
+          "deda88a2-node-0010",
+          "deda88a2-node-0011",
+          "deda88a2-node-0012",
+          "deda88a2-node-0013",
+          "deda88a2-node-0014",
+          "deda88a2-node-0015",
+          "deda88a2-node-0016"
+        ],
+        [
+          "deda88a2-node-0017",
+          "deda88a2-node-0018",
+          "deda88a2-node-0019",
+          "deda88a2-node-0020",
+          "deda88a2-node-0021",
+          "deda88a2-node-0022",
+          "deda88a2-node-0023"
+        ],
+        [
+          "80831f2b-node-0026",
+          "80831f2b-node-0027",
+          "80831f2b-node-0028",
+          "80831f2b-node-0029",
+          "80831f2b-node-0030",
+          "80831f2b-node-0031",
+          "80831f2b-node-0032",
+          "80831f2b-node-0033",
+          "80831f2b-node-0034"
+        ],
+        [
+          "deda88a2-node-0033",
+          "deda88a2-node-0034",
+          "deda88a2-node-0035",
+          "deda88a2-node-0036",
+          "deda88a2-node-0037",
+          "deda88a2-node-0038",
+          "deda88a2-node-0039"
+        ],
+        [
+          "21c1fe7d-node-0011",
+          "21c1fe7d-node-0012",
+          "21c1fe7d-node-0013",
+          "21c1fe7d-node-0014",
+          "21c1fe7d-node-0015"
+        ],
+        [
+          "21c1fe7d-node-0016",
+          "21c1fe7d-node-0017",
+          "21c1fe7d-node-0018",
+          "21c1fe7d-node-0019",
+          "21c1fe7d-node-0020",
+          "21c1fe7d-node-0021",
+          "21c1fe7d-node-0022"
+        ],
+        [
+          "4884dedf-node-0126",
+          "4884dedf-node-0127",
+          "4884dedf-node-0128",
+          "4884dedf-node-0129",
+          "4884dedf-node-0130"
+        ],
+        [
+          "4884dedf-node-0092",
+          "4884dedf-node-0093",
+          "4884dedf-node-0094",
+          "4884dedf-node-0095",
+          "4884dedf-node-0096",
+          "4884dedf-node-0097",
+          "4884dedf-node-0098",
+          "4884dedf-node-0099",
+          "4884dedf-node-0100"
+        ],
+        [
+          "4884dedf-node-0035",
+          "4884dedf-node-0036",
+          "4884dedf-node-0037"
+        ],
+        [
+          "4884dedf-node-0121",
+          "4884dedf-node-0122",
+          "4884dedf-node-0123"
+        ]
+      ]
+    },
+    {
+      "id": "q029",
+      "category": "numeric",
+      "question": "حداکثر چند بار تغییر رشته برای دانشجوی شاهد و ایثارگر امکان‌پذیر است؟",
+      "gold_node_ids": [
+        "deda88a2-node-0025"
+      ],
+      "total_relevant_chunks": 1,
+      "first_hit_rank": {
+        "deda88a2-node-0025": 1
+      },
+      "retrieved_node_ids": [
+        [
+          "deda88a2-node-0024",
+          "deda88a2-node-0025",
+          "deda88a2-node-0026",
+          "deda88a2-node-0027",
+          "deda88a2-node-0028",
+          "deda88a2-node-0029",
+          "deda88a2-node-0030",
+          "deda88a2-node-0031"
+        ],
+        [
+          "deda88a2-node-0044",
+          "deda88a2-node-0045",
+          "deda88a2-node-0046",
+          "deda88a2-node-0047",
+          "deda88a2-node-0048"
+        ],
+        [
+          "deda88a2-node-0032",
+          "deda88a2-node-0040",
+          "deda88a2-node-0041",
+          "deda88a2-node-0042",
+          "deda88a2-node-0043"
+        ],
+        [
+          "deda88a2-node-0033",
+          "deda88a2-node-0034",
+          "deda88a2-node-0035",
+          "deda88a2-node-0036",
+          "deda88a2-node-0037",
+          "deda88a2-node-0038",
+          "deda88a2-node-0039"
+        ],
+        [
+          "deda88a2-node-0017",
+          "deda88a2-node-0018",
+          "deda88a2-node-0019",
+          "deda88a2-node-0020",
+          "deda88a2-node-0021",
+          "deda88a2-node-0022",
+          "deda88a2-node-0023"
+        ],
+        [
+          "deda88a2-node-0009",
+          "deda88a2-node-0010",
+          "deda88a2-node-0011",
+          "deda88a2-node-0012",
+          "deda88a2-node-0013",
+          "deda88a2-node-0014",
+          "deda88a2-node-0015",
+          "deda88a2-node-0016"
+        ],
+        [
+          "deda88a2-node-0002",
+          "deda88a2-node-0003",
+          "deda88a2-node-0004",
+          "deda88a2-node-0006",
+          "deda88a2-node-0008"
+        ],
+        [
+          "21c1fe7d-node-0079",
+          "21c1fe7d-node-0080",
+          "21c1fe7d-node-0081",
+          "21c1fe7d-node-0082",
+          "21c1fe7d-node-0083"
+        ],
+        [
+          "deda88a2-node-0000"
+        ],
+        [
+          "339a8901-node-0000"
+        ]
+      ]
+    },
+    {
+      "id": "q030",
+      "category": "conditional",
+      "question": "چه تسهیلات سنواتی برای دانشجوی شاهد و ایثارگر در نظر گرفته شده است؟",
+      "gold_node_ids": [
+        "deda88a2-node-0015",
+        "deda88a2-node-0022"
+      ],
+      "total_relevant_chunks": 2,
+      "first_hit_rank": {
+        "deda88a2-node-0022": 5,
+        "deda88a2-node-0015": 6
+      },
+      "retrieved_node_ids": [
+        [
+          "deda88a2-node-0032",
+          "deda88a2-node-0040",
+          "deda88a2-node-0041",
+          "deda88a2-node-0042",
+          "deda88a2-node-0043"
+        ],
+        [
+          "deda88a2-node-0033",
+          "deda88a2-node-0034",
+          "deda88a2-node-0035",
+          "deda88a2-node-0036",
+          "deda88a2-node-0037",
+          "deda88a2-node-0038",
+          "deda88a2-node-0039"
+        ],
+        [
+          "deda88a2-node-0000"
+        ],
+        [
+          "deda88a2-node-0044",
+          "deda88a2-node-0045",
+          "deda88a2-node-0046",
+          "deda88a2-node-0047",
+          "deda88a2-node-0048"
+        ],
+        [
+          "deda88a2-node-0017",
+          "deda88a2-node-0018",
+          "deda88a2-node-0019",
+          "deda88a2-node-0020",
+          "deda88a2-node-0021",
+          "deda88a2-node-0022",
+          "deda88a2-node-0023"
+        ],
+        [
+          "deda88a2-node-0009",
+          "deda88a2-node-0010",
+          "deda88a2-node-0011",
+          "deda88a2-node-0012",
+          "deda88a2-node-0013",
+          "deda88a2-node-0014",
+          "deda88a2-node-0015",
+          "deda88a2-node-0016"
+        ],
+        [
+          "deda88a2-node-0002",
+          "deda88a2-node-0003",
+          "deda88a2-node-0004",
+          "deda88a2-node-0006",
+          "deda88a2-node-0008"
+        ],
+        [
+          "deda88a2-node-0024",
+          "deda88a2-node-0025",
+          "deda88a2-node-0026",
+          "deda88a2-node-0027",
+          "deda88a2-node-0028",
+          "deda88a2-node-0029",
+          "deda88a2-node-0030",
+          "deda88a2-node-0031"
+        ],
+        [
+          "80831f2b-node-0022",
+          "80831f2b-node-0023",
+          "80831f2b-node-0024"
+        ],
+        [
+          "21c1fe7d-node-0054",
+          "21c1fe7d-node-0065",
+          "21c1fe7d-node-0066",
+          "21c1fe7d-node-0067",
+          "21c1fe7d-node-0068",
+          "21c1fe7d-node-0069",
+          "21c1fe7d-node-0070",
+          "21c1fe7d-node-0077",
+          "21c1fe7d-node-0078"
+        ]
+      ]
+    },
+    {
+      "id": "q032",
+      "category": "numeric",
+      "question": "مجموع واحدهای دورهٔ دکتری چند واحد است و چگونه تقسیم می‌شود؟",
+      "gold_node_ids": [
+        "4884dedf-node-0031"
+      ],
+      "total_relevant_chunks": 1,
+      "first_hit_rank": {
+        "4884dedf-node-0031": 1
+      },
+      "retrieved_node_ids": [
+        [
+          "4884dedf-node-0031",
+          "4884dedf-node-0032",
+          "4884dedf-node-0033"
+        ],
+        [
+          "15ae2c2c-node-0003",
+          "15ae2c2c-node-0004",
+          "15ae2c2c-node-0005",
+          "15ae2c2c-node-0006",
+          "15ae2c2c-node-0007",
+          "15ae2c2c-node-0008",
+          "15ae2c2c-node-0009"
+        ],
+        [
+          "4884dedf-node-0001",
+          "4884dedf-node-0002",
+          "4884dedf-node-0015",
+          "4884dedf-node-0016",
+          "4884dedf-node-0017",
+          "4884dedf-node-0018",
+          "4884dedf-node-0019",
+          "4884dedf-node-0020",
+          "4884dedf-node-0021",
+          "4884dedf-node-0022",
+          "4884dedf-node-0023"
+        ],
+        [
+          "deda88a2-node-0044",
+          "deda88a2-node-0045",
+          "deda88a2-node-0046",
+          "deda88a2-node-0047",
+          "deda88a2-node-0048"
+        ],
+        [
+          "4884dedf-node-0035",
+          "4884dedf-node-0036",
+          "4884dedf-node-0037"
+        ],
+        [
+          "21c1fe7d-node-0091",
+          "21c1fe7d-node-0092",
+          "21c1fe7d-node-0093"
+        ],
+        [
+          "4884dedf-node-0126",
+          "4884dedf-node-0127",
+          "4884dedf-node-0128",
+          "4884dedf-node-0129",
+          "4884dedf-node-0130"
+        ],
+        [
+          "21c1fe7d-node-0000",
+          "21c1fe7d-node-0001",
+          "21c1fe7d-node-0038"
+        ],
+        [
+          "4884dedf-node-0086",
+          "4884dedf-node-0087",
+          "4884dedf-node-0088"
+        ],
+        [
+          "21c1fe7d-node-0119",
+          "21c1fe7d-node-0120",
+          "21c1fe7d-node-0121",
+          "21c1fe7d-node-0122",
+          "21c1fe7d-node-0123",
+          "21c1fe7d-node-0124",
+          "21c1fe7d-node-0125",
+          "21c1fe7d-node-0126",
+          "21c1fe7d-node-0127",
+          "21c1fe7d-node-0128",
+          "21c1fe7d-node-0129"
+        ]
+      ]
+    },
+    {
+      "id": "q033",
+      "category": "numeric",
+      "question": "حداقل و حداکثر مدت مجاز تحصیل در دورهٔ دکتری چند نیمسال است؟",
+      "gold_node_ids": [
+        "4884dedf-node-0035",
+        "4884dedf-node-0036"
+      ],
+      "total_relevant_chunks": 1,
+      "first_hit_rank": {
+        "4884dedf-node-0035": 1,
+        "4884dedf-node-0036": 1
+      },
+      "retrieved_node_ids": [
+        [
+          "4884dedf-node-0035",
+          "4884dedf-node-0036",
+          "4884dedf-node-0037"
+        ],
+        [
+          "21c1fe7d-node-0039",
+          "21c1fe7d-node-0040",
+          "21c1fe7d-node-0041",
+          "21c1fe7d-node-0042",
+          "21c1fe7d-node-0043",
+          "21c1fe7d-node-0044",
+          "21c1fe7d-node-0045",
+          "21c1fe7d-node-0046"
+        ],
+        [
+          "15ae2c2c-node-0003",
+          "15ae2c2c-node-0004",
+          "15ae2c2c-node-0005",
+          "15ae2c2c-node-0006",
+          "15ae2c2c-node-0007",
+          "15ae2c2c-node-0008",
+          "15ae2c2c-node-0009"
+        ],
+        [
+          "4884dedf-node-0121",
+          "4884dedf-node-0122",
+          "4884dedf-node-0123"
+        ],
+        [
+          "4884dedf-node-0126",
+          "4884dedf-node-0127",
+          "4884dedf-node-0128",
+          "4884dedf-node-0129",
+          "4884dedf-node-0130"
+        ],
+        [
+          "21c1fe7d-node-0016",
+          "21c1fe7d-node-0017",
+          "21c1fe7d-node-0018",
+          "21c1fe7d-node-0019",
+          "21c1fe7d-node-0020",
+          "21c1fe7d-node-0021",
+          "21c1fe7d-node-0022"
+        ],
+        [
+          "4884dedf-node-0038",
+          "4884dedf-node-0039",
+          "4884dedf-node-0045",
+          "4884dedf-node-0046",
+          "4884dedf-node-0047",
+          "4884dedf-node-0048",
+          "4884dedf-node-0049",
+          "4884dedf-node-0050",
+          "4884dedf-node-0051",
+          "4884dedf-node-0052",
+          "4884dedf-node-0053"
+        ],
+        [
+          "21c1fe7d-node-0054",
+          "21c1fe7d-node-0065",
+          "21c1fe7d-node-0066",
+          "21c1fe7d-node-0067",
+          "21c1fe7d-node-0068",
+          "21c1fe7d-node-0069",
+          "21c1fe7d-node-0070",
+          "21c1fe7d-node-0077",
+          "21c1fe7d-node-0078"
+        ],
+        [
+          "21c1fe7d-node-0047",
+          "21c1fe7d-node-0048",
+          "21c1fe7d-node-0049",
+          "21c1fe7d-node-0050",
+          "21c1fe7d-node-0051",
+          "21c1fe7d-node-0052",
+          "21c1fe7d-node-0053"
+        ],
+        [
+          "4884dedf-node-0144",
+          "4884dedf-node-0145",
+          "4884dedf-node-0146",
+          "4884dedf-node-0147",
+          "4884dedf-node-0148"
+        ]
+      ]
+    },
+    {
+      "id": "q034",
+      "category": "factual",
+      "question": "آیا دانشجوی دکتری می‌تواند رشته‌اش را تغییر دهد یا به دانشگاه دیگری منتقل شود؟",
+      "gold_node_ids": [
+        "4884dedf-node-0049"
+      ],
+      "total_relevant_chunks": 1,
+      "first_hit_rank": {
+        "4884dedf-node-0049": 3
+      },
+      "retrieved_node_ids": [
+        [
+          "21c1fe7d-node-0079",
+          "21c1fe7d-node-0080",
+          "21c1fe7d-node-0081",
+          "21c1fe7d-node-0082",
+          "21c1fe7d-node-0083"
+        ],
+        [
+          "deda88a2-node-0024",
+          "deda88a2-node-0025",
+          "deda88a2-node-0026",
+          "deda88a2-node-0027",
+          "deda88a2-node-0028",
+          "deda88a2-node-0029",
+          "deda88a2-node-0030",
+          "deda88a2-node-0031"
+        ],
+        [
+          "4884dedf-node-0038",
+          "4884dedf-node-0039",
+          "4884dedf-node-0045",
+          "4884dedf-node-0046",
+          "4884dedf-node-0047",
+          "4884dedf-node-0048",
+          "4884dedf-node-0049",
+          "4884dedf-node-0050",
+          "4884dedf-node-0051",
+          "4884dedf-node-0052",
+          "4884dedf-node-0053"
+        ],
+        [
+          "21c1fe7d-node-0084",
+          "21c1fe7d-node-0085",
+          "21c1fe7d-node-0086",
+          "21c1fe7d-node-0087",
+          "21c1fe7d-node-0088",
+          "21c1fe7d-node-0089",
+          "21c1fe7d-node-0090"
+        ],
+        [
+          "21c1fe7d-node-0033",
+          "21c1fe7d-node-0034",
+          "21c1fe7d-node-0035",
+          "21c1fe7d-node-0036",
+          "21c1fe7d-node-0037"
+        ],
+        [
+          "339a8901-node-0000"
+        ],
+        [
+          "21c1fe7d-node-0003",
+          "21c1fe7d-node-0004",
+          "21c1fe7d-node-0005",
+          "21c1fe7d-node-0006",
+          "21c1fe7d-node-0007",
+          "21c1fe7d-node-0008",
+          "21c1fe7d-node-0009",
+          "21c1fe7d-node-0010"
+        ],
+        [
+          "deda88a2-node-0032",
+          "deda88a2-node-0040",
+          "deda88a2-node-0041",
+          "deda88a2-node-0042",
+          "deda88a2-node-0043"
+        ],
+        [
+          "4884dedf-node-0026",
+          "4884dedf-node-0027",
+          "4884dedf-node-0028",
+          "4884dedf-node-0029"
+        ],
+        [
+          "39517d36-node-0004",
+          "39517d36-node-0005",
+          "39517d36-node-0006",
+          "39517d36-node-0007",
+          "39517d36-node-0008",
+          "39517d36-node-0009",
+          "39517d36-node-0010",
+          "39517d36-node-0011",
+          "39517d36-node-0012",
+          "39517d36-node-0013"
+        ]
+      ]
+    },
+    {
+      "id": "q035",
+      "category": "numeric",
+      "question": "حداقل نمرهٔ قبولی هر درس و حداقل میانگین کل لازم در مرحلهٔ آموزشی دکتری چقدر است؟",
+      "gold_node_ids": [
+        "4884dedf-node-0082",
+        "4884dedf-node-0083"
+      ],
+      "total_relevant_chunks": 1,
+      "first_hit_rank": {
+        "4884dedf-node-0082": 1,
+        "4884dedf-node-0083": 1
+      },
+      "retrieved_node_ids": [
+        [
+          "4884dedf-node-0082",
+          "4884dedf-node-0083",
+          "4884dedf-node-0084"
+        ],
+        [
+          "21c1fe7d-node-0047",
+          "21c1fe7d-node-0048",
+          "21c1fe7d-node-0049",
+          "21c1fe7d-node-0050",
+          "21c1fe7d-node-0051",
+          "21c1fe7d-node-0052",
+          "21c1fe7d-node-0053"
+        ],
+        [
+          "4884dedf-node-0070",
+          "4884dedf-node-0071",
+          "4884dedf-node-0072",
+          "4884dedf-node-0073",
+          "4884dedf-node-0074",
+          "4884dedf-node-0075",
+          "4884dedf-node-0089",
+          "4884dedf-node-0090",
+          "4884dedf-node-0091",
+          "4884dedf-node-0101",
+          "4884dedf-node-0102",
+          "4884dedf-node-0103",
+          "4884dedf-node-0104"
+        ],
+        [
+          "4884dedf-node-0086",
+          "4884dedf-node-0087",
+          "4884dedf-node-0088"
+        ],
+        [
+          "21c1fe7d-node-0091",
+          "21c1fe7d-node-0092",
+          "21c1fe7d-node-0093"
+        ],
+        [
+          "21c1fe7d-node-0029",
+          "21c1fe7d-node-0030",
+          "21c1fe7d-node-0031",
+          "21c1fe7d-node-0032"
+        ],
+        [
+          "4007b34c-node-0020",
+          "4007b34c-node-0021",
+          "4007b34c-node-0022",
+          "4007b34c-node-0023"
+        ],
+        [
+          "4884dedf-node-0121",
+          "4884dedf-node-0122",
+          "4884dedf-node-0123"
+        ],
+        [
+          "4884dedf-node-0035",
+          "4884dedf-node-0036",
+          "4884dedf-node-0037"
+        ],
+        [
+          "4884dedf-node-0092",
+          "4884dedf-node-0093",
+          "4884dedf-node-0094",
+          "4884dedf-node-0095",
+          "4884dedf-node-0096",
+          "4884dedf-node-0097",
+          "4884dedf-node-0098",
+          "4884dedf-node-0099",
+          "4884dedf-node-0100"
+        ]
+      ]
+    },
+    {
+      "id": "q036",
+      "category": "multi_hop",
+      "question": "آزمون جامع دکتری در چه نیمسالی برگزار می‌شود و پیش‌نیاز ورود به آن چیست؟",
+      "gold_node_ids": [
+        "4884dedf-node-0092",
+        "4884dedf-node-0095"
+      ],
+      "total_relevant_chunks": 1,
+      "first_hit_rank": {
+        "4884dedf-node-0095": 1,
+        "4884dedf-node-0092": 1
+      },
+      "retrieved_node_ids": [
+        [
+          "4884dedf-node-0092",
+          "4884dedf-node-0093",
+          "4884dedf-node-0094",
+          "4884dedf-node-0095",
+          "4884dedf-node-0096",
+          "4884dedf-node-0097",
+          "4884dedf-node-0098",
+          "4884dedf-node-0099",
+          "4884dedf-node-0100"
+        ],
+        [
+          "4884dedf-node-0003",
+          "4884dedf-node-0004",
+          "4884dedf-node-0005",
+          "4884dedf-node-0006",
+          "4884dedf-node-0007",
+          "4884dedf-node-0008",
+          "4884dedf-node-0009",
+          "4884dedf-node-0010",
+          "4884dedf-node-0011",
+          "4884dedf-node-0012",
+          "4884dedf-node-0013",
+          "4884dedf-node-0014"
+        ],
+        [
+          "4884dedf-node-0070",
+          "4884dedf-node-0071",
+          "4884dedf-node-0072",
+          "4884dedf-node-0073",
+          "4884dedf-node-0074",
+          "4884dedf-node-0075",
+          "4884dedf-node-0089",
+          "4884dedf-node-0090",
+          "4884dedf-node-0091",
+          "4884dedf-node-0101",
+          "4884dedf-node-0102",
+          "4884dedf-node-0103",
+          "4884dedf-node-0104"
+        ],
+        [
+          "deda88a2-node-0044",
+          "deda88a2-node-0045",
+          "deda88a2-node-0046",
+          "deda88a2-node-0047",
+          "deda88a2-node-0048"
+        ],
+        [
+          "4884dedf-node-0106",
+          "4884dedf-node-0107",
+          "4884dedf-node-0108",
+          "4884dedf-node-0109",
+          "4884dedf-node-0110",
+          "4884dedf-node-0111",
+          "4884dedf-node-0112"
+        ],
+        [
+          "21c1fe7d-node-0003",
+          "21c1fe7d-node-0004",
+          "21c1fe7d-node-0005",
+          "21c1fe7d-node-0006",
+          "21c1fe7d-node-0007",
+          "21c1fe7d-node-0008",
+          "21c1fe7d-node-0009",
+          "21c1fe7d-node-0010"
+        ],
+        [
+          "4884dedf-node-0121",
+          "4884dedf-node-0122",
+          "4884dedf-node-0123"
+        ],
+        [
+          "4884dedf-node-0026",
+          "4884dedf-node-0027",
+          "4884dedf-node-0028",
+          "4884dedf-node-0029"
+        ],
+        [
+          "15ae2c2c-node-0003",
+          "15ae2c2c-node-0004",
+          "15ae2c2c-node-0005",
+          "15ae2c2c-node-0006",
+          "15ae2c2c-node-0007",
+          "15ae2c2c-node-0008",
+          "15ae2c2c-node-0009"
+        ],
+        [
+          "4884dedf-node-0061",
+          "4884dedf-node-0062"
+        ]
+      ]
+    },
+    {
+      "id": "q037",
+      "category": "numeric",
+      "question": "برای اخذ مجوز دفاع از رساله چند مقاله لازم است؟",
+      "gold_node_ids": [
+        "4884dedf-node-0132"
+      ],
+      "total_relevant_chunks": 1,
+      "first_hit_rank": {
+        "4884dedf-node-0132": 1
+      },
+      "retrieved_node_ids": [
+        [
+          "4884dedf-node-0132",
+          "4884dedf-node-0133",
+          "4884dedf-node-0134",
+          "4884dedf-node-0135",
+          "4884dedf-node-0136",
+          "4884dedf-node-0137",
+          "4884dedf-node-0138"
+        ],
+        [
+          "15ae2c2c-node-0003",
+          "15ae2c2c-node-0004",
+          "15ae2c2c-node-0005",
+          "15ae2c2c-node-0006",
+          "15ae2c2c-node-0007",
+          "15ae2c2c-node-0008",
+          "15ae2c2c-node-0009"
+        ],
+        [
+          "4884dedf-node-0131",
+          "4884dedf-node-0139",
+          "4884dedf-node-0140",
+          "4884dedf-node-0141",
+          "4884dedf-node-0142",
+          "4884dedf-node-0149",
+          "4884dedf-node-0150"
+        ],
+        [
+          "4884dedf-node-0121",
+          "4884dedf-node-0122",
+          "4884dedf-node-0123"
+        ],
+        [
+          "4884dedf-node-0126",
+          "4884dedf-node-0127",
+          "4884dedf-node-0128",
+          "4884dedf-node-0129",
+          "4884dedf-node-0130"
+        ],
+        [
+          "4884dedf-node-0155",
+          "4884dedf-node-0156"
+        ],
+        [
+          "4884dedf-node-0055",
+          "4884dedf-node-0056",
+          "4884dedf-node-0057",
+          "4884dedf-node-0058",
+          "4884dedf-node-0059",
+          "4884dedf-node-0060"
+        ],
+        [
+          "4884dedf-node-0106",
+          "4884dedf-node-0107",
+          "4884dedf-node-0108",
+          "4884dedf-node-0109",
+          "4884dedf-node-0110",
+          "4884dedf-node-0111",
+          "4884dedf-node-0112"
+        ],
+        [
+          "4884dedf-node-0144",
+          "4884dedf-node-0145",
+          "4884dedf-node-0146",
+          "4884dedf-node-0147",
+          "4884dedf-node-0148"
+        ],
+        [
+          "4884dedf-node-0031",
+          "4884dedf-node-0032",
+          "4884dedf-node-0033"
+        ]
+      ]
+    },
+    {
+      "id": "q038",
+      "category": "factual",
+      "question": "دفاع از طرح پیشنهادی رساله حداکثر تا چه زمانی باید با موفقیت انجام شود؟",
+      "gold_node_ids": [
+        "4884dedf-node-0108"
+      ],
+      "total_relevant_chunks": 1,
+      "first_hit_rank": {
+        "4884dedf-node-0108": 1
+      },
+      "retrieved_node_ids": [
+        [
+          "4884dedf-node-0106",
+          "4884dedf-node-0107",
+          "4884dedf-node-0108",
+          "4884dedf-node-0109",
+          "4884dedf-node-0110",
+          "4884dedf-node-0111",
+          "4884dedf-node-0112"
+        ],
+        [
+          "4884dedf-node-0121",
+          "4884dedf-node-0122",
+          "4884dedf-node-0123"
+        ],
+        [
+          "4884dedf-node-0113",
+          "4884dedf-node-0114",
+          "4884dedf-node-0115",
+          "4884dedf-node-0116",
+          "4884dedf-node-0117",
+          "4884dedf-node-0118",
+          "4884dedf-node-0119",
+          "4884dedf-node-0120"
+        ],
+        [
+          "15ae2c2c-node-0003",
+          "15ae2c2c-node-0004",
+          "15ae2c2c-node-0005",
+          "15ae2c2c-node-0006",
+          "15ae2c2c-node-0007",
+          "15ae2c2c-node-0008",
+          "15ae2c2c-node-0009"
+        ],
+        [
+          "4884dedf-node-0131",
+          "4884dedf-node-0139",
+          "4884dedf-node-0140",
+          "4884dedf-node-0141",
+          "4884dedf-node-0142",
+          "4884dedf-node-0149",
+          "4884dedf-node-0150"
+        ],
+        [
+          "4884dedf-node-0126",
+          "4884dedf-node-0127",
+          "4884dedf-node-0128",
+          "4884dedf-node-0129",
+          "4884dedf-node-0130"
+        ],
+        [
+          "4884dedf-node-0155",
+          "4884dedf-node-0156"
+        ],
+        [
+          "4884dedf-node-0055",
+          "4884dedf-node-0056",
+          "4884dedf-node-0057",
+          "4884dedf-node-0058",
+          "4884dedf-node-0059",
+          "4884dedf-node-0060"
+        ],
+        [
+          "4884dedf-node-0003",
+          "4884dedf-node-0004",
+          "4884dedf-node-0005",
+          "4884dedf-node-0006",
+          "4884dedf-node-0007",
+          "4884dedf-node-0008",
+          "4884dedf-node-0009",
+          "4884dedf-node-0010",
+          "4884dedf-node-0011",
+          "4884dedf-node-0012",
+          "4884dedf-node-0013",
+          "4884dedf-node-0014"
+        ],
+        [
+          "4884dedf-node-0144",
+          "4884dedf-node-0145",
+          "4884dedf-node-0146",
+          "4884dedf-node-0147",
+          "4884dedf-node-0148"
+        ]
+      ]
+    },
+    {
+      "id": "q039",
+      "category": "factual",
+      "question": "ارزیابی رسالهٔ دکتری با درجهٔ «عالی» چه شرایطی دارد؟",
+      "gold_node_ids": [
+        "4884dedf-node-0147"
+      ],
+      "total_relevant_chunks": 1,
+      "first_hit_rank": {
+        "4884dedf-node-0147": 1
+      },
+      "retrieved_node_ids": [
+        [
+          "4884dedf-node-0144",
+          "4884dedf-node-0145",
+          "4884dedf-node-0146",
+          "4884dedf-node-0147",
+          "4884dedf-node-0148"
+        ],
+        [
+          "4884dedf-node-0121",
+          "4884dedf-node-0122",
+          "4884dedf-node-0123"
+        ],
+        [
+          "4884dedf-node-0106",
+          "4884dedf-node-0107",
+          "4884dedf-node-0108",
+          "4884dedf-node-0109",
+          "4884dedf-node-0110",
+          "4884dedf-node-0111",
+          "4884dedf-node-0112"
+        ],
+        [
+          "4884dedf-node-0155",
+          "4884dedf-node-0156"
+        ],
+        [
+          "21c1fe7d-node-0130",
+          "21c1fe7d-node-0131",
+          "21c1fe7d-node-0132",
+          "21c1fe7d-node-0133",
+          "21c1fe7d-node-0134",
+          "21c1fe7d-node-0135"
+        ],
+        [
+          "deda88a2-node-0044",
+          "deda88a2-node-0045",
+          "deda88a2-node-0046",
+          "deda88a2-node-0047",
+          "deda88a2-node-0048"
+        ],
+        [
+          "4884dedf-node-0061",
+          "4884dedf-node-0062"
+        ],
+        [
+          "4884dedf-node-0001",
+          "4884dedf-node-0002",
+          "4884dedf-node-0015",
+          "4884dedf-node-0016",
+          "4884dedf-node-0017",
+          "4884dedf-node-0018",
+          "4884dedf-node-0019",
+          "4884dedf-node-0020",
+          "4884dedf-node-0021",
+          "4884dedf-node-0022",
+          "4884dedf-node-0023"
+        ],
+        [
+          "4884dedf-node-0126",
+          "4884dedf-node-0127",
+          "4884dedf-node-0128",
+          "4884dedf-node-0129",
+          "4884dedf-node-0130"
+        ],
+        [
+          "4884dedf-node-0055",
+          "4884dedf-node-0056",
+          "4884dedf-node-0057",
+          "4884dedf-node-0058",
+          "4884dedf-node-0059",
+          "4884dedf-node-0060"
+        ]
+      ]
+    },
+    {
+      "id": "q040",
+      "category": "factual",
+      "question": "اگر استاد راهنما فعالیت‌های یک دانشجوی دکتری را تأیید نکند چه پیامدی دارد؟",
+      "gold_node_ids": [
+        "4884dedf-node-0053"
+      ],
+      "total_relevant_chunks": 1,
+      "first_hit_rank": {
+        "4884dedf-node-0053": 2
+      },
+      "retrieved_node_ids": [
+        [
+          "4884dedf-node-0055",
+          "4884dedf-node-0056",
+          "4884dedf-node-0057",
+          "4884dedf-node-0058",
+          "4884dedf-node-0059",
+          "4884dedf-node-0060"
+        ],
+        [
+          "4884dedf-node-0038",
+          "4884dedf-node-0039",
+          "4884dedf-node-0045",
+          "4884dedf-node-0046",
+          "4884dedf-node-0047",
+          "4884dedf-node-0048",
+          "4884dedf-node-0049",
+          "4884dedf-node-0050",
+          "4884dedf-node-0051",
+          "4884dedf-node-0052",
+          "4884dedf-node-0053"
+        ],
+        [
+          "4884dedf-node-0061",
+          "4884dedf-node-0062"
+        ],
+        [
+          "4884dedf-node-0031",
+          "4884dedf-node-0032",
+          "4884dedf-node-0033"
+        ],
+        [
+          "4884dedf-node-0003",
+          "4884dedf-node-0004",
+          "4884dedf-node-0005",
+          "4884dedf-node-0006",
+          "4884dedf-node-0007",
+          "4884dedf-node-0008",
+          "4884dedf-node-0009",
+          "4884dedf-node-0010",
+          "4884dedf-node-0011",
+          "4884dedf-node-0012",
+          "4884dedf-node-0013",
+          "4884dedf-node-0014"
+        ],
+        [
+          "deda88a2-node-0044",
+          "deda88a2-node-0045",
+          "deda88a2-node-0046",
+          "deda88a2-node-0047",
+          "deda88a2-node-0048"
+        ],
+        [
+          "4884dedf-node-0126",
+          "4884dedf-node-0127",
+          "4884dedf-node-0128",
+          "4884dedf-node-0129",
+          "4884dedf-node-0130"
+        ],
+        [
+          "21c1fe7d-node-0130",
+          "21c1fe7d-node-0131",
+          "21c1fe7d-node-0132",
+          "21c1fe7d-node-0133",
+          "21c1fe7d-node-0134",
+          "21c1fe7d-node-0135"
+        ],
+        [
+          "4884dedf-node-0077",
+          "4884dedf-node-0078",
+          "4884dedf-node-0079",
+          "4884dedf-node-0080"
+        ],
+        [
+          "4007b34c-node-0020",
+          "4007b34c-node-0021",
+          "4007b34c-node-0022",
+          "4007b34c-node-0023"
+        ]
+      ]
+    },
+    {
+      "id": "q041",
+      "category": "multi_hop",
+      "question": "در چه مواردی دانشجوی دکتری از ادامهٔ تحصیل محروم می‌شود؟",
+      "gold_node_ids": [
+        "4884dedf-node-0155"
+      ],
+      "total_relevant_chunks": 1,
+      "first_hit_rank": {
+        "4884dedf-node-0155": 1
+      },
+      "retrieved_node_ids": [
+        [
+          "4884dedf-node-0155",
+          "4884dedf-node-0156"
+        ],
+        [
+          "4884dedf-node-0038",
+          "4884dedf-node-0039",
+          "4884dedf-node-0045",
+          "4884dedf-node-0046",
+          "4884dedf-node-0047",
+          "4884dedf-node-0048",
+          "4884dedf-node-0049",
+          "4884dedf-node-0050",
+          "4884dedf-node-0051",
+          "4884dedf-node-0052",
+          "4884dedf-node-0053"
+        ],
+        [
+          "21c1fe7d-node-0047",
+          "21c1fe7d-node-0048",
+          "21c1fe7d-node-0049",
+          "21c1fe7d-node-0050",
+          "21c1fe7d-node-0051",
+          "21c1fe7d-node-0052",
+          "21c1fe7d-node-0053"
+        ],
+        [
+          "4884dedf-node-0121",
+          "4884dedf-node-0122",
+          "4884dedf-node-0123"
+        ],
+        [
+          "4884dedf-node-0026",
+          "4884dedf-node-0027",
+          "4884dedf-node-0028",
+          "4884dedf-node-0029"
+        ],
+        [
+          "4884dedf-node-0106",
+          "4884dedf-node-0107",
+          "4884dedf-node-0108",
+          "4884dedf-node-0109",
+          "4884dedf-node-0110",
+          "4884dedf-node-0111",
+          "4884dedf-node-0112"
+        ],
+        [
+          "21c1fe7d-node-0130",
+          "21c1fe7d-node-0131",
+          "21c1fe7d-node-0132",
+          "21c1fe7d-node-0133",
+          "21c1fe7d-node-0134",
+          "21c1fe7d-node-0135"
+        ],
+        [
+          "4884dedf-node-0082",
+          "4884dedf-node-0083",
+          "4884dedf-node-0084"
+        ],
+        [
+          "21c1fe7d-node-0039",
+          "21c1fe7d-node-0040",
+          "21c1fe7d-node-0041",
+          "21c1fe7d-node-0042",
+          "21c1fe7d-node-0043",
+          "21c1fe7d-node-0044",
+          "21c1fe7d-node-0045",
+          "21c1fe7d-node-0046"
+        ],
+        [
+          "21c1fe7d-node-0091",
+          "21c1fe7d-node-0092",
+          "21c1fe7d-node-0093"
+        ]
+      ]
+    },
+    {
+      "id": "q043",
+      "category": "numeric",
+      "question": "در دورهٔ دکتری پژوهش‌محور، واحدهای آموزشی و پژوهشی چگونه تقسیم می‌شوند؟",
+      "gold_node_ids": [
+        "15ae2c2c-node-0003"
+      ],
+      "total_relevant_chunks": 1,
+      "first_hit_rank": {
+        "15ae2c2c-node-0003": 2
+      },
+      "retrieved_node_ids": [
+        [
+          "4884dedf-node-0031",
+          "4884dedf-node-0032",
+          "4884dedf-node-0033"
+        ],
+        [
+          "15ae2c2c-node-0003",
+          "15ae2c2c-node-0004",
+          "15ae2c2c-node-0005",
+          "15ae2c2c-node-0006",
+          "15ae2c2c-node-0007",
+          "15ae2c2c-node-0008",
+          "15ae2c2c-node-0009"
+        ],
+        [
+          "15ae2c2c-node-0000",
+          "15ae2c2c-node-0001",
+          "15ae2c2c-node-0002"
+        ],
+        [
+          "21c1fe7d-node-0130",
+          "21c1fe7d-node-0131",
+          "21c1fe7d-node-0132",
+          "21c1fe7d-node-0133",
+          "21c1fe7d-node-0134",
+          "21c1fe7d-node-0135"
+        ],
+        [
+          "4884dedf-node-0035",
+          "4884dedf-node-0036",
+          "4884dedf-node-0037"
+        ],
+        [
+          "4884dedf-node-0126",
+          "4884dedf-node-0127",
+          "4884dedf-node-0128",
+          "4884dedf-node-0129",
+          "4884dedf-node-0130"
+        ],
+        [
+          "4884dedf-node-0055",
+          "4884dedf-node-0056",
+          "4884dedf-node-0057",
+          "4884dedf-node-0058",
+          "4884dedf-node-0059",
+          "4884dedf-node-0060"
+        ],
+        [
+          "4884dedf-node-0038",
+          "4884dedf-node-0039",
+          "4884dedf-node-0045",
+          "4884dedf-node-0046",
+          "4884dedf-node-0047",
+          "4884dedf-node-0048",
+          "4884dedf-node-0049",
+          "4884dedf-node-0050",
+          "4884dedf-node-0051",
+          "4884dedf-node-0052",
+          "4884dedf-node-0053"
+        ],
+        [
+          "4884dedf-node-0061",
+          "4884dedf-node-0062"
+        ],
+        [
+          "4884dedf-node-0001",
+          "4884dedf-node-0002",
+          "4884dedf-node-0015",
+          "4884dedf-node-0016",
+          "4884dedf-node-0017",
+          "4884dedf-node-0018",
+          "4884dedf-node-0019",
+          "4884dedf-node-0020",
+          "4884dedf-node-0021",
+          "4884dedf-node-0022",
+          "4884dedf-node-0023"
+        ]
+      ]
+    },
+    {
+      "id": "q044",
+      "category": "factual",
+      "question": "آیا دانشجوی دکتری پژوهش‌محور باید در آزمون جامع کتبی شرکت کند؟",
+      "gold_node_ids": [
+        "15ae2c2c-node-0007"
+      ],
+      "total_relevant_chunks": 1,
+      "first_hit_rank": {
+        "15ae2c2c-node-0007": 1
+      },
+      "retrieved_node_ids": [
+        [
+          "15ae2c2c-node-0003",
+          "15ae2c2c-node-0004",
+          "15ae2c2c-node-0005",
+          "15ae2c2c-node-0006",
+          "15ae2c2c-node-0007",
+          "15ae2c2c-node-0008",
+          "15ae2c2c-node-0009"
+        ],
+        [
+          "4884dedf-node-0106",
+          "4884dedf-node-0107",
+          "4884dedf-node-0108",
+          "4884dedf-node-0109",
+          "4884dedf-node-0110",
+          "4884dedf-node-0111",
+          "4884dedf-node-0112"
+        ],
+        [
+          "4884dedf-node-0121",
+          "4884dedf-node-0122",
+          "4884dedf-node-0123"
+        ],
+        [
+          "4884dedf-node-0003",
+          "4884dedf-node-0004",
+          "4884dedf-node-0005",
+          "4884dedf-node-0006",
+          "4884dedf-node-0007",
+          "4884dedf-node-0008",
+          "4884dedf-node-0009",
+          "4884dedf-node-0010",
+          "4884dedf-node-0011",
+          "4884dedf-node-0012",
+          "4884dedf-node-0013",
+          "4884dedf-node-0014"
+        ],
+        [
+          "4884dedf-node-0092",
+          "4884dedf-node-0093",
+          "4884dedf-node-0094",
+          "4884dedf-node-0095",
+          "4884dedf-node-0096",
+          "4884dedf-node-0097",
+          "4884dedf-node-0098",
+          "4884dedf-node-0099",
+          "4884dedf-node-0100"
+        ],
+        [
+          "deda88a2-node-0044",
+          "deda88a2-node-0045",
+          "deda88a2-node-0046",
+          "deda88a2-node-0047",
+          "deda88a2-node-0048"
+        ],
+        [
+          "4884dedf-node-0070",
+          "4884dedf-node-0071",
+          "4884dedf-node-0072",
+          "4884dedf-node-0073",
+          "4884dedf-node-0074",
+          "4884dedf-node-0075",
+          "4884dedf-node-0089",
+          "4884dedf-node-0090",
+          "4884dedf-node-0091",
+          "4884dedf-node-0101",
+          "4884dedf-node-0102",
+          "4884dedf-node-0103",
+          "4884dedf-node-0104"
+        ],
+        [
+          "21c1fe7d-node-0130",
+          "21c1fe7d-node-0131",
+          "21c1fe7d-node-0132",
+          "21c1fe7d-node-0133",
+          "21c1fe7d-node-0134",
+          "21c1fe7d-node-0135"
+        ],
+        [
+          "4884dedf-node-0031",
+          "4884dedf-node-0032",
+          "4884dedf-node-0033"
+        ],
+        [
+          "4884dedf-node-0126",
+          "4884dedf-node-0127",
+          "4884dedf-node-0128",
+          "4884dedf-node-0129",
+          "4884dedf-node-0130"
+        ]
+      ]
+    },
+    {
+      "id": "q045",
+      "category": "multi_hop",
+      "question": "تعداد مقالهٔ لازم برای دفاع از رساله در دو شیوهٔ دکتری چه تفاوتی دارد؟",
+      "gold_node_ids": [
+        "15ae2c2c-node-0009",
+        "4884dedf-node-0132"
+      ],
+      "total_relevant_chunks": 2,
+      "first_hit_rank": {
+        "4884dedf-node-0132": 1,
+        "15ae2c2c-node-0009": 3
+      },
+      "retrieved_node_ids": [
+        [
+          "4884dedf-node-0132",
+          "4884dedf-node-0133",
+          "4884dedf-node-0134",
+          "4884dedf-node-0135",
+          "4884dedf-node-0136",
+          "4884dedf-node-0137",
+          "4884dedf-node-0138"
+        ],
+        [
+          "4884dedf-node-0055",
+          "4884dedf-node-0056",
+          "4884dedf-node-0057",
+          "4884dedf-node-0058",
+          "4884dedf-node-0059",
+          "4884dedf-node-0060"
+        ],
+        [
+          "15ae2c2c-node-0003",
+          "15ae2c2c-node-0004",
+          "15ae2c2c-node-0005",
+          "15ae2c2c-node-0006",
+          "15ae2c2c-node-0007",
+          "15ae2c2c-node-0008",
+          "15ae2c2c-node-0009"
+        ],
+        [
+          "4884dedf-node-0126",
+          "4884dedf-node-0127",
+          "4884dedf-node-0128",
+          "4884dedf-node-0129",
+          "4884dedf-node-0130"
+        ],
+        [
+          "4884dedf-node-0131",
+          "4884dedf-node-0139",
+          "4884dedf-node-0140",
+          "4884dedf-node-0141",
+          "4884dedf-node-0142",
+          "4884dedf-node-0149",
+          "4884dedf-node-0150"
+        ],
+        [
+          "4884dedf-node-0121",
+          "4884dedf-node-0122",
+          "4884dedf-node-0123"
+        ],
+        [
+          "4884dedf-node-0144",
+          "4884dedf-node-0145",
+          "4884dedf-node-0146",
+          "4884dedf-node-0147",
+          "4884dedf-node-0148"
+        ],
+        [
+          "4884dedf-node-0106",
+          "4884dedf-node-0107",
+          "4884dedf-node-0108",
+          "4884dedf-node-0109",
+          "4884dedf-node-0110",
+          "4884dedf-node-0111",
+          "4884dedf-node-0112"
+        ],
+        [
+          "4884dedf-node-0155",
+          "4884dedf-node-0156"
+        ],
+        [
+          "4884dedf-node-0003",
+          "4884dedf-node-0004",
+          "4884dedf-node-0005",
+          "4884dedf-node-0006",
+          "4884dedf-node-0007",
+          "4884dedf-node-0008",
+          "4884dedf-node-0009",
+          "4884dedf-node-0010",
+          "4884dedf-node-0011",
+          "4884dedf-node-0012",
+          "4884dedf-node-0013",
+          "4884dedf-node-0014"
+        ]
+      ]
+    },
+    {
+      "id": "q046",
+      "category": "conditional",
+      "question": "یک دانشجوی کارشناسی با چه شرایطی می‌تواند دستیار آموزشی شود؟",
+      "gold_node_ids": [
+        "4007b34c-node-0020"
+      ],
+      "total_relevant_chunks": 1,
+      "first_hit_rank": {
+        "4007b34c-node-0020": 1
+      },
+      "retrieved_node_ids": [
+        [
+          "4007b34c-node-0020",
+          "4007b34c-node-0021",
+          "4007b34c-node-0022",
+          "4007b34c-node-0023"
+        ],
+        [
+          "4007b34c-node-0001",
+          "4007b34c-node-0002",
+          "4007b34c-node-0003",
+          "4007b34c-node-0004",
+          "4007b34c-node-0005",
+          "4007b34c-node-0006",
+          "4007b34c-node-0007",
+          "4007b34c-node-0008",
+          "4007b34c-node-0009",
+          "4007b34c-node-0017",
+          "4007b34c-node-0018"
+        ],
+        [
+          "4007b34c-node-0010",
+          "4007b34c-node-0011",
+          "4007b34c-node-0012",
+          "4007b34c-node-0013",
+          "4007b34c-node-0014",
+          "4007b34c-node-0015",
+          "4007b34c-node-0016"
+        ],
+        [
+          "4007b34c-node-0030",
+          "4007b34c-node-0031",
+          "4007b34c-node-0032",
+          "4007b34c-node-0033",
+          "4007b34c-node-0034",
+          "4007b34c-node-0035",
+          "4007b34c-node-0036",
+          "4007b34c-node-0037",
+          "4007b34c-node-0038",
+          "4007b34c-node-0039",
+          "4007b34c-node-0041",
+          "4007b34c-node-0042"
+        ],
+        [
+          "4007b34c-node-0040"
+        ],
+        [
+          "4007b34c-node-0024",
+          "4007b34c-node-0025",
+          "4007b34c-node-0026",
+          "4007b34c-node-0027",
+          "4007b34c-node-0028",
+          "4007b34c-node-0029"
+        ],
+        [
+          "4884dedf-node-0126",
+          "4884dedf-node-0127",
+          "4884dedf-node-0128",
+          "4884dedf-node-0129",
+          "4884dedf-node-0130"
+        ],
+        [
+          "21c1fe7d-node-0130",
+          "21c1fe7d-node-0131",
+          "21c1fe7d-node-0132",
+          "21c1fe7d-node-0133",
+          "21c1fe7d-node-0134",
+          "21c1fe7d-node-0135"
+        ],
+        [
+          "21c1fe7d-node-0000",
+          "21c1fe7d-node-0001",
+          "21c1fe7d-node-0038"
+        ],
+        [
+          "deda88a2-node-0017",
+          "deda88a2-node-0018",
+          "deda88a2-node-0019",
+          "deda88a2-node-0020",
+          "deda88a2-node-0021",
+          "deda88a2-node-0022",
+          "deda88a2-node-0023"
+        ]
+      ]
+    },
+    {
+      "id": "q047",
+      "category": "numeric",
+      "question": "حداکثر ساعات قابل پرداخت حق‌الزحمهٔ دستیار آموزشی در یک درس در هر نیمسال چقدر است؟",
+      "gold_node_ids": [
+        "4007b34c-node-0016",
+        "4007b34c-node-0040"
+      ],
+      "total_relevant_chunks": 2,
+      "first_hit_rank": {
+        "4007b34c-node-0016": 2,
+        "4007b34c-node-0040": 1
+      },
+      "retrieved_node_ids": [
+        [
+          "4007b34c-node-0040"
+        ],
+        [
+          "4007b34c-node-0010",
+          "4007b34c-node-0011",
+          "4007b34c-node-0012",
+          "4007b34c-node-0013",
+          "4007b34c-node-0014",
+          "4007b34c-node-0015",
+          "4007b34c-node-0016"
+        ],
+        [
+          "4007b34c-node-0030",
+          "4007b34c-node-0031",
+          "4007b34c-node-0032",
+          "4007b34c-node-0033",
+          "4007b34c-node-0034",
+          "4007b34c-node-0035",
+          "4007b34c-node-0036",
+          "4007b34c-node-0037",
+          "4007b34c-node-0038",
+          "4007b34c-node-0039",
+          "4007b34c-node-0041",
+          "4007b34c-node-0042"
+        ],
+        [
+          "4007b34c-node-0001",
+          "4007b34c-node-0002",
+          "4007b34c-node-0003",
+          "4007b34c-node-0004",
+          "4007b34c-node-0005",
+          "4007b34c-node-0006",
+          "4007b34c-node-0007",
+          "4007b34c-node-0008",
+          "4007b34c-node-0009",
+          "4007b34c-node-0017",
+          "4007b34c-node-0018"
+        ],
+        [
+          "4007b34c-node-0024",
+          "4007b34c-node-0025",
+          "4007b34c-node-0026",
+          "4007b34c-node-0027",
+          "4007b34c-node-0028",
+          "4007b34c-node-0029"
+        ],
+        [
+          "4007b34c-node-0020",
+          "4007b34c-node-0021",
+          "4007b34c-node-0022",
+          "4007b34c-node-0023"
+        ],
+        [
+          "deda88a2-node-0033",
+          "deda88a2-node-0034",
+          "deda88a2-node-0035",
+          "deda88a2-node-0036",
+          "deda88a2-node-0037",
+          "deda88a2-node-0038",
+          "deda88a2-node-0039"
+        ],
+        [
+          "4884dedf-node-0126",
+          "4884dedf-node-0127",
+          "4884dedf-node-0128",
+          "4884dedf-node-0129",
+          "4884dedf-node-0130"
+        ],
+        [
+          "21c1fe7d-node-0054",
+          "21c1fe7d-node-0065",
+          "21c1fe7d-node-0066",
+          "21c1fe7d-node-0067",
+          "21c1fe7d-node-0068",
+          "21c1fe7d-node-0069",
+          "21c1fe7d-node-0070",
+          "21c1fe7d-node-0077",
+          "21c1fe7d-node-0078"
+        ],
+        [
+          "39517d36-node-0021",
+          "39517d36-node-0022",
+          "39517d36-node-0023",
+          "39517d36-node-0024",
+          "39517d36-node-0025",
+          "39517d36-node-0026",
+          "39517d36-node-0027",
+          "39517d36-node-0028"
+        ]
+      ]
+    },
+    {
+      "id": "q048",
+      "category": "numeric",
+      "question": "نرخ حق‌الزحمهٔ هر ساعت دستیار آموزشی برای مقطع دکتری چقدر است؟",
+      "gold_node_ids": [
+        "4007b34c-node-0040"
+      ],
+      "total_relevant_chunks": 1,
+      "first_hit_rank": {
+        "4007b34c-node-0040": 1
+      },
+      "retrieved_node_ids": [
+        [
+          "4007b34c-node-0040"
+        ],
+        [
+          "4007b34c-node-0001",
+          "4007b34c-node-0002",
+          "4007b34c-node-0003",
+          "4007b34c-node-0004",
+          "4007b34c-node-0005",
+          "4007b34c-node-0006",
+          "4007b34c-node-0007",
+          "4007b34c-node-0008",
+          "4007b34c-node-0009",
+          "4007b34c-node-0017",
+          "4007b34c-node-0018"
+        ],
+        [
+          "4007b34c-node-0030",
+          "4007b34c-node-0031",
+          "4007b34c-node-0032",
+          "4007b34c-node-0033",
+          "4007b34c-node-0034",
+          "4007b34c-node-0035",
+          "4007b34c-node-0036",
+          "4007b34c-node-0037",
+          "4007b34c-node-0038",
+          "4007b34c-node-0039",
+          "4007b34c-node-0041",
+          "4007b34c-node-0042"
+        ],
+        [
+          "4884dedf-node-0038",
+          "4884dedf-node-0039",
+          "4884dedf-node-0045",
+          "4884dedf-node-0046",
+          "4884dedf-node-0047",
+          "4884dedf-node-0048",
+          "4884dedf-node-0049",
+          "4884dedf-node-0050",
+          "4884dedf-node-0051",
+          "4884dedf-node-0052",
+          "4884dedf-node-0053"
+        ],
+        [
+          "4007b34c-node-0010",
+          "4007b34c-node-0011",
+          "4007b34c-node-0012",
+          "4007b34c-node-0013",
+          "4007b34c-node-0014",
+          "4007b34c-node-0015",
+          "4007b34c-node-0016"
+        ],
+        [
+          "4884dedf-node-0126",
+          "4884dedf-node-0127",
+          "4884dedf-node-0128",
+          "4884dedf-node-0129",
+          "4884dedf-node-0130"
+        ],
+        [
+          "4007b34c-node-0024",
+          "4007b34c-node-0025",
+          "4007b34c-node-0026",
+          "4007b34c-node-0027",
+          "4007b34c-node-0028",
+          "4007b34c-node-0029"
+        ],
+        [
+          "4007b34c-node-0020",
+          "4007b34c-node-0021",
+          "4007b34c-node-0022",
+          "4007b34c-node-0023"
+        ],
+        [
+          "4884dedf-node-0061",
+          "4884dedf-node-0062"
+        ],
+        [
+          "21c1fe7d-node-0000",
+          "21c1fe7d-node-0001",
+          "21c1fe7d-node-0038"
+        ]
+      ]
+    },
+    {
+      "id": "q049",
+      "category": "factual",
+      "question": "آیا دستیار آموزشی می‌تواند جای استاد سرِ کلاس رسمی درس را بگیرد یا برگه‌های امتحانی را تصحیح کند؟",
+      "gold_node_ids": [
+        "4007b34c-node-0029",
+        "4007b34c-node-0033"
+      ],
+      "total_relevant_chunks": 2,
+      "first_hit_rank": {
+        "4007b34c-node-0029": 1,
+        "4007b34c-node-0033": 3
+      },
+      "retrieved_node_ids": [
+        [
+          "4007b34c-node-0024",
+          "4007b34c-node-0025",
+          "4007b34c-node-0026",
+          "4007b34c-node-0027",
+          "4007b34c-node-0028",
+          "4007b34c-node-0029"
+        ],
+        [
+          "4007b34c-node-0010",
+          "4007b34c-node-0011",
+          "4007b34c-node-0012",
+          "4007b34c-node-0013",
+          "4007b34c-node-0014",
+          "4007b34c-node-0015",
+          "4007b34c-node-0016"
+        ],
+        [
+          "4007b34c-node-0030",
+          "4007b34c-node-0031",
+          "4007b34c-node-0032",
+          "4007b34c-node-0033",
+          "4007b34c-node-0034",
+          "4007b34c-node-0035",
+          "4007b34c-node-0036",
+          "4007b34c-node-0037",
+          "4007b34c-node-0038",
+          "4007b34c-node-0039",
+          "4007b34c-node-0041",
+          "4007b34c-node-0042"
+        ],
+        [
+          "4007b34c-node-0020",
+          "4007b34c-node-0021",
+          "4007b34c-node-0022",
+          "4007b34c-node-0023"
+        ],
+        [
+          "4007b34c-node-0001",
+          "4007b34c-node-0002",
+          "4007b34c-node-0003",
+          "4007b34c-node-0004",
+          "4007b34c-node-0005",
+          "4007b34c-node-0006",
+          "4007b34c-node-0007",
+          "4007b34c-node-0008",
+          "4007b34c-node-0009",
+          "4007b34c-node-0017",
+          "4007b34c-node-0018"
+        ],
+        [
+          "4884dedf-node-0077",
+          "4884dedf-node-0078",
+          "4884dedf-node-0079",
+          "4884dedf-node-0080"
+        ],
+        [
+          "4884dedf-node-0126",
+          "4884dedf-node-0127",
+          "4884dedf-node-0128",
+          "4884dedf-node-0129",
+          "4884dedf-node-0130"
+        ],
+        [
+          "4884dedf-node-0092",
+          "4884dedf-node-0093",
+          "4884dedf-node-0094",
+          "4884dedf-node-0095",
+          "4884dedf-node-0096",
+          "4884dedf-node-0097",
+          "4884dedf-node-0098",
+          "4884dedf-node-0099",
+          "4884dedf-node-0100"
+        ],
+        [
+          "21c1fe7d-node-0084",
+          "21c1fe7d-node-0085",
+          "21c1fe7d-node-0086",
+          "21c1fe7d-node-0087",
+          "21c1fe7d-node-0088",
+          "21c1fe7d-node-0089",
+          "21c1fe7d-node-0090"
+        ],
+        [
+          "4884dedf-node-0061",
+          "4884dedf-node-0062"
+        ]
+      ]
+    },
+    {
+      "id": "q050",
+      "category": "factual",
+      "question": "هر دانشجو در یک نیمسال می‌تواند دستیار چند درس باشد؟",
+      "gold_node_ids": [
+        "4007b34c-node-0023"
+      ],
+      "total_relevant_chunks": 1,
+      "first_hit_rank": {
+        "4007b34c-node-0023": 1
+      },
+      "retrieved_node_ids": [
+        [
+          "4007b34c-node-0020",
+          "4007b34c-node-0021",
+          "4007b34c-node-0022",
+          "4007b34c-node-0023"
+        ],
+        [
+          "4007b34c-node-0040"
+        ],
+        [
+          "4007b34c-node-0001",
+          "4007b34c-node-0002",
+          "4007b34c-node-0003",
+          "4007b34c-node-0004",
+          "4007b34c-node-0005",
+          "4007b34c-node-0006",
+          "4007b34c-node-0007",
+          "4007b34c-node-0008",
+          "4007b34c-node-0009",
+          "4007b34c-node-0017",
+          "4007b34c-node-0018"
+        ],
+        [
+          "21c1fe7d-node-0054",
+          "21c1fe7d-node-0065",
+          "21c1fe7d-node-0066",
+          "21c1fe7d-node-0067",
+          "21c1fe7d-node-0068",
+          "21c1fe7d-node-0069",
+          "21c1fe7d-node-0070",
+          "21c1fe7d-node-0077",
+          "21c1fe7d-node-0078"
+        ],
+        [
+          "4007b34c-node-0024",
+          "4007b34c-node-0025",
+          "4007b34c-node-0026",
+          "4007b34c-node-0027",
+          "4007b34c-node-0028",
+          "4007b34c-node-0029"
+        ],
+        [
+          "4884dedf-node-0126",
+          "4884dedf-node-0127",
+          "4884dedf-node-0128",
+          "4884dedf-node-0129",
+          "4884dedf-node-0130"
+        ],
+        [
+          "21c1fe7d-node-0091",
+          "21c1fe7d-node-0092",
+          "21c1fe7d-node-0093"
+        ],
+        [
+          "4007b34c-node-0010",
+          "4007b34c-node-0011",
+          "4007b34c-node-0012",
+          "4007b34c-node-0013",
+          "4007b34c-node-0014",
+          "4007b34c-node-0015",
+          "4007b34c-node-0016"
+        ],
+        [
+          "4007b34c-node-0030",
+          "4007b34c-node-0031",
+          "4007b34c-node-0032",
+          "4007b34c-node-0033",
+          "4007b34c-node-0034",
+          "4007b34c-node-0035",
+          "4007b34c-node-0036",
+          "4007b34c-node-0037",
+          "4007b34c-node-0038",
+          "4007b34c-node-0039",
+          "4007b34c-node-0041",
+          "4007b34c-node-0042"
+        ],
+        [
+          "4884dedf-node-0082",
+          "4884dedf-node-0083",
+          "4884dedf-node-0084"
+        ]
+      ]
+    },
+    {
+      "id": "q051",
+      "category": "numeric",
+      "question": "حداقل و حداکثر واحد مجاز برای ثبت‌نام در یک نیمسال عادی چقدر است؟",
+      "gold_node_ids": [
+        "21c1fe7d-node-0054",
+        "21c1fe7d-node-0055"
+      ],
+      "total_relevant_chunks": 2,
+      "first_hit_rank": {
+        "21c1fe7d-node-0055": null,
+        "21c1fe7d-node-0054": 2
+      },
+      "retrieved_node_ids": [
+        [
+          "4884dedf-node-0070",
+          "4884dedf-node-0071",
+          "4884dedf-node-0072",
+          "4884dedf-node-0073",
+          "4884dedf-node-0074",
+          "4884dedf-node-0075",
+          "4884dedf-node-0089",
+          "4884dedf-node-0090",
+          "4884dedf-node-0091",
+          "4884dedf-node-0101",
+          "4884dedf-node-0102",
+          "4884dedf-node-0103",
+          "4884dedf-node-0104"
+        ],
+        [
+          "21c1fe7d-node-0054",
+          "21c1fe7d-node-0065",
+          "21c1fe7d-node-0066",
+          "21c1fe7d-node-0067",
+          "21c1fe7d-node-0068",
+          "21c1fe7d-node-0069",
+          "21c1fe7d-node-0070",
+          "21c1fe7d-node-0077",
+          "21c1fe7d-node-0078"
+        ],
+        [
+          "4884dedf-node-0121",
+          "4884dedf-node-0122",
+          "4884dedf-node-0123"
+        ],
+        [
+          "21c1fe7d-node-0047",
+          "21c1fe7d-node-0048",
+          "21c1fe7d-node-0049",
+          "21c1fe7d-node-0050",
+          "21c1fe7d-node-0051",
+          "21c1fe7d-node-0052",
+          "21c1fe7d-node-0053"
+        ],
+        [
+          "21c1fe7d-node-0091",
+          "21c1fe7d-node-0092",
+          "21c1fe7d-node-0093"
+        ],
+        [
+          "39517d36-node-0001",
+          "39517d36-node-0002",
+          "39517d36-node-0003",
+          "39517d36-node-0014",
+          "39517d36-node-0015",
+          "39517d36-node-0016",
+          "39517d36-node-0017",
+          "39517d36-node-0018",
+          "39517d36-node-0019",
+          "39517d36-node-0020"
+        ],
+        [
+          "4007b34c-node-0020",
+          "4007b34c-node-0021",
+          "4007b34c-node-0022",
+          "4007b34c-node-0023"
+        ],
+        [
+          "4884dedf-node-0082",
+          "4884dedf-node-0083",
+          "4884dedf-node-0084"
+        ],
+        [
+          "4884dedf-node-0035",
+          "4884dedf-node-0036",
+          "4884dedf-node-0037"
+        ],
+        [
+          "4884dedf-node-0126",
+          "4884dedf-node-0127",
+          "4884dedf-node-0128",
+          "4884dedf-node-0129",
+          "4884dedf-node-0130"
+        ]
+      ]
+    },
+    {
+      "id": "q052",
+      "category": "conditional",
+      "question": "اگر معدل نیمسال قبلم خوب باشد، می‌توانم بیشتر از سقف معمول واحد بردارم؟",
+      "gold_node_ids": [
+        "21c1fe7d-node-0056"
+      ],
+      "total_relevant_chunks": 1,
+      "first_hit_rank": {
+        "21c1fe7d-node-0056": 3
+      },
+      "retrieved_node_ids": [
+        [
+          "39517d36-node-0021",
+          "39517d36-node-0022",
+          "39517d36-node-0023",
+          "39517d36-node-0024",
+          "39517d36-node-0025",
+          "39517d36-node-0026",
+          "39517d36-node-0027",
+          "39517d36-node-0028"
+        ],
+        [
+          "4007b34c-node-0020",
+          "4007b34c-node-0021",
+          "4007b34c-node-0022",
+          "4007b34c-node-0023"
+        ],
+        [
+          "21c1fe7d-node-0055",
+          "21c1fe7d-node-0056",
+          "21c1fe7d-node-0057",
+          "21c1fe7d-node-0058",
+          "21c1fe7d-node-0059",
+          "21c1fe7d-node-0060",
+          "21c1fe7d-node-0061",
+          "21c1fe7d-node-0062",
+          "21c1fe7d-node-0063",
+          "21c1fe7d-node-0064"
+        ],
+        [
+          "deda88a2-node-0009",
+          "deda88a2-node-0010",
+          "deda88a2-node-0011",
+          "deda88a2-node-0012",
+          "deda88a2-node-0013",
+          "deda88a2-node-0014",
+          "deda88a2-node-0015",
+          "deda88a2-node-0016"
+        ],
+        [
+          "21c1fe7d-node-0091",
+          "21c1fe7d-node-0092",
+          "21c1fe7d-node-0093"
+        ],
+        [
+          "4884dedf-node-0121",
+          "4884dedf-node-0122",
+          "4884dedf-node-0123"
+        ],
+        [
+          "4884dedf-node-0082",
+          "4884dedf-node-0083",
+          "4884dedf-node-0084"
+        ],
+        [
+          "21c1fe7d-node-0029",
+          "21c1fe7d-node-0030",
+          "21c1fe7d-node-0031",
+          "21c1fe7d-node-0032"
+        ],
+        [
+          "39517d36-node-0001",
+          "39517d36-node-0002",
+          "39517d36-node-0003",
+          "39517d36-node-0014",
+          "39517d36-node-0015",
+          "39517d36-node-0016",
+          "39517d36-node-0017",
+          "39517d36-node-0018",
+          "39517d36-node-0019",
+          "39517d36-node-0020"
+        ],
+        [
+          "4884dedf-node-0086",
+          "4884dedf-node-0087",
+          "4884dedf-node-0088"
+        ]
+      ]
+    },
+    {
+      "id": "q053",
+      "category": "numeric",
+      "question": "در دورهٔ کارشناسی پیوسته چند نیمسال مشروطی منجر به محرومیت از تحصیل می‌شود؟",
+      "gold_node_ids": [
+        "21c1fe7d-node-0047",
+        "21c1fe7d-node-0053"
+      ],
+      "total_relevant_chunks": 1,
+      "first_hit_rank": {
+        "21c1fe7d-node-0047": 1,
+        "21c1fe7d-node-0053": 1
+      },
+      "retrieved_node_ids": [
+        [
+          "21c1fe7d-node-0047",
+          "21c1fe7d-node-0048",
+          "21c1fe7d-node-0049",
+          "21c1fe7d-node-0050",
+          "21c1fe7d-node-0051",
+          "21c1fe7d-node-0052",
+          "21c1fe7d-node-0053"
+        ],
+        [
+          "21c1fe7d-node-0039",
+          "21c1fe7d-node-0040",
+          "21c1fe7d-node-0041",
+          "21c1fe7d-node-0042",
+          "21c1fe7d-node-0043",
+          "21c1fe7d-node-0044",
+          "21c1fe7d-node-0045",
+          "21c1fe7d-node-0046"
+        ],
+        [
+          "21c1fe7d-node-0091",
+          "21c1fe7d-node-0092",
+          "21c1fe7d-node-0093"
+        ],
+        [
+          "deda88a2-node-0017",
+          "deda88a2-node-0018",
+          "deda88a2-node-0019",
+          "deda88a2-node-0020",
+          "deda88a2-node-0021",
+          "deda88a2-node-0022",
+          "deda88a2-node-0023"
+        ],
+        [
+          "deda88a2-node-0009",
+          "deda88a2-node-0010",
+          "deda88a2-node-0011",
+          "deda88a2-node-0012",
+          "deda88a2-node-0013",
+          "deda88a2-node-0014",
+          "deda88a2-node-0015",
+          "deda88a2-node-0016"
+        ],
+        [
+          "4884dedf-node-0152",
+          "4884dedf-node-0153",
+          "4884dedf-node-0162",
+          "4884dedf-node-0163",
+          "4884dedf-node-0164",
+          "4884dedf-node-0165",
+          "4884dedf-node-0166",
+          "4884dedf-node-0167",
+          "4884dedf-node-0168"
+        ],
+        [
+          "21c1fe7d-node-0071",
+          "21c1fe7d-node-0072",
+          "21c1fe7d-node-0073",
+          "21c1fe7d-node-0074",
+          "21c1fe7d-node-0075",
+          "21c1fe7d-node-0076"
+        ],
+        [
+          "21c1fe7d-node-0110",
+          "21c1fe7d-node-0111",
+          "21c1fe7d-node-0112",
+          "21c1fe7d-node-0113",
+          "21c1fe7d-node-0114",
+          "21c1fe7d-node-0115",
+          "21c1fe7d-node-0116",
+          "21c1fe7d-node-0117",
+          "21c1fe7d-node-0118"
+        ],
+        [
+          "21c1fe7d-node-0095",
+          "21c1fe7d-node-0096",
+          "21c1fe7d-node-0097",
+          "21c1fe7d-node-0098",
+          "21c1fe7d-node-0099",
+          "21c1fe7d-node-0100",
+          "21c1fe7d-node-0101",
+          "21c1fe7d-node-0102",
+          "21c1fe7d-node-0103",
+          "21c1fe7d-node-0104",
+          "21c1fe7d-node-0105",
+          "21c1fe7d-node-0106",
+          "21c1fe7d-node-0107",
+          "21c1fe7d-node-0108",
+          "21c1fe7d-node-0109"
+        ],
+        [
+          "21c1fe7d-node-0029",
+          "21c1fe7d-node-0030",
+          "21c1fe7d-node-0031",
+          "21c1fe7d-node-0032"
+        ]
+      ]
+    },
+    {
+      "id": "q054",
+      "category": "numeric",
+      "question": "حداقل نمرهٔ قبولی هر درس و حداقل میانگین قابل قبول در هر نیمسال در کارشناسی چقدر است؟",
+      "gold_node_ids": [
+        "21c1fe7d-node-0047"
+      ],
+      "total_relevant_chunks": 1,
+      "first_hit_rank": {
+        "21c1fe7d-node-0047": 1
+      },
+      "retrieved_node_ids": [
+        [
+          "21c1fe7d-node-0047",
+          "21c1fe7d-node-0048",
+          "21c1fe7d-node-0049",
+          "21c1fe7d-node-0050",
+          "21c1fe7d-node-0051",
+          "21c1fe7d-node-0052",
+          "21c1fe7d-node-0053"
+        ],
+        [
+          "21c1fe7d-node-0054",
+          "21c1fe7d-node-0065",
+          "21c1fe7d-node-0066",
+          "21c1fe7d-node-0067",
+          "21c1fe7d-node-0068",
+          "21c1fe7d-node-0069",
+          "21c1fe7d-node-0070",
+          "21c1fe7d-node-0077",
+          "21c1fe7d-node-0078"
+        ],
+        [
+          "4884dedf-node-0082",
+          "4884dedf-node-0083",
+          "4884dedf-node-0084"
+        ],
+        [
+          "21c1fe7d-node-0091",
+          "21c1fe7d-node-0092",
+          "21c1fe7d-node-0093"
+        ],
+        [
+          "21c1fe7d-node-0033",
+          "21c1fe7d-node-0034",
+          "21c1fe7d-node-0035",
+          "21c1fe7d-node-0036",
+          "21c1fe7d-node-0037"
+        ],
+        [
+          "21c1fe7d-node-0029",
+          "21c1fe7d-node-0030",
+          "21c1fe7d-node-0031",
+          "21c1fe7d-node-0032"
+        ],
+        [
+          "4007b34c-node-0020",
+          "4007b34c-node-0021",
+          "4007b34c-node-0022",
+          "4007b34c-node-0023"
+        ],
+        [
+          "4884dedf-node-0070",
+          "4884dedf-node-0071",
+          "4884dedf-node-0072",
+          "4884dedf-node-0073",
+          "4884dedf-node-0074",
+          "4884dedf-node-0075",
+          "4884dedf-node-0089",
+          "4884dedf-node-0090",
+          "4884dedf-node-0091",
+          "4884dedf-node-0101",
+          "4884dedf-node-0102",
+          "4884dedf-node-0103",
+          "4884dedf-node-0104"
+        ],
+        [
+          "4884dedf-node-0086",
+          "4884dedf-node-0087",
+          "4884dedf-node-0088"
+        ],
+        [
+          "21c1fe7d-node-0016",
+          "21c1fe7d-node-0017",
+          "21c1fe7d-node-0018",
+          "21c1fe7d-node-0019",
+          "21c1fe7d-node-0020",
+          "21c1fe7d-node-0021",
+          "21c1fe7d-node-0022"
+        ]
+      ]
+    },
+    {
+      "id": "q055",
+      "category": "conditional",
+      "question": "مدت مجاز تحصیل من چقدر است؟",
+      "gold_node_ids": [
+        "21c1fe7d-node-0039",
+        "21c1fe7d-node-0040"
+      ],
+      "total_relevant_chunks": 1,
+      "first_hit_rank": {
+        "21c1fe7d-node-0039": 2,
+        "21c1fe7d-node-0040": 2
+      },
+      "retrieved_node_ids": [
+        [
+          "4884dedf-node-0035",
+          "4884dedf-node-0036",
+          "4884dedf-node-0037"
+        ],
+        [
+          "21c1fe7d-node-0039",
+          "21c1fe7d-node-0040",
+          "21c1fe7d-node-0041",
+          "21c1fe7d-node-0042",
+          "21c1fe7d-node-0043",
+          "21c1fe7d-node-0044",
+          "21c1fe7d-node-0045",
+          "21c1fe7d-node-0046"
+        ],
+        [
+          "4884dedf-node-0121",
+          "4884dedf-node-0122",
+          "4884dedf-node-0123"
+        ],
+        [
+          "15ae2c2c-node-0003",
+          "15ae2c2c-node-0004",
+          "15ae2c2c-node-0005",
+          "15ae2c2c-node-0006",
+          "15ae2c2c-node-0007",
+          "15ae2c2c-node-0008",
+          "15ae2c2c-node-0009"
+        ],
+        [
+          "21c1fe7d-node-0047",
+          "21c1fe7d-node-0048",
+          "21c1fe7d-node-0049",
+          "21c1fe7d-node-0050",
+          "21c1fe7d-node-0051",
+          "21c1fe7d-node-0052",
+          "21c1fe7d-node-0053"
+        ],
+        [
+          "4884dedf-node-0155",
+          "4884dedf-node-0156"
+        ],
+        [
+          "4884dedf-node-0041",
+          "4884dedf-node-0042",
+          "4884dedf-node-0043",
+          "4884dedf-node-0044"
+        ],
+        [
+          "4884dedf-node-0158",
+          "4884dedf-node-0159",
+          "4884dedf-node-0160",
+          "4884dedf-node-0161"
+        ],
+        [
+          "21c1fe7d-node-0023",
+          "21c1fe7d-node-0024",
+          "21c1fe7d-node-0025",
+          "21c1fe7d-node-0026",
+          "21c1fe7d-node-0027",
+          "21c1fe7d-node-0028"
+        ],
+        [
+          "4884dedf-node-0126",
+          "4884dedf-node-0127",
+          "4884dedf-node-0128",
+          "4884dedf-node-0129",
+          "4884dedf-node-0130"
+        ]
+      ]
+    },
+    {
+      "id": "q056",
+      "category": "factual",
+      "question": "برای انصراف از تحصیل تا چه مدت فرصت دارم درخواستم را پس بگیرم؟",
+      "gold_node_ids": [
+        "21c1fe7d-node-0023"
+      ],
+      "total_relevant_chunks": 1,
+      "first_hit_rank": {
+        "21c1fe7d-node-0023": 1
+      },
+      "retrieved_node_ids": [
+        [
+          "21c1fe7d-node-0023",
+          "21c1fe7d-node-0024",
+          "21c1fe7d-node-0025",
+          "21c1fe7d-node-0026",
+          "21c1fe7d-node-0027",
+          "21c1fe7d-node-0028"
+        ],
+        [
+          "4884dedf-node-0158",
+          "4884dedf-node-0159",
+          "4884dedf-node-0160",
+          "4884dedf-node-0161"
+        ],
+        [
+          "339a8901-node-0001",
+          "339a8901-node-0002",
+          "339a8901-node-0003",
+          "339a8901-node-0004",
+          "339a8901-node-0005",
+          "339a8901-node-0006",
+          "339a8901-node-0007",
+          "339a8901-node-0008",
+          "339a8901-node-0009",
+          "339a8901-node-0010",
+          "339a8901-node-0011"
+        ],
+        [
+          "4884dedf-node-0155",
+          "4884dedf-node-0156"
+        ],
+        [
+          "80831f2b-node-0022",
+          "80831f2b-node-0023",
+          "80831f2b-node-0024"
+        ],
+        [
+          "4884dedf-node-0041",
+          "4884dedf-node-0042",
+          "4884dedf-node-0043",
+          "4884dedf-node-0044"
+        ],
+        [
+          "339a8901-node-0000"
+        ],
+        [
+          "21c1fe7d-node-0091",
+          "21c1fe7d-node-0092",
+          "21c1fe7d-node-0093"
+        ],
+        [
+          "39517d36-node-0001",
+          "39517d36-node-0002",
+          "39517d36-node-0003",
+          "39517d36-node-0014",
+          "39517d36-node-0015",
+          "39517d36-node-0016",
+          "39517d36-node-0017",
+          "39517d36-node-0018",
+          "39517d36-node-0019",
+          "39517d36-node-0020"
+        ],
+        [
+          "deda88a2-node-0033",
+          "deda88a2-node-0034",
+          "deda88a2-node-0035",
+          "deda88a2-node-0036",
+          "deda88a2-node-0037",
+          "deda88a2-node-0038",
+          "deda88a2-node-0039"
+        ]
+      ]
+    },
+    {
+      "id": "q057",
+      "category": "numeric",
+      "question": "مرخصی زایمان چقدر است؟",
+      "gold_node_ids": [
+        "21c1fe7d-node-0022"
+      ],
+      "total_relevant_chunks": 1,
+      "first_hit_rank": {
+        "21c1fe7d-node-0022": 2
+      },
+      "retrieved_node_ids": [
+        [
+          "4884dedf-node-0041",
+          "4884dedf-node-0042",
+          "4884dedf-node-0043",
+          "4884dedf-node-0044"
+        ],
+        [
+          "21c1fe7d-node-0016",
+          "21c1fe7d-node-0017",
+          "21c1fe7d-node-0018",
+          "21c1fe7d-node-0019",
+          "21c1fe7d-node-0020",
+          "21c1fe7d-node-0021",
+          "21c1fe7d-node-0022"
+        ],
+        [
+          "80831f2b-node-0022",
+          "80831f2b-node-0023",
+          "80831f2b-node-0024"
+        ],
+        [
+          "deda88a2-node-0000"
+        ],
+        [
+          "deda88a2-node-0033",
+          "deda88a2-node-0034",
+          "deda88a2-node-0035",
+          "deda88a2-node-0036",
+          "deda88a2-node-0037",
+          "deda88a2-node-0038",
+          "deda88a2-node-0039"
+        ],
+        [
+          "4884dedf-node-0158",
+          "4884dedf-node-0159",
+          "4884dedf-node-0160",
+          "4884dedf-node-0161"
+        ],
+        [
+          "21c1fe7d-node-0095",
+          "21c1fe7d-node-0096",
+          "21c1fe7d-node-0097",
+          "21c1fe7d-node-0098",
+          "21c1fe7d-node-0099",
+          "21c1fe7d-node-0100",
+          "21c1fe7d-node-0101",
+          "21c1fe7d-node-0102",
+          "21c1fe7d-node-0103",
+          "21c1fe7d-node-0104",
+          "21c1fe7d-node-0105",
+          "21c1fe7d-node-0106",
+          "21c1fe7d-node-0107",
+          "21c1fe7d-node-0108",
+          "21c1fe7d-node-0109"
+        ],
+        [
+          "deda88a2-node-0017",
+          "deda88a2-node-0018",
+          "deda88a2-node-0019",
+          "deda88a2-node-0020",
+          "deda88a2-node-0021",
+          "deda88a2-node-0022",
+          "deda88a2-node-0023"
+        ],
+        [
+          "deda88a2-node-0044",
+          "deda88a2-node-0045",
+          "deda88a2-node-0046",
+          "deda88a2-node-0047",
+          "deda88a2-node-0048"
+        ],
+        [
+          "39517d36-node-0004",
+          "39517d36-node-0005",
+          "39517d36-node-0006",
+          "39517d36-node-0007",
+          "39517d36-node-0008",
+          "39517d36-node-0009",
+          "39517d36-node-0010",
+          "39517d36-node-0011",
+          "39517d36-node-0012",
+          "39517d36-node-0013"
+        ]
+      ]
+    },
+    {
+      "id": "q058",
+      "category": "factual",
+      "question": "در حذف اضطراری چند درس می‌توان حذف کرد و با چه محدودیتی؟",
+      "gold_node_ids": [
+        "21c1fe7d-node-0071"
+      ],
+      "total_relevant_chunks": 1,
+      "first_hit_rank": {
+        "21c1fe7d-node-0071": 1
+      },
+      "retrieved_node_ids": [
+        [
+          "21c1fe7d-node-0071",
+          "21c1fe7d-node-0072",
+          "21c1fe7d-node-0073",
+          "21c1fe7d-node-0074",
+          "21c1fe7d-node-0075",
+          "21c1fe7d-node-0076"
+        ],
+        [
+          "deda88a2-node-0017",
+          "deda88a2-node-0018",
+          "deda88a2-node-0019",
+          "deda88a2-node-0020",
+          "deda88a2-node-0021",
+          "deda88a2-node-0022",
+          "deda88a2-node-0023"
+        ],
+        [
+          "4884dedf-node-0070",
+          "4884dedf-node-0071",
+          "4884dedf-node-0072",
+          "4884dedf-node-0073",
+          "4884dedf-node-0074",
+          "4884dedf-node-0075",
+          "4884dedf-node-0089",
+          "4884dedf-node-0090",
+          "4884dedf-node-0091",
+          "4884dedf-node-0101",
+          "4884dedf-node-0102",
+          "4884dedf-node-0103",
+          "4884dedf-node-0104"
+        ],
+        [
+          "21c1fe7d-node-0011",
+          "21c1fe7d-node-0012",
+          "21c1fe7d-node-0013",
+          "21c1fe7d-node-0014",
+          "21c1fe7d-node-0015"
+        ],
+        [
+          "21c1fe7d-node-0054",
+          "21c1fe7d-node-0065",
+          "21c1fe7d-node-0066",
+          "21c1fe7d-node-0067",
+          "21c1fe7d-node-0068",
+          "21c1fe7d-node-0069",
+          "21c1fe7d-node-0070",
+          "21c1fe7d-node-0077",
+          "21c1fe7d-node-0078"
+        ],
+        [
+          "4884dedf-node-0077",
+          "4884dedf-node-0078",
+          "4884dedf-node-0079",
+          "4884dedf-node-0080"
+        ],
+        [
+          "80831f2b-node-0022",
+          "80831f2b-node-0023",
+          "80831f2b-node-0024"
+        ],
+        [
+          "21c1fe7d-node-0033",
+          "21c1fe7d-node-0034",
+          "21c1fe7d-node-0035",
+          "21c1fe7d-node-0036",
+          "21c1fe7d-node-0037"
+        ],
+        [
+          "21c1fe7d-node-0029",
+          "21c1fe7d-node-0030",
+          "21c1fe7d-node-0031",
+          "21c1fe7d-node-0032"
+        ],
+        [
+          "4884dedf-node-0041",
+          "4884dedf-node-0042",
+          "4884dedf-node-0043",
+          "4884dedf-node-0044"
+        ]
+      ]
+    },
+    {
+      "id": "q059",
+      "category": "factual",
+      "question": "برای معادل‌سازی یک درسِ گذرانده‌شده چه شرایطی لازم است؟",
+      "gold_node_ids": [
+        "21c1fe7d-node-0033"
+      ],
+      "total_relevant_chunks": 1,
+      "first_hit_rank": {
+        "21c1fe7d-node-0033": 1
+      },
+      "retrieved_node_ids": [
+        [
+          "21c1fe7d-node-0033",
+          "21c1fe7d-node-0034",
+          "21c1fe7d-node-0035",
+          "21c1fe7d-node-0036",
+          "21c1fe7d-node-0037"
+        ],
+        [
+          "21c1fe7d-node-0084",
+          "21c1fe7d-node-0085",
+          "21c1fe7d-node-0086",
+          "21c1fe7d-node-0087",
+          "21c1fe7d-node-0088",
+          "21c1fe7d-node-0089",
+          "21c1fe7d-node-0090"
+        ],
+        [
+          "4884dedf-node-0086",
+          "4884dedf-node-0087",
+          "4884dedf-node-0088"
+        ],
+        [
+          "4884dedf-node-0082",
+          "4884dedf-node-0083",
+          "4884dedf-node-0084"
+        ],
+        [
+          "4884dedf-node-0070",
+          "4884dedf-node-0071",
+          "4884dedf-node-0072",
+          "4884dedf-node-0073",
+          "4884dedf-node-0074",
+          "4884dedf-node-0075",
+          "4884dedf-node-0089",
+          "4884dedf-node-0090",
+          "4884dedf-node-0091",
+          "4884dedf-node-0101",
+          "4884dedf-node-0102",
+          "4884dedf-node-0103",
+          "4884dedf-node-0104"
+        ],
+        [
+          "21c1fe7d-node-0079",
+          "21c1fe7d-node-0080",
+          "21c1fe7d-node-0081",
+          "21c1fe7d-node-0082",
+          "21c1fe7d-node-0083"
+        ],
+        [
+          "21c1fe7d-node-0091",
+          "21c1fe7d-node-0092",
+          "21c1fe7d-node-0093"
+        ],
+        [
+          "4884dedf-node-0035",
+          "4884dedf-node-0036",
+          "4884dedf-node-0037"
+        ],
+        [
+          "4884dedf-node-0121",
+          "4884dedf-node-0122",
+          "4884dedf-node-0123"
+        ],
+        [
+          "21c1fe7d-node-0071",
+          "21c1fe7d-node-0072",
+          "21c1fe7d-node-0073",
+          "21c1fe7d-node-0074",
+          "21c1fe7d-node-0075",
+          "21c1fe7d-node-0076"
+        ]
+      ]
+    },
+    {
+      "id": "q060",
+      "category": "numeric",
+      "question": "یک دانشجوی کارشناسی پیوسته که منصرف یا محروم شده، با چند واحد و چه معدلی می‌تواند مدرک کاردانی بگیرد؟",
+      "gold_node_ids": [
+        "21c1fe7d-node-0087"
+      ],
+      "total_relevant_chunks": 1,
+      "first_hit_rank": {
+        "21c1fe7d-node-0087": 1
+      },
+      "retrieved_node_ids": [
+        [
+          "21c1fe7d-node-0084",
+          "21c1fe7d-node-0085",
+          "21c1fe7d-node-0086",
+          "21c1fe7d-node-0087",
+          "21c1fe7d-node-0088",
+          "21c1fe7d-node-0089",
+          "21c1fe7d-node-0090"
+        ],
+        [
+          "21c1fe7d-node-0091",
+          "21c1fe7d-node-0092",
+          "21c1fe7d-node-0093"
+        ],
+        [
+          "deda88a2-node-0024",
+          "deda88a2-node-0025",
+          "deda88a2-node-0026",
+          "deda88a2-node-0027",
+          "deda88a2-node-0028",
+          "deda88a2-node-0029",
+          "deda88a2-node-0030",
+          "deda88a2-node-0031"
+        ],
+        [
+          "21c1fe7d-node-0039",
+          "21c1fe7d-node-0040",
+          "21c1fe7d-node-0041",
+          "21c1fe7d-node-0042",
+          "21c1fe7d-node-0043",
+          "21c1fe7d-node-0044",
+          "21c1fe7d-node-0045",
+          "21c1fe7d-node-0046"
+        ],
+        [
+          "21c1fe7d-node-0033",
+          "21c1fe7d-node-0034",
+          "21c1fe7d-node-0035",
+          "21c1fe7d-node-0036",
+          "21c1fe7d-node-0037"
+        ],
+        [
+          "21c1fe7d-node-0119",
+          "21c1fe7d-node-0120",
+          "21c1fe7d-node-0121",
+          "21c1fe7d-node-0122",
+          "21c1fe7d-node-0123",
+          "21c1fe7d-node-0124",
+          "21c1fe7d-node-0125",
+          "21c1fe7d-node-0126",
+          "21c1fe7d-node-0127",
+          "21c1fe7d-node-0128",
+          "21c1fe7d-node-0129"
+        ],
+        [
+          "daf35177-node-0003",
+          "daf35177-node-0004",
+          "daf35177-node-0005",
+          "daf35177-node-0006",
+          "daf35177-node-0007"
+        ],
+        [
+          "deda88a2-node-0017",
+          "deda88a2-node-0018",
+          "deda88a2-node-0019",
+          "deda88a2-node-0020",
+          "deda88a2-node-0021",
+          "deda88a2-node-0022",
+          "deda88a2-node-0023"
+        ],
+        [
+          "deda88a2-node-0009",
+          "deda88a2-node-0010",
+          "deda88a2-node-0011",
+          "deda88a2-node-0012",
+          "deda88a2-node-0013",
+          "deda88a2-node-0014",
+          "deda88a2-node-0015",
+          "deda88a2-node-0016"
+        ],
+        [
+          "39517d36-node-0004",
+          "39517d36-node-0005",
+          "39517d36-node-0006",
+          "39517d36-node-0007",
+          "39517d36-node-0008",
+          "39517d36-node-0009",
+          "39517d36-node-0010",
+          "39517d36-node-0011",
+          "39517d36-node-0012",
+          "39517d36-node-0013"
+        ]
+      ]
+    },
+    {
+      "id": "q061",
+      "category": "conditional",
+      "question": "می‌توانم رشته‌ام را عوض کنم؟",
+      "gold_node_ids": [
+        "21c1fe7d-node-0079",
+        "339a8901-node-0001",
+        "4884dedf-node-0049"
+      ],
+      "total_relevant_chunks": 3,
+      "first_hit_rank": {
+        "339a8901-node-0001": null,
+        "4884dedf-node-0049": null,
+        "21c1fe7d-node-0079": 1
+      },
+      "retrieved_node_ids": [
+        [
+          "21c1fe7d-node-0079",
+          "21c1fe7d-node-0080",
+          "21c1fe7d-node-0081",
+          "21c1fe7d-node-0082",
+          "21c1fe7d-node-0083"
+        ],
+        [
+          "339a8901-node-0000"
+        ],
+        [
+          "21c1fe7d-node-0084",
+          "21c1fe7d-node-0085",
+          "21c1fe7d-node-0086",
+          "21c1fe7d-node-0087",
+          "21c1fe7d-node-0088",
+          "21c1fe7d-node-0089",
+          "21c1fe7d-node-0090"
+        ],
+        [
+          "39517d36-node-0004",
+          "39517d36-node-0005",
+          "39517d36-node-0006",
+          "39517d36-node-0007",
+          "39517d36-node-0008",
+          "39517d36-node-0009",
+          "39517d36-node-0010",
+          "39517d36-node-0011",
+          "39517d36-node-0012",
+          "39517d36-node-0013"
+        ],
+        [
+          "4884dedf-node-0026",
+          "4884dedf-node-0027",
+          "4884dedf-node-0028",
+          "4884dedf-node-0029"
+        ],
+        [
+          "80831f2b-node-0022",
+          "80831f2b-node-0023",
+          "80831f2b-node-0024"
+        ],
+        [
+          "21c1fe7d-node-0055",
+          "21c1fe7d-node-0056",
+          "21c1fe7d-node-0057",
+          "21c1fe7d-node-0058",
+          "21c1fe7d-node-0059",
+          "21c1fe7d-node-0060",
+          "21c1fe7d-node-0061",
+          "21c1fe7d-node-0062",
+          "21c1fe7d-node-0063",
+          "21c1fe7d-node-0064"
+        ],
+        [
+          "4884dedf-node-0041",
+          "4884dedf-node-0042",
+          "4884dedf-node-0043",
+          "4884dedf-node-0044"
+        ],
+        [
+          "4884dedf-node-0003",
+          "4884dedf-node-0004",
+          "4884dedf-node-0005",
+          "4884dedf-node-0006",
+          "4884dedf-node-0007",
+          "4884dedf-node-0008",
+          "4884dedf-node-0009",
+          "4884dedf-node-0010",
+          "4884dedf-node-0011",
+          "4884dedf-node-0012",
+          "4884dedf-node-0013",
+          "4884dedf-node-0014"
+        ],
+        [
+          "4884dedf-node-0035",
+          "4884dedf-node-0036",
+          "4884dedf-node-0037"
+        ]
+      ]
+    }
+  ]
+}

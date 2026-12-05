@@ -1,0 +1,16 @@
+{
+  "module": "agentic_v2.guard.assert_real_stack",
+  "run_generation": true,
+  "no_retrieval": false,
+  "no_judge": true,
+  "rag_remote_url": "https://unsnap-reapply-confetti.ngrok-free.dev",
+  "engine_collection": "persian_rag__baai_bge_m3",
+  "engine_indexed_chunks": 81,
+  "engine_embedding": "BAAI/bge-m3",
+  "engine_reranker": "BAAI/bge-reranker-v2-m3",
+  "canary_sources": 1,
+  "generator_url": "https://acclimate-obsessed-pebbly.ngrok-free.dev/v1",
+  "generator_models": [
+    "gemma-4-e4b"
+  ]
+}

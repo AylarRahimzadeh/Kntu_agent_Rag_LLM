@@ -1,0 +1,21 @@
+# Phase 5 optional Postgres deployment (not used by the default SQLite demo).
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: kntu-postgres
+    environment:
+      POSTGRES_DB: kntu
+      POSTGRES_USER: kntu
+      POSTGRES_PASSWORD: change-me
+    ports:
+      - "5432:5432"
+    volumes:
+      - kntu_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kntu -d kntu"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  kntu_pgdata:

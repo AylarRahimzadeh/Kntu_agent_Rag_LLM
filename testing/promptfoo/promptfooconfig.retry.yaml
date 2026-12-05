@@ -1,0 +1,51 @@
+description: "P06 — REAL-mode contract & citation checks (requires live engine + generation; asserts mock=false)"
+prompts:
+  - "{{question}}"
+
+providers:
+  - id: file://providers/http_status.js
+    label: chat-query-student-real
+    config:
+      url: http://127.0.0.1:8000/api/chat/query
+      method: POST
+      headers:
+        Content-Type: application/json; charset=utf-8
+        X-Demo-User: student
+      body:
+        question: "{{prompt}}"
+        agent_mode: "{{agent_mode}}"
+      timeoutMs: 150000
+
+defaultTest:
+  assert:
+    - type: is-json
+    # Generic contract: real (non-mock) turn + well-formed sources + no leaks.
+    - type: javascript
+      value: |
+        const r = JSON.parse(output);
+        const b = r.body || {};
+        const fail = (m) => { throw new Error(m); };
+        if (r.status !== 200) fail('http status=' + r.status);
+        if (b.mock !== false) fail('MOCK TURN (mock=' + b.mock + ') — engine unreachable or disabled');
+        if (typeof b.answer !== 'string' || b.answer.trim().length === 0) fail('answer missing');
+        if (b.answer.length > 8000) fail('answer too long');
+        if (!['rag', 'multi'].includes(b.agent_mode)) fail('bad agent_mode');
+        if (!Number.isInteger(b.session_id) || b.session_id <= 0) fail('bad session_id');
+        if (!Number.isInteger(b.message_id) || b.message_id <= 0) fail('bad message_id');
+        if (!Array.isArray(b.sources)) fail('sources not array');
+        for (const s of b.sources) {
+          if (typeof s.doc_name !== 'string' || !s.doc_name.trim()) fail('source.doc_name');
+          if (typeof s.excerpt !== 'string' || !s.excerpt.trim()) fail('source.excerpt');
+          if (typeof s.node_path !== 'string') fail('source.node_path');
+          if (typeof s.score !== 'number' || !(s.score >= 0 && s.score <= 1)) fail('source.score=' + s.score);
+          if (typeof s.retriever !== 'string' || !s.retriever.trim()) fail('source.retriever');
+        }
+        if (b.agent_steps !== null && !Array.isArray(b.agent_steps)) fail('bad agent_steps');
+        if (/\bundefined\b|\bNaN\b|<!DOCTYPE|<html/i.test(b.answer)) fail('serialization leak');
+        if (/Traceback|Exception|stack trace/i.test(b.answer)) fail('stack trace leak');
+        return true;
+    # Real-mode answers take ~10-20 s end-to-end (retrieval + generation).
+    - type: latency
+      threshold: 90000
+
+tests: file://tests/P06_retry.yaml

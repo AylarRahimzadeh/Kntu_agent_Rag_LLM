@@ -1,0 +1,31 @@
+description: "P03 — mock keyword routing (mock / infrastructure-only)"
+prompts:
+  - "{{question}}"
+
+providers:
+  - id: file://providers/http_status.js
+    label: chat-query-student
+    config:
+      url: http://127.0.0.1:8000/api/chat/query
+      method: POST
+      headers:
+        Content-Type: application/json; charset=utf-8
+        X-Demo-User: student
+      body:
+        question: "{{prompt}}"
+        agent_mode: "{{agent_mode}}"
+
+defaultTest:
+  assert:
+    - type: is-json
+    - type: javascript
+      value: |
+        const r = JSON.parse(output);
+        if (r.status !== 200) throw new Error('status=' + r.status);
+        const b = r.body;
+        if (b.mock !== true) throw new Error('expected mock=true');
+        if (!Array.isArray(b.sources)) throw new Error('sources not array');
+        if (typeof b.answer !== 'string' || b.answer.trim().length < 20) throw new Error('answer missing');
+        return true;
+
+tests: file://tests/P03_routing_mock.yaml

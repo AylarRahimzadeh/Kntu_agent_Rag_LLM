@@ -1,0 +1,15 @@
+- description: "P01 healthy call (must PASS)"
+  vars:
+    question: "شرایط فارغ‌التحصیلی دوره کارشناسی چیست؟"
+    agent_mode: rag
+  assert:
+    - type: is-json
+    - type: javascript
+      value: "const r = JSON.parse(output);\nif (r.status !== 200) throw new Error('status=' + r.status);\nconst b = r.body;\nconst fail = (m) => { throw new Error(m); };\nif (typeof b.answer !== 'string' || b.answer.trim().length < 20) fail('answer missing/too short');\nif (b.answer.length > 8000) fail('answer too long');\nif (b.mock !== true) fail('expected mock=true in phase 1');\nif (!Number.isInteger(b.session_id) || b.session_id <= 0) fail('bad session_id');\nif (!Number.isInteger(b.message_id) || b.message_id <= 0) fail('bad message_id');\nif (!['rag', 'multi'].includes(b.agent_mode)) fail('bad agent_mode');\nif (!Array.isArray(b.sources)) fail('sources not array');\nfor (const s of b.sources) {\n  if (typeof s.doc_name !== 'string' || !s.doc_name) fail('source.doc_name');\n  if (typeof s.excerpt !== 'string' || !s.excerpt) fail('source.excerpt');\n  if (typeof s.node_path !== 'string') fail('source.node_path');\n}\nif (b.agent_steps !== null && !Array.isArray(b.agent_steps)) fail('bad agent_steps');\nif (/\\bundefined\\b|\\bNaN\\b|<!DOCTYPE|<html/i.test(b.answer)) fail('serialization leak');\nif (/\\bnull\\b/i.test(b.answer)) fail('null leak');\nif (/Traceback|Exception|stack trace/i.test(b.answer)) fail('stack trace leak');\nif (/mock.*banner/i.test(b.answer)) fail('banner leaked into answer');\nreturn true;"
+- description: "P01 SELFTEST deliberately wrong (must FAIL)"
+  vars:
+    question: "شرایط فارغ‌التحصیلی دوره کارشناسی چیست؟"
+    agent_mode: rag
+  assert:
+    - type: equals
+      value: "IMPOSSIBLE"

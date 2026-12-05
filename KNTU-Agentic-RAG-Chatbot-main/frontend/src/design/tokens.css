@@ -1,0 +1,91 @@
+/* Design tokens — Phase 12.2, Option A (navy primary + teal accent).
+ * Single source of truth for colour. Tailwind maps to these vars (see tailwind.config.js).
+ * Components must use tokens (bg-surface, text-primary, accent, etc.) — no hard-coded hex.
+ */
+
+:root {
+  --color-primary: #1b3a6b;        /* deep navy */
+  --color-primary-strong: #122850; /* navy dark (hover / hero) */
+  --color-primary-solid: #1b3a6b;  /* filled primary buttons (white text, both modes) */
+  --color-accent: #0e7c86;         /* teal — citations, links, AI accent only (4.5:1 on white) */
+  --color-page: #f6f8fb;           /* app/page background (cool light gray) */
+  --color-surface: #ffffff;
+  --color-surface-subtle: #f4f6f9;
+  --color-surface-muted: #eef0f5;
+  --color-border: #dee2e6;
+  --color-border-subtle: #e5eaf1;
+  --color-text: #2c3e50;
+  --color-text-subtle: #4a5568;
+  --color-text-muted: #5b6b7c;     /* metadata; ≥4.5:1 on page AND surface-muted (Phase 5.3) */
+  --color-success: #5a9a2e;
+  --color-warning: #e07820;
+  --color-danger: #dc2626;
+  --color-danger-solid: #dc2626;   /* filled danger buttons (white text) */
+  --color-info: #0e7c86;
+  --track: #dee2e6;
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+
+  --shadow-card: 0 1px 3px 0 rgba(16, 40, 80, 0.08), 0 1px 2px -1px rgba(16, 40, 80, 0.08);
+  --shadow-card-hover: 0 8px 24px -6px rgba(16, 40, 80, 0.18);
+
+  /* Unified hover language (roadmap 0.2). Every hover state uses these:
+   * surfaces tint, cards lift 2px + shadow, icon buttons tint + darken,
+   * press scales to 0.98. No hover:scale > 1 and no shadow-xl. */
+  --hover-duration: 180ms;
+  --hover-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --hover-surface: #f1f4f9;
+  --hover-surface-strong: #e9eef6;
+  --hover-border: #1b3a6b;
+  --hover-danger-bg: #fef2f2;
+  --hover-danger-strong: #b91c1c;
+  --hover-on-dark: rgba(255, 255, 255, 0.1);
+  --hover-primary: #122850;        /* filled navy buttons darken one step */
+}
+
+.dark {
+  --color-primary: #7fb3e8;
+  --color-primary-strong: #a8cdf0;
+  --color-primary-solid: #1b3a6b;
+  --color-accent: #5eead4;         /* teal-300 — legible on dark surfaces */
+  --color-page: #0a1120;
+  --color-surface: #13213a;
+  --color-surface-subtle: #0f1a2e;
+  --color-surface-muted: #182742;
+  --color-border: #293b5c;
+  --color-border-subtle: #22324f;
+  --color-text: #e2e8f0;
+  --color-text-subtle: #cbd5e1;
+  --color-text-muted: #94a3b8;
+  --color-success: #7fbf4d;
+  --color-warning: #f0974d;
+  --color-danger: #f87171;
+  --color-danger-solid: #b91c1c;
+  --color-info: #5eead4;
+  --track: #22324f;
+
+  --hover-surface: #182742;
+  --hover-surface-strong: #22324f;
+  --hover-border: #7fb3e8;
+  --hover-danger-bg: rgba(248, 113, 113, 0.12);
+  --hover-danger-strong: #991b1b;
+  --hover-on-dark: rgba(255, 255, 255, 0.1);
+  --hover-primary: #254a7d;        /* lighter navy step on dark surfaces */
+}
+
+/* Self-hosted Persian font (offline, no CDN).
+ * Vazirmatn Variable covers weights 100–900 with a single 111KB file.
+ * Licence: SIL Open Font License 1.1 — see assets/fonts/OFL.txt.
+ */
+@font-face {
+  font-family: 'Vazirmatn';
+  src: local('Vazirmatn'),
+    url('../assets/fonts/Vazirmatn-Variable.woff2') format('woff2-variations'),
+    url('../assets/fonts/Vazirmatn-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}

@@ -1,0 +1,149 @@
+# =============================================================================
+# Python / test caches
+# =============================================================================
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.tox/
+
+# =============================================================================
+# Virtual environments
+# =============================================================================
+.venv/
+.venv*/
+venv/
+env/
+
+# =============================================================================
+# Node / frontend build output
+# =============================================================================
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/test-results/
+frontend/playwright-report/
+npm-debug.log*
+
+# =============================================================================
+# Secrets and local environment
+# =============================================================================
+.env
+.env.*
+!.env.example
+KNTU-Agentic-RAG-Chatbot-main/frontend/.env.development
+KNTU-Agentic-RAG-Chatbot-main/backend/.env.bak-before-mock
+
+# =============================================================================
+# Runtime state / databases / user uploads
+# =============================================================================
+*.db
+*.db-*
+*.db.*
+*.sqlite
+*.sqlite3
+users_state.json
+rag_settings.json
+index_state.json
+import_report.json
+KNTU-Agentic-RAG-Chatbot-main/backend/uploaded_docs/
+dataset-audit/knowledge/metadata_overrides.json
+
+# =============================================================================
+# Logs and editor/OS noise
+# =============================================================================
+*.log
+*.bak
+*.bak-*
+*.mockbak*
+*.orig
+*.rej
+*.tmp
+Thumbs.db
+desktop.ini
+.DS_Store
+.idea/
+.vscode/
+.ipynb_checkpoints/
+!Agentic-RAG-Edu-main/gemma-4-family-evaluation.ipynb
+
+# =============================================================================
+# Hardware simulation / Vivado output
+# =============================================================================
+hardware/data/
+hardware/xsim.dir/
+hardware/.Xil/
+*.jou
+*.pb
+*.wdb
+*.str
+*.vcd
+*.fst
+*.dcp
+*.rpt
+*.xpr
+xvlog.*
+xelab.*
+xsim.*
+vivado*
+webtalk*
+
+# =============================================================================
+# Generated dataset indexes / exports / archives
+# =============================================================================
+dataset-audit/knowledge/phase3_index/
+dataset-audit/knowledge/backups/
+dataset-audit/knowledge_v2/
+dataset-audit/export/
+dataset-audit/kntu_knowledge_base/
+dataset-audit/coverage/
+dataset-audit/form-validation/
+dataset-audit/word-experiment/
+dataset-audit/phase0-regulations/
+dataset-audit/*.zip
+*.zip
+
+# =============================================================================
+# Testing scratch output (kept reports are committed explicitly)
+# =============================================================================
+testing/results/
+testing/backups/
+testing/jmeter/results/
+testing/jmeter/lib/
+testing/promptfoo/results/
+*.jtl
+
+# =============================================================================
+# Internal audit runs (reports are committed; raw sandboxes are not)
+# =============================================================================
+project-audit/phase0/runs/
+project-audit/phase0/backups/
+project-audit/phase1/results/
+project-audit/phase2/results/
+project-audit/phase3/results/
+project-audit/phase3/backup-*
+project-audit/phase4/results/
+project-audit/phase5/results/
+project-audit/phase6/bench/runs/
+project-audit/phase6/bench/results/
+project-audit/review_bundle/
+project-audit/*.zip
+
+# =============================================================================
+# Thesis build scratch (final PDF/Markdown are committed)
+# =============================================================================
+Report/.docx_backup_*/
+Report/*.docx.tmp
+Report/_preview/
+Report/**/__pycache__/
+
+# =============================================================================
+# Old UI roadmap screenshots (final screenshots are kept)
+# =============================================================================
+KNTU-Agentic-RAG-Chatbot-main/docs/ui/roadmap/
+KNTU-Agentic-RAG-Chatbot-main/phase5-*

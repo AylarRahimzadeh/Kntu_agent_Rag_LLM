@@ -1,0 +1,194 @@
+# =============================================================================
+# Persian RAG Pipeline — Global Configuration
+# محیط اجرا: Kaggle Notebook (T4x2 / P100)
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# مسیرهای سیستم‌فایل Kaggle
+# قانون کگل:
+#   /kaggle/input/  — فقط خواندنی (Read-Only)  ← اسناد و مدل‌های از پیش بارشده
+#   /kaggle/working/ — خواندنی/نوشتنی          ← خروجی‌ها، دیتابیس برداری، لاگ‌ها
+# -----------------------------------------------------------------------------
+paths:
+  # مسیر پوشه‌ای که فایل‌های Markdown/PDF آیین‌نامه در آن قرار دارند
+  # در Kaggle: از طریق Dataset Add → نام dataset خود را جایگزین کنید
+  documents_dir: "/kaggle/input/persian-regulations/documents"
+
+  # مسیر ذخیره خروجی‌های نهایی (پاسخ‌ها، گزارش‌ها)
+  output_dir: "/kaggle/working/output"
+
+  # مسیر ذخیره لاگ‌های اجرا
+  logs_dir: "/kaggle/working/logs"
+
+  # مسیر ذخیره دیتابیس برداری (ChromaDB یا FAISS index)
+  vector_store_dir: "/kaggle/working/vector_store"
+
+  # مسیر کش مدل‌های HuggingFace (برای جلوگیری از دانلود مجدد)
+  # در Kaggle می‌توان مدل را به عنوان Dataset اضافه کرد
+  model_cache_dir: "/kaggle/working/model_cache"
+
+
+# -----------------------------------------------------------------------------
+# پایپ‌لاین اصلی
+# -----------------------------------------------------------------------------
+pipeline:
+  top_k: 5                    # تعداد Chunk نهایی برگشتی به کاربر
+  reranker_enabled: true      # آیا مرحله Rerank فعال باشد؟
+  retrieval_top_k_multiplier: 4  # top_k_dense = top_k * این ضریب (برای Rerank)
+
+
+# -----------------------------------------------------------------------------
+# مدل Embedding
+# -----------------------------------------------------------------------------
+embedding:
+  # گزینه ۱ — مدل فارسی محلی (پیش‌فرض)
+  model_name: "HooshvareLab/bert-fa-base-uncased"
+  embedding_dim: 768
+  batch_size: 32              # روی T4x2 می‌توان تا 64 افزایش داد
+  device: "cuda"              # kaggle GPU: "cuda" | بدون GPU: "cpu"
+  normalize_embeddings: true  # L2-normalize برای Cosine Similarity بهتر
+
+  # گزینه ۲ — OpenAI (غیرفعال — فقط برای تست محلی)
+  # model_name: "text-embedding-3-small"
+  # api_key_env: "OPENAI_API_KEY"    # نام متغیر محیطی در Kaggle Secrets
+
+
+# -----------------------------------------------------------------------------
+# استراتژی تقطیع (Chunking)
+# برای سوییچ بین چانکرها فقط strategy را تغییر دهید:
+#   hierarchical  ← پیش‌فرض قدیم (Pre-Order DFS)
+#   adaptive      ← الگوریتم کشویی جدید (Post-Order DFS / Bottom-Up Roll-up)
+#   fixed         ← baseline ساده/ناآگاه از ساختار (فقط برای بنچمارکِ RQ1؛
+#                   هرگز به‌عنوانِ استراتژیِ سرویس‌دهیِ زنده استفاده نشود)
+# -----------------------------------------------------------------------------
+chunking:
+  strategy: "adaptive"        # hierarchical | adaptive | fixed
+
+  # سقف توکن هر چانک — در پایپ‌لاین کامل توسط RAGOrchestrator
+  # روی model_max_length - 2 تنظیم می‌شود (مثلاً ۵۱۰ برای ParsBERT).
+  max_chunk_tokens: 512
+
+  # ── حالت Adaptive (strategy: adaptive) ──────────────────────────────────
+  # mode: auto  → min و overlap از روی max_chunk_tokens محاسبه می‌شوند
+  # mode: manual → مقادیر دستی زیر مستقیماً استفاده می‌شوند
+  mode: "auto"
+
+  # پارامترهای حالت Auto:
+  min_fill_ratio: 0.75    # min_chunk_tokens = max_chunk_tokens × این نسبت
+  overlap_ratio:  0.12    # overlap_tokens   = max_chunk_tokens × این نسبت
+  min_cap:        400     # سقف سخت min برای مدل‌های بزرگ مثل BGE-M3
+  overlap_cap:    64      # سقف سخت overlap
+
+  # پارامترهای حالت Manual (فقط وقتی mode: manual):
+  min_chunk_tokens: 128
+  overlap_tokens:   64
+
+
+# -----------------------------------------------------------------------------
+# پایگاه داده برداری (Vector Store)
+# -----------------------------------------------------------------------------
+vector_store:
+  backend: "chroma"           # chroma | faiss
+
+  chroma:
+    persist_directory: "/kaggle/working/vector_store/chroma_db"
+    collection_name: "persian_rag"
+    distance_metric: "cosine" # cosine | l2
+
+  faiss:
+    index_path: "/kaggle/working/vector_store/faiss.index"
+    metadata_path: "/kaggle/working/vector_store/faiss_metadata.pkl"
+    index_type: "Flat"        # Flat | IVF | HNSW
+    metric: "cosine"          # cosine | l2
+
+
+# -----------------------------------------------------------------------------
+# پیش‌پردازش متن فارسی
+# -----------------------------------------------------------------------------
+preprocessing:
+  normalizer: "persian"       # persian (hazm) | parsivar
+  tokenizer: "hazm"           # hazm | parsivar
+  remove_diacritics: true
+  normalize_arabic_chars: true
+  normalize_numbers: true
+
+
+# -----------------------------------------------------------------------------
+# بازیابی ترکیبی (Hybrid Retrieval)
+# -----------------------------------------------------------------------------
+retrieval:
+  dense_weight: 0.6           # وزن بازیابی معنایی در RRF
+  sparse_weight: 0.4          # وزن بازیابی BM25 در RRF
+  rrf_k: 60                   # ثابت RRF
+
+
+# -----------------------------------------------------------------------------
+# بازرتبه‌بندی Cross-Encoder
+# برای تعویض مدل فقط model_name را تغییر دهید — نیاز به تغییر کد نیست:
+#   فارسی تخصصی (پیش‌فرض): safora/reranker-xlm-roberta-large
+#   چندزبانه قوی:            BAAI/bge-reranker-v2-m3
+# -----------------------------------------------------------------------------
+reranker:
+  model_name: "safora/reranker-xlm-roberta-large"
+  device: "cuda"
+  batch_size: 32        # جفت (کوئری، chunk) در هر forward pass — ایمن برای T4
+  max_length: 512       # هر دو مدل safora و BAAI روی ۵۱۲ توکن بهینه‌سازی شده‌اند
+  use_vector_text: false  # true  → chunk.vector_text (breadcrumb + متن)
+                          # false → chunk.text (محتوای خالص — پیش‌فرض)
+
+
+# -----------------------------------------------------------------------------
+# پاسخ‌ساز (Generation)
+# برای سوییچ بین API ابری و مدل لوکال فقط backend را تغییر دهید:
+#   api   — مدل‌های ابری با پروتکل OpenAI-Compatible (پیش‌فرض)
+#   local — مدل HuggingFace روی GPU کگل (پیاده‌سازی در اسپرینت بعد)
+#   null  — بدون پاسخ‌ساز؛ ارکستراتور فقط search را در دسترس می‌گذارد
+# -----------------------------------------------------------------------------
+generation:
+  backend: "api"            # api | local | null
+
+  api:
+    base_url:    "https://api.openai.com/v1"
+    model:       "gpt-4o-mini"
+    api_key_env: "OPENAI_API_KEY"   # نام Kaggle Secret / متغیر محیطی
+    max_tokens:  1024
+    temperature: 0.1
+    timeout:     30                 # ثانیه — قطعی API را تشخیص می‌دهد
+
+  local:
+    model_name:     "Qwen/Qwen2.5-7B-Instruct"
+    device:         "cuda"
+    load_in_4bit:   true            # bitsandbytes — صرفه‌جویی VRAM روی T4
+    max_new_tokens: 512
+    temperature:    0.1
+    do_sample:      false           # greedy برای پاسخ مبتنی بر سند (RAG)
+
+  prompt:
+    max_context_tokens:  2000       # سقف توکن برای چانک‌های تزریق‌شده
+    include_breadcrumbs: true       # hierarchy_path هر chunk به prompt اضافه شود
+    chunk_separator:    "\n---\n"   # جداکننده‌ی بصری بین چانک‌ها
+
+  # قالب prompt فارسی — placeholderها: {context}, {question}
+  # هرگونه تغییر در سیاست پاسخ‌گویی اینجا اعمال می‌شود، نه در کد.
+  prompt_template: |
+    تو دستیار هوشمند دانشگاه خواجه نصیر هستی. وظیفه تو پاسخ دقیق به سوالات بر اساس مستندات زیر است.
+
+    [مستندات]
+    {context}
+
+    [قوانین اکید]
+    ۱. فقط و فقط از [مستندات] بالا برای پاسخ استفاده کن.
+    ۲. اگر پاسخ در مستندات نیست، دقیقاً بگو: «پاسخ این سوال در مستندات موجود یافت نشد.» و از خودت چیزی نساز.
+    ۳. در انتهای هر پاراگراف، نام منبع (مثلا: ماده ۲، تبصره ۱) را ذکر کن.
+
+    سوال کاربر: {question}
+    پاسخ:
+
+
+# -----------------------------------------------------------------------------
+# لاگ‌گذاری
+# -----------------------------------------------------------------------------
+logging:
+  level: "INFO"               # DEBUG | INFO | WARNING | ERROR
+  format: "%(asctime)s — %(name)s — %(levelname)s — %(message)s"
+  log_file: "/kaggle/working/logs/persian_rag.log"

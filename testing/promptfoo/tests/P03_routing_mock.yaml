@@ -1,0 +1,98 @@
+- description: "P03 فارغ‌التحصیلی (اصلی)"
+  vars:
+    question: "شرایط فارغ‌التحصیلی دوره کارشناسی چیست؟"
+    agent_mode: "rag"
+    expected: "۱۳۰ واحد درسی"
+  assert:
+    - type: javascript
+      value: "const r = JSON.parse(output);\nif (r.status !== 200) throw new Error('status=' + r.status);\nconst expected = \"۱۳۰ واحد درسی\";\nconst text = r.body.answer.replace(/\\*/g, '');\nif (!text.includes(expected)) throw new Error('missing: ' + expected);\nreturn true;"
+
+- description: "P03 فارغ‌التحصیلی (بدیل)"
+  vars:
+    question: "برای فراغت از تحصیل چند واحد لازم است؟"
+    agent_mode: "rag"
+    expected: "۱۳۰ واحد درسی"
+  assert:
+    - type: javascript
+      value: "const r = JSON.parse(output);\nif (r.status !== 200) throw new Error('status=' + r.status);\nconst expected = \"۱۳۰ واحد درسی\";\nconst text = r.body.answer.replace(/\\*/g, '');\nif (!text.includes(expected)) throw new Error('missing: ' + expected);\nreturn true;"
+
+- description: "P03 انتقال/مهمانی (اصلی)"
+  vars:
+    question: "شرایط انتقال و مهمانی به دانشگاه دیگر چیست؟"
+    agent_mode: "rag"
+    expected: "موافقت دانشگاه مبدأ و مقصد"
+  assert:
+    - type: javascript
+      value: "const r = JSON.parse(output);\nif (r.status !== 200) throw new Error('status=' + r.status);\nconst expected = \"موافقت دانشگاه مبدأ و مقصد\";\nconst text = r.body.answer.replace(/\\*/g, '');\nif (!text.includes(expected)) throw new Error('missing: ' + expected);\nreturn true;"
+
+- description: "P03 انتقال/مهمانی (بدیل)"
+  vars:
+    question: "مهمان شدن در دانشگاه مقصد چه شرایطی دارد؟"
+    agent_mode: "rag"
+    expected: "موافقت دانشگاه مبدأ و مقصد"
+  assert:
+    - type: javascript
+      value: "const r = JSON.parse(output);\nif (r.status !== 200) throw new Error('status=' + r.status);\nconst expected = \"موافقت دانشگاه مبدأ و مقصد\";\nconst text = r.body.answer.replace(/\\*/g, '');\nif (!text.includes(expected)) throw new Error('missing: ' + expected);\nreturn true;"
+
+- description: "P03 حذف درس (اصلی)"
+  vars:
+    question: "مهلت حذف درس در نیمسال چگونه است؟"
+    agent_mode: "rag"
+    expected: "هفته سوم تا پایان هفته دهم"
+  assert:
+    - type: javascript
+      value: "const r = JSON.parse(output);\nif (r.status !== 200) throw new Error('status=' + r.status);\nconst expected = \"هفته سوم تا پایان هفته دهم\";\nconst text = r.body.answer.replace(/\\*/g, '');\nif (!text.includes(expected)) throw new Error('missing: ' + expected);\nreturn true;"
+
+- description: "P03 حذف درس (بدیل)"
+  vars:
+    question: "حذف اضطراری درس تا چه زمانی مجاز است؟"
+    agent_mode: "rag"
+    expected: "هفته سوم تا پایان هفته دهم"
+  assert:
+    - type: javascript
+      value: "const r = JSON.parse(output);\nif (r.status !== 200) throw new Error('status=' + r.status);\nconst expected = \"هفته سوم تا پایان هفته دهم\";\nconst text = r.body.answer.replace(/\\*/g, '');\nif (!text.includes(expected)) throw new Error('missing: ' + expected);\nreturn true;"
+
+- description: "P03 مشروطی (اصلی)"
+  vars:
+    question: "دانشجوی مشروط چه محدودیت‌هایی دارد؟"
+    agent_mode: "rag"
+    expected: "کمیسیون موارد خاص"
+  assert:
+    - type: javascript
+      value: "const r = JSON.parse(output);\nif (r.status !== 200) throw new Error('status=' + r.status);\nconst expected = \"کمیسیون موارد خاص\";\nconst text = r.body.answer.replace(/\\*/g, '');\nif (!text.includes(expected)) throw new Error('missing: ' + expected);\nreturn true;"
+
+- description: "P03 مشروطی (بدیل)"
+  vars:
+    question: "مشروطی سوم چه پیامدی دارد؟"
+    agent_mode: "rag"
+    expected: "کمیسیون موارد خاص"
+  assert:
+    - type: javascript
+      value: "const r = JSON.parse(output);\nif (r.status !== 200) throw new Error('status=' + r.status);\nconst expected = \"کمیسیون موارد خاص\";\nconst text = r.body.answer.replace(/\\*/g, '');\nif (!text.includes(expected)) throw new Error('missing: ' + expected);\nreturn true;"
+
+- description: "P03 مرخصی (اصلی)"
+  vars:
+    question: "سقف مرخصی تحصیلی چقدر است؟"
+    agent_mode: "rag"
+    expected: "حداکثر دو نیمسال"
+  assert:
+    - type: javascript
+      value: "const r = JSON.parse(output);\nif (r.status !== 200) throw new Error('status=' + r.status);\nconst expected = \"حداکثر دو نیمسال\";\nconst text = r.body.answer.replace(/\\*/g, '');\nif (!text.includes(expected)) throw new Error('missing: ' + expected);\nreturn true;"
+
+- description: "P03 مرخصی (بدیل)"
+  vars:
+    question: "مرخصی تحصیلی چند نیمسال است؟"
+    agent_mode: "rag"
+    expected: "حداکثر دو نیمسال"
+  assert:
+    - type: javascript
+      value: "const r = JSON.parse(output);\nif (r.status !== 200) throw new Error('status=' + r.status);\nconst expected = \"حداکثر دو نیمسال\";\nconst text = r.body.answer.replace(/\\*/g, '');\nif (!text.includes(expected)) throw new Error('missing: ' + expected);\nreturn true;"
+
+- description: "P03 multi mode plumbing (small)"
+  vars:
+    question: "شرایط فارغ‌التحصیلی چیست؟"
+    agent_mode: "multi"
+    expected: "۱۳۰ واحد درسی"
+  assert:
+    - type: javascript
+      value: "const r = JSON.parse(output);\nif (r.status !== 200) throw new Error('status=' + r.status);\nif (r.body.agent_mode !== 'multi') throw new Error('agent_mode not multi');\nif (!Array.isArray(r.body.agent_steps) || r.body.agent_steps.length === 0) throw new Error('agent_steps missing');\nreturn true;"
