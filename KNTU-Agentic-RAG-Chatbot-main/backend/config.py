@@ -278,6 +278,13 @@ TOKEN_ESTIMATE_CHARS_PER_TOKEN = float(os.environ.get("TOKEN_ESTIMATE_CHARS_PER_
 CHAT_MAX_INPUT_TOKENS = int(os.environ.get("CHAT_MAX_INPUT_TOKENS", "10000"))
 CHAT_MAX_OUTPUT_TOKENS = int(os.environ.get("CHAT_MAX_OUTPUT_TOKENS", "1024"))
 CHAT_MAX_QUESTION_CHARS = int(os.environ.get("CHAT_MAX_QUESTION_CHARS", "2000"))
+# PE-T20 structured policy telemetry:
+#   off     → no structured decision work
+#   shadow  → derive + log decision/confidence/version, never change the answer
+#   enforce → reserved for future enforcement; this release still logs only
+STRUCTURED_POLICY_MODE = os.environ.get("STRUCTURED_POLICY_MODE", "shadow").strip().lower()
+if STRUCTURED_POLICY_MODE not in ("off", "shadow", "enforce"):
+    STRUCTURED_POLICY_MODE = "shadow"
 # Conservative per-turn reservation = max input + max output; settled to actual
 # estimated usage after the turn. 0 disables the daily quota.
 CHAT_DAILY_TOKEN_QUOTA = int(os.environ.get("CHAT_DAILY_TOKEN_QUOTA", "1000000"))

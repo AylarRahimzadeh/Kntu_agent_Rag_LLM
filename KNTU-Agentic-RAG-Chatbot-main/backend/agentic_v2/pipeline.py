@@ -41,6 +41,7 @@ from database import SessionLocal
 from models import ChatMessage
 from services import observability, rag_remote, settings_service, system_events, token_budget
 from agentic_v2 import fusion
+from agentic_v2 import policy_decision as pd
 from agentic_v2 import policy_prompt as pp
 
 logger = logging.getLogger(__name__)
@@ -524,6 +525,26 @@ async def answer_events(
     #    it on the `done` frame and the frontend swaps the streamed text.
     answer = "".join(accumulated)
     cited = pp.cited_indices(answer, kept)
+
+    # PE-T20: shadow/log-only structured policy telemetry.  This never edits
+    # `answer`, `cited` or `shown`; it only records decision/confidence/version.
+    # `enforce` is accepted by the flag but intentionally remains log-only in
+    # this release — answer/citation enforcement is PP-T22/PE-T25 work.
+    structured_mode = str(getattr(config, "STRUCTURED_POLICY_MODE", "shadow")).lower()
+    if structured_mode not in ("off", "shadow", "enforce"):
+        structured_mode = "shadow"
+    if structured_mode != "off":
+        try:
+            decision = pd.shadow_decision(answer, question, kept)
+            pd.log_policy_decision(
+                decision,
+                mode=structured_mode,
+                policy_id=pp.PROMPT_ID,
+                policy_version=pp.PROMPT_VERSION,
+            )
+        except Exception:  # noqa: BLE001 — telemetry must never break the live turn
+            logger.exception("structured policy telemetry failed; answer unchanged")
+
     shown = [dict(sources[i - 1]) for i in cited]
     answer = pp.renumber_citations(answer, cited)
     observability.log_stage(
