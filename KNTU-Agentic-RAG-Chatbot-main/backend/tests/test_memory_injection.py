@@ -88,7 +88,7 @@ def test_stable_pipeline_forwards_facts_to_generation():
             }
 
         async def fake_stream(question, sources, *, temperature, max_tokens,
-                              student_facts=None):
+                              student_facts=None, finish_state=None):
             captured["facts"] = student_facts
             captured["prompt_facts"] = student_facts
             yield "پاسخ آزمایشی"

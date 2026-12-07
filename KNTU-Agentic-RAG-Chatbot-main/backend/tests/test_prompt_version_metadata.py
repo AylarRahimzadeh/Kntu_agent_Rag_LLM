@@ -87,7 +87,7 @@ def test_agentic_meta_and_final_carry_prompt_metadata(monkeypatch):
             "retrieval": None,
         }
 
-    async def fake_stream(messages, *, temperature, max_tokens):
+    async def fake_stream(messages, *, temperature, max_tokens, finish_state=None):
         yield "پاسخ بدون ارجاع"
 
     monkeypatch.setattr(v2.rag_remote, "is_enabled", lambda: True)

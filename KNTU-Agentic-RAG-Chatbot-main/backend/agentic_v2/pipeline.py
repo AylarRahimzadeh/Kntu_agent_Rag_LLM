@@ -126,8 +126,9 @@ def _payload(messages: List[Dict[str, str]], *, temperature: float,
 
 
 async def _chat(messages: List[Dict[str, str]], *, temperature: float,
-                max_tokens: int) -> str:
-    """Non-streaming chat completion (used by condensation)."""
+                max_tokens: int,
+                finish_state: Optional[Dict[str, Any]] = None) -> str:
+    """Non-streaming chat completion (used by condensation/enforce)."""
     url = config.LMSTUDIO_BASE_URL + "/chat/completions"
     try:
         async with httpx.AsyncClient(timeout=config.LMSTUDIO_TIMEOUT) as client:
@@ -141,13 +142,17 @@ async def _chat(messages: List[Dict[str, str]], *, temperature: float,
             choices = resp.json().get("choices") or []
             if not choices:
                 raise GenerationUnavailable("LLM returned no choices")
-            return ((choices[0].get("message") or {}).get("content") or "").strip()
+            choice = choices[0]
+            if finish_state is not None:
+                finish_state["finish_reason"] = choice.get("finish_reason")
+            return ((choice.get("message") or {}).get("content") or "").strip()
     except httpx.HTTPError as exc:
         raise GenerationUnavailable("LLM unreachable: {}".format(exc)) from exc
 
 
 async def _stream_chat(messages: List[Dict[str, str]], *, temperature: float,
-                       max_tokens: int) -> AsyncIterator[str]:
+                       max_tokens: int,
+                       finish_state: Optional[Dict[str, Any]] = None) -> AsyncIterator[str]:
     """Streaming chat completion — yields content fragments as they arrive.
 
     Raises :class:`GenerationUnavailable` on connection failure (attempted
@@ -181,7 +186,11 @@ async def _stream_chat(messages: List[Dict[str, str]], *, temperature: float,
                     choices = obj.get("choices") or []
                     if not choices:
                         continue
-                    token = (choices[0].get("delta") or {}).get("content")
+                    choice = choices[0]
+                    finish_reason = choice.get("finish_reason")
+                    if finish_reason and finish_state is not None:
+                        finish_state["finish_reason"] = finish_reason
+                    token = (choice.get("delta") or {}).get("content")
                     if token:
                         yield token
     except httpx.HTTPError as exc:
@@ -467,6 +476,7 @@ async def answer_events(
     prompt_tokens = token_budget.estimate_tokens(
         "\n".join(str(message.get("content") or "") for message in messages)
     )
+    finish_state: Dict[str, Any] = {}
 
     # PE-T20 enforce: JSON-only call + deterministic enforcement. Shadow/off
     # continue with the legacy free-text streaming path below.
@@ -475,7 +485,10 @@ async def answer_events(
         decision = None
         try:
             raw = await _chat(
-                messages, temperature=temperature, max_tokens=max_tokens
+                messages,
+                temperature=temperature,
+                max_tokens=max_tokens,
+                finish_state=finish_state,
             )
             decision = pd.parse_policy_decision(raw, kept, question)
             if decision.degraded:
@@ -487,6 +500,7 @@ async def answer_events(
                     repair_messages,
                     temperature=temperature,
                     max_tokens=max_tokens,
+                    finish_state=finish_state,
                 )
                 repaired = pd.parse_policy_decision(repaired_raw, kept, question)
                 if not repaired.degraded:
@@ -528,6 +542,16 @@ async def answer_events(
             policy_version=pp.STRUCTURED_PROMPT_VERSION,
             mode="enforce",
         )
+        finish_reason = finish_state.get("finish_reason")
+        truncated = finish_reason in ("length", "max_tokens")
+        if truncated:
+            system_events.record(
+                "generation_truncated",
+                "پاسخ structured policy به سقف max_tokens رسید و ممکن است ناقص "
+                "باشد. finish_reason={} max_tokens={}.".format(
+                    finish_reason, max_tokens
+                ),
+            )
         observability.log_stage(
             "generation",
             time.perf_counter() - gen_started,
@@ -543,6 +567,8 @@ async def answer_events(
                 "mock": False,
                 "prompt": pp.structured_prompt_metadata(),
                 "policy": policy_meta,
+                "truncated": truncated,
+                "finish_reason": finish_reason,
                 "usage": {
                     "prompt_tokens": prompt_tokens,
                     "completion_tokens": token_budget.estimate_tokens(answer),
@@ -561,7 +587,10 @@ async def answer_events(
         """Reliable completion + offline notice when the model returns nothing."""
         try:
             text = await _chat(
-                messages, temperature=temperature, max_tokens=max_tokens
+                messages,
+                temperature=temperature,
+                max_tokens=max_tokens,
+                finish_state=finish_state,
             )
         except GenerationUnavailable as exc:
             system_events.record(
@@ -593,7 +622,10 @@ async def answer_events(
     else:
         try:
             async for tok in _stream_chat(
-                messages, temperature=temperature, max_tokens=max_tokens
+                messages,
+                temperature=temperature,
+                max_tokens=max_tokens,
+                finish_state=finish_state,
             ):
                 got_any = True
                 accumulated.append(tok)
@@ -650,6 +682,14 @@ async def answer_events(
 
     shown = [dict(sources[i - 1]) for i in cited]
     answer = pp.renumber_citations(answer, cited)
+    finish_reason = finish_state.get("finish_reason")
+    truncated = finish_reason in ("length", "max_tokens")
+    if truncated:
+        system_events.record(
+            "generation_truncated",
+            "پاسخ مدل به سقف max_tokens رسید و ممکن است ناقص باشد. "
+            "finish_reason={} max_tokens={}.".format(finish_reason, max_tokens),
+        )
     observability.log_stage(
         "generation", time.perf_counter() - gen_started, kept_sources=kept
     )
@@ -661,6 +701,8 @@ async def answer_events(
             "mock": False,
             "prompt": pp.prompt_metadata(),
             "policy": policy_meta,
+            "truncated": truncated,
+            "finish_reason": finish_reason,
             "usage": {
                 "prompt_tokens": prompt_tokens,
                 "completion_tokens": token_budget.estimate_tokens(answer),

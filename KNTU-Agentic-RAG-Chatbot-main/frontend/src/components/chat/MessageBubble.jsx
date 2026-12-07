@@ -294,6 +294,13 @@ export default function MessageBubble({ message, isLast, question, onCitation })
             </p>
           )}
 
+          {message.truncated === true && (
+            <p className="mb-2 inline-flex items-center gap-1.5 rounded-lg border border-warning/40 bg-warning/10 px-2 py-0.5 text-meta font-medium text-warning">
+              <InformationCircleIcon className="h-3.5 w-3.5" aria-hidden="true" />
+              پاسخ ممکن است ناقص باشد (به سقف طول پاسخ رسید)
+            </p>
+          )}
+
           {turnStatus === 'failed' && (
             <p className="mb-2 inline-flex items-center gap-1.5 rounded-lg border border-danger/40 bg-danger/10 px-2 py-0.5 text-meta font-medium text-danger">
               <InformationCircleIcon className="h-3.5 w-3.5" aria-hidden="true" />

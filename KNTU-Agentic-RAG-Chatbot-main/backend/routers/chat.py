@@ -254,6 +254,8 @@ async def query(
         policy_decision=policy_meta.get("decision"),
         policy_confidence=policy_meta.get("confidence"),
         policy_version=policy_meta.get("policy_version"),
+        truncated=bool(result.get("truncated", False)),
+        finish_reason=result.get("finish_reason"),
     )
 
 
@@ -408,6 +410,8 @@ async def query_stream(
                         "policy_decision": policy_meta.get("decision"),
                         "policy_confidence": policy_meta.get("confidence"),
                         "policy_version": policy_meta.get("policy_version"),
+                        "truncated": bool(payload.get("truncated", False)),
+                        "finish_reason": payload.get("finish_reason"),
                         # Final canonical answer text: the agentic pipeline may
                         # renumber in-text citations to match the filtered
                         # source cards, so the client replaces the streamed

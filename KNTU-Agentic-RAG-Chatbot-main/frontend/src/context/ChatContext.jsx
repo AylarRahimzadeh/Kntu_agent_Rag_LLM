@@ -84,6 +84,7 @@ export function ChatProvider({ children }) {
         agent_steps: null,
         feedback: null,
         mock: false,   // Phase 7.4: set from the SSE meta/done frames
+        truncated: false, // PE-T24: set from the SSE done frame
         turn_id: null,
         status: 'pending',
         streaming: true,
@@ -161,6 +162,8 @@ export function ChatProvider({ children }) {
                     ...(evt && evt.sources != null ? { sources: evt.sources } : {}),
                     ...(evt && evt.answer != null ? { content: evt.answer } : {}),
                     ...(evt && evt.mock != null ? { mock: evt.mock === true } : {}),
+                    ...(evt && evt.truncated != null ? { truncated: evt.truncated === true } : {}),
+                    ...(evt && evt.finish_reason != null ? { finish_reason: evt.finish_reason } : {}),
                   }
                 : m
             )

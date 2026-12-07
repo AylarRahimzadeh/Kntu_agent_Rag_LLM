@@ -374,7 +374,7 @@ def _run_v2(monkeypatch, answer_text: str):
             "retrieval": None,
         }
 
-    async def fake_stream(messages, *, temperature, max_tokens):
+    async def fake_stream(messages, *, temperature, max_tokens, finish_state=None):
         yield answer_text
 
     monkeypatch.setattr(v2.rag_remote, "is_enabled", lambda: True)

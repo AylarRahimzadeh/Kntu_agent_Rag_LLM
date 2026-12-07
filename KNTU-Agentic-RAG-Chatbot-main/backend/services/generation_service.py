@@ -309,12 +309,17 @@ async def stream_generate(
     temperature: float,
     max_tokens: int,
     student_facts: Optional[Dict[str, str]] = None,
+    finish_state: Optional[Dict[str, Any]] = None,
 ) -> AsyncIterator[str]:
     """Stream the answer token-by-token from LM Studio.
 
     Yields successive content fragments. Raises :class:`GenerationUnavailable`
     if LM Studio is unreachable (the connection is attempted on the first
     iteration, before any token, so the caller can fall back cleanly).
+
+    ``finish_state`` (optional) receives ``{"finish_reason": ...}`` from the
+    final SSE chunk so callers can detect truncation without changing the
+    token-yield contract.
     """
     prompt, _ = build_prompt(question, sources, student_facts=student_facts)
     payload = _payload(prompt, temperature=temperature, max_tokens=max_tokens, stream=True)
@@ -341,9 +346,13 @@ async def stream_generate(
                     choices = obj.get("choices") or []
                     if not choices:
                         continue
+                    choice = choices[0]
+                    finish_reason = choice.get("finish_reason")
+                    if finish_reason and finish_state is not None:
+                        finish_state["finish_reason"] = finish_reason
                     # Only take visible content; ignore any reasoning_content a
                     # thinking model might emit (the chosen model is thinking-off).
-                    token = (choices[0].get("delta") or {}).get("content")
+                    token = (choice.get("delta") or {}).get("content")
                     if token:
                         yield token
     except httpx.HTTPError as exc:
@@ -358,6 +367,7 @@ async def generate_nonstream(
     temperature: float,
     max_tokens: int,
     student_facts: Optional[Dict[str, str]] = None,
+    finish_state: Optional[Dict[str, Any]] = None,
 ) -> str:
     """One non-streaming completion.
 
@@ -387,7 +397,10 @@ async def generate_nonstream(
     choices = data.get("choices") or []
     if not choices:
         return ""
-    message = choices[0].get("message") or {}
+    choice = choices[0]
+    if finish_state is not None:
+        finish_state["finish_reason"] = choice.get("finish_reason")
+    message = choice.get("message") or {}
     return (message.get("content") or "").strip()
 
 
@@ -398,6 +411,7 @@ async def generate(
     temperature: float,
     max_tokens: int,
     student_facts: Optional[Dict[str, str]] = None,
+    finish_state: Optional[Dict[str, Any]] = None,
 ) -> str:
     """Collect the full answer (drains :func:`stream_generate`)."""
     parts: List[str] = []
@@ -407,6 +421,7 @@ async def generate(
         temperature=temperature,
         max_tokens=max_tokens,
         student_facts=student_facts,
+        finish_state=finish_state,
     ):
         parts.append(token)
     return "".join(parts)

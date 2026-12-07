@@ -191,7 +191,7 @@ def _run_enforce(monkeypatch, responses):
             "retrieval": None,
         }
 
-    async def fake_chat(messages, *, temperature, max_tokens):
+    async def fake_chat(messages, *, temperature, max_tokens, finish_state=None):
         calls.append(messages)
         return responses.pop(0)
 

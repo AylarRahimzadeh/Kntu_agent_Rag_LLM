@@ -28,7 +28,7 @@ import time
 from typing import Any, Dict, List, Optional
 
 import config
-from services import generation_service, observability, rag_remote, settings_service, token_budget
+from services import generation_service, observability, rag_remote, settings_service, system_events, token_budget
 
 logger = logging.getLogger(__name__)
 
@@ -555,6 +555,8 @@ async def _generate_events(
                 "answer": text,
                 "mock": False,
                 "prompt": generation_service.prompt_metadata(),
+                "truncated": False,
+                "finish_reason": None,
                 "usage": {
                     "prompt_tokens": token_budget.estimate_tokens(question),
                     "completion_tokens": token_budget.estimate_tokens(text),
@@ -574,6 +576,7 @@ async def _generate_events(
     accumulated: List[str] = []
     got_any = False
     gen_started = time.perf_counter()
+    finish_state: Dict[str, Any] = {}
 
     if not stream:
         try:
@@ -583,6 +586,7 @@ async def _generate_events(
                 temperature=temperature,
                 max_tokens=max_tokens,
                 student_facts=student_facts,
+                finish_state=finish_state,
             )
         except generation_service.GenerationUnavailable:
             text = ""
@@ -599,6 +603,7 @@ async def _generate_events(
                 temperature=temperature,
                 max_tokens=max_tokens,
                 student_facts=student_facts,
+                finish_state=finish_state,
             ):
                 got_any = True
                 accumulated.append(tok)
@@ -621,6 +626,7 @@ async def _generate_events(
                     temperature=temperature,
                     max_tokens=max_tokens,
                     student_facts=student_facts,
+                    finish_state=finish_state,
                 )
             except generation_service.GenerationUnavailable:
                 text = ""
@@ -634,12 +640,22 @@ async def _generate_events(
     prompt_estimate = token_budget.estimate_tokens(question) + sum(
         token_budget.estimate_tokens(source.get("excerpt") or "") for source in sources
     )
+    finish_reason = finish_state.get("finish_reason")
+    truncated = finish_reason in ("length", "max_tokens")
+    if truncated:
+        system_events.record(
+            "generation_truncated",
+            "پاسخ مدل به سقف max_tokens رسید و ممکن است ناقص باشد. "
+            "finish_reason={} max_tokens={}.".format(finish_reason, max_tokens),
+        )
     yield (
         "final",
         {
             "answer": text,
             "mock": False,
             "prompt": generation_service.prompt_metadata(),
+            "truncated": truncated,
+            "finish_reason": finish_reason,
             "usage": {
                 "prompt_tokens": prompt_estimate,
                 "completion_tokens": token_budget.estimate_tokens(text),
@@ -762,6 +778,8 @@ async def get_answer(
     usage = None
     prompt = None
     policy = None
+    truncated = False
+    finish_reason = None
     async for kind, payload in answer_events(
         question, session_id, agent_mode, student_facts=student_facts,
         stream=False, history=history, settings=settings,
@@ -788,5 +806,10 @@ async def get_answer(
                 prompt = payload["prompt"]
             if payload.get("policy") is not None:
                 policy = payload["policy"]
+            if payload.get("truncated") is not None:
+                truncated = bool(payload.get("truncated"))
+            if payload.get("finish_reason") is not None:
+                finish_reason = payload.get("finish_reason")
     return {"answer": answer, "sources": sources, "agent_steps": agent_steps,
-            "mock": mock, "usage": usage, "prompt": prompt, "policy": policy}
+            "mock": mock, "usage": usage, "prompt": prompt, "policy": policy,
+            "truncated": truncated, "finish_reason": finish_reason}

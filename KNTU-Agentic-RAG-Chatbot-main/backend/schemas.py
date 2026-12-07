@@ -207,6 +207,9 @@ class ChatQueryResponse(BaseModel):
     policy_decision: Optional[str] = None
     policy_confidence: Optional[float] = None
     policy_version: Optional[str] = None
+    # PE-T24 generation truncation signal.
+    truncated: bool = False
+    finish_reason: Optional[str] = None
 
 
 class ChatMessageOut(BaseModel):
