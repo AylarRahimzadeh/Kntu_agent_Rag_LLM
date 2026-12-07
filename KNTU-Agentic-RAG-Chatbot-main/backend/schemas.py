@@ -231,6 +231,9 @@ class ChatMessageOut(BaseModel):
     prompt_version: Optional[str] = None
     turn_id: Optional[int] = None
     turn_status: Optional[str] = None
+    # PE-T24 truncation telemetry, joined from ChatTurn for history reload.
+    truncated: Optional[bool] = None
+    finish_reason: Optional[str] = None
 
     model_config = {"from_attributes": True}
 

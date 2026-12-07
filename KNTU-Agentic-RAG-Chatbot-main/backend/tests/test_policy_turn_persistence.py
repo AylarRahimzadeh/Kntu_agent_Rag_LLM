@@ -36,8 +36,9 @@ client = TestClient(app)
 
 @pytest.fixture(autouse=True)
 def _disable_rate_limit(monkeypatch):
-    """Keep the shared in-memory window from leaking into other API tests."""
+    """Keep the shared in-memory window/quota from leaking into other API tests."""
     monkeypatch.setattr(config, "CHAT_RATE_LIMIT_PER_MINUTE", 0)
+    monkeypatch.setattr(config, "CHAT_DAILY_TOKEN_QUOTA", 0)
 
 
 def _setup_db() -> None:

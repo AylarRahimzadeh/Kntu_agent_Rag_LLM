@@ -329,6 +329,8 @@ def set_turn_status(
     policy_decision: Optional[str] = None,
     policy_confidence: Optional[float] = None,
     policy_version: Optional[str] = None,
+    truncated: Optional[bool] = None,
+    finish_reason: Optional[str] = None,
 ) -> bool:
     """Move a turn to a new status in its own short transaction."""
     db = SessionLocal()
@@ -349,6 +351,10 @@ def set_turn_status(
             turn.policy_confidence = float(policy_confidence)
         if policy_version is not None:
             turn.policy_version = str(policy_version)[:64]
+        if truncated is not None:
+            turn.truncated = bool(truncated)
+        if finish_reason is not None:
+            turn.finish_reason = str(finish_reason)[:32]
         if usage:
             turn.prompt_tokens = usage.get("prompt_tokens")
             turn.completion_tokens = usage.get("completion_tokens")
@@ -397,6 +403,8 @@ def get_turn(turn_id: int) -> Optional[Dict[str, Any]]:
             "policy_decision": turn.policy_decision,
             "policy_confidence": turn.policy_confidence,
             "policy_version": turn.policy_version,
+            "truncated": turn.truncated,
+            "finish_reason": turn.finish_reason,
         }
     finally:
         db.rollback()

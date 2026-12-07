@@ -21,6 +21,8 @@ if str(ROOT) not in sys.path:
 
 from main import app  # noqa: E402
 from schemas import ChatQueryResponse  # noqa: E402
+from database import SessionLocal  # noqa: E402
+from models import ChatMessage, ChatSession, ChatTurn  # noqa: E402
 
 SOURCE = {
     "doc_name": "آیین‌نامه",
@@ -266,6 +268,7 @@ def test_query_response_schema_carries_truncation():
 @pytest.fixture(autouse=True)
 def _disable_rate_limit(monkeypatch):
     monkeypatch.setattr(config, "CHAT_RATE_LIMIT_PER_MINUTE", 0)
+    monkeypatch.setattr(config, "CHAT_DAILY_TOKEN_QUOTA", 0)
 
 
 def test_stream_done_frame_carries_truncation(monkeypatch):
@@ -304,3 +307,18 @@ def test_stream_done_frame_carries_truncation(monkeypatch):
     done = next(frame for frame in frames if frame.get("type") == "done")
     assert done["truncated"] is True
     assert done["finish_reason"] == "length"
+    session_id = frames[0]["session_id"]
+    db = SessionLocal()
+    try:
+        db.query(ChatMessage).filter(
+            ChatMessage.session_id == session_id
+        ).delete(synchronize_session=False)
+        db.query(ChatTurn).filter(
+            ChatTurn.session_id == session_id
+        ).delete(synchronize_session=False)
+        db.query(ChatSession).filter(
+            ChatSession.id == session_id
+        ).delete(synchronize_session=False)
+        db.commit()
+    finally:
+        db.close()

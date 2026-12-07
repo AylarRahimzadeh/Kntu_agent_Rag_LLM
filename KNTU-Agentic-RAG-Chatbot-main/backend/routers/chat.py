@@ -209,6 +209,8 @@ async def query(
                 policy_decision=policy_meta.get("decision"),
                 policy_confidence=policy_meta.get("confidence"),
                 policy_version=policy_meta.get("policy_version"),
+                truncated=bool(result.get("truncated", False)),
+                finish_reason=result.get("finish_reason"),
             )
         except Exception as exc:
             observability.incr("chat_persist_error")
@@ -397,6 +399,8 @@ async def query_stream(
                         policy_decision=policy_meta.get("decision"),
                         policy_confidence=policy_meta.get("confidence"),
                         policy_version=policy_meta.get("policy_version"),
+                        truncated=bool(payload.get("truncated", False)),
+                        finish_reason=payload.get("finish_reason"),
                     )
                     observability.incr("chat_success")
                     yield _sse({
@@ -512,17 +516,28 @@ def get_messages(
         .all()
     )
     turn_ids = {m.turn_id for m in messages if m.turn_id is not None}
-    statuses = {}
+    turn_meta = {}
     if turn_ids:
-        statuses = dict(
-            db.query(ChatTurn.id, ChatTurn.status)
-            .filter(ChatTurn.id.in_(turn_ids))
-            .all()
-        )
+        turn_meta = {
+            row[0]: row
+            for row in (
+                db.query(
+                    ChatTurn.id,
+                    ChatTurn.status,
+                    ChatTurn.truncated,
+                    ChatTurn.finish_reason,
+                )
+                .filter(ChatTurn.id.in_(turn_ids))
+                .all()
+            )
+        }
     for message in messages:
-        # Exposed via ChatMessageOut.turn_status so the UI can render
-        # cancelled/partial/failed turns correctly after a reload.
-        message.turn_status = statuses.get(message.turn_id)
+        # Exposed via ChatMessageOut so the UI can render
+        # cancelled/partial/failed and truncation warnings after a reload.
+        meta = turn_meta.get(message.turn_id)
+        message.turn_status = meta[1] if meta else None
+        message.truncated = meta[2] if meta else None
+        message.finish_reason = meta[3] if meta else None
     return messages
 
 
@@ -586,6 +601,8 @@ def set_feedback(
     db.commit()
     db.refresh(msg)
     msg.turn_status = turn.status
+    msg.truncated = turn.truncated
+    msg.finish_reason = turn.finish_reason
     return msg
 
 

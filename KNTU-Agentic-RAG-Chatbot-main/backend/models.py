@@ -223,6 +223,9 @@ class ChatTurn(Base):
     policy_decision: Mapped[Optional[str]] = mapped_column(String(16), nullable=True)
     policy_confidence: Mapped[Optional[float]] = mapped_column(Float, nullable=True)
     policy_version: Mapped[Optional[str]] = mapped_column(String(64), nullable=True)
+    # PE-T24 truncation telemetry (nullable for legacy rows).
+    truncated: Mapped[Optional[bool]] = mapped_column(Boolean, nullable=True)
+    finish_reason: Mapped[Optional[str]] = mapped_column(String(32), nullable=True)
 
     __table_args__ = (
         Index("ix_chat_turns_session_status", "session_id", "status"),
