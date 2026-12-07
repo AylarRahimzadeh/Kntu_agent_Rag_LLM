@@ -26,7 +26,7 @@ from typing import Any, Callable, Dict, Iterable, Iterator, Mapping, Optional, T
 LEGACY_VERSION = "legacy-v1"
 #: Current live prompt behavior. PE-T21 sanitized the memory block without
 #: changing the template string, so the version (not the text) carries the bump.
-CURRENT_VERSION = "legacy-v2"
+CURRENT_VERSION = "legacy-v3"
 
 
 @dataclass(frozen=True)
@@ -251,14 +251,36 @@ POLICY_TEMPLATE_LEGACY_V1 = 'تو «دستیار هوشمند آموزشی دا�
 CONDENSE_TEMPLATE_LEGACY_V1 = 'تو یک بازنویسِ پرس\u200cوجو هستی. با توجه به «گفتگوی اخیر»، پیامِ کاربر را برای جست\u200cوجو در اسناد به یک پرسشِ مستقل تبدیل کن.\nقواعد سخت:\n۱. فقط ضمیرها و اشاره\u200cهای مبهم را با موضوع واقعی گفتگو جایگزین کن.\n۲. نیاز اطلاعاتی کاربر را تغییر نده؛ چیزی اضافه یا کم نکن.\n۳. اگر پیام از قبل مستقل و کامل است، دقیقاً همان را برگردان.\nفقط پرسش نهایی را چاپ کن.\n\n[گفتگوی اخیر]\n{history}\n\nپیام کاربر: {q}\nپرسش مستقل:'
 
 
+#: PE-T22 — explicit stale/expired-source policy. `legacy-v3` keeps the v1 text
+#: as the rollback template and appends this rule to both live prompts.
+STATUS_VALIDITY_RULE = (
+    "وضعیت اعتبار منابع را در نظر بگیر: اگر status منبع current نیست یا "
+    "valid_until آن گذشته است، در پاسخ هشدار بده و پاسخ اصلی را بر اساس نسخه "
+    "جاری بده. اگر هیچ نسخه جاری در منابع نیست، پاسخ قطعی نده و صادقانه بگو "
+    "نسخه جاری در مستندات موجود نیست."
+)
+
+CITATION_TEMPLATE_V3 = CITATION_TEMPLATE_LEGACY_V1.replace(
+    "\n\nسوال کاربر:",
+    "\n۶. " + STATUS_VALIDITY_RULE + "\n\nسوال کاربر:",
+    1,
+)
+POLICY_TEMPLATE_V3 = POLICY_TEMPLATE_LEGACY_V1.replace(
+    "به پیام کاربر بر اساس",
+    STATUS_VALIDITY_RULE + "\n\nبه پیام کاربر بر اساس",
+    1,
+)
+
+
 LIVE_TOKEN_COUNTER = _counter_from_contract(_CITATION_BUDGET["token_counter"])
 
 CITATION_SPEC = PromptSpec(
     id="citation.live",
     version=CURRENT_VERSION,
-    template=CITATION_TEMPLATE_LEGACY_V1,
+    template=CITATION_TEMPLATE_V3,
     max_context_tokens=int(_CITATION_BUDGET["max_context_tokens"]),
     token_counter=LIVE_TOKEN_COUNTER,
+    legacy_template=CITATION_TEMPLATE_LEGACY_V1,
     features={
         "path": "stable",
         "roles": ("user",),
@@ -266,6 +288,7 @@ CITATION_SPEC = PromptSpec(
         "table_directive": True,
         "memory_block": True,
         "memory_sanitized": True,
+        "source_validity": True,
         "citation_style": "bracket",
         "budgeted": True,
     },
@@ -274,9 +297,10 @@ CITATION_SPEC = PromptSpec(
 POLICY_SPEC = PromptSpec(
     id="policy.live",
     version=CURRENT_VERSION,
-    template=POLICY_TEMPLATE_LEGACY_V1,
+    template=POLICY_TEMPLATE_V3,
     max_context_tokens=int(_POLICY_BUDGET["max_context_tokens"]),
     token_counter=_counter_from_contract(_POLICY_BUDGET["token_counter"]),
+    legacy_template=POLICY_TEMPLATE_LEGACY_V1,
     features={
         "path": "agentic_v2",
         "roles": ("system", "user"),
@@ -284,6 +308,7 @@ POLICY_SPEC = PromptSpec(
         "table_directive": True,
         "memory_block": True,
         "memory_sanitized": True,
+        "source_validity": True,
         "citation_style": "SOURCE ID",
         "budgeted": True,
     },
@@ -322,6 +347,7 @@ __all__ = [
     "ABSTENTION_PHRASE",
     "CITATION_SPEC",
     "CITATION_TEMPLATE_LEGACY_V1",
+    "CITATION_TEMPLATE_V3",
     "CONDENSE_SPEC",
     "CONDENSE_TEMPLATE_LEGACY_V1",
     "CONTRACT_PATH",
@@ -332,10 +358,12 @@ __all__ = [
     "LIVE_TOKEN_COUNTER",
     "POLICY_SPEC",
     "POLICY_TEMPLATE_LEGACY_V1",
+    "POLICY_TEMPLATE_V3",
     "PROMPT_REGISTRY",
     "PromptRegistry",
     "PromptSpec",
     "REGISTRY",
+    "STATUS_VALIDITY_RULE",
     "TABLE_DIRECTIVE",
     "TokenCounter",
     "get_prompt_spec",

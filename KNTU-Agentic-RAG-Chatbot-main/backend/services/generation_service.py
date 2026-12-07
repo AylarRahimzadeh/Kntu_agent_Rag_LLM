@@ -30,7 +30,7 @@ import httpx
 
 import config
 from prompts import registry as prompt_registry
-from services import prompt_safety
+from services import prompt_safety, source_metadata
 
 logger = logging.getLogger(__name__)
 
@@ -71,7 +71,7 @@ def _wants_table(question: str) -> bool:
 #: ``{context}`` (numbered sources) and ``{question}``. The text is frozen in
 #: the registry as the legacy-v1 template and is byte-identical to the
 #: pre-refactor prompt.
-CITATION_TEMPLATE = prompt_registry.CITATION_TEMPLATE_LEGACY_V1
+CITATION_TEMPLATE = _CITATION_SPEC.template
 
 # Token budget for the numbered context. Read from the versioned prompt spec so
 # the benchmark contract and the live path cannot drift silently.
@@ -108,12 +108,21 @@ def _format_source(source: Dict[str, Any]) -> str:
         identity.append("تاریخ تصویب: {}".format(_to_fa(source["approval_date"])))
     if source.get("issued_by"):
         identity.append("مرجع تصویب: {}".format(source["issued_by"]))
+    identity.extend(
+        source_metadata.validity_fields(source, to_persian_digits=True)
+    )
 
     header = ""
     if node_path:
         header = "[منبع: {}]".format(node_path)
     if identity:
         header = (header + "\n" if header else "") + "[" + " | ".join(identity) + "]"
+    warning = source_metadata.warning_note(source)
+    if warning:
+        header = (
+            (header + "\n" if header else "")
+            + "[هشدار اعتبار منبع: {}]".format(warning)
+        )
     return (header + "\n" + body) if header else body
 
 

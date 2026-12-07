@@ -310,6 +310,10 @@ def _coerce_sources(raw: Any) -> List[Dict[str, Any]]:
             "approval_date": item.get("approval_date"),
             "issued_by": item.get("issued_by"),
             "is_current": item.get("is_current"),
+            "status": item.get("status"),
+            "effective_date": item.get("effective_date"),
+            "valid_until": item.get("valid_until"),
+            "superseded_by": item.get("superseded_by"),
             # Phase-3 source-card fields (None on older engines).
             "image_url": image_url,
             "page": item.get("page"),

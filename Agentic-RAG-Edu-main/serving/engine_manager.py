@@ -498,6 +498,9 @@ class EngineManager:
             "topic": str(meta.get("topic") or "").strip() or None,
             "doc_type": str(meta.get("doc_type") or "").strip() or None,
             "status": str(meta.get("status") or "").strip() or None,
+            "effective_date": str(meta.get("effective_date") or "").strip() or None,
+            "valid_until": str(meta.get("valid_until") or "").strip() or None,
+            "superseded_by": str(meta.get("superseded_by") or "").strip() or None,
             "degree": list(meta.get("degree") or []),
             "year_label": str(meta.get("year_label") or "").strip() or None,
             # Node-coverage manifest (decoded by ChromaDBStore) — lets the

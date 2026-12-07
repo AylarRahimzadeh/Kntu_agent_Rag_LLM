@@ -169,6 +169,10 @@ class Source(BaseModel):
     approval_date: Optional[str] = None
     issued_by: Optional[str] = None
     is_current: Optional[bool] = None
+    status: Optional[str] = None
+    effective_date: Optional[str] = None
+    valid_until: Optional[str] = None
+    superseded_by: Optional[str] = None
 
 
 class AgentStep(BaseModel):

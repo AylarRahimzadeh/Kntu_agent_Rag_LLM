@@ -34,21 +34,33 @@ def test_every_spec_has_the_required_fields():
 
 
 def test_memory_sanitization_bumped_the_live_prompt_version():
-    assert registry.CURRENT_VERSION == "legacy-v2"
+    assert registry.CURRENT_VERSION == "legacy-v3"
     assert registry.LEGACY_VERSION == "legacy-v1"
     assert registry.CITATION_SPEC.version == registry.CURRENT_VERSION
     assert registry.POLICY_SPEC.version == registry.CURRENT_VERSION
     assert registry.CONDENSE_SPEC.version == registry.LEGACY_VERSION
     assert registry.CITATION_SPEC.features["memory_sanitized"] is True
     assert registry.POLICY_SPEC.features["memory_sanitized"] is True
+    assert registry.CITATION_SPEC.features["source_validity"] is True
+    assert registry.POLICY_SPEC.features["source_validity"] is True
 
 
 def test_legacy_template_is_retained_as_fallback():
     for _, spec in registry.REGISTRY.items():
-        assert spec.legacy_template is not None
-        assert spec.legacy_template == spec.template
+        assert spec.legacy_template
         assert spec.render_legacy(context="ctx", question="q", student_facts="f",
                                   summary="s", history="h", q="q")
+    assert registry.CITATION_SPEC.legacy_template == registry.CITATION_TEMPLATE_LEGACY_V1
+    assert registry.POLICY_SPEC.legacy_template == registry.POLICY_TEMPLATE_LEGACY_V1
+    assert registry.CONDENSE_SPEC.legacy_template == registry.CONDENSE_SPEC.template
+
+
+def test_status_validity_rule_is_in_both_live_templates():
+    assert registry.STATUS_VALIDITY_RULE
+    assert registry.STATUS_VALIDITY_RULE in registry.CITATION_SPEC.template
+    assert registry.STATUS_VALIDITY_RULE in registry.POLICY_SPEC.template
+    assert registry.STATUS_VALIDITY_RULE not in registry.CITATION_TEMPLATE_LEGACY_V1
+    assert registry.STATUS_VALIDITY_RULE not in registry.POLICY_TEMPLATE_LEGACY_V1
 
 
 def test_citation_spec_renders_the_existing_placeholders():
@@ -97,12 +109,12 @@ def test_token_counters_preserve_their_legacy_formulas():
     assert ceil_counter(sample) == token_budget.estimate_tokens(sample)
 
 
-def test_registry_text_is_byte_identical_to_the_legacy_modules():
+def test_registry_text_is_byte_identical_to_the_live_modules():
     from agentic_v2 import policy_prompt
     from services import generation_service
 
-    assert registry.CITATION_TEMPLATE_LEGACY_V1 == generation_service.CITATION_TEMPLATE
-    assert registry.POLICY_TEMPLATE_LEGACY_V1 == policy_prompt.POLICY_TEMPLATE
+    assert registry.CITATION_SPEC.template == generation_service.CITATION_TEMPLATE
+    assert registry.POLICY_SPEC.template == policy_prompt.POLICY_TEMPLATE
     assert registry.CONDENSE_TEMPLATE_LEGACY_V1 == policy_prompt.CONDENSE_TEMPLATE
     assert registry.TABLE_DIRECTIVE == generation_service._TABLE_DIRECTIVE
     assert registry.TABLE_DIRECTIVE == policy_prompt._TABLE_DIRECTIVE
@@ -113,8 +125,8 @@ def test_consumers_alias_the_registry_instead_of_copying_text():
     from agentic_v2 import policy_prompt
     from services import generation_service
 
-    assert generation_service.CITATION_TEMPLATE is registry.CITATION_TEMPLATE_LEGACY_V1
-    assert policy_prompt.POLICY_TEMPLATE is registry.POLICY_TEMPLATE_LEGACY_V1
+    assert generation_service.CITATION_TEMPLATE is registry.CITATION_SPEC.template
+    assert policy_prompt.POLICY_TEMPLATE is registry.POLICY_SPEC.template
     assert policy_prompt.CONDENSE_TEMPLATE is registry.CONDENSE_TEMPLATE_LEGACY_V1
     assert generation_service._TABLE_DIRECTIVE is registry.TABLE_DIRECTIVE
     assert policy_prompt._TABLE_DIRECTIVE is registry.TABLE_DIRECTIVE

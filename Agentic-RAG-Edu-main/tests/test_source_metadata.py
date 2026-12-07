@@ -1,0 +1,55 @@
+# -*- coding: utf-8 -*-
+"""PE-T22: the engine must pass status/validity metadata to source cards."""
+from __future__ import annotations
+
+from types import SimpleNamespace
+
+from serving.engine_manager import EngineManager
+
+
+def _manager() -> EngineManager:
+    manager = EngineManager.__new__(EngineManager)
+    manager._doc_names = {}
+    manager._reranker = None
+    manager._reranker_score_type = "prob"
+    return manager
+
+
+def test_to_source_passes_validity_metadata():
+    chunk = SimpleNamespace(
+        text="متن منبع",
+        hierarchy_path="فصل ۱ > ماده ۹",
+        doc_id="doc-1",
+        chunk_id="chunk-1",
+        metadata={
+            "regulation_title": "آیین‌نامه آموزشی",
+            "regulation_year": 1402,
+            "approval_date": "1402/04/25",
+            "issued_by": "شورای آموزشی",
+            "status": "superseded",
+            "effective_date": "1398/07/01",
+            "valid_until": "1400/12/29",
+            "superseded_by": "آیین‌نامه ۱۴۰۲",
+            "degree": ["master"],
+        },
+    )
+    source = _manager()._to_source(chunk, 0)
+    assert source["status"] == "superseded"
+    assert source["effective_date"] == "1398/07/01"
+    assert source["valid_until"] == "1400/12/29"
+    assert source["superseded_by"] == "آیین‌نامه ۱۴۰۲"
+
+
+def test_to_source_defaults_missing_validity_fields_to_none():
+    chunk = SimpleNamespace(
+        text="متن",
+        hierarchy_path="",
+        doc_id="doc-2",
+        chunk_id="chunk-2",
+        metadata={},
+    )
+    source = _manager()._to_source(chunk, 0)
+    assert source["status"] is None
+    assert source["effective_date"] is None
+    assert source["valid_until"] is None
+    assert source["superseded_by"] is None

@@ -24,7 +24,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 import config
 from prompts import registry as prompt_registry
-from services import prompt_safety
+from services import prompt_safety, source_metadata
 
 logger = logging.getLogger(__name__)
 
@@ -70,7 +70,7 @@ CONDENSE_TEMPLATE = prompt_registry.CONDENSE_TEMPLATE_LEGACY_V1
 # v2.4 — compact SYSTEM-role policy. Lessons baked in: (run3) never include
 # verbatim negative examples; (run4) long prompts push the 4B into a generic
 # assistant default, so keep it SHORT; system/user split improves rule-following.
-POLICY_TEMPLATE = prompt_registry.POLICY_TEMPLATE_LEGACY_V1
+POLICY_TEMPLATE = _POLICY_SPEC.template
 
 
 def _estimate_tokens(text: str) -> int:
@@ -104,10 +104,14 @@ def _format_source(source: Dict[str, Any]) -> str:
         identity.append("تاریخ تصویب: {}".format(source["approval_date"]))
     if source.get("issued_by"):
         identity.append("مرجع تصویب: {}".format(source["issued_by"]))
+    identity.extend(source_metadata.validity_fields(source))
 
     prefix = ""
     if identity:
         prefix += "[{}]\n".format(" | ".join(identity))
+    warning = source_metadata.warning_note(source)
+    if warning:
+        prefix += "[هشدار اعتبار منبع: {}]\n".format(warning)
     if node_path:
         prefix += (
             "مسیر/عنوان داخلی سند (برای فهم محتوا، نه برای استناد): {}\n"
