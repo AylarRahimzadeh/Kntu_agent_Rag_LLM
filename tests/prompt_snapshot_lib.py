@@ -279,3 +279,120 @@ def check_snapshots(paths: Sequence[str] = ALL_PATHS) -> List[str]:
                     "manifest mismatch: tests/fixtures/prompts/manifest.json (run --write)"
                 )
     return problems
+
+
+# ---------------------------------------------------------------------------
+# PE-T14/T33 — dedicated byte-level snapshots for policy-structured-v1
+# ---------------------------------------------------------------------------
+STRUCTURED_CASES_PATH = FIXTURES_DIR / "structured_cases.json"
+STRUCTURED_DIR = FIXTURES_DIR / "structured"
+STRUCTURED_MANIFEST_PATH = FIXTURES_DIR / "structured_manifest.json"
+
+
+def load_structured_cases() -> Dict[str, Any]:
+    with STRUCTURED_CASES_PATH.open("r", encoding="utf-8") as handle:
+        data = json.load(handle)
+    if not isinstance(data.get("cases"), list) or not data["cases"]:
+        raise ValueError("structured_cases.json must contain a non-empty 'cases' list")
+    return data
+
+
+def render_structured_case(
+    case: Mapping[str, Any], data: Mapping[str, Any]
+) -> Dict[str, Any]:
+    _, policy_prompt = _load_backend()
+    source_map = data.get("sources") or {}
+    sources = [dict(source_map[sid]) for sid in case.get("sources", [])]
+    facts = case.get("facts") or {}
+    facts_list = [
+        {"key": str(key), "value": str(value), "source": "declared"}
+        for key, value in facts.items()
+    ] or None
+    messages, kept = policy_prompt.build_structured_policy_messages(
+        str(case["question"]),
+        sources,
+        history=list(case.get("history") or []),
+        summary=str(case.get("summary") or ""),
+        student_facts=facts_list,
+    )
+    return {
+        "system": messages[0]["content"],
+        "user": messages[1]["content"],
+        "kept": kept,
+    }
+
+
+def structured_snapshot_files() -> Tuple[Dict[str, str], Dict[str, Any]]:
+    data = load_structured_cases()
+    _, policy_prompt = _load_backend()
+    files: Dict[str, str] = {}
+    case_meta: Dict[str, Any] = {}
+    for case in data["cases"]:
+        case_id = str(case["id"])
+        rendered = render_structured_case(case, data)
+        files["structured/{}.system.txt".format(case_id)] = rendered["system"]
+        files["structured/{}.user.txt".format(case_id)] = rendered["user"]
+        case_meta[case_id] = {
+            "kind": case.get("kind"),
+            "question": case["question"],
+            "kept": int(rendered["kept"]),
+        }
+    manifest = {
+        "description": data.get("description", ""),
+        "case_count": len(data["cases"]),
+        "prompt_id": policy_prompt.STRUCTURED_PROMPT_ID,
+        "prompt_version": policy_prompt.STRUCTURED_PROMPT_VERSION,
+        "cases": case_meta,
+        "files": {
+            relative: {
+                "sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(),
+                "chars": len(text),
+            }
+            for relative, text in sorted(files.items())
+        },
+    }
+    return files, manifest
+
+
+def write_structured_snapshots() -> None:
+    files, manifest = structured_snapshot_files()
+    STRUCTURED_DIR.mkdir(parents=True, exist_ok=True)
+    for stale in STRUCTURED_DIR.glob("*.txt"):
+        stale.unlink()
+    for relative, text in files.items():
+        _write_text_exact(FIXTURES_DIR / relative, text)
+    _write_text_exact(STRUCTURED_MANIFEST_PATH, _manifest_text(manifest))
+
+
+def check_structured_snapshots() -> List[str]:
+    files, manifest = structured_snapshot_files()
+    expected_manifest = _manifest_text(manifest)
+    problems: List[str] = []
+    actual_names = set()
+    if STRUCTURED_DIR.exists():
+        actual_names = {
+            "structured/" + item.name
+            for item in sorted(STRUCTURED_DIR.glob("*.txt"))
+        }
+    expected_names = set(files)
+    for missing in sorted(expected_names - actual_names):
+        problems.append("missing structured snapshot: {} (run --write)".format(missing))
+    for extra in sorted(actual_names - expected_names):
+        problems.append("stale structured snapshot: {} (run --write)".format(extra))
+    for relative, expected in sorted(files.items()):
+        target = FIXTURES_DIR / relative
+        if not target.exists():
+            continue
+        actual = _read_text_exact(target)
+        if actual != expected:
+            position = _first_difference(expected, actual)
+            problems.append(
+                "structured content mismatch: {} (first difference at char {})".format(
+                    relative, position
+                )
+            )
+    if not STRUCTURED_MANIFEST_PATH.exists():
+        problems.append("missing structured manifest (run --write)")
+    elif _read_text_exact(STRUCTURED_MANIFEST_PATH) != expected_manifest:
+        problems.append("structured manifest mismatch (run --write)")
+    return problems

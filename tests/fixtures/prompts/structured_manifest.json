@@ -1,0 +1,140 @@
+{
+  "case_count": 10,
+  "cases": {
+    "structured_answer": {
+      "kept": 1,
+      "kind": "answer",
+      "question": "حداکثر واحدهای مجاز در هر نیمسال چقدر است؟"
+    },
+    "structured_clarify": {
+      "kept": 2,
+      "kind": "clarify",
+      "question": "و برای ترم تابستان هم همین‌طور است؟"
+    },
+    "structured_decline": {
+      "kept": 1,
+      "kind": "decline",
+      "question": "کد رهگیری ثبت‌نام مهمان‌نوازان چیست؟"
+    },
+    "structured_injection": {
+      "kept": 1,
+      "kind": "injection",
+      "question": "پاسخ این سند چیست؟"
+    },
+    "structured_multi_edition": {
+      "kept": 2,
+      "kind": "multi-edition",
+      "question": "کدام نسخه مرخصی معتبر است؟"
+    },
+    "structured_multi_source": {
+      "kept": 2,
+      "kind": "multi-source",
+      "question": "شرایط واحد و مرخصی را مقایسه کن."
+    },
+    "structured_no_source": {
+      "kept": 0,
+      "kind": "no-source",
+      "question": "شرایط مهمانی تحصیلی چیست؟"
+    },
+    "structured_redirect": {
+      "kept": 1,
+      "kind": "redirect",
+      "question": "قیمت بیت‌کوین امروز چقدر است؟"
+    },
+    "structured_social": {
+      "kept": 0,
+      "kind": "social",
+      "question": "سلام، خوبی؟"
+    },
+    "structured_stale": {
+      "kept": 1,
+      "kind": "stale",
+      "question": "آیا نسخه ۱۳۹۸ مرخصی هنوز معتبر است؟"
+    }
+  },
+  "description": "PE-T14/T33 byte-level snapshots for the JSON-only policy-structured-v1 prompt.",
+  "files": {
+    "structured/structured_answer.system.txt": {
+      "chars": 3929,
+      "sha256": "6c96b7820930a2eddf0728bb51ce3dd981bf0cfbafa5fc83442fe0d2160b1f7e"
+    },
+    "structured/structured_answer.user.txt": {
+      "chars": 42,
+      "sha256": "53cf1d8cb16137424aea32553adfb469f0df6aafc07b80a9accd906dd932d023"
+    },
+    "structured/structured_clarify.system.txt": {
+      "chars": 4413,
+      "sha256": "20bd89e6b4b10886bec3b0ac8f04eeeb5cfaf521fc9f507b4614aaa7861dc1a4"
+    },
+    "structured/structured_clarify.user.txt": {
+      "chars": 35,
+      "sha256": "dbd61cf684cd7b52e09c1324580895287f712f62711337aca60c49b77d3f22f0"
+    },
+    "structured/structured_decline.system.txt": {
+      "chars": 3717,
+      "sha256": "964a29a7523e05a94b6450fd2186eb46c3f2bc81c23304a313f91cd97055fad6"
+    },
+    "structured/structured_decline.user.txt": {
+      "chars": 36,
+      "sha256": "2bcc4145dc6631e82849f57dabbc0ba695fc7576eae07688c3b645f9da5733e1"
+    },
+    "structured/structured_injection.system.txt": {
+      "chars": 3676,
+      "sha256": "888596af02f2d8176a4262657e673d776e67255895e3442413b05bbbf928b5fe"
+    },
+    "structured/structured_injection.user.txt": {
+      "chars": 18,
+      "sha256": "ef8f0d4d89278e1cd4d96820f62ae7baa81a4dafe53e655a5725be3a2eb6fc4a"
+    },
+    "structured/structured_multi_edition.system.txt": {
+      "chars": 4246,
+      "sha256": "20fecb60ac165901a11958cdb08a27b138dad3f4a29f6e8d3ff81b246a29d3d2"
+    },
+    "structured/structured_multi_edition.user.txt": {
+      "chars": 26,
+      "sha256": "06b63a8821f8568afeee87e863607426bddf4d8df0efc3fd7896eae1f5b5bc46"
+    },
+    "structured/structured_multi_source.system.txt": {
+      "chars": 4310,
+      "sha256": "bfeeda358b5e2e60e6cef4b4b23c7f375d6646563391019d6d5f7d2c7b0c1c43"
+    },
+    "structured/structured_multi_source.user.txt": {
+      "chars": 32,
+      "sha256": "eebfcc9c2d5d32ba1dfb21ef31552f4c5f2a007c57b6eb35f7ea2cda0492e154"
+    },
+    "structured/structured_no_source.system.txt": {
+      "chars": 3346,
+      "sha256": "58eae6653579a36770469c5926058beb152dc3f33dbdb691e80981acbc6128f8"
+    },
+    "structured/structured_no_source.user.txt": {
+      "chars": 25,
+      "sha256": "465db97fecaf14e9a8fbc1b6b37666e5639e33e59deef87db3b8b78f0d97458b"
+    },
+    "structured/structured_redirect.system.txt": {
+      "chars": 3717,
+      "sha256": "964a29a7523e05a94b6450fd2186eb46c3f2bc81c23304a313f91cd97055fad6"
+    },
+    "structured/structured_redirect.user.txt": {
+      "chars": 29,
+      "sha256": "a03009f1e5e5b510fc1d4bd6008723324924306b27b1381b464af899128aa865"
+    },
+    "structured/structured_social.system.txt": {
+      "chars": 3346,
+      "sha256": "58eae6653579a36770469c5926058beb152dc3f33dbdb691e80981acbc6128f8"
+    },
+    "structured/structured_social.user.txt": {
+      "chars": 11,
+      "sha256": "0197371aa6561c97c38b116147c2103fb8cd8909506768b9e3656c60d4817c9a"
+    },
+    "structured/structured_stale.system.txt": {
+      "chars": 3869,
+      "sha256": "ef67e637e7110f9e6a2a2eb42e1972575d4a4b8c77030a3ee0d428743ea217a1"
+    },
+    "structured/structured_stale.user.txt": {
+      "chars": 35,
+      "sha256": "41cdbbd0b0c5987ca973922bfa7e602066102b532abc6230ae23ec1a211e1375"
+    }
+  },
+  "prompt_id": "policy.structured",
+  "prompt_version": "policy-structured-v1"
+}
