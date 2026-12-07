@@ -97,3 +97,16 @@ def test_registry_text_is_byte_identical_to_the_legacy_modules():
     assert registry.TABLE_DIRECTIVE == generation_service._TABLE_DIRECTIVE
     assert registry.TABLE_DIRECTIVE == policy_prompt._TABLE_DIRECTIVE
     assert registry.ABSTENTION_PHRASE == generation_service.ABSTENTION_PHRASE
+
+
+def test_consumers_alias_the_registry_instead_of_copying_text():
+    from agentic_v2 import policy_prompt
+    from services import generation_service
+
+    assert generation_service.CITATION_TEMPLATE is registry.CITATION_TEMPLATE_LEGACY_V1
+    assert policy_prompt.POLICY_TEMPLATE is registry.POLICY_TEMPLATE_LEGACY_V1
+    assert policy_prompt.CONDENSE_TEMPLATE is registry.CONDENSE_TEMPLATE_LEGACY_V1
+    assert generation_service._TABLE_DIRECTIVE is registry.TABLE_DIRECTIVE
+    assert policy_prompt._TABLE_DIRECTIVE is registry.TABLE_DIRECTIVE
+    assert generation_service.ABSTENTION_PHRASE is registry.ABSTENTION_PHRASE
+    assert policy_prompt.EXACT_ABSTENTION is registry.ABSTENTION_PHRASE

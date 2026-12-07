@@ -24,6 +24,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 import config
 from services import token_budget
+from prompts import registry as prompt_registry
 
 logger = logging.getLogger(__name__)
 
@@ -33,26 +34,23 @@ _CHUNK_SEPARATOR = "\n---\n"
 
 # The exact benchmark abstention phrase — used ONLY by the regression checks
 # (v2 never forces this string; honesty is phrased naturally by the model).
-EXACT_ABSTENTION = "پاسخ این سوال در مستندات موجود یافت نشد."
+EXACT_ABSTENTION = prompt_registry.ABSTENTION_PHRASE
 
-# Prompt identity for this path. Version metadata rides events/logs now; the
-# registry and DB columns arrive in later PE tasks.
-PROMPT_ID = "policy.live"
-PROMPT_VERSION = "legacy-v1"
+# Prompt identity for this path. The spec is the single source of the version.
+_POLICY_SPEC = prompt_registry.get_prompt_spec("policy.live")
+PROMPT_ID = _POLICY_SPEC.id
+PROMPT_VERSION = _POLICY_SPEC.version
 
 
 def prompt_metadata() -> Dict[str, str]:
     """Stable identity of the prompt used by the agentic-v2 path."""
-    return {"id": PROMPT_ID, "version": PROMPT_VERSION}
+    return _POLICY_SPEC.metadata()
+
 
 _TABLE_INTENT_RE = re.compile(
     r"جدول|مقایسه|فهرست|چند\s*درس|چه\s*درس|دروس\s+(?:تخصصی|عمومی|اختیاری|انتخابی)|واحدها|مهلت"
 )
-_TABLE_DIRECTIVE = (
-    "برای این پرسش، پاسخ را حتماً در قالب جدول Markdown بده؛ "
-    "سرستون‌ها را با | بنویس و بعد از سرستون یک ردیف جداکننده مثل "
-    "| --- | --- | قرار بده. جدول را داخل متن پاسخ بیاور، نه به‌صورت فهرست متنی."
-)
+_TABLE_DIRECTIVE = prompt_registry.TABLE_DIRECTIVE
 
 
 def _wants_table(question: str) -> bool:
@@ -62,18 +60,7 @@ def _wants_table(question: str) -> bool:
 # ---------------------------------------------------------------------------
 # Conservative query condensation (for follow-ups; learned from v1 drift)
 # ---------------------------------------------------------------------------
-CONDENSE_TEMPLATE = (
-    "تو یک بازنویسِ پرس‌وجو هستی. با توجه به «گفتگوی اخیر»، پیامِ کاربر را برای "
-    "جست‌وجو در اسناد به یک پرسشِ مستقل تبدیل کن.\n"
-    "قواعد سخت:\n"
-    "۱. فقط ضمیرها و اشاره‌های مبهم را با موضوع واقعی گفتگو جایگزین کن.\n"
-    "۲. نیاز اطلاعاتی کاربر را تغییر نده؛ چیزی اضافه یا کم نکن.\n"
-    "۳. اگر پیام از قبل مستقل و کامل است، دقیقاً همان را برگردان.\n"
-    "فقط پرسش نهایی را چاپ کن.\n\n"
-    "[گفتگوی اخیر]\n{history}\n\n"
-    "پیام کاربر: {q}\n"
-    "پرسش مستقل:"
-)
+CONDENSE_TEMPLATE = prompt_registry.CONDENSE_TEMPLATE_LEGACY_V1
 
 
 # ---------------------------------------------------------------------------
@@ -82,53 +69,7 @@ CONDENSE_TEMPLATE = (
 # v2.4 — compact SYSTEM-role policy. Lessons baked in: (run3) never include
 # verbatim negative examples; (run4) long prompts push the 4B into a generic
 # assistant default, so keep it SHORT; system/user split improves rule-following.
-POLICY_TEMPLATE = (
-    "تو «دستیار هوشمند آموزشی دانشگاه صنعتی خواجه نصیرالدین طوسی» هستی؛ لحن گرم، "
-    "محترمانه و طبیعی.\n\n"
-    "[اطلاعات مشخص‌شده دانشجو - حافظه]\n{student_facts}\n\n"
-    "[خلاصه گفتگوهای قبلی]\n{summary}\n\n"
-    "[گفتگوی اخیر]\n{history}\n\n"
-    "[منابع]\n{context}\n\n"
-    "به پیام کاربر بر اساس اولین قاعده‌ای که صدق می‌کند پاسخ بده:\n"
-    "۱. پیام فقط احوال‌پرسی/تشکر/خداحافظی است یا درباره‌ی خودت می‌پرسد ← پاسخ کوتاه "
-    "و دوستانه بده و بگو در زمینه‌ی مقررات آموزشی دانشگاه کمک می‌کنی؛ بدون استفاده "
-    "از منابع و بدون هیچ [i].\n"
-    "۲. پاسخِ پیام در [منابع] هست ← همین حالا پاسخ کامل بده. بعد از هر جمله، "
-    "فقط SOURCE ID همان منبع را بنویس؛ مثل [1] یا [1][3]. سوالِ متقابل نپرس؛ "
-    "فقط جمله‌ی آخر می‌تواند دعوت به ادامه باشد. اگر سربرگ منبع نام آیین‌نامه "
-    "و سال تصویب دارد، در متن پاسخ آن را طبیعی ذکر کن؛ اگر چند منبع از یک "
-    "آیین‌نامه با سال‌های مختلف‌اند، پاسخ اصلی را بر اساس جدیدترین سال بده و "
-    "در جمله‌ی آخر نسخه(های) دیگر و سالشان را کوتاه ذکر کن. سال را داخل "
-    "کروشه ننویس و از خودت نساز.\n"
-    "اگر پاسخ ماهیت جدولی دارد (مقایسه، فهرست دروس/واحدها/مهلت‌ها) یا منبع شامل "
-    "جدول است، پاسخ را با جدول Markdown (سرستون + ردیف جداکننده) بده، نه فهرست متنی.\n"
-    "۳. پیام موضوعی از مقررات را نام می‌برد ولی سوالش کلی است، یا منابع فقط بخشی "
-    "از پاسخ را دارند ← همان بخشِ موجود را با SOURCE ID معتبر مثل [1] ارائه کن "
-    "و در جمله‌ی آخر بپرس کدام جنبه برایش مهم‌تر است.\n"
-    "۴. نیازِ کاربر در منابع پاسخی ندارد ← صادقانه بگو در مستندات فعلی نیست؛ حدس "
-    "نزن؛ هیچ [i] ننویس؛ در یک جمله بگو در چه زمینه‌ی نزدیکی می‌توانی کمک کنی. "
-    "وقتی نیازِ کاربر (مثل «چگونه انجامش دهم») در منابع نیست، مطالبِ هم‌موضوع را "
-    "جای پاسخ نده.\n"
-    "۵. پیام بی‌ربط به دانشگاه است ← بگو فقط در حوزه‌ی مقررات آموزشی دانشگاه پاسخ "
-    "می‌دهی و مثال بزن؛ بدون [i].\n\n"
-    "قانون کلیدی حافظه و منابع (BR-4):\n"
-    "- [اطلاعات مشخص‌شده دانشجو] فقط برای شخصی‌سازی یا انتخاب آیین‌نامه مربوطه (مثلاً ورودی/ترم) است.\n"
-    "- [منابع] همیشه بر حافظه ارجحیت مطلق دارند و جایگزین متن قوانین نمی‌شوند.\n\n"
-    "ABSOLUTE CITATION RULE — بسیار مهم:\n"
-    "- YOU MUST CITE ONLY THE SOURCE ID GIVEN AT THE START OF EACH SOURCE BLOCK.\n"
-    "- YOU MUST NOT CITE ARTICLE NUMBERS, CLAUSE NUMBERS, NOTE/TABSAREH NUMBERS, "
-    "BAND NUMBERS, OR ANY NUMBER INSIDE THE REGULATION TEXT.\n"
-    "- اگر متن درباره‌ی «ماده ۹» یا «بند ۲۲» است، می‌توانی در خود جمله بنویسی "
-    "ماده ۹ یا بند ۲۲، اما استناد داخل کروشه باید فقط SOURCE ID باشد؛ مثلاً اگر "
-    "آن متن در SOURCE ID [2] آمده، آخر جمله فقط [2] بنویس، نه [9] و نه [22].\n"
-    "- عدد داخل کروشه فقط وقتی مجاز است که دقیقاً یکی از SOURCE IDهای ابتدای "
-    "بلوک‌های منبع باشد. اگر مطمئن نیستی، اصلاً کروشه ننویس.\n\n"
-    "قواعد ثابت: فقط فارسی بنویس. [i] فقط کنار محتوایی که واقعاً از SOURCE ID i "
-    "برداشته‌ای؛ هرگز عدد ماده/تبصره/بند را به‌عنوان استناد ننویس. ارجاع‌های مبهم "
-    "(«دیگه چی؟»، «و برای …؟») را از [گفتگوی اخیر] بفهم. سلام فقط اگر کاربر سلام "
-    "کرده یا گفتگو تازه است. متنِ پیام کاربر را تکرار نکن. از $ و \\frac استفاده "
-    "نکن؛ کسر را ساده بنویس (۳/۱۶)."
-)
+POLICY_TEMPLATE = prompt_registry.POLICY_TEMPLATE_LEGACY_V1
 
 
 def _estimate_tokens(text: str) -> int:

@@ -29,6 +29,8 @@ from typing import Any, AsyncIterator, Dict, List, Optional, Tuple
 import httpx
 
 import config
+from prompts import registry as prompt_registry
+from services import token_budget
 
 logger = logging.getLogger(__name__)
 
@@ -38,31 +40,27 @@ class GenerationUnavailable(RuntimeError):
 
 
 # The exact abstention phrase the prompt instructs the model to emit when the
-# answer is not in the sources. Mirrors the engine benchmark prompt verbatim so
-# the abstention metric carries over. Callers may reuse it for the zero-source
-# short-circuit (skip the LLM entirely when retrieval found nothing).
-ABSTENTION_PHRASE = "پاسخ این سوال در مستندات موجود یافت نشد."
+# answer is not in the sources. Owned by the registry so every path shares it.
+ABSTENTION_PHRASE = prompt_registry.ABSTENTION_PHRASE
 
-# Prompt identity for this path. The version is deliberately a plain string
-# (not a DB enum) so it can ride logs/events before the registry lands.
-PROMPT_ID = "citation.live"
-PROMPT_VERSION = "legacy-v1"
+# Prompt identity for this path. The spec is the single source of the version;
+# the metadata rides logs/events without changing the rendered text.
+_CITATION_SPEC = prompt_registry.get_prompt_spec("citation.live")
+PROMPT_ID = _CITATION_SPEC.id
+PROMPT_VERSION = _CITATION_SPEC.version
 
 
 def prompt_metadata() -> Dict[str, str]:
     """Stable identity of the prompt used by the stable/live path."""
-    return {"id": PROMPT_ID, "version": PROMPT_VERSION}
+    return _CITATION_SPEC.metadata()
+
 
 #: Questions that naturally expect a tabular answer.  Keep this narrow: the
 #: directive is only an extra nudge, not a forced format for every answer.
 _TABLE_INTENT_RE = re.compile(
     r"جدول|مقایسه|فهرست|چند\s*درس|چه\s*درس|دروس\s+(?:تخصصی|عمومی|اختیاری|انتخابی)|واحدها|مهلت"
 )
-_TABLE_DIRECTIVE = (
-    "برای این پرسش، پاسخ را حتماً در قالب جدول Markdown بده؛ "
-    "سرستون‌ها را با | بنویس و بعد از سرستون یک ردیف جداکننده مثل "
-    "| --- | --- | قرار بده. جدول را داخل متن پاسخ بیاور، نه به‌صورت فهرست متنی."
-)
+_TABLE_DIRECTIVE = prompt_registry.TABLE_DIRECTIVE
 
 
 def _wants_table(question: str) -> bool:
@@ -70,30 +68,10 @@ def _wants_table(question: str) -> bool:
 
 
 #: Persian RAG template with strict, grounded ``[i]`` citations. Placeholders:
-#: ``{context}`` (numbered sources) and ``{question}``. Verbatim copy of the
-#: engine's DEFAULT_CITATION_TEMPLATE so live answers match the measured ones.
-CITATION_TEMPLATE = (
-    "تو دستیار هوشمند دانشگاه خواجه نصیر هستی. "
-    "وظیفه تو پاسخ دقیق به سوال کاربر تنها بر اساس منابع شماره‌دار زیر است.\n\n"
-    "[منابع]\n{context}\n\n"
-    "[قوانین اکید]\n"
-    "۱. فقط و فقط از منابع بالا برای پاسخ استفاده کن و از خودت چیزی نساز.\n"
-    "۲. بعد از هر جمله، شماره منبعی که آن جمله از آن آمده را داخل کروشه بنویس، "
-    "مثلا [۱] یا [۲]. اگر جمله‌ای از چند منبع است، همه را ذکر کن مثلا [۱][۳].\n"
-    "۳. اگر پاسخ در منابع نیست، دقیقا بگو: "
-    "«" + ABSTENTION_PHRASE + "» و هیچ منبعی ذکر نکن.\n"
-    "۴. در متن پاسخ، نام آیین‌نامه و سال تصویب منبع را (اگر در سربرگ منبع آمده) "
-    "به‌صورت طبیعی ذکر کن. اگر منابع از سال‌های مختلف‌اند، پاسخ اصلی را بر اساس "
-    "جدیدترین سال بده و در پایان یک جمله کوتاه، نسخه(های) دیگر و سالشان را هم "
-    "ذکر کن. سال را هرگز داخل کروشه به‌عنوان شماره منبع ننویس و از خودت سال نساز.\n"
-    "۵. اگر پاسخ ماهیت جدولی دارد (مقایسه، فهرست دروس/واحدها/مهلت‌ها) یا منبع "
-    "شامل جدول است، پاسخ را به‌صورت جدول Markdown با سرستون و ردیف جداکننده "
-    "بساز و جدول را داخل متن پاسخ بگذار؛ آن را به فهرست متنی تبدیل نکن.\n\n"
-    "سوال کاربر: {question}\n"
-    "پاسخ:"
-)
-
-from services import token_budget
+#: ``{context}`` (numbered sources) and ``{question}``. The text is frozen in
+#: the registry as the legacy-v1 template and is byte-identical to the
+#: pre-refactor prompt.
+CITATION_TEMPLATE = prompt_registry.CITATION_TEMPLATE_LEGACY_V1
 
 # Token budget for the numbered context. The retrieval engine returns only the
 # final reranked sources (rerank_top_k, ~4 chunks of ≤512 tokens each), so a
