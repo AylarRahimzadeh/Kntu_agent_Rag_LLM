@@ -24,10 +24,12 @@ MAX_FACT_VALUE_CHARS = 200
 MAX_FACT_SOURCE_CHARS = 16
 MAX_FACTS = 20
 MAX_FACTS_TOTAL_CHARS = 4000
+MAX_SOURCE_CHARS = 20000
 
 _CONTROL_RE = re.compile(
     r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f\u200e\u200f\u202a-\u202e]"
 )
+_SOURCE_TAG_RE = re.compile(r"<\s*/?\s*source\b[^>]*>", re.IGNORECASE)
 _WS_RE = re.compile(r"\s+")
 
 DATA_NOT_INSTRUCTION = (
@@ -111,6 +113,22 @@ def render_student_facts(
     return "\n".join(lines)
 
 
+def sanitize_source_text(value: Any, max_chars: int = MAX_SOURCE_CHARS) -> str:
+    """Make retrieved text unable to close/open the ``<source>`` delimiter.
+
+    Newlines and Markdown tables are preserved (unlike student facts); only
+    control characters and any literal ``<source ...>``/``</source>`` tags are
+    removed, and every remaining ``<`` is replaced with a safe glyph.
+    """
+    text = "" if value is None else str(value)
+    text = _CONTROL_RE.sub("", text)
+    text = _SOURCE_TAG_RE.sub("", text)
+    text = text.replace("<", "‹")
+    if len(text) > max_chars:
+        text = text[: max(0, max_chars - 1)].rstrip() + "…"
+    return text
+
+
 __all__ = [
     "DATA_NOT_INSTRUCTION",
     "MAX_FACTS",
@@ -118,8 +136,10 @@ __all__ = [
     "MAX_FACT_KEY_CHARS",
     "MAX_FACT_SOURCE_CHARS",
     "MAX_FACT_VALUE_CHARS",
+    "MAX_SOURCE_CHARS",
     "mapping_to_fact_items",
     "render_student_facts",
     "sanitize_facts",
     "sanitize_scalar",
+    "sanitize_source_text",
 ]

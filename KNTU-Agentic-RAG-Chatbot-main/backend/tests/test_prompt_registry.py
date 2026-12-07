@@ -34,7 +34,7 @@ def test_every_spec_has_the_required_fields():
 
 
 def test_memory_sanitization_bumped_the_live_prompt_version():
-    assert registry.CURRENT_VERSION == "legacy-v3"
+    assert registry.CURRENT_VERSION == "legacy-v4"
     assert registry.LEGACY_VERSION == "legacy-v1"
     assert registry.CITATION_SPEC.version == registry.CURRENT_VERSION
     assert registry.POLICY_SPEC.version == registry.CURRENT_VERSION
@@ -43,6 +43,8 @@ def test_memory_sanitization_bumped_the_live_prompt_version():
     assert registry.POLICY_SPEC.features["memory_sanitized"] is True
     assert registry.CITATION_SPEC.features["source_validity"] is True
     assert registry.POLICY_SPEC.features["source_validity"] is True
+    assert registry.CITATION_SPEC.features["source_data_rule"] is True
+    assert registry.POLICY_SPEC.features["source_data_rule"] is True
 
 
 def test_legacy_template_is_retained_as_fallback():
@@ -50,17 +52,19 @@ def test_legacy_template_is_retained_as_fallback():
         assert spec.legacy_template
         assert spec.render_legacy(context="ctx", question="q", student_facts="f",
                                   summary="s", history="h", q="q")
-    assert registry.CITATION_SPEC.legacy_template == registry.CITATION_TEMPLATE_LEGACY_V1
-    assert registry.POLICY_SPEC.legacy_template == registry.POLICY_TEMPLATE_LEGACY_V1
+    assert registry.CITATION_SPEC.legacy_template == registry.CITATION_TEMPLATE_V3
+    assert registry.POLICY_SPEC.legacy_template == registry.POLICY_TEMPLATE_V3
     assert registry.CONDENSE_SPEC.legacy_template == registry.CONDENSE_SPEC.template
 
 
-def test_status_validity_rule_is_in_both_live_templates():
+def test_status_and_source_data_rules_are_in_both_live_templates():
     assert registry.STATUS_VALIDITY_RULE
-    assert registry.STATUS_VALIDITY_RULE in registry.CITATION_SPEC.template
-    assert registry.STATUS_VALIDITY_RULE in registry.POLICY_SPEC.template
+    assert registry.SOURCE_DATA_RULE
+    for template in (registry.CITATION_SPEC.template, registry.POLICY_SPEC.template):
+        assert registry.STATUS_VALIDITY_RULE in template
+        assert registry.SOURCE_DATA_RULE in template
     assert registry.STATUS_VALIDITY_RULE not in registry.CITATION_TEMPLATE_LEGACY_V1
-    assert registry.STATUS_VALIDITY_RULE not in registry.POLICY_TEMPLATE_LEGACY_V1
+    assert registry.SOURCE_DATA_RULE not in registry.CITATION_TEMPLATE_V3
 
 
 def test_citation_spec_renders_the_existing_placeholders():

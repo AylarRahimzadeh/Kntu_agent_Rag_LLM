@@ -3,7 +3,7 @@
   "description": "Shared prompt budget/token-counter contract (PE-T12). The live and benchmark paths intentionally keep their legacy profiles in this release; both sides read this file and the contract test fails on drift.",
   "prompts": {
     "citation.live": {
-      "version": "legacy-v3",
+      "version": "legacy-v4",
       "max_context_tokens": 6000,
       "token_counter": {
         "kind": "ceil",
@@ -11,7 +11,7 @@
       }
     },
     "policy.live": {
-      "version": "legacy-v3",
+      "version": "legacy-v4",
       "max_context_tokens": 6000,
       "token_counter": {
         "kind": "ceil",

@@ -118,7 +118,7 @@ def _format_source(source: Dict[str, Any]) -> str:
         prefix += (
             "مسیر/عنوان داخلی سند (برای فهم محتوا، نه برای استناد): {}\n"
         ).format(node_path)
-    return prefix + "متن منبع:\n{}".format(body)
+    return prompt_safety.sanitize_source_text(prefix + "متن منبع:\n{}".format(body))
 
 
 def merge_sources(
@@ -275,7 +275,9 @@ def build_policy_messages(
             "SOURCE ID [{}]\n"
             "شناسه مجاز استناد برای این منبع فقط [{}] است؛ "
             "شماره‌های ماده/تبصره/بند داخل متن، شناسه استناد نیستند.\n"
-            "{}".format(kept, kept, body)
+            "<source id=\"{}\">\n{}\n</source>".format(
+                kept, kept, kept, body
+            )
         )
         used += cost
     context = _CHUNK_SEPARATOR.join(kept_blocks) if kept_blocks else "—"

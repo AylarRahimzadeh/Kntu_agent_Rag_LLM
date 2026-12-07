@@ -26,7 +26,7 @@ from schemas import ChatMessageOut  # noqa: E402
 from services import chat_turn_service, rag_service  # noqa: E402
 
 HEADER = {"X-Demo-User": "student"}
-EXPECTED = {"id": "citation.live", "version": "legacy-v3"}
+EXPECTED = {"id": "citation.live", "version": "legacy-v4"}
 
 client = TestClient(app)
 
@@ -103,13 +103,13 @@ def test_save_and_update_persist_prompt_identity():
             db.close()
 
         assert chat_turn_service.update_assistant_message(
-            message_id, prompt_version="legacy-v3"
+            message_id, prompt_version="legacy-v4"
         )
         db = SessionLocal()
         try:
             row = db.get(ChatMessage, message_id)
             assert row.prompt_id == EXPECTED["id"]
-            assert row.prompt_version == "legacy-v3"
+            assert row.prompt_version == "legacy-v4"
         finally:
             db.close()
 

@@ -123,7 +123,8 @@ def _format_source(source: Dict[str, Any]) -> str:
             (header + "\n" if header else "")
             + "[هشدار اعتبار منبع: {}]".format(warning)
         )
-    return (header + "\n" + body) if header else body
+    rendered = (header + "\n" + body) if header else body
+    return prompt_safety.sanitize_source_text(rendered)
 
 
 def _format_memory_legacy(student_facts: Optional[Dict[str, str]]) -> str:
@@ -244,7 +245,9 @@ def build_prompt(
         if used + cost > source_budget:
             break
         kept += 1
-        kept_blocks.append("[{}] {}".format(kept, body))
+        kept_blocks.append(
+            '<source id="{}">\n[{}] {}\n</source>'.format(kept, kept, body)
+        )
         used += cost
 
     prompt = _render_prompt(question, kept_blocks, student_facts)
