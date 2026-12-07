@@ -210,6 +210,7 @@ class ChatQueryResponse(BaseModel):
     # PE-T24 generation truncation signal.
     truncated: bool = False
     finish_reason: Optional[str] = None
+    citation_verification: Optional[dict] = None
 
 
 class ChatMessageOut(BaseModel):

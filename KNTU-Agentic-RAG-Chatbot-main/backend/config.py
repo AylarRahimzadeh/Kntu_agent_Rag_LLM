@@ -293,6 +293,13 @@ STRUCTURED_POLICY_MISSING_CITATION_ACTION = os.environ.get(
 ).strip().lower()
 if STRUCTURED_POLICY_MISSING_CITATION_ACTION not in ("clarify", "decline"):
     STRUCTURED_POLICY_MISSING_CITATION_ACTION = "clarify"
+
+# PE-T31 citation verifier scaffold: off (default) | log.
+CITATION_VERIFIER_MODE = os.environ.get(
+    "CITATION_VERIFIER_MODE", "off"
+).strip().lower()
+if CITATION_VERIFIER_MODE not in ("off", "log"):
+    CITATION_VERIFIER_MODE = "off"
 # Conservative per-turn reservation = max input + max output; settled to actual
 # estimated usage after the turn. 0 disables the daily quota.
 CHAT_DAILY_TOKEN_QUOTA = int(os.environ.get("CHAT_DAILY_TOKEN_QUOTA", "1000000"))

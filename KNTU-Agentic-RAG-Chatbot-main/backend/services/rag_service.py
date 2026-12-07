@@ -29,6 +29,7 @@ from typing import Any, Dict, List, Optional
 
 import config
 from services import generation_service, observability, rag_remote, settings_service, system_events, token_budget
+from agentic_v2 import citation_verifier as cv
 
 logger = logging.getLogger(__name__)
 
@@ -648,22 +649,29 @@ async def _generate_events(
             "پاسخ مدل به سقف max_tokens رسید و ممکن است ناقص باشد. "
             "finish_reason={} max_tokens={}.".format(finish_reason, max_tokens),
         )
-    yield (
-        "final",
-        {
-            "answer": text,
-            "mock": False,
-            "prompt": generation_service.prompt_metadata(),
-            "truncated": truncated,
-            "finish_reason": finish_reason,
-            "usage": {
-                "prompt_tokens": prompt_estimate,
-                "completion_tokens": token_budget.estimate_tokens(text),
-                "model": config.LMSTUDIO_MODEL,
-                "estimated": True,
-            },
+    verification = None
+    if str(getattr(config, "CITATION_VERIFIER_MODE", "off")).lower() == "log":
+        verifier = cv.get_verifier("log")
+        verification = await cv.verify_answer(text, sources, verifier=verifier)
+        system_events.record(
+            "citation_verification", cv.summary_message(verification)
+        )
+    final_payload = {
+        "answer": text,
+        "mock": False,
+        "prompt": generation_service.prompt_metadata(),
+        "truncated": truncated,
+        "finish_reason": finish_reason,
+        "usage": {
+            "prompt_tokens": prompt_estimate,
+            "completion_tokens": token_budget.estimate_tokens(text),
+            "model": config.LMSTUDIO_MODEL,
+            "estimated": True,
         },
-    )
+    }
+    if verification is not None:
+        final_payload["citation_verification"] = verification
+    yield ("final", final_payload)
 
 
 def _agentic_v2_enabled(settings: Optional[dict] = None) -> bool:
@@ -780,6 +788,7 @@ async def get_answer(
     policy = None
     truncated = False
     finish_reason = None
+    citation_verification = None
     async for kind, payload in answer_events(
         question, session_id, agent_mode, student_facts=student_facts,
         stream=False, history=history, settings=settings,
@@ -810,6 +819,9 @@ async def get_answer(
                 truncated = bool(payload.get("truncated"))
             if payload.get("finish_reason") is not None:
                 finish_reason = payload.get("finish_reason")
+            if payload.get("citation_verification") is not None:
+                citation_verification = payload["citation_verification"]
     return {"answer": answer, "sources": sources, "agent_steps": agent_steps,
             "mock": mock, "usage": usage, "prompt": prompt, "policy": policy,
-            "truncated": truncated, "finish_reason": finish_reason}
+            "truncated": truncated, "finish_reason": finish_reason,
+            "citation_verification": citation_verification}

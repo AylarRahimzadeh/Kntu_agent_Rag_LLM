@@ -40,6 +40,7 @@ import config
 from database import SessionLocal
 from models import ChatMessage
 from services import observability, rag_remote, settings_service, system_events, token_budget
+from agentic_v2 import citation_verifier as cv
 from agentic_v2 import fusion
 from agentic_v2 import policy_decision as pd
 from agentic_v2 import policy_prompt as pp
@@ -383,6 +384,21 @@ def _facts_as_prompt_list(student_facts: Optional[dict]) -> Optional[List[Dict[s
     return facts or None
 
 
+async def _maybe_verify_citations(
+    answer: str, sources: List[Dict[str, Any]]
+) -> Optional[Dict[str, Any]]:
+    """PE-T31 log-only verifier; never edits the answer or citations."""
+    mode = str(getattr(config, "CITATION_VERIFIER_MODE", "off")).lower()
+    if mode != "log":
+        return None
+    verifier = cv.get_verifier(mode)
+    if verifier is None:
+        return None
+    result = await cv.verify_answer(answer, sources, verifier=verifier)
+    system_events.record("citation_verification", cv.summary_message(result))
+    return result
+
+
 async def answer_events(
     question: str,
     session_id: int,
@@ -558,25 +574,26 @@ async def answer_events(
             kept_sources=kept,
             structured_mode="enforce",
         )
+        verification = await _maybe_verify_citations(answer, shown)
         yield ("token", answer)
-        yield (
-            "final",
-            {
-                "answer": answer,
-                "sources": shown,
-                "mock": False,
-                "prompt": pp.structured_prompt_metadata(),
-                "policy": policy_meta,
-                "truncated": truncated,
-                "finish_reason": finish_reason,
-                "usage": {
-                    "prompt_tokens": prompt_tokens,
-                    "completion_tokens": token_budget.estimate_tokens(answer),
-                    "model": config.LMSTUDIO_MODEL,
-                    "estimated": True,
-                },
+        final_payload = {
+            "answer": answer,
+            "sources": shown,
+            "mock": False,
+            "prompt": pp.structured_prompt_metadata(),
+            "policy": policy_meta,
+            "truncated": truncated,
+            "finish_reason": finish_reason,
+            "usage": {
+                "prompt_tokens": prompt_tokens,
+                "completion_tokens": token_budget.estimate_tokens(answer),
+                "model": config.LMSTUDIO_MODEL,
+                "estimated": True,
             },
-        )
+        }
+        if verification is not None:
+            final_payload["citation_verification"] = verification
+        yield ("final", final_payload)
         return
 
     accumulated: List[str] = []
@@ -693,21 +710,22 @@ async def answer_events(
     observability.log_stage(
         "generation", time.perf_counter() - gen_started, kept_sources=kept
     )
-    yield (
-        "final",
-        {
-            "answer": answer,
-            "sources": shown,
-            "mock": False,
-            "prompt": pp.prompt_metadata(),
-            "policy": policy_meta,
-            "truncated": truncated,
-            "finish_reason": finish_reason,
-            "usage": {
-                "prompt_tokens": prompt_tokens,
-                "completion_tokens": token_budget.estimate_tokens(answer),
-                "model": config.LMSTUDIO_MODEL,
-                "estimated": True,
-            },
+    verification = await _maybe_verify_citations(answer, shown)
+    final_payload = {
+        "answer": answer,
+        "sources": shown,
+        "mock": False,
+        "prompt": pp.prompt_metadata(),
+        "policy": policy_meta,
+        "truncated": truncated,
+        "finish_reason": finish_reason,
+        "usage": {
+            "prompt_tokens": prompt_tokens,
+            "completion_tokens": token_budget.estimate_tokens(answer),
+            "model": config.LMSTUDIO_MODEL,
+            "estimated": True,
         },
-    )
+    }
+    if verification is not None:
+        final_payload["citation_verification"] = verification
+    yield ("final", final_payload)
