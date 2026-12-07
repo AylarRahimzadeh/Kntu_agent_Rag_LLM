@@ -139,6 +139,70 @@ def merge_sources(
     return merged
 
 
+def _facts_text(student_facts: Optional[List[Dict[str, Any]]]) -> str:
+    if student_facts:
+        return "\n".join(
+            [
+                f"- {f.get('key', '')}: {f.get('value', '')} ({f.get('source', 'declared')})"
+                for f in student_facts
+            ]
+        )
+    return "—"
+
+
+def _render_system(
+    question: str,
+    context: str,
+    f_facts: str,
+    summary: str,
+    history: str,
+) -> str:
+    system = POLICY_TEMPLATE.format(
+        student_facts=f_facts,
+        summary=summary,
+        history=history,
+        context=context,
+    )
+    if _wants_table(question):
+        system += "\n\n[دستور قالب پاسخ]\n" + _TABLE_DIRECTIVE
+    return system
+
+
+def _message_tokens(system: str, user: str) -> int:
+    return _estimate_tokens(system) + _estimate_tokens(user)
+
+
+def _truncate_question_to_fit(
+    question: str,
+    cap: int,
+    f_facts: str,
+    summary: str,
+    history: str,
+    context: str,
+) -> Tuple[str, str]:
+    """Trim the user question until system+user fits the hard cap."""
+    trimmed = question or ""
+    system = _render_system(trimmed, context, f_facts, summary, history)
+    while trimmed and _message_tokens(system, trimmed) > cap:
+        cut = max(1, min(100, max(1, len(trimmed) // 10)))
+        trimmed = trimmed[:-cut]
+        system = _render_system(trimmed, context, f_facts, summary, history)
+    return trimmed, system
+
+
+def _hard_cap_system(system: str, user: str, cap: int) -> str:
+    """Absolute safety net for the system message."""
+    if _message_tokens(system, user) <= cap:
+        return system
+    allowed = max(1, cap - _estimate_tokens(user))
+    ratio = float(getattr(_TOKEN_COUNTER, "chars_per_token", 2.0))
+    max_chars = max(1, int(allowed * max(0.5, ratio)) - 1)
+    logger.warning(
+        "prompt.hard_cap_char_trim cap=%d chars=%d", cap, max_chars
+    )
+    return system[:max_chars]
+
+
 def build_policy_messages(
     question: str,
     sources: List[Dict[str, Any]],
@@ -153,23 +217,19 @@ def build_policy_messages(
     compared to one concatenated user prompt. Sources are numbered [1..kept]
     with atomic budget dropping; an EMPTY sources section renders as '—' so
     rules 1/4/5 still apply cleanly.
+
+    A source larger than the whole source budget is dropped (never kept just
+    because it is first), and a final hard cap guarantees the system+user total
+    never exceeds ``CHAT_MAX_INPUT_TOKENS``.
     """
-    kept_blocks: List[str] = []
-    used = 0
-    kept = 0
-    if student_facts:
-        f_facts = "\n".join([f"- {f.get('key', '')}: {f.get('value', '')} ({f.get('source', 'declared')})" for f in student_facts])
-    else:
-        f_facts = "—"
+    cap = max(1, int(config.CHAT_MAX_INPUT_TOKENS))
+    f_facts = _facts_text(student_facts)
+    history_text = format_history(history)
+    summary_text = (summary or "").strip() or "—"
+
     # Reserve the prompt scaffolding (template + history + facts + question)
-    # before spending the remaining input budget on sources. This guarantees
-    # the final prompt stays under CHAT_MAX_INPUT_TOKENS.
-    base_system = POLICY_TEMPLATE.format(
-        student_facts=f_facts,
-        summary=(summary or "").strip() or "—",
-        history=format_history(history),
-        context="",
-    )
+    # before spending the remaining input budget on sources.
+    base_system = _render_system(question, "", f_facts, summary_text, history_text)
     reserved = (
         _estimate_tokens(base_system)
         + _estimate_tokens(question)
@@ -177,34 +237,71 @@ def build_policy_messages(
     )
     source_budget = max(
         1,
-        min(_MAX_CONTEXT_TOKENS, int(config.CHAT_MAX_INPUT_TOKENS) - reserved),
+        min(_MAX_CONTEXT_TOKENS, cap - reserved),
     )
-    for i, source in enumerate(sources or [], start=1):
+
+    kept_blocks: List[str] = []
+    used = 0
+    kept = 0
+    for source in sources or []:
         body = _format_source(source)
         cost = _estimate_tokens(body)
-        if used + cost > source_budget and kept_blocks:
+        if cost > source_budget:
+            # PE-10: an oversized first source must be dropped, not kept.
+            logger.info(
+                "prompt.source_dropped_oversized cost=%d budget=%d",
+                cost,
+                source_budget,
+            )
+            continue
+        if used + cost > source_budget:
             break
+        kept += 1
         kept_blocks.append(
             "SOURCE ID [{}]\n"
             "شناسه مجاز استناد برای این منبع فقط [{}] است؛ "
             "شماره‌های ماده/تبصره/بند داخل متن، شناسه استناد نیستند.\n"
-            "{}".format(i, i, body)
+            "{}".format(kept, kept, body)
         )
         used += cost
-        kept = i
     context = _CHUNK_SEPARATOR.join(kept_blocks) if kept_blocks else "—"
 
-    system = POLICY_TEMPLATE.format(
-        student_facts=f_facts,
-        summary=(summary or "").strip() or "—",
-        history=format_history(history),
-        context=context,
-    )
-    if _wants_table(question):
-        system += "\n\n[دستور قالب پاسخ]\n" + _TABLE_DIRECTIVE
+    system = _render_system(question, context, f_facts, summary_text, history_text)
+    user = (question or "").strip()
+
+    # Hard cap #1: drop context blocks from the end until the total fits.
+    while _message_tokens(system, user) > cap and kept_blocks:
+        kept_blocks.pop()
+        kept -= 1
+        context = _CHUNK_SEPARATOR.join(kept_blocks) if kept_blocks else "—"
+        system = _render_system(
+            question, context, f_facts, summary_text, history_text
+        )
+
+    # Hard cap #2: minimal fallback (no sources/history/summary/memory), then
+    # trim the question if even that is too large.
+    if _message_tokens(system, user) > cap:
+        f_facts = "—"
+        summary_text = "—"
+        history_text = "—"
+        context = "—"
+        kept_blocks = []
+        kept = 0
+        system = _render_system(
+            question, context, f_facts, summary_text, history_text
+        )
+        if _message_tokens(system, user) > cap:
+            user, system = _truncate_question_to_fit(
+                question, cap, f_facts, summary_text, history_text, context
+            )
+        logger.warning(
+            "prompt.hard_cap_fallback cap=%d kept=%d", cap, kept
+        )
+
+    system = _hard_cap_system(system, user, cap)
     messages = [
         {"role": "system", "content": system},
-        {"role": "user", "content": (question or "").strip()},
+        {"role": "user", "content": user},
     ]
     logger.info(
         "prompt.build prompt_id=%s prompt_version=%s kept=%d",

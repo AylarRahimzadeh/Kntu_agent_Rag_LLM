@@ -136,6 +136,46 @@ def _format_memory(student_facts: Optional[Dict[str, str]]) -> str:
     )
 
 
+def _render_prompt(
+    question: str,
+    kept_blocks: List[str],
+    student_facts: Optional[Dict[str, str]],
+) -> str:
+    context = _CHUNK_SEPARATOR.join(kept_blocks)
+    prompt = CITATION_TEMPLATE.format(context=context, question=question)
+    if _wants_table(question):
+        prompt = prompt.replace(
+            "سوال کاربر:", _TABLE_DIRECTIVE + "\n\nسوال کاربر:", 1
+        )
+    memory_block = _format_memory(student_facts)
+    if memory_block:
+        prompt = memory_block + prompt
+    return prompt
+
+
+def _truncate_question_to_fit(question: str, cap: int) -> Tuple[str, str]:
+    """Last-resort question trim when even the empty-context prompt overflows."""
+    trimmed = question or ""
+    prompt = _render_prompt(trimmed, [], None)
+    while trimmed and _estimate_tokens(prompt) > cap:
+        cut = max(1, min(100, max(1, len(trimmed) // 10)))
+        trimmed = trimmed[:-cut]
+        prompt = _render_prompt(trimmed, [], None)
+    return trimmed, prompt
+
+
+def _hard_cap_text(prompt: str, cap: int) -> str:
+    """Absolute safety net: never return more than ``cap`` estimated tokens."""
+    if _estimate_tokens(prompt) <= cap:
+        return prompt
+    ratio = float(getattr(_TOKEN_COUNTER, "chars_per_token", 2.0))
+    max_chars = max(1, int(cap * max(0.5, ratio)) - 1)
+    logger.warning(
+        "prompt.hard_cap_char_trim cap=%d chars=%d", cap, max_chars
+    )
+    return prompt[:max_chars]
+
+
 def build_prompt(
     question: str,
     sources: List[Dict[str, Any]],
@@ -146,32 +186,60 @@ def build_prompt(
     Returns ``(prompt, kept_count)`` where the kept sources are numbered
     ``[1] … [kept_count]`` in display order. Atomic dropping keeps a source only
     if its whole formatted body fits the remaining budget (never splits a
-    clause), stopping at the first overflow.
+    clause), stopping at the first overflow. A source that is individually
+    larger than the whole source budget is dropped instead of being kept (the
+    PE-10 first-source overflow bug). A final hard cap guarantees the prompt
+    never exceeds ``CHAT_MAX_INPUT_TOKENS``.
 
     ``student_facts`` (the profile memory) is prepended as a separate block so
     the base citation template stays byte-identical to the benchmark prompt
     when no memory is stored.
     """
+    cap = max(1, int(config.CHAT_MAX_INPUT_TOKENS))
+    base_prompt = _render_prompt(question, [], student_facts)
+    reserved = _estimate_tokens(base_prompt) + 64
+    source_budget = max(1, min(_MAX_CONTEXT_TOKENS, cap - reserved))
+
     kept_blocks: List[str] = []
     used = 0
     kept = 0
-    for i, source in enumerate(sources, start=1):
+    for source in sources or []:
         body = _format_source(source)
         cost = _estimate_tokens(body)
-        if used + cost > _MAX_CONTEXT_TOKENS and kept_blocks:
+        if cost > source_budget:
+            # Never keep an oversized first source just because kept_blocks is
+            # empty. Dropping it lets a later, smaller source become [1].
+            logger.info(
+                "prompt.source_dropped_oversized cost=%d budget=%d",
+                cost,
+                source_budget,
+            )
+            continue
+        if used + cost > source_budget:
             break
-        kept_blocks.append("[{}] {}".format(i, body))
+        kept += 1
+        kept_blocks.append("[{}] {}".format(kept, body))
         used += cost
-        kept = i
-    context = _CHUNK_SEPARATOR.join(kept_blocks)
-    prompt = CITATION_TEMPLATE.format(context=context, question=question)
-    if _wants_table(question):
-        prompt = prompt.replace(
-            "سوال کاربر:", _TABLE_DIRECTIVE + "\n\nسوال کاربر:", 1
+
+    prompt = _render_prompt(question, kept_blocks, student_facts)
+
+    # Hard cap #1: drop context blocks from the end until the total fits.
+    while _estimate_tokens(prompt) > cap and kept_blocks:
+        kept_blocks.pop()
+        kept -= 1
+        prompt = _render_prompt(question, kept_blocks, student_facts)
+
+    # Hard cap #2: drop memory, then trim the question. These only trigger in
+    # pathological cases (e.g. a 20k-token source plus huge facts).
+    if _estimate_tokens(prompt) > cap:
+        prompt = _render_prompt(question, kept_blocks, None)
+        if _estimate_tokens(prompt) > cap:
+            question, prompt = _truncate_question_to_fit(question, cap)
+        logger.warning(
+            "prompt.hard_cap_fallback cap=%d kept=%d", cap, kept
         )
-    memory_block = _format_memory(student_facts)
-    if memory_block:
-        prompt = memory_block + prompt
+
+    prompt = _hard_cap_text(prompt, cap)
     logger.info(
         "prompt.build prompt_id=%s prompt_version=%s kept=%d",
         PROMPT_ID,
