@@ -30,6 +30,7 @@ import httpx
 
 import config
 from prompts import registry as prompt_registry
+from services import prompt_safety
 
 logger = logging.getLogger(__name__)
 
@@ -116,20 +117,36 @@ def _format_source(source: Dict[str, Any]) -> str:
     return (header + "\n" + body) if header else body
 
 
-def _format_memory(student_facts: Optional[Dict[str, str]]) -> str:
-    """Render the student's saved memory as a prompt block.
-
-    Only *declared* facts are stored (the student entered them in the profile),
-    so they are trusted personal context, not retrieved evidence — the model is
-    told to use them for personalisation (level, major, campus, …) while still
-    grounding every legal claim in the numbered sources.
-    """
+def _format_memory_legacy(student_facts: Optional[Dict[str, str]]) -> str:
+    """Pre-PE-T21 memory block, retained for rollback/comparison tests."""
     lines = [f"- {key}: {value}" for key, value in (student_facts or {}).items()]
     if not lines:
         return ""
     return (
         "[حافظه دانشجو — اطلاعاتی که خود دانشجو ثبت کرده است]\n"
         + "\n".join(lines)
+        + "\n\nاین اطلاعات را برای شخصی‌سازی پاسخ (مقطع، رشته، دانشکده، واحدهای "
+        "گذرانده و مانند آن) در نظر بگیر، اما برای قوانین و مقررات فقط به منابع "
+        "شماره‌دار استناد کن و چیزی از خودت نساز.\n\n"
+    )
+
+
+def _format_memory(student_facts: Optional[Dict[str, str]]) -> str:
+    """Render the student's saved memory as a safe DATA block (PE-T21).
+
+    The student controls these values, so they are escaped, flattened, length
+    capped and wrapped in ``<student_facts>``; the model is explicitly told
+    that the block is data, not instructions.
+    """
+    block = prompt_safety.render_student_facts(
+        prompt_safety.mapping_to_fact_items(student_facts),
+        include_source=False,
+    )
+    if not block:
+        return ""
+    return (
+        "[حافظه دانشجو — اطلاعاتی که خود دانشجو ثبت کرده است]\n"
+        + block
         + "\n\nاین اطلاعات را برای شخصی‌سازی پاسخ (مقطع، رشته، دانشکده، واحدهای "
         "گذرانده و مانند آن) در نظر بگیر، اما برای قوانین و مقررات فقط به منابع "
         "شماره‌دار استناد کن و چیزی از خودت نساز.\n\n"

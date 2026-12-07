@@ -26,7 +26,7 @@ from schemas import ChatMessageOut  # noqa: E402
 from services import chat_turn_service, rag_service  # noqa: E402
 
 HEADER = {"X-Demo-User": "student"}
-EXPECTED = {"id": "citation.live", "version": "legacy-v1"}
+EXPECTED = {"id": "citation.live", "version": "legacy-v2"}
 
 client = TestClient(app)
 

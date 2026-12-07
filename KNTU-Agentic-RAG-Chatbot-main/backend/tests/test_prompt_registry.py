@@ -23,7 +23,7 @@ def test_every_spec_has_the_required_fields():
     for prompt_id, spec in registry.REGISTRY.items():
         assert spec.id == prompt_id
         assert spec.id
-        assert spec.version == registry.LEGACY_VERSION
+        assert spec.version in (registry.LEGACY_VERSION, registry.CURRENT_VERSION)
         assert isinstance(spec.template, str) and spec.template
         assert isinstance(spec.max_context_tokens, int)
         assert spec.max_context_tokens > 0
@@ -31,6 +31,16 @@ def test_every_spec_has_the_required_fields():
         assert isinstance(spec.features, dict)
         assert spec.features
         assert spec.template_sha256 == spec.template_sha256
+
+
+def test_memory_sanitization_bumped_the_live_prompt_version():
+    assert registry.CURRENT_VERSION == "legacy-v2"
+    assert registry.LEGACY_VERSION == "legacy-v1"
+    assert registry.CITATION_SPEC.version == registry.CURRENT_VERSION
+    assert registry.POLICY_SPEC.version == registry.CURRENT_VERSION
+    assert registry.CONDENSE_SPEC.version == registry.LEGACY_VERSION
+    assert registry.CITATION_SPEC.features["memory_sanitized"] is True
+    assert registry.POLICY_SPEC.features["memory_sanitized"] is True
 
 
 def test_legacy_template_is_retained_as_fallback():

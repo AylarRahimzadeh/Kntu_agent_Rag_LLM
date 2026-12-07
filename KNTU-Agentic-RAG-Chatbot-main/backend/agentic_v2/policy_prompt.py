@@ -24,6 +24,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 import config
 from prompts import registry as prompt_registry
+from services import prompt_safety
 
 logger = logging.getLogger(__name__)
 
@@ -139,7 +140,8 @@ def merge_sources(
     return merged
 
 
-def _facts_text(student_facts: Optional[List[Dict[str, Any]]]) -> str:
+def _facts_text_legacy(student_facts: Optional[List[Dict[str, Any]]]) -> str:
+    """Pre-PE-T21 fact lines, retained for rollback/comparison tests."""
     if student_facts:
         return "\n".join(
             [
@@ -148,6 +150,12 @@ def _facts_text(student_facts: Optional[List[Dict[str, Any]]]) -> str:
             ]
         )
     return "—"
+
+
+def _facts_text(student_facts: Optional[List[Dict[str, Any]]]) -> str:
+    """Sanitized ``<student_facts>`` DATA block (PE-T21)."""
+    block = prompt_safety.render_student_facts(student_facts)
+    return block if block else "—"
 
 
 def _render_system(

@@ -45,10 +45,14 @@ def test_contract_is_versioned_and_declares_every_path():
     for prompt_id in LIVE_IDS + ("citation.benchmark",):
         assert prompt_id in prompts
         entry = prompts[prompt_id]
-        assert entry["version"] == "legacy-v1"
         assert int(entry["max_context_tokens"]) > 0
         assert entry["token_counter"]["kind"] in ("ceil", "floor")
         assert float(entry["token_counter"]["chars_per_token"]) > 0
+
+    assert prompts["citation.live"]["version"] == registry.CITATION_SPEC.version
+    assert prompts["policy.live"]["version"] == registry.POLICY_SPEC.version
+    assert prompts["condense.live"]["version"] == registry.CONDENSE_SPEC.version
+    assert prompts["citation.benchmark"]["version"] == registry.LEGACY_VERSION
 
 
 def test_live_specs_read_the_contract():

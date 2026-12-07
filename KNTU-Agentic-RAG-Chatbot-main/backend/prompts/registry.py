@@ -24,6 +24,9 @@ from pathlib import Path
 from typing import Any, Callable, Dict, Iterable, Iterator, Mapping, Optional, Tuple
 
 LEGACY_VERSION = "legacy-v1"
+#: Current live prompt behavior. PE-T21 sanitized the memory block without
+#: changing the template string, so the version (not the text) carries the bump.
+CURRENT_VERSION = "legacy-v2"
 
 
 @dataclass(frozen=True)
@@ -252,7 +255,7 @@ LIVE_TOKEN_COUNTER = _counter_from_contract(_CITATION_BUDGET["token_counter"])
 
 CITATION_SPEC = PromptSpec(
     id="citation.live",
-    version=LEGACY_VERSION,
+    version=CURRENT_VERSION,
     template=CITATION_TEMPLATE_LEGACY_V1,
     max_context_tokens=int(_CITATION_BUDGET["max_context_tokens"]),
     token_counter=LIVE_TOKEN_COUNTER,
@@ -262,6 +265,7 @@ CITATION_SPEC = PromptSpec(
         "numbered_sources": True,
         "table_directive": True,
         "memory_block": True,
+        "memory_sanitized": True,
         "citation_style": "bracket",
         "budgeted": True,
     },
@@ -269,7 +273,7 @@ CITATION_SPEC = PromptSpec(
 
 POLICY_SPEC = PromptSpec(
     id="policy.live",
-    version=LEGACY_VERSION,
+    version=CURRENT_VERSION,
     template=POLICY_TEMPLATE_LEGACY_V1,
     max_context_tokens=int(_POLICY_BUDGET["max_context_tokens"]),
     token_counter=_counter_from_contract(_POLICY_BUDGET["token_counter"]),
@@ -279,6 +283,7 @@ POLICY_SPEC = PromptSpec(
         "numbered_sources": True,
         "table_directive": True,
         "memory_block": True,
+        "memory_sanitized": True,
         "citation_style": "SOURCE ID",
         "budgeted": True,
     },
@@ -321,6 +326,7 @@ __all__ = [
     "CONDENSE_TEMPLATE_LEGACY_V1",
     "CONTRACT_PATH",
     "CONTRACT_VERSION_LOADED",
+    "CURRENT_VERSION",
     "LEGACY_BUDGETS",
     "LEGACY_VERSION",
     "LIVE_TOKEN_COUNTER",

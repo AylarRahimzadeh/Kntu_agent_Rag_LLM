@@ -177,8 +177,8 @@
       "sha256": "dbd61cf684cd7b52e09c1324580895287f712f62711337aca60c49b77d3f22f0"
     },
     "policy/fa_memory_profile.system.txt": {
-      "chars": 3300,
-      "sha256": "f00babf838c7bcb3ca2aa4c4007add0378aea47489c42addc314b3d157863f29"
+      "chars": 3449,
+      "sha256": "5f3400f0116e811a69b36c5c4a5b5508748ae31db98a3965a9970e8dd2e302d8"
     },
     "policy/fa_memory_profile.user.txt": {
       "chars": 41,
@@ -265,8 +265,8 @@
       "sha256": "c181ac47dcf46f1d67a51ffa846066b31a18fa6c25fe5427d3181c1c44b80823"
     },
     "stable/fa_memory_profile.txt": {
-      "chars": 1647,
-      "sha256": "dda30956403b28967da11119677250558323dc8d4b38942fcfc1c246d6b96942"
+      "chars": 1796,
+      "sha256": "cfe324f72b9d4e0873917306d4ecc1f79d71d3eacdfe2cf72547a9a6271310aa"
     },
     "stable/fa_multi_part.txt": {
       "chars": 1754,

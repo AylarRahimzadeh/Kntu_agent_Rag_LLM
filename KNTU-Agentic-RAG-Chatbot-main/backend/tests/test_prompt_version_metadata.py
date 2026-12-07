@@ -21,8 +21,8 @@ SOURCE = {
     "score": 1.0,
 }
 
-EXPECTED = {"id": "citation.live", "version": "legacy-v1"}
-EXPECTED_POLICY = {"id": "policy.live", "version": "legacy-v1"}
+EXPECTED = {"id": "citation.live", "version": "legacy-v2"}
+EXPECTED_POLICY = {"id": "policy.live", "version": "legacy-v2"}
 
 
 def _collect(agen):
@@ -35,22 +35,22 @@ def _collect(agen):
 def test_prompt_metadata_is_stable_for_both_live_paths():
     assert generation_service.prompt_metadata() == EXPECTED
     assert policy_prompt.prompt_metadata() == EXPECTED_POLICY
-    assert generation_service.PROMPT_VERSION == "legacy-v1"
-    assert policy_prompt.PROMPT_VERSION == "legacy-v1"
+    assert generation_service.PROMPT_VERSION == "legacy-v2"
+    assert policy_prompt.PROMPT_VERSION == "legacy-v2"
 
 
 def test_build_prompt_logs_prompt_identity(caplog):
     caplog.set_level(logging.INFO)
     generation_service.build_prompt("سوال", [dict(SOURCE)])
     assert "prompt_id=citation.live" in caplog.text
-    assert "prompt_version=legacy-v1" in caplog.text
+    assert "prompt_version=legacy-v2" in caplog.text
 
 
 def test_build_policy_messages_logs_prompt_identity(caplog):
     caplog.set_level(logging.INFO)
     policy_prompt.build_policy_messages("سوال", [dict(SOURCE)])
     assert "prompt_id=policy.live" in caplog.text
-    assert "prompt_version=legacy-v1" in caplog.text
+    assert "prompt_version=legacy-v2" in caplog.text
 
 
 def test_stable_final_event_carries_prompt_metadata():
@@ -107,7 +107,7 @@ def test_non_streaming_response_schema_exposes_prompt_metadata():
         sources=[],
         session_id=1,
         prompt_id="citation.live",
-        prompt_version="legacy-v1",
+        prompt_version="legacy-v2",
     )
     assert response.prompt_id == "citation.live"
-    assert response.prompt_version == "legacy-v1"
+    assert response.prompt_version == "legacy-v2"
