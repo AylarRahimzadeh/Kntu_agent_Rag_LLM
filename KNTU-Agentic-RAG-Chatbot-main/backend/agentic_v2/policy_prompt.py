@@ -18,11 +18,14 @@ whole `agentic_v2/` folder can be deleted to fully roll back.
 
 from __future__ import annotations
 
+import logging
 import re
 from typing import Any, Dict, List, Optional, Tuple
 
 import config
 from services import token_budget
+
+logger = logging.getLogger(__name__)
 
 # Same lean token heuristic used across the project.
 _MAX_CONTEXT_TOKENS = 6000
@@ -31,6 +34,16 @@ _CHUNK_SEPARATOR = "\n---\n"
 # The exact benchmark abstention phrase — used ONLY by the regression checks
 # (v2 never forces this string; honesty is phrased naturally by the model).
 EXACT_ABSTENTION = "پاسخ این سوال در مستندات موجود یافت نشد."
+
+# Prompt identity for this path. Version metadata rides events/logs now; the
+# registry and DB columns arrive in later PE tasks.
+PROMPT_ID = "policy.live"
+PROMPT_VERSION = "legacy-v1"
+
+
+def prompt_metadata() -> Dict[str, str]:
+    """Stable identity of the prompt used by the agentic-v2 path."""
+    return {"id": PROMPT_ID, "version": PROMPT_VERSION}
 
 _TABLE_INTENT_RE = re.compile(
     r"جدول|مقایسه|فهرست|چند\s*درس|چه\s*درس|دروس\s+(?:تخصصی|عمومی|اختیاری|انتخابی)|واحدها|مهلت"
@@ -252,6 +265,12 @@ def build_policy_messages(
         {"role": "system", "content": system},
         {"role": "user", "content": (question or "").strip()},
     ]
+    logger.info(
+        "prompt.build prompt_id=%s prompt_version=%s kept=%d",
+        PROMPT_ID,
+        PROMPT_VERSION,
+        kept,
+    )
     return messages, kept
 
 

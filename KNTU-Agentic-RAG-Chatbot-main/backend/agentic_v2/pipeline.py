@@ -430,6 +430,7 @@ async def answer_events(
             "agent_steps": None,
             "mock": False,
             "retrieval": evidence.get("retrieval"),
+            "prompt": pp.prompt_metadata(),
         },
     )
 
@@ -534,6 +535,7 @@ async def answer_events(
             "answer": answer,
             "sources": shown,
             "mock": False,
+            "prompt": pp.prompt_metadata(),
             "usage": {
                 "prompt_tokens": prompt_tokens,
                 "completion_tokens": token_budget.estimate_tokens(answer),

@@ -43,6 +43,16 @@ class GenerationUnavailable(RuntimeError):
 # short-circuit (skip the LLM entirely when retrieval found nothing).
 ABSTENTION_PHRASE = "پاسخ این سوال در مستندات موجود یافت نشد."
 
+# Prompt identity for this path. The version is deliberately a plain string
+# (not a DB enum) so it can ride logs/events before the registry lands.
+PROMPT_ID = "citation.live"
+PROMPT_VERSION = "legacy-v1"
+
+
+def prompt_metadata() -> Dict[str, str]:
+    """Stable identity of the prompt used by the stable/live path."""
+    return {"id": PROMPT_ID, "version": PROMPT_VERSION}
+
 #: Questions that naturally expect a tabular answer.  Keep this narrow: the
 #: directive is only an extra nudge, not a forced format for every answer.
 _TABLE_INTENT_RE = re.compile(
@@ -186,6 +196,12 @@ def build_prompt(
     memory_block = _format_memory(student_facts)
     if memory_block:
         prompt = memory_block + prompt
+    logger.info(
+        "prompt.build prompt_id=%s prompt_version=%s kept=%d",
+        PROMPT_ID,
+        PROMPT_VERSION,
+        kept,
+    )
     return prompt, kept
 
 

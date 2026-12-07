@@ -196,6 +196,9 @@ class ChatQueryResponse(BaseModel):
     turn_id: Optional[int] = None
     status: Optional[str] = None
     mock: bool = False  # Phase 7.4: True when served by the keyword mock fallback
+    # Prompt identity used for this answer (None for the keyword mock fallback).
+    prompt_id: Optional[str] = None
+    prompt_version: Optional[str] = None
 
 
 class ChatMessageOut(BaseModel):

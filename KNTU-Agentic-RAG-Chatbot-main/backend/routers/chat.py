@@ -172,6 +172,7 @@ async def query(
             settings=context.settings_snapshot,
         )
         answer_text = result.get("answer") or ""
+        prompt_meta = result.get("prompt") or {}
         usage = token_budget.usage_from_result(
             result.get("usage"), body.question, answer_text
         )
@@ -240,6 +241,8 @@ async def query(
         turn_id=context.turn_id,
         status="complete",
         mock=mock,
+        prompt_id=prompt_meta.get("id"),
+        prompt_version=prompt_meta.get("version"),
     )
 
 
@@ -301,6 +304,7 @@ async def query_stream(
         nonlocal actual_tokens
         assistant_id: Optional[int] = None
         full = ""
+        prompt_meta = {}
         mock = False  # Phase 7.4: True once any event flags the mock fallback
         try:
             async for kind, payload in rag_service.answer_events(
@@ -313,6 +317,7 @@ async def query_stream(
             ):
                 if kind == "meta":
                     mock = bool(payload.get("mock", False))
+                    prompt_meta = payload.get("prompt") or prompt_meta
                     assistant_id = chat_turn_service.save_assistant_message(
                         session_id=context.session_id,
                         turn_id=context.turn_id,
@@ -331,12 +336,15 @@ async def query_stream(
                         "sources": payload["sources"],
                         "agent_steps": payload.get("agent_steps"),
                         "mock": mock,
+                        "prompt_id": prompt_meta.get("id"),
+                        "prompt_version": prompt_meta.get("version"),
                     })
                 elif kind == "token":
                     full += payload
                     yield _sse({"type": "token", "text": payload})
                 elif kind == "final":
                     full = payload["answer"]
+                    prompt_meta = payload.get("prompt") or prompt_meta
                     # The agentic pipeline reveals the cited-only sources on
                     # `final` (they're unknown until the answer completes);
                     # the stable pipeline omits the key → None → no change.
@@ -373,6 +381,8 @@ async def query_stream(
                         "status": "complete",
                         "sources": final_sources,
                         "mock": mock,
+                        "prompt_id": prompt_meta.get("id"),
+                        "prompt_version": prompt_meta.get("version"),
                         # Final canonical answer text: the agentic pipeline may
                         # renumber in-text citations to match the filtered
                         # source cards, so the client replaces the streamed
