@@ -26,6 +26,8 @@ import config
 from prompts import registry as prompt_registry
 from services import prompt_safety, source_metadata
 
+from agentic_v2 import citations as citation_parser
+
 logger = logging.getLogger(__name__)
 
 # The exact benchmark abstention phrase — used ONLY by the regression checks
@@ -351,107 +353,26 @@ def build_condense_prompt(question: str, history: List[Dict[str, str]]) -> str:
 
 
 # ---------------------------------------------------------------------------
-# Cited-only postprocess (kills "irrelevant source cards")
+# Cited-only postprocess (PE-T25 delegates to the unified citations module)
 # ---------------------------------------------------------------------------
-# Single-number bracket — the format the policy prompt actually teaches the
-# model to produce (rule 2: "مثل [1] یا [1][3]"). `renumber_citations` keeps
-# targeting ONLY this shape: rewriting a comma-separated bracket correctly
-# would require partial-remapping logic (keep the cited number, drop/ignore a
-# hallucinated sibling in the same bracket) that adds real complexity to a
-# LIVE-chat code path for a shape the model is not instructed to produce.
-_CITE_RE = re.compile(r"\[([0-9۰-۹٠-٩]+)\]")
-
-# Broader RECOGNITION pattern (detection/counting only, never used to rewrite
-# text): also matches "[1, 2]", "[۱، ۲]" and an optional "منبع" word before a
-# number, e.g. "[منبع ۱]". Exists because eval scenarios showed the model can
-# emit these shapes, and a citation-hallucination check must see them too.
-_NUM = r"[0-9۰-۹٠-٩]+"
-_CITE_BRACKET_RE = re.compile(
-    r"\[\s*(?:منبع\s*)?" + _NUM + r"(?:\s*[,،]\s*(?:منبع\s*)?" + _NUM + r")*\s*\]"
-)
-_NUM_RE = re.compile(_NUM)
-
-_DIGIT_MAP = {ord(c): str(i) for i, c in enumerate("۰۱۲۳۴۵۶۷۸۹")}
-_DIGIT_MAP.update({ord(c): str(i) for i, c in enumerate("٠١٢٣٤٥٦٧٨٩")})
-
-
-def _extract_all_indices(answer: str) -> List[int]:
-    """Every integer found inside a citation-shaped bracket, in appearance
-    order, WITHOUT range filtering or dedup — includes indices that don't
-    correspond to any real source (out of range = hallucinated). Recognizes
-    "[1]", "[1][3]", "[1, 2]" and "[منبع 1]". Internal helper; callers decide
-    what "valid" means for their purpose (see `cited_indices` vs
-    `hallucinated_indices` below)."""
-    out: List[int] = []
-    for bracket in _CITE_BRACKET_RE.finditer(answer or ""):
-        for num in _NUM_RE.finditer(bracket.group(0)):
-            try:
-                out.append(int(num.group(0).translate(_DIGIT_MAP)))
-            except ValueError:
-                continue
-    return out
-
-
 def cited_indices(answer: str, num_sources: int) -> List[int]:
-    """1-based source indices actually cited in the answer (Persian/Arabic/ASCII
-    digits, "[1]"/"[1, 2]"/"[منبع 1]" shapes), clamped to the provided range,
-    deduped, in first-appearance order. This is the PRODUCTION contract used
-    to decide which source cards render in the live chat — it silently drops
-    anything outside [1, num_sources] by design (a hallucinated index must
-    never crash card rendering). For catching that same hallucination as an
-    eval failure, see `hallucinated_indices`."""
-    seen: List[int] = []
-    for n in _extract_all_indices(answer):
-        if 1 <= n <= num_sources and n not in seen:
-            seen.append(n)
-    return seen
+    """1-based source indices actually cited in the answer, deduped in order."""
+    return list(citation_parser.parse_citations(answer, num_sources).valid_indices)
 
 
 def hallucinated_indices(answer: str, num_sources: int) -> List[int]:
-    """Citation indices the model wrote that do NOT match any numbered
-    SOURCE ID actually provided (i.e. outside [1, num_sources]) — in
-    appearance order, duplicates kept so the count is visible. `cited_indices`
-    silently filters these out for production rendering; this is the
-    eval-only counterpart that surfaces them instead of hiding them."""
-    return [n for n in _extract_all_indices(answer) if not (1 <= n <= num_sources)]
+    """Citation indices outside [1, num_sources], in appearance order (dupes kept)."""
+    return list(citation_parser.parse_citations(answer, num_sources).invalid_indices)
 
 
 def filter_cited_sources(
     answer: str, sources: List[Dict[str, Any]]
 ) -> List[Dict[str, Any]]:
-    """Only the sources the answer actually cites — shown to the user.
-    Uncited retrievals are never rendered (social / honest-no / redirect turns
-    therefore show ZERO source cards)."""
+    """Only the sources the answer actually cites — shown to the user."""
     idx = cited_indices(answer, len(sources or []))
     return [sources[i - 1] for i in idx]
 
 
-_TO_PERSIAN = {ord(str(i)): "۰۱۲۳۴۵۶۷۸۹"[i] for i in range(10)}
-
-
 def renumber_citations(answer: str, cited: List[int]) -> str:
-    """Rewrite [old] citation markers so they match the FILTERED source cards.
-
-    The cited-only filter compacts the source list (e.g. the model cited [۲]
-    and [۴] out of 6 → only those two cards are shown, numbered 1 and 2). The
-    in-text markers must follow, otherwise the numbers in the answer no longer
-    match the card badges and citation chips point at the wrong/missing card.
-    Mapping: cited[j] → j+1, rendered with Persian digits. Markers outside the
-    mapping (model hallucinated an out-of-range number) are left untouched.
-    """
-    if not cited:
-        return answer
-    mapping = {old: new for new, old in enumerate(cited, start=1)}
-    if all(old == new for old, new in mapping.items()):
-        return answer  # already contiguous from 1 — nothing to rewrite
-
-    def _sub(match: "re.Match[str]") -> str:
-        try:
-            n = int(match.group(1).translate(_DIGIT_MAP))
-        except ValueError:
-            return match.group(0)
-        if n in mapping:
-            return "[" + str(mapping[n]).translate(_TO_PERSIAN) + "]"
-        return match.group(0)
-
-    return _CITE_RE.sub(_sub, answer or "")
+    """Rewrite every supported citation shape to the filtered card numbering."""
+    return citation_parser.renumber_citations(answer, cited)
