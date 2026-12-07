@@ -10,14 +10,17 @@ A spec is intentionally serializable in spirit: ``id``, ``version``,
 legacy template is retained on every spec so a future version can fall back to
 the text this release shipped with.
 
-Note: this module is pure (no ``config`` import, no I/O) so it can be imported
-by the app, scripts and tests without side effects.
+Note: this module does not import ``config``; it reads the static
+``prompt_contract.json`` at import time and falls back to the built-in legacy
+values when that file is absent or malformed.
 """
 from __future__ import annotations
 
 import hashlib
+import json
 import math
 from dataclasses import dataclass, field
+from pathlib import Path
 from typing import Any, Callable, Dict, Iterable, Iterator, Mapping, Optional, Tuple
 
 LEGACY_VERSION = "legacy-v1"
@@ -144,6 +147,98 @@ class PromptRegistry:
 
 
 # ---------------------------------------------------------------------------
+# Shared contract (PE-T12)
+# ---------------------------------------------------------------------------
+# The live app and the benchmark engine are separate import roots, so the
+# numeric budget/counter contract lives in a repo-level JSON file that both
+# read.  Built-in defaults keep each tree working when the file is not shipped
+# (e.g. a standalone Kaggle copy); the contract test fails if the effective
+# runtime values drift from the file.
+CONTRACT_PATH = Path(__file__).resolve().parents[3] / "prompt_contract.json"
+
+LEGACY_BUDGETS: Dict[str, Dict[str, Any]] = {
+    "citation.live": {
+        "max_context_tokens": 6000,
+        "token_counter": {"kind": "ceil", "chars_per_token": 2.0},
+    },
+    "policy.live": {
+        "max_context_tokens": 6000,
+        "token_counter": {"kind": "ceil", "chars_per_token": 2.0},
+    },
+    "condense.live": {
+        "max_context_tokens": 6000,
+        "token_counter": {"kind": "ceil", "chars_per_token": 2.0},
+    },
+}
+
+
+def _read_contract() -> Dict[str, Any]:
+    try:
+        with CONTRACT_PATH.open("r", encoding="utf-8") as handle:
+            data = json.load(handle)
+    except (OSError, ValueError, TypeError):
+        return {}
+    if not isinstance(data, dict) or not isinstance(data.get("prompts"), dict):
+        return {}
+    return data
+
+
+_PROMPT_CONTRACT = _read_contract()
+CONTRACT_VERSION_LOADED = int(_PROMPT_CONTRACT.get("contract_version") or 0)
+
+
+def _counter_from_contract(value: Any) -> TokenCounter:
+    if isinstance(value, TokenCounter):
+        return value
+    if not isinstance(value, dict):
+        raise ValueError("token_counter contract entry must be an object")
+    return TokenCounter(
+        kind=str(value.get("kind", "ceil")),
+        chars_per_token=float(value.get("chars_per_token", 2.0)),
+    )
+
+
+def _budget_entry(prompt_id: str) -> Dict[str, Any]:
+    fallback = dict(LEGACY_BUDGETS[prompt_id])
+    entry = (_PROMPT_CONTRACT.get("prompts") or {}).get(prompt_id)
+    if not isinstance(entry, dict):
+        return fallback
+    try:
+        max_context_tokens = int(
+            entry.get("max_context_tokens", fallback["max_context_tokens"])
+        )
+        counter_value = entry.get("token_counter", fallback["token_counter"])
+        if not isinstance(counter_value, dict):
+            raise ValueError("token_counter must be an object")
+        kind = str(counter_value.get("kind", fallback["token_counter"]["kind"]))
+        chars_per_token = float(
+            counter_value.get(
+                "chars_per_token", fallback["token_counter"]["chars_per_token"]
+            )
+        )
+        if kind not in ("ceil", "floor"):
+            raise ValueError("unsupported token counter kind")
+        if max_context_tokens <= 0 or chars_per_token <= 0:
+            raise ValueError("budget values must be positive")
+        return {
+            "max_context_tokens": max_context_tokens,
+            "token_counter": {
+                "kind": kind,
+                "chars_per_token": chars_per_token,
+            },
+        }
+    except (TypeError, ValueError):
+        # A malformed shared contract must never prevent the app from booting;
+        # the contract test will still fail and force a fix before release.
+        return fallback
+
+
+_CITATION_BUDGET = _budget_entry("citation.live")
+_POLICY_BUDGET = _budget_entry("policy.live")
+_CONDENSE_BUDGET = _budget_entry("condense.live")
+
+
+# ---------------------------------------------------------------------------
 # Frozen legacy text.  PE-T11 moves the consumers onto these constants.
 # ---------------------------------------------------------------------------
 ABSTENTION_PHRASE = 'پاسخ این سوال در مستندات موجود یافت نشد.'
@@ -153,13 +248,13 @@ POLICY_TEMPLATE_LEGACY_V1 = 'تو «دستیار هوشمند آموزشی دا�
 CONDENSE_TEMPLATE_LEGACY_V1 = 'تو یک بازنویسِ پرس\u200cوجو هستی. با توجه به «گفتگوی اخیر»، پیامِ کاربر را برای جست\u200cوجو در اسناد به یک پرسشِ مستقل تبدیل کن.\nقواعد سخت:\n۱. فقط ضمیرها و اشاره\u200cهای مبهم را با موضوع واقعی گفتگو جایگزین کن.\n۲. نیاز اطلاعاتی کاربر را تغییر نده؛ چیزی اضافه یا کم نکن.\n۳. اگر پیام از قبل مستقل و کامل است، دقیقاً همان را برگردان.\nفقط پرسش نهایی را چاپ کن.\n\n[گفتگوی اخیر]\n{history}\n\nپیام کاربر: {q}\nپرسش مستقل:'
 
 
-LIVE_TOKEN_COUNTER = TokenCounter(kind="ceil", chars_per_token=2.0)
+LIVE_TOKEN_COUNTER = _counter_from_contract(_CITATION_BUDGET["token_counter"])
 
 CITATION_SPEC = PromptSpec(
     id="citation.live",
     version=LEGACY_VERSION,
     template=CITATION_TEMPLATE_LEGACY_V1,
-    max_context_tokens=6000,
+    max_context_tokens=int(_CITATION_BUDGET["max_context_tokens"]),
     token_counter=LIVE_TOKEN_COUNTER,
     features={
         "path": "stable",
@@ -176,8 +271,8 @@ POLICY_SPEC = PromptSpec(
     id="policy.live",
     version=LEGACY_VERSION,
     template=POLICY_TEMPLATE_LEGACY_V1,
-    max_context_tokens=6000,
-    token_counter=LIVE_TOKEN_COUNTER,
+    max_context_tokens=int(_POLICY_BUDGET["max_context_tokens"]),
+    token_counter=_counter_from_contract(_POLICY_BUDGET["token_counter"]),
     features={
         "path": "agentic_v2",
         "roles": ("system", "user"),
@@ -193,8 +288,8 @@ CONDENSE_SPEC = PromptSpec(
     id="condense.live",
     version=LEGACY_VERSION,
     template=CONDENSE_TEMPLATE_LEGACY_V1,
-    max_context_tokens=6000,
-    token_counter=LIVE_TOKEN_COUNTER,
+    max_context_tokens=int(_CONDENSE_BUDGET["max_context_tokens"]),
+    token_counter=_counter_from_contract(_CONDENSE_BUDGET["token_counter"]),
     features={
         "path": "agentic_v2.condense",
         "roles": ("user",),
@@ -224,6 +319,9 @@ __all__ = [
     "CITATION_TEMPLATE_LEGACY_V1",
     "CONDENSE_SPEC",
     "CONDENSE_TEMPLATE_LEGACY_V1",
+    "CONTRACT_PATH",
+    "CONTRACT_VERSION_LOADED",
+    "LEGACY_BUDGETS",
     "LEGACY_VERSION",
     "LIVE_TOKEN_COUNTER",
     "POLICY_SPEC",

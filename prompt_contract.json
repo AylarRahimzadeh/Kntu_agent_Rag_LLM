@@ -1,0 +1,38 @@
+{
+  "contract_version": 1,
+  "description": "Shared prompt budget/token-counter contract (PE-T12). The live and benchmark paths intentionally keep their legacy profiles in this release; both sides read this file and the contract test fails on drift.",
+  "prompts": {
+    "citation.live": {
+      "version": "legacy-v1",
+      "max_context_tokens": 6000,
+      "token_counter": {
+        "kind": "ceil",
+        "chars_per_token": 2.0
+      }
+    },
+    "policy.live": {
+      "version": "legacy-v1",
+      "max_context_tokens": 6000,
+      "token_counter": {
+        "kind": "ceil",
+        "chars_per_token": 2.0
+      }
+    },
+    "condense.live": {
+      "version": "legacy-v1",
+      "max_context_tokens": 6000,
+      "token_counter": {
+        "kind": "ceil",
+        "chars_per_token": 2.0
+      }
+    },
+    "citation.benchmark": {
+      "version": "legacy-v1",
+      "max_context_tokens": 2000,
+      "token_counter": {
+        "kind": "floor",
+        "chars_per_token": 4.0
+      }
+    }
+  }
+}

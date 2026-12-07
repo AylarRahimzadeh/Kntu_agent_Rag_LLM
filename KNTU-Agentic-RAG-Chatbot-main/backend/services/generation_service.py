@@ -30,7 +30,6 @@ import httpx
 
 import config
 from prompts import registry as prompt_registry
-from services import token_budget
 
 logger = logging.getLogger(__name__)
 
@@ -73,17 +72,16 @@ def _wants_table(question: str) -> bool:
 #: pre-refactor prompt.
 CITATION_TEMPLATE = prompt_registry.CITATION_TEMPLATE_LEGACY_V1
 
-# Token budget for the numbered context. The retrieval engine returns only the
-# final reranked sources (rerank_top_k, ~4 chunks of ≤512 tokens each), so a
-# generous budget means atomic dropping practically never triggers — but it's
-# kept for safety so the prompt can never overflow a small local model.
-_MAX_CONTEXT_TOKENS = 6000
+# Token budget for the numbered context. Read from the versioned prompt spec so
+# the benchmark contract and the live path cannot drift silently.
+_MAX_CONTEXT_TOKENS = _CITATION_SPEC.max_context_tokens
+_TOKEN_COUNTER = _CITATION_SPEC.token_counter
 _CHUNK_SEPARATOR = "\n---\n"
 
 
 def _estimate_tokens(text: str) -> int:
-    """Conservative estimate shared with the chat token budget."""
-    return token_budget.estimate_tokens(text)
+    """Token estimate owned by the prompt spec (PE-T12)."""
+    return _TOKEN_COUNTER(text)
 
 
 def _to_fa(value: Any) -> str:

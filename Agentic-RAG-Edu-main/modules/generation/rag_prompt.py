@@ -18,18 +18,84 @@ mapping correct:
    order they appear in the prompt, which is the order the citation parser
    assumes (``[i]`` → ``kept[i-1]``).
 
-The builder is pure (no model, no I/O) and fully unit-tested offline.
+The builder makes no model calls; prompt assembly and budget selection are fully
+offline and unit-tested. The budget defaults are read from the shared
+``prompt_contract.json`` (with built-in legacy fallbacks).
 """
 from __future__ import annotations
 
-from typing import Callable, Optional
+import json
+import math
+from pathlib import Path
+from typing import Any, Callable, Dict, Optional, Tuple
 
 from core.models.document import Chunk
 
 
+#: Shared budget contract (PE-T12).  The release bundles this JSON at the repo
+#: root; a standalone Kaggle copy falls back to the exact legacy defaults so its
+#: behaviour is unchanged.
+CONTRACT_PATH = Path(__file__).resolve().parents[3] / "prompt_contract.json"
+LEGACY_MAX_CONTEXT_TOKENS = 2000
+LEGACY_TOKEN_COUNTER_SPEC = {"kind": "floor", "chars_per_token": 4.0}
+
+
+def _load_benchmark_budget() -> Tuple[int, Dict[str, Any], bool]:
+    """Return ``(max_context_tokens, counter_spec, loaded_from_contract)``."""
+    try:
+        with CONTRACT_PATH.open("r", encoding="utf-8") as handle:
+            contract = json.load(handle)
+        entry = (contract.get("prompts") or {})["citation.benchmark"]
+        max_context_tokens = int(entry["max_context_tokens"])
+        counter_spec = dict(entry["token_counter"])
+        if max_context_tokens <= 0:
+            raise ValueError("max_context_tokens must be positive")
+        if counter_spec.get("kind") not in ("ceil", "floor"):
+            raise ValueError("unsupported token counter kind")
+        if float(counter_spec.get("chars_per_token", 0)) <= 0:
+            raise ValueError("chars_per_token must be positive")
+        return max_context_tokens, counter_spec, True
+    except (OSError, ValueError, TypeError, KeyError):
+        return (
+            LEGACY_MAX_CONTEXT_TOKENS,
+            dict(LEGACY_TOKEN_COUNTER_SPEC),
+            False,
+        )
+
+
+(
+    BENCHMARK_MAX_CONTEXT_TOKENS,
+    BENCHMARK_TOKEN_COUNTER_SPEC,
+    BENCHMARK_CONTRACT_LOADED,
+) = _load_benchmark_budget()
+
+DEFAULT_MAX_CONTEXT_TOKENS = BENCHMARK_MAX_CONTEXT_TOKENS
+
+
+def _make_token_counter(spec: Dict[str, Any]) -> Callable[[str], int]:
+    kind = str(spec.get("kind", "floor"))
+    ratio = max(0.5, float(spec.get("chars_per_token", 4.0)))
+
+    if kind == "ceil":
+        def _ceil(text: str) -> int:
+            value = str(text or "")
+            return max(1, math.ceil(len(value) / ratio)) if value else 0
+
+        return _ceil
+
+    def _floor(text: str) -> int:
+        value = str(text or "")
+        return max(1, int(len(value) // ratio)) if value else 0
+
+    return _floor
+
+
+_BENCHMARK_TOKEN_COUNTER = _make_token_counter(BENCHMARK_TOKEN_COUNTER_SPEC)
+
+
 def _default_token_counter(text: str) -> int:
-    """Cheap ``len // 4`` heuristic — same fallback used across the project."""
-    return max(1, len(text) // 4) if text else 0
+    """Cheap character heuristic, configured by the shared prompt contract."""
+    return _BENCHMARK_TOKEN_COUNTER(text)
 
 
 #: Display labels for the controlled ``status`` vocabulary.  Unknown values
@@ -91,7 +157,7 @@ class CitationPromptBuilder:
         self,
         *,
         template: str = DEFAULT_CITATION_TEMPLATE,
-        max_context_tokens: int = 2000,
+        max_context_tokens: int = DEFAULT_MAX_CONTEXT_TOKENS,
         include_breadcrumbs: bool = True,
         chunk_separator: str = "\n---\n",
         token_counter: Optional[Callable[[str], int]] = None,
@@ -102,12 +168,13 @@ class CitationPromptBuilder:
             template:            ``str.format`` template with ``{context}`` and
                 ``{question}`` placeholders.
             max_context_tokens:  Token budget for the kept chunks (the system
-                instructions and question live in the model's headroom).
+                instructions and question live in the model's headroom). The
+                default comes from the shared ``prompt_contract.json``.
             include_breadcrumbs: Prepend ``[منبع: hierarchy_path]`` to each chunk
                 so the model can ground its answer by section name.
             chunk_separator:     Visual separator between successive sources.
             token_counter:       ``(text) -> int`` token estimator for atomic
-                dropping; defaults to ``len // 4``.
+                dropping; defaults to the contract-configured legacy heuristic.
         """
         self._template = template
         self._max_context_tokens = max_context_tokens

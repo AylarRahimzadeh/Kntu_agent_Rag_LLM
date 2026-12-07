@@ -23,14 +23,9 @@ import re
 from typing import Any, Dict, List, Optional, Tuple
 
 import config
-from services import token_budget
 from prompts import registry as prompt_registry
 
 logger = logging.getLogger(__name__)
-
-# Same lean token heuristic used across the project.
-_MAX_CONTEXT_TOKENS = 6000
-_CHUNK_SEPARATOR = "\n---\n"
 
 # The exact benchmark abstention phrase — used ONLY by the regression checks
 # (v2 never forces this string; honesty is phrased naturally by the model).
@@ -40,6 +35,11 @@ EXACT_ABSTENTION = prompt_registry.ABSTENTION_PHRASE
 _POLICY_SPEC = prompt_registry.get_prompt_spec("policy.live")
 PROMPT_ID = _POLICY_SPEC.id
 PROMPT_VERSION = _POLICY_SPEC.version
+
+# Same lean token heuristic used across the project, owned by the prompt spec.
+_MAX_CONTEXT_TOKENS = _POLICY_SPEC.max_context_tokens
+_TOKEN_COUNTER = _POLICY_SPEC.token_counter
+_CHUNK_SEPARATOR = "\n---\n"
 
 
 def prompt_metadata() -> Dict[str, str]:
@@ -73,7 +73,7 @@ POLICY_TEMPLATE = prompt_registry.POLICY_TEMPLATE_LEGACY_V1
 
 
 def _estimate_tokens(text: str) -> int:
-    return token_budget.estimate_tokens(text)
+    return _TOKEN_COUNTER(text)
 
 
 def format_history(
@@ -171,8 +171,8 @@ def build_policy_messages(
         context="",
     )
     reserved = (
-        token_budget.estimate_tokens(base_system)
-        + token_budget.estimate_tokens(question)
+        _estimate_tokens(base_system)
+        + _estimate_tokens(question)
         + 64
     )
     source_budget = max(
