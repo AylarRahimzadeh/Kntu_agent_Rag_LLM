@@ -6,6 +6,7 @@ from typing import List, Optional
 from sqlalchemy import (
     Boolean,
     DateTime,
+    Float,
     ForeignKey,
     Index,
     Integer,
@@ -217,6 +218,11 @@ class ChatTurn(Base):
     model: Mapped[Optional[str]] = mapped_column(String(64), nullable=True)
     prompt_tokens: Mapped[Optional[int]] = mapped_column(Integer, nullable=True)
     completion_tokens: Mapped[Optional[int]] = mapped_column(Integer, nullable=True)
+    # PE-T20 structured policy telemetry. Additive/nullable so ensure_schema()
+    # can add them to an existing SQLite/Postgres chat_turns table.
+    policy_decision: Mapped[Optional[str]] = mapped_column(String(16), nullable=True)
+    policy_confidence: Mapped[Optional[float]] = mapped_column(Float, nullable=True)
+    policy_version: Mapped[Optional[str]] = mapped_column(String(64), nullable=True)
 
     __table_args__ = (
         Index("ix_chat_turns_session_status", "session_id", "status"),

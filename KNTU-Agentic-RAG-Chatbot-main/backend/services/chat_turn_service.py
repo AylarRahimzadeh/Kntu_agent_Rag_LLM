@@ -326,6 +326,9 @@ def set_turn_status(
     error_code: Optional[str] = None,
     usage: Optional[Dict[str, Any]] = None,
     model: Optional[str] = None,
+    policy_decision: Optional[str] = None,
+    policy_confidence: Optional[float] = None,
+    policy_version: Optional[str] = None,
 ) -> bool:
     """Move a turn to a new status in its own short transaction."""
     db = SessionLocal()
@@ -340,6 +343,12 @@ def set_turn_status(
             turn.error_code = error_code[:64]
         if model:
             turn.model = model[:64]
+        if policy_decision is not None:
+            turn.policy_decision = str(policy_decision)[:16]
+        if policy_confidence is not None:
+            turn.policy_confidence = float(policy_confidence)
+        if policy_version is not None:
+            turn.policy_version = str(policy_version)[:64]
         if usage:
             turn.prompt_tokens = usage.get("prompt_tokens")
             turn.completion_tokens = usage.get("completion_tokens")
@@ -385,6 +394,9 @@ def get_turn(turn_id: int) -> Optional[Dict[str, Any]]:
             "attempt_no": turn.attempt_no,
             "retry_of_turn_id": turn.retry_of_turn_id,
             "error_code": turn.error_code,
+            "policy_decision": turn.policy_decision,
+            "policy_confidence": turn.policy_confidence,
+            "policy_version": turn.policy_version,
         }
     finally:
         db.rollback()

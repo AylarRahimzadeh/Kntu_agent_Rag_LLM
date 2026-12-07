@@ -173,6 +173,7 @@ async def query(
         )
         answer_text = result.get("answer") or ""
         prompt_meta = result.get("prompt") or {}
+        policy_meta = result.get("policy") or {}
         usage = token_budget.usage_from_result(
             result.get("usage"), body.question, answer_text
         )
@@ -202,7 +203,12 @@ async def query(
                 prompt_version=prompt_meta.get("version"),
             )
             chat_turn_service.set_turn_status(
-                context.turn_id, "complete", usage=usage
+                context.turn_id,
+                "complete",
+                usage=usage,
+                policy_decision=policy_meta.get("decision"),
+                policy_confidence=policy_meta.get("confidence"),
+                policy_version=policy_meta.get("policy_version"),
             )
         except Exception as exc:
             observability.incr("chat_persist_error")
@@ -245,6 +251,9 @@ async def query(
         mock=mock,
         prompt_id=prompt_meta.get("id"),
         prompt_version=prompt_meta.get("version"),
+        policy_decision=policy_meta.get("decision"),
+        policy_confidence=policy_meta.get("confidence"),
+        policy_version=policy_meta.get("policy_version"),
     )
 
 
@@ -307,6 +316,7 @@ async def query_stream(
         assistant_id: Optional[int] = None
         full = ""
         prompt_meta = {}
+        policy_meta = {}
         mock = False  # Phase 7.4: True once any event flags the mock fallback
         try:
             async for kind, payload in rag_service.answer_events(
@@ -349,6 +359,7 @@ async def query_stream(
                 elif kind == "final":
                     full = payload["answer"]
                     prompt_meta = payload.get("prompt") or prompt_meta
+                    policy_meta = payload.get("policy") or policy_meta
                     # The agentic pipeline reveals the cited-only sources on
                     # `final` (they're unknown until the answer completes);
                     # the stable pipeline omits the key → None → no change.
@@ -377,7 +388,12 @@ async def query_stream(
                             prompt_version=prompt_meta.get("version"),
                         )
                     chat_turn_service.set_turn_status(
-                        context.turn_id, "complete", usage=usage
+                        context.turn_id,
+                        "complete",
+                        usage=usage,
+                        policy_decision=policy_meta.get("decision"),
+                        policy_confidence=policy_meta.get("confidence"),
+                        policy_version=policy_meta.get("policy_version"),
                     )
                     observability.incr("chat_success")
                     yield _sse({
@@ -389,6 +405,9 @@ async def query_stream(
                         "mock": mock,
                         "prompt_id": prompt_meta.get("id"),
                         "prompt_version": prompt_meta.get("version"),
+                        "policy_decision": policy_meta.get("decision"),
+                        "policy_confidence": policy_meta.get("confidence"),
+                        "policy_version": policy_meta.get("policy_version"),
                         # Final canonical answer text: the agentic pipeline may
                         # renumber in-text citations to match the filtered
                         # source cards, so the client replaces the streamed

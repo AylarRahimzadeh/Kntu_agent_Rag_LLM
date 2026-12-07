@@ -203,6 +203,10 @@ class ChatQueryResponse(BaseModel):
     # Prompt identity used for this answer (None for the keyword mock fallback).
     prompt_id: Optional[str] = None
     prompt_version: Optional[str] = None
+    # PE-T20 structured policy telemetry (stored on ChatTurn).
+    policy_decision: Optional[str] = None
+    policy_confidence: Optional[float] = None
+    policy_version: Optional[str] = None
 
 
 class ChatMessageOut(BaseModel):
