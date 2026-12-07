@@ -240,6 +240,8 @@ def save_assistant_message(
     agent_mode: str,
     mock: bool = False,
     usage: Optional[Dict[str, Any]] = None,
+    prompt_id: Optional[str] = None,
+    prompt_version: Optional[str] = None,
 ) -> int:
     """Insert the assistant row in its own short transaction."""
     db = SessionLocal()
@@ -251,6 +253,8 @@ def save_assistant_message(
             sources=sources,
             agent_mode=agent_mode,
             mock=bool(mock),
+            prompt_id=(str(prompt_id)[:64] if prompt_id else None),
+            prompt_version=(str(prompt_version)[:32] if prompt_version else None),
             turn_id=turn_id,
         )
         _apply_usage(message, usage)
@@ -271,12 +275,15 @@ def update_assistant_message(
     sources: Any = None,
     mock: Optional[bool] = None,
     usage: Optional[Dict[str, Any]] = None,
+    prompt_id: Optional[str] = None,
+    prompt_version: Optional[str] = None,
 ) -> bool:
     """Update the assistant row in its own short transaction.
 
     ``content=None`` means "leave unchanged" (an empty final answer is written
     explicitly as ``""`` only by callers that already have the replacement
-    text). ``sources=None`` likewise means "keep the existing sources".
+    text). ``sources=None`` likewise means "keep the existing sources", and the
+    prompt identity fields follow the same rule.
     """
     db = SessionLocal()
     try:
@@ -289,6 +296,10 @@ def update_assistant_message(
             message.sources = sources
         if mock is not None:
             message.mock = bool(mock)
+        if prompt_id is not None:
+            message.prompt_id = str(prompt_id)[:64]
+        if prompt_version is not None:
+            message.prompt_version = str(prompt_version)[:32]
         _apply_usage(message, usage)
         db.commit()
         return True

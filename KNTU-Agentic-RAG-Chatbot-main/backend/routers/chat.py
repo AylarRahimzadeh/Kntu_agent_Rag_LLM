@@ -198,6 +198,8 @@ async def query(
                 agent_mode=context.agent_mode,
                 mock=mock,
                 usage=usage,
+                prompt_id=prompt_meta.get("id"),
+                prompt_version=prompt_meta.get("version"),
             )
             chat_turn_service.set_turn_status(
                 context.turn_id, "complete", usage=usage
@@ -325,6 +327,8 @@ async def query_stream(
                         sources=payload["sources"],
                         agent_mode=context.agent_mode,
                         mock=mock,
+                        prompt_id=prompt_meta.get("id"),
+                        prompt_version=prompt_meta.get("version"),
                     )
                     chat_turn_service.set_turn_status(context.turn_id, "streaming")
                     yield _sse({
@@ -369,6 +373,8 @@ async def query_stream(
                             sources=final_sources,
                             mock=mock,
                             usage=usage,
+                            prompt_id=prompt_meta.get("id"),
+                            prompt_version=prompt_meta.get("version"),
                         )
                     chat_turn_service.set_turn_status(
                         context.turn_id, "complete", usage=usage

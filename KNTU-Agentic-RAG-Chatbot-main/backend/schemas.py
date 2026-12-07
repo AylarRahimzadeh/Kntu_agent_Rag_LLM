@@ -215,6 +215,8 @@ class ChatMessageOut(BaseModel):
     completion_tokens: Optional[int] = None
     token_model: Optional[str] = None
     token_estimated: bool = True
+    prompt_id: Optional[str] = None
+    prompt_version: Optional[str] = None
     turn_id: Optional[int] = None
     turn_status: Optional[str] = None
 

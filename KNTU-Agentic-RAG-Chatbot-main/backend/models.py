@@ -183,6 +183,11 @@ class ChatMessage(Base):
     completion_tokens: Mapped[Optional[int]] = mapped_column(Integer, nullable=True)
     token_model: Mapped[Optional[str]] = mapped_column(String(64), nullable=True)
     token_estimated: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+    # Prompt identity (PE-T13): which versioned prompt produced this answer.
+    # Nullable for legacy rows and keyword-mock turns; ensure_schema() adds the
+    # columns additively, so no data migration is required.
+    prompt_id: Mapped[Optional[str]] = mapped_column(String(64), nullable=True)
+    prompt_version: Mapped[Optional[str]] = mapped_column(String(32), nullable=True)
     # Phase 3: the generation turn this assistant message belongs to. NULL for
     # legacy rows until the backfill runs (and harmless afterwards).
     turn_id: Mapped[Optional[int]] = mapped_column(Integer, nullable=True, index=True)
