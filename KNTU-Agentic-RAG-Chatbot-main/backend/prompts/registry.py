@@ -1,0 +1,239 @@
+# -*- coding: utf-8 -*-
+"""Single source of truth for the live prompts (PE-T10).
+
+The registry owns the prompt *text* and the budget/counter configuration.  The
+stable and agentic-v2 modules import from here instead of defining their own
+copies, so a wording change can only happen in one place and is versioned.
+
+A spec is intentionally serializable in spirit: ``id``, ``version``,
+``template``, ``max_context_tokens``, ``token_counter`` and ``features``.  The
+legacy template is retained on every spec so a future version can fall back to
+the text this release shipped with.
+
+Note: this module is pure (no ``config`` import, no I/O) so it can be imported
+by the app, scripts and tests without side effects.
+"""
+from __future__ import annotations
+
+import hashlib
+import math
+from dataclasses import dataclass, field
+from typing import Any, Callable, Dict, Iterable, Iterator, Mapping, Optional, Tuple
+
+LEGACY_VERSION = "legacy-v1"
+
+
+@dataclass(frozen=True)
+class TokenCounter:
+    """Serializable character-based token estimator.
+
+    ``kind="ceil"`` matches :func:`services.token_budget.estimate_tokens`
+    (``max(1, ceil(len / chars_per_token))``), while ``kind="floor"`` matches
+    the benchmark builder's historical ``len // chars_per_token`` heuristic.
+    Keeping both forms explicit lets the registry describe the existing
+    behaviour without silently changing either path.
+    """
+
+    kind: str
+    chars_per_token: float
+
+    def __post_init__(self) -> None:
+        if self.kind not in ("ceil", "floor"):
+            raise ValueError(
+                "unsupported token counter kind: {!r}".format(self.kind)
+            )
+        if float(self.chars_per_token) <= 0:
+            raise ValueError("chars_per_token must be positive")
+
+    def __call__(self, text: Any) -> int:
+        value = str(text or "")
+        if not value:
+            return 0
+        ratio = max(0.5, float(self.chars_per_token))
+        if self.kind == "ceil":
+            return max(1, math.ceil(len(value) / ratio))
+        return max(1, int(len(value) // ratio))
+
+    def as_dict(self) -> Dict[str, Any]:
+        return {"kind": self.kind, "chars_per_token": float(self.chars_per_token)}
+
+
+@dataclass(frozen=True)
+class PromptSpec:
+    """Everything needed to build one prompt path."""
+
+    id: str
+    version: str
+    template: str
+    max_context_tokens: int
+    token_counter: Callable[[str], int]
+    features: Mapping[str, Any] = field(default_factory=dict)
+    legacy_template: Optional[str] = None
+
+    def __post_init__(self) -> None:
+        if not self.id or not str(self.id).strip():
+            raise ValueError("prompt id must be non-empty")
+        if not self.version or not str(self.version).strip():
+            raise ValueError("prompt version must be non-empty")
+        if not self.template:
+            raise ValueError("prompt template must be non-empty")
+        if int(self.max_context_tokens) <= 0:
+            raise ValueError("max_context_tokens must be positive")
+        if not callable(self.token_counter):
+            raise TypeError("token_counter must be callable")
+        # Freeze the mutable inputs so a caller cannot mutate a registered spec.
+        object.__setattr__(self, "features", dict(self.features or {}))
+        if self.legacy_template is None:
+            object.__setattr__(self, "legacy_template", self.template)
+        if not self.legacy_template:
+            raise ValueError("legacy_template must be non-empty")
+
+    @property
+    def template_sha256(self) -> str:
+        """Stable fingerprint of the exact template text."""
+        return hashlib.sha256(self.template.encode("utf-8")).hexdigest()
+
+    def metadata(self) -> Dict[str, str]:
+        """The small identity dict carried by events/logs/DB rows."""
+        return {"id": self.id, "version": self.version}
+
+    def render(self, **values: Any) -> str:
+        return self.template.format(**values)
+
+    def render_legacy(self, **values: Any) -> str:
+        """Render the retained legacy text (the fallback for future versions)."""
+        return str(self.legacy_template).format(**values)
+
+
+class PromptRegistry:
+    """Immutable-by-convention id → :class:`PromptSpec` map."""
+
+    def __init__(self, specs: Iterable[PromptSpec]) -> None:
+        self._specs: Dict[str, PromptSpec] = {}
+        for spec in specs:
+            if spec.id in self._specs:
+                raise ValueError("duplicate prompt id: {}".format(spec.id))
+            self._specs[spec.id] = spec
+
+    def get(self, prompt_id: str) -> PromptSpec:
+        try:
+            return self._specs[prompt_id]
+        except KeyError:
+            raise KeyError("unknown prompt id: {}".format(prompt_id))
+
+    def render(self, prompt_id: str, **values: Any) -> str:
+        return self.get(prompt_id).render(**values)
+
+    def render_legacy(self, prompt_id: str, **values: Any) -> str:
+        return self.get(prompt_id).render_legacy(**values)
+
+    def ids(self) -> Tuple[str, ...]:
+        return tuple(sorted(self._specs))
+
+    def items(self) -> Tuple[Tuple[str, PromptSpec], ...]:
+        return tuple((key, self._specs[key]) for key in sorted(self._specs))
+
+    def __contains__(self, prompt_id: object) -> bool:
+        return prompt_id in self._specs
+
+    def __len__(self) -> int:
+        return len(self._specs)
+
+    def __iter__(self) -> Iterator[str]:
+        return iter(self.ids())
+
+
+# ---------------------------------------------------------------------------
+# Frozen legacy text.  PE-T11 moves the consumers onto these constants.
+# ---------------------------------------------------------------------------
+ABSTENTION_PHRASE = 'پاسخ این سوال در مستندات موجود یافت نشد.'
+TABLE_DIRECTIVE = 'برای این پرسش، پاسخ را حتماً در قالب جدول Markdown بده؛ سرستون\u200cها را با | بنویس و بعد از سرستون یک ردیف جداکننده مثل | --- | --- | قرار بده. جدول را داخل متن پاسخ بیاور، نه به\u200cصورت فهرست متنی.'
+CITATION_TEMPLATE_LEGACY_V1 = 'تو دستیار هوشمند دانشگاه خواجه نصیر هستی. وظیفه تو پاسخ دقیق به سوال کاربر تنها بر اساس منابع شماره\u200cدار زیر است.\n\n[منابع]\n{context}\n\n[قوانین اکید]\n۱. فقط و فقط از منابع بالا برای پاسخ استفاده کن و از خودت چیزی نساز.\n۲. بعد از هر جمله، شماره منبعی که آن جمله از آن آمده را داخل کروشه بنویس، مثلا [۱] یا [۲]. اگر جمله\u200cای از چند منبع است، همه را ذکر کن مثلا [۱][۳].\n۳. اگر پاسخ در منابع نیست، دقیقا بگو: «پاسخ این سوال در مستندات موجود یافت نشد.» و هیچ منبعی ذکر نکن.\n۴. در متن پاسخ، نام آیین\u200cنامه و سال تصویب منبع را (اگر در سربرگ منبع آمده) به\u200cصورت طبیعی ذکر کن. اگر منابع از سال\u200cهای مختلف\u200cاند، پاسخ اصلی را بر اساس جدیدترین سال بده و در پایان یک جمله کوتاه، نسخه(های) دیگر و سالشان را هم ذکر کن. سال را هرگز داخل کروشه به\u200cعنوان شماره منبع ننویس و از خودت سال نساز.\n۵. اگر پاسخ ماهیت جدولی دارد (مقایسه، فهرست دروس/واحدها/مهلت\u200cها) یا منبع شامل جدول است، پاسخ را به\u200cصورت جدول Markdown با سرستون و ردیف جداکننده بساز و جدول را داخل متن پاسخ بگذار؛ آن را به فهرست متنی تبدیل نکن.\n\nسوال کاربر: {question}\nپاسخ:'
+POLICY_TEMPLATE_LEGACY_V1 = 'تو «دستیار هوشمند آموزشی دانشگاه صنعتی خواجه نصیرالدین طوسی» هستی؛ لحن گرم، محترمانه و طبیعی.\n\n[اطلاعات مشخص\u200cشده دانشجو - حافظه]\n{student_facts}\n\n[خلاصه گفتگوهای قبلی]\n{summary}\n\n[گفتگوی اخیر]\n{history}\n\n[منابع]\n{context}\n\nبه پیام کاربر بر اساس اولین قاعده\u200cای که صدق می\u200cکند پاسخ بده:\n۱. پیام فقط احوال\u200cپرسی/تشکر/خداحافظی است یا درباره\u200cی خودت می\u200cپرسد ← پاسخ کوتاه و دوستانه بده و بگو در زمینه\u200cی مقررات آموزشی دانشگاه کمک می\u200cکنی؛ بدون استفاده از منابع و بدون هیچ [i].\n۲. پاسخِ پیام در [منابع] هست ← همین حالا پاسخ کامل بده. بعد از هر جمله، فقط SOURCE ID همان منبع را بنویس؛ مثل [1] یا [1][3]. سوالِ متقابل نپرس؛ فقط جمله\u200cی آخر می\u200cتواند دعوت به ادامه باشد. اگر سربرگ منبع نام آیین\u200cنامه و سال تصویب دارد، در متن پاسخ آن را طبیعی ذکر کن؛ اگر چند منبع از یک آیین\u200cنامه با سال\u200cهای مختلف\u200cاند، پاسخ اصلی را بر اساس جدیدترین سال بده و در جمله\u200cی آخر نسخه(های) دیگر و سالشان را کوتاه ذکر کن. سال را داخل کروشه ننویس و از خودت نساز.\nاگر پاسخ ماهیت جدولی دارد (مقایسه، فهرست دروس/واحدها/مهلت\u200cها) یا منبع شامل جدول است، پاسخ را با جدول Markdown (سرستون + ردیف جداکننده) بده، نه فهرست متنی.\n۳. پیام موضوعی از مقررات را نام می\u200cبرد ولی سوالش کلی است، یا منابع فقط بخشی از پاسخ را دارند ← همان بخشِ موجود را با SOURCE ID معتبر مثل [1] ارائه کن و در جمله\u200cی آخر بپرس کدام جنبه برایش مهم\u200cتر است.\n۴. نیازِ کاربر در منابع پاسخی ندارد ← صادقانه بگو در مستندات فعلی نیست؛ حدس نزن؛ هیچ [i] ننویس؛ در یک جمله بگو در چه زمینه\u200cی نزدیکی می\u200cتوانی کمک کنی. وقتی نیازِ کاربر (مثل «چگونه انجامش دهم») در منابع نیست، مطالبِ هم\u200cموضوع را جای پاسخ نده.\n۵. پیام بی\u200cربط به دانشگاه است ← بگو فقط در حوزه\u200cی مقررات آموزشی دانشگاه پاسخ می\u200cدهی و مثال بزن؛ بدون [i].\n\nقانون کلیدی حافظه و منابع (BR-4):\n- [اطلاعات مشخص\u200cشده دانشجو] فقط برای شخصی\u200cسازی یا انتخاب آیین\u200cنامه مربوطه (مثلاً ورودی/ترم) است.\n- [منابع] همیشه بر حافظه ارجحیت مطلق دارند و جایگزین متن قوانین نمی\u200cشوند.\n\nABSOLUTE CITATION RULE — بسیار مهم:\n- YOU MUST CITE ONLY THE SOURCE ID GIVEN AT THE START OF EACH SOURCE BLOCK.\n- YOU MUST NOT CITE ARTICLE NUMBERS, CLAUSE NUMBERS, NOTE/TABSAREH NUMBERS, BAND NUMBERS, OR ANY NUMBER INSIDE THE REGULATION TEXT.\n- اگر متن درباره\u200cی «ماده ۹» یا «بند ۲۲» است، می\u200cتوانی در خود جمله بنویسی ماده ۹ یا بند ۲۲، اما استناد داخل کروشه باید فقط SOURCE ID باشد؛ مثلاً اگر آن متن در SOURCE ID [2] آمده، آخر جمله فقط [2] بنویس، نه [9] و نه [22].\n- عدد داخل کروشه فقط وقتی مجاز است که دقیقاً یکی از SOURCE IDهای ابتدای بلوک\u200cهای منبع باشد. اگر مطمئن نیستی، اصلاً کروشه ننویس.\n\nقواعد ثابت: فقط فارسی بنویس. [i] فقط کنار محتوایی که واقعاً از SOURCE ID i برداشته\u200cای؛ هرگز عدد ماده/تبصره/بند را به\u200cعنوان استناد ننویس. ارجاع\u200cهای مبهم («دیگه چی؟»، «و برای …؟») را از [گفتگوی اخیر] بفهم. سلام فقط اگر کاربر سلام کرده یا گفتگو تازه است. متنِ پیام کاربر را تکرار نکن. از $ و \\frac استفاده نکن؛ کسر را ساده بنویس (۳/۱۶).'
+CONDENSE_TEMPLATE_LEGACY_V1 = 'تو یک بازنویسِ پرس\u200cوجو هستی. با توجه به «گفتگوی اخیر»، پیامِ کاربر را برای جست\u200cوجو در اسناد به یک پرسشِ مستقل تبدیل کن.\nقواعد سخت:\n۱. فقط ضمیرها و اشاره\u200cهای مبهم را با موضوع واقعی گفتگو جایگزین کن.\n۲. نیاز اطلاعاتی کاربر را تغییر نده؛ چیزی اضافه یا کم نکن.\n۳. اگر پیام از قبل مستقل و کامل است، دقیقاً همان را برگردان.\nفقط پرسش نهایی را چاپ کن.\n\n[گفتگوی اخیر]\n{history}\n\nپیام کاربر: {q}\nپرسش مستقل:'
+
+
+LIVE_TOKEN_COUNTER = TokenCounter(kind="ceil", chars_per_token=2.0)
+
+CITATION_SPEC = PromptSpec(
+    id="citation.live",
+    version=LEGACY_VERSION,
+    template=CITATION_TEMPLATE_LEGACY_V1,
+    max_context_tokens=6000,
+    token_counter=LIVE_TOKEN_COUNTER,
+    features={
+        "path": "stable",
+        "roles": ("user",),
+        "numbered_sources": True,
+        "table_directive": True,
+        "memory_block": True,
+        "citation_style": "bracket",
+        "budgeted": True,
+    },
+)
+
+POLICY_SPEC = PromptSpec(
+    id="policy.live",
+    version=LEGACY_VERSION,
+    template=POLICY_TEMPLATE_LEGACY_V1,
+    max_context_tokens=6000,
+    token_counter=LIVE_TOKEN_COUNTER,
+    features={
+        "path": "agentic_v2",
+        "roles": ("system", "user"),
+        "numbered_sources": True,
+        "table_directive": True,
+        "memory_block": True,
+        "citation_style": "SOURCE ID",
+        "budgeted": True,
+    },
+)
+
+CONDENSE_SPEC = PromptSpec(
+    id="condense.live",
+    version=LEGACY_VERSION,
+    template=CONDENSE_TEMPLATE_LEGACY_V1,
+    max_context_tokens=6000,
+    token_counter=LIVE_TOKEN_COUNTER,
+    features={
+        "path": "agentic_v2.condense",
+        "roles": ("user",),
+        "budgeted": False,
+        "max_output_tokens": 128,
+    },
+)
+
+
+PROMPT_REGISTRY = PromptRegistry((CITATION_SPEC, POLICY_SPEC, CONDENSE_SPEC))
+
+# Common alias used by call sites and tests.
+REGISTRY = PROMPT_REGISTRY
+
+
+def get_prompt_spec(prompt_id: str) -> PromptSpec:
+    return PROMPT_REGISTRY.get(prompt_id)
+
+
+def prompt_metadata(prompt_id: str) -> Dict[str, str]:
+    return get_prompt_spec(prompt_id).metadata()
+
+
+__all__ = [
+    "ABSTENTION_PHRASE",
+    "CITATION_SPEC",
+    "CITATION_TEMPLATE_LEGACY_V1",
+    "CONDENSE_SPEC",
+    "CONDENSE_TEMPLATE_LEGACY_V1",
+    "LEGACY_VERSION",
+    "LIVE_TOKEN_COUNTER",
+    "POLICY_SPEC",
+    "POLICY_TEMPLATE_LEGACY_V1",
+    "PROMPT_REGISTRY",
+    "PromptRegistry",
+    "PromptSpec",
+    "REGISTRY",
+    "TABLE_DIRECTIVE",
+    "TokenCounter",
+    "get_prompt_spec",
+    "prompt_metadata",
+]

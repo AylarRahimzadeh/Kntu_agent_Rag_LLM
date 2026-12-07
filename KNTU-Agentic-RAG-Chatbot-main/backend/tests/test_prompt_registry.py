@@ -1,0 +1,99 @@
+# -*- coding: utf-8 -*-
+"""PE-T10: PromptSpec/registry invariants and exact legacy text."""
+from __future__ import annotations
+
+import math
+
+import pytest
+
+from prompts import registry
+from services import token_budget
+
+
+def test_registry_has_the_three_live_prompts():
+    assert set(registry.REGISTRY.ids()) == {
+        "citation.live",
+        "condense.live",
+        "policy.live",
+    }
+    assert len(registry.REGISTRY) == 3
+
+
+def test_every_spec_has_the_required_fields():
+    for prompt_id, spec in registry.REGISTRY.items():
+        assert spec.id == prompt_id
+        assert spec.id
+        assert spec.version == registry.LEGACY_VERSION
+        assert isinstance(spec.template, str) and spec.template
+        assert isinstance(spec.max_context_tokens, int)
+        assert spec.max_context_tokens > 0
+        assert callable(spec.token_counter)
+        assert isinstance(spec.features, dict)
+        assert spec.features
+        assert spec.template_sha256 == spec.template_sha256
+
+
+def test_legacy_template_is_retained_as_fallback():
+    for _, spec in registry.REGISTRY.items():
+        assert spec.legacy_template is not None
+        assert spec.legacy_template == spec.template
+        assert spec.render_legacy(context="ctx", question="q", student_facts="f",
+                                  summary="s", history="h", q="q")
+
+
+def test_citation_spec_renders_the_existing_placeholders():
+    rendered = registry.REGISTRY.render(
+        "citation.live", context="[1] متن", question="سوال؟"
+    )
+    assert "[1] متن" in rendered
+    assert "سوال؟" in rendered
+    assert "{context}" not in rendered
+    assert "{question}" not in rendered
+
+
+def test_registry_rejects_unknown_ids_and_duplicates():
+    with pytest.raises(KeyError):
+        registry.get_prompt_spec("does.not.exist")
+
+    spec = registry.CITATION_SPEC
+    with pytest.raises(ValueError):
+        registry.PromptRegistry((spec, spec))
+
+
+def test_spec_validation_rejects_empty_values():
+    counter = registry.LIVE_TOKEN_COUNTER
+    with pytest.raises(ValueError):
+        registry.PromptSpec("", "v1", "t", 10, counter)
+    with pytest.raises(ValueError):
+        registry.PromptSpec("id", "", "t", 10, counter)
+    with pytest.raises(ValueError):
+        registry.PromptSpec("id", "v1", "", 10, counter)
+    with pytest.raises(ValueError):
+        registry.PromptSpec("id", "v1", "t", 0, counter)
+    with pytest.raises(TypeError):
+        registry.PromptSpec("id", "v1", "t", 10, "not-callable")
+
+
+def test_token_counters_preserve_their_legacy_formulas():
+    sample = "متن فارسی برای شمارش توکن"
+    ceil_counter = registry.TokenCounter("ceil", 2.0)
+    floor_counter = registry.TokenCounter("floor", 4.0)
+    assert ceil_counter(sample) == max(1, math.ceil(len(sample) / 2.0))
+    assert floor_counter(sample) == max(1, len(sample) // 4)
+    assert ceil_counter("") == 0
+    assert floor_counter("") == 0
+    # The live counter is the project's conservative estimator at the default
+    # chars-per-token setting.
+    assert ceil_counter(sample) == token_budget.estimate_tokens(sample)
+
+
+def test_registry_text_is_byte_identical_to_the_legacy_modules():
+    from agentic_v2 import policy_prompt
+    from services import generation_service
+
+    assert registry.CITATION_TEMPLATE_LEGACY_V1 == generation_service.CITATION_TEMPLATE
+    assert registry.POLICY_TEMPLATE_LEGACY_V1 == policy_prompt.POLICY_TEMPLATE
+    assert registry.CONDENSE_TEMPLATE_LEGACY_V1 == policy_prompt.CONDENSE_TEMPLATE
+    assert registry.TABLE_DIRECTIVE == generation_service._TABLE_DIRECTIVE
+    assert registry.TABLE_DIRECTIVE == policy_prompt._TABLE_DIRECTIVE
+    assert registry.ABSTENTION_PHRASE == generation_service.ABSTENTION_PHRASE
