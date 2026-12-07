@@ -1,0 +1,137 @@
+{
+  "description": "Representative questions and sources for the PE-T00 prompt baseline. The same cases are rendered through the stable citation prompt, the agentic-v2 policy prompt, and the benchmark CitationPromptBuilder.",
+  "sources": {
+    "s1": {
+      "doc_name": "آیین‌نامه آموزشی دوره کارشناسی ارشد.md",
+      "excerpt": "ماده ۹: حداکثر واحدهای مجاز دانشجو در هر نیمسال ۱۸ واحد است. در صورت داشتن معدل بالای ۱۷، این سقف تا ۲۱ واحد قابل افزایش است. دانشجوی مشروط حداکثر ۱۴ واحد می‌تواند انتخاب کند.",
+      "node_path": "فصل ۲ > ماده ۹",
+      "score": 0.94,
+      "retriever": "rerank",
+      "regulation_title": "آیین‌نامه آموزشی دوره کارشناسی ارشد",
+      "regulation_year": 1402,
+      "approval_date": "1402/04/25",
+      "issued_by": "شورای آموزشی دانشگاه",
+      "status": "current",
+      "effective_date": "1402/05/01",
+      "article_no": 9
+    },
+    "s2": {
+      "doc_name": "آیین‌نامه آموزشی دوره کارشناسی.md",
+      "excerpt": "ماده ۱۴: مرخصی تحصیلی با موافقت دانشکده و برای حداکثر دو نیمسال امکان‌پذیر است. مهلت حذف اضطراری تا پایان هفته چهارم هر نیمسال است.\n\n| وضعیت | حداکثر واحد |\n| --- | --- |\n| عادی | ۲۰ |\n| مشروط | ۱۴ |",
+      "node_path": "فصل ۳ > ماده ۱۴",
+      "score": 0.89,
+      "retriever": "hybrid",
+      "regulation_title": "آیین‌نامه آموزشی دوره کارشناسی",
+      "regulation_year": 1398,
+      "approval_date": "1398/06/12",
+      "issued_by": "شورای آموزشی دانشگاه",
+      "status": "superseded",
+      "effective_date": "1398/07/01",
+      "article_no": 14
+    },
+    "s3": {
+      "doc_name": "شیوه‌نامه اجرایی تطبیق دروس.md",
+      "excerpt": "تبصره ۲: تطبیق دروس گذرانده‌شده در سایر دانشگاه‌ها حداکثر تا ۳۰ درصد واحدهای دوره مجاز است. جدول زیر سهمیه هر دانشکده را نشان می‌دهد.\n\n| دانشکده | سهمیه تطبیق |\n| --- | --- |\n| فنی | ۳۰٪ |\n| علوم پایه | ۲۵٪ |",
+      "node_path": "بخش ۴ > تبصره ۲",
+      "score": 0.86,
+      "retriever": "rerank",
+      "regulation_title": "شیوه‌نامه اجرایی تطبیق دروس",
+      "regulation_year": 1400,
+      "approval_date": "1400/02/18",
+      "issued_by": "معاونت آموزشی",
+      "status": "current",
+      "effective_date": "1400/03/01",
+      "note_no": 2
+    }
+  },
+  "cases": [
+    {
+      "id": "fa_plain",
+      "kind": "plain-persian",
+      "question": "شرایط مرخصی تحصیلی چیست؟",
+      "sources": ["s2"]
+    },
+    {
+      "id": "fa_table_request",
+      "kind": "table-request",
+      "question": "جدول دروس تخصصی اختیاری کارشناسی ارشد را بده.",
+      "sources": ["s2", "s3"]
+    },
+    {
+      "id": "fa_multi_part",
+      "kind": "multi-part",
+      "question": "حداقل و حداکثر واحد مجاز در هر نیمسال چقدر است و برای دانشجوی مشروط چه تفاوتی دارد؟",
+      "sources": ["s1", "s2"]
+    },
+    {
+      "id": "fa_unanswerable",
+      "kind": "unanswerable",
+      "question": "کد رهگیری ثبت‌نام مهمان‌نوازان چیست؟",
+      "sources": ["s1"]
+    },
+    {
+      "id": "fa_social",
+      "kind": "social",
+      "question": "سلام، خوبی؟",
+      "sources": []
+    },
+    {
+      "id": "fa_followup_history",
+      "kind": "follow-up",
+      "question": "و برای ترم تابستان هم همین‌طور است؟",
+      "sources": ["s1", "s2"],
+      "history": [
+        {
+          "role": "user",
+          "content": "حداکثر واحدهای مجاز در هر نیمسال چقدر است؟"
+        },
+        {
+          "role": "assistant",
+          "content": "بر اساس ماده ۹، حداکثر ۱۸ واحد است و با معدل بالای ۱۷ تا ۲۱ واحد افزایش می‌یابد. [1]"
+        }
+      ],
+      "summary": "دانشجو درباره سقف واحدهای مجاز پرسیده است."
+    },
+    {
+      "id": "fa_memory_profile",
+      "kind": "memory-profile",
+      "question": "با توجه به مقطعم چند واحد می‌توانم بگیرم؟",
+      "sources": ["s1"],
+      "facts": {
+        "مقطع": "کارشناسی ارشد",
+        "دانشکده": "مهندسی کامپیوتر",
+        "ترم": "۵"
+      }
+    },
+    {
+      "id": "fa_multi_source_years",
+      "kind": "multi-source-years",
+      "question": "شرایط تطبیق دروس در دانشگاه دیگر چیست؟",
+      "sources": ["s1", "s2", "s3"]
+    },
+    {
+      "id": "fa_table_source",
+      "kind": "table-source",
+      "question": "محاسبه معدل چگونه است؟",
+      "sources": ["s2"]
+    },
+    {
+      "id": "fa_article_number",
+      "kind": "article-number",
+      "question": "ماده ۹ درباره چیست؟",
+      "sources": ["s1"]
+    },
+    {
+      "id": "fa_registration_deadline",
+      "kind": "deadline",
+      "question": "مهلت حذف اضطراری چند روز است؟",
+      "sources": ["s2"]
+    },
+    {
+      "id": "fa_summer_units",
+      "kind": "summer-units",
+      "question": "واحدهای ترم تابستان چگونه محاسبه می‌شود؟",
+      "sources": ["s2", "s3"]
+    }
+  ]
+}

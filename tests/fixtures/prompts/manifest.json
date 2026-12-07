@@ -1,0 +1,313 @@
+{
+  "case_count": 12,
+  "cases": {
+    "fa_article_number": {
+      "kept": {
+        "benchmark": 1,
+        "policy": 1,
+        "stable": 1
+      },
+      "kind": "article-number",
+      "question": "ماده ۹ درباره چیست؟"
+    },
+    "fa_followup_history": {
+      "kept": {
+        "benchmark": 2,
+        "policy": 2,
+        "stable": 2
+      },
+      "kind": "follow-up",
+      "question": "و برای ترم تابستان هم همین‌طور است؟"
+    },
+    "fa_memory_profile": {
+      "kept": {
+        "benchmark": 1,
+        "policy": 1,
+        "stable": 1
+      },
+      "kind": "memory-profile",
+      "question": "با توجه به مقطعم چند واحد می‌توانم بگیرم؟"
+    },
+    "fa_multi_part": {
+      "kept": {
+        "benchmark": 2,
+        "policy": 2,
+        "stable": 2
+      },
+      "kind": "multi-part",
+      "question": "حداقل و حداکثر واحد مجاز در هر نیمسال چقدر است و برای دانشجوی مشروط چه تفاوتی دارد؟"
+    },
+    "fa_multi_source_years": {
+      "kept": {
+        "benchmark": 3,
+        "policy": 3,
+        "stable": 3
+      },
+      "kind": "multi-source-years",
+      "question": "شرایط تطبیق دروس در دانشگاه دیگر چیست؟"
+    },
+    "fa_plain": {
+      "kept": {
+        "benchmark": 1,
+        "policy": 1,
+        "stable": 1
+      },
+      "kind": "plain-persian",
+      "question": "شرایط مرخصی تحصیلی چیست؟"
+    },
+    "fa_registration_deadline": {
+      "kept": {
+        "benchmark": 1,
+        "policy": 1,
+        "stable": 1
+      },
+      "kind": "deadline",
+      "question": "مهلت حذف اضطراری چند روز است؟"
+    },
+    "fa_social": {
+      "kept": {
+        "benchmark": 0,
+        "policy": 0,
+        "stable": 0
+      },
+      "kind": "social",
+      "question": "سلام، خوبی؟"
+    },
+    "fa_summer_units": {
+      "kept": {
+        "benchmark": 2,
+        "policy": 2,
+        "stable": 2
+      },
+      "kind": "summer-units",
+      "question": "واحدهای ترم تابستان چگونه محاسبه می‌شود؟"
+    },
+    "fa_table_request": {
+      "kept": {
+        "benchmark": 2,
+        "policy": 2,
+        "stable": 2
+      },
+      "kind": "table-request",
+      "question": "جدول دروس تخصصی اختیاری کارشناسی ارشد را بده."
+    },
+    "fa_table_source": {
+      "kept": {
+        "benchmark": 1,
+        "policy": 1,
+        "stable": 1
+      },
+      "kind": "table-source",
+      "question": "محاسبه معدل چگونه است؟"
+    },
+    "fa_unanswerable": {
+      "kept": {
+        "benchmark": 1,
+        "policy": 1,
+        "stable": 1
+      },
+      "kind": "unanswerable",
+      "question": "کد رهگیری ثبت‌نام مهمان‌نوازان چیست؟"
+    }
+  },
+  "description": "Representative questions and sources for the PE-T00 prompt baseline. The same cases are rendered through the stable citation prompt, the agentic-v2 policy prompt, and the benchmark CitationPromptBuilder.",
+  "files": {
+    "benchmark/fa_article_number.txt": {
+      "chars": 1063,
+      "sha256": "7b8f50563bb7fd4d62e2f1edafcd9ff43742d77928a50d10519d04760af00222"
+    },
+    "benchmark/fa_followup_history.txt": {
+      "chars": 1426,
+      "sha256": "fffd6be279c557cb552e8f2558af5c44711e502f4d3f935bce67a969a5becf2d"
+    },
+    "benchmark/fa_memory_profile.txt": {
+      "chars": 1085,
+      "sha256": "98cc2ac4b57e83f0cba9f79def3bada1f8d9e507f06279357abd6694f6adcf1b"
+    },
+    "benchmark/fa_multi_part.txt": {
+      "chars": 1474,
+      "sha256": "b5baca8c16b8c3e780c5910bfe2193e68e0c828c0cbf74268da364ab2750255f"
+    },
+    "benchmark/fa_multi_source_years.txt": {
+      "chars": 1781,
+      "sha256": "3662e3806e83b65bfe1512edac3ee876913fd0b88e803cf8d8573312dafe55db"
+    },
+    "benchmark/fa_plain.txt": {
+      "chars": 1090,
+      "sha256": "20b51d629d42661ee3de734a3687da21a9bed5dc69db0ae6d5e61a9f5bd9cfff"
+    },
+    "benchmark/fa_registration_deadline.txt": {
+      "chars": 1095,
+      "sha256": "2ab78ba764068d13111b160d5887a5f2da2c008a3d6e16bb37d6350b5c554630"
+    },
+    "benchmark/fa_social.txt": {
+      "chars": 735,
+      "sha256": "dd7e36f2b2d08085612c9f1eb8a28af8b8aec9db131c4a3d04787e5a87414280"
+    },
+    "benchmark/fa_summer_units.txt": {
+      "chars": 1458,
+      "sha256": "f1caf82f949091de83ce72e5f21b24bff755731f34348ee972fd1ce71dc21c37"
+    },
+    "benchmark/fa_table_request.txt": {
+      "chars": 1463,
+      "sha256": "992354e42faf57621432e32dc11f392492034ed15aed6a90389ce13508cfa86c"
+    },
+    "benchmark/fa_table_source.txt": {
+      "chars": 1088,
+      "sha256": "7774970a28a30d17a4d55cdf600bbadc77ac5241b9fc1658a3b56861d5595af4"
+    },
+    "benchmark/fa_unanswerable.txt": {
+      "chars": 1080,
+      "sha256": "9aeb994e096df6a8fce2d1f5256f64ba94812e619ee870a97ee1b5a9f35a7a14"
+    },
+    "policy/fa_article_number.system.txt": {
+      "chars": 3211,
+      "sha256": "772c87068fbb512ec57b0d9141b345a438f4ba989e53b3f9e50b165e5cbeb6d7"
+    },
+    "policy/fa_article_number.user.txt": {
+      "chars": 19,
+      "sha256": "4533412b03f2ca553a7834108bdb0e0016302c6c8ee03e460c395a61a532ffc2"
+    },
+    "policy/fa_followup_history.system.txt": {
+      "chars": 3916,
+      "sha256": "2ef97e93fec007e25bd2db7f3df39ec4398c7a7150189dc71f0c9c9ce9f4098c"
+    },
+    "policy/fa_followup_history.user.txt": {
+      "chars": 35,
+      "sha256": "dbd61cf684cd7b52e09c1324580895287f712f62711337aca60c49b77d3f22f0"
+    },
+    "policy/fa_memory_profile.system.txt": {
+      "chars": 3300,
+      "sha256": "f00babf838c7bcb3ca2aa4c4007add0378aea47489c42addc314b3d157863f29"
+    },
+    "policy/fa_memory_profile.user.txt": {
+      "chars": 41,
+      "sha256": "7c616c2544c1bc51b725f252acec80288b2658f9933834755bc85e6848ffa451"
+    },
+    "policy/fa_multi_part.system.txt": {
+      "chars": 3734,
+      "sha256": "1d34719aaeb9ccfcd2cb0c40426e3ee25ace464365612cdb85e8020a02c86852"
+    },
+    "policy/fa_multi_part.user.txt": {
+      "chars": 83,
+      "sha256": "68d56981309b1367a5f592f1030337ee9dfe194d2a6e12ac56aa09a3680148ea"
+    },
+    "policy/fa_multi_source_years.system.txt": {
+      "chars": 4256,
+      "sha256": "acb6cc40b5ae4cfe4b497266f82e74f4c1f960a1790a525d4108b0bbf89d756d"
+    },
+    "policy/fa_multi_source_years.user.txt": {
+      "chars": 38,
+      "sha256": "f33c4233117d4893df434f53b3950d554540a84616d6d9e37be3dc78e759e4fd"
+    },
+    "policy/fa_plain.system.txt": {
+      "chars": 3231,
+      "sha256": "ead25b05aa945d138965b21ecad9a0fbec9690a34f6cea7bac8b13c0bd3c793d"
+    },
+    "policy/fa_plain.user.txt": {
+      "chars": 24,
+      "sha256": "c780158bc01cb34de4db32327e066acd6912a10e020e0579d3ace3e536240f06"
+    },
+    "policy/fa_registration_deadline.system.txt": {
+      "chars": 3443,
+      "sha256": "4a0a7bf26e3be4d0aec4d61bcbaf705e68c16fd261b2c75c32eeefc4f0476350"
+    },
+    "policy/fa_registration_deadline.user.txt": {
+      "chars": 29,
+      "sha256": "f010e37e8511ebd2a674d8eec48e38e00781c0fe18bac5dddc031438c4ccde9c"
+    },
+    "policy/fa_social.system.txt": {
+      "chars": 2714,
+      "sha256": "05fa6b9a70b12b83e5c3e4c85437edfe8d7d01ad2e7f1376b3c7a9f8a3571a8a"
+    },
+    "policy/fa_social.user.txt": {
+      "chars": 11,
+      "sha256": "0197371aa6561c97c38b116147c2103fb8cd8909506768b9e3656c60d4817c9a"
+    },
+    "policy/fa_summer_units.system.txt": {
+      "chars": 3965,
+      "sha256": "2724ff5f52b7f5cf4ea258cb3d74cb67183da36bb6d44de345831235130f906a"
+    },
+    "policy/fa_summer_units.user.txt": {
+      "chars": 40,
+      "sha256": "5d2ed8b0f7c45dfd68c18779ac335119f602033794da7c6b4a5d70d7af751a64"
+    },
+    "policy/fa_table_request.system.txt": {
+      "chars": 3965,
+      "sha256": "2724ff5f52b7f5cf4ea258cb3d74cb67183da36bb6d44de345831235130f906a"
+    },
+    "policy/fa_table_request.user.txt": {
+      "chars": 45,
+      "sha256": "264f07ffa70353b6a42c94b2af8c95285019aa3b880a3667d7e52aace4b19460"
+    },
+    "policy/fa_table_source.system.txt": {
+      "chars": 3231,
+      "sha256": "ead25b05aa945d138965b21ecad9a0fbec9690a34f6cea7bac8b13c0bd3c793d"
+    },
+    "policy/fa_table_source.user.txt": {
+      "chars": 22,
+      "sha256": "e09fd34856cc689e56520212e0f60c58d854e78458333fdb713e61ff08490820"
+    },
+    "policy/fa_unanswerable.system.txt": {
+      "chars": 3211,
+      "sha256": "772c87068fbb512ec57b0d9141b345a438f4ba989e53b3f9e50b165e5cbeb6d7"
+    },
+    "policy/fa_unanswerable.user.txt": {
+      "chars": 36,
+      "sha256": "2bcc4145dc6631e82849f57dabbc0ba695fc7576eae07688c3b645f9da5733e1"
+    },
+    "stable/fa_article_number.txt": {
+      "chars": 1335,
+      "sha256": "d6b1741214e0c211a871f89311aeaada2f5e6932c3a8ff790e20b4388dc33b26"
+    },
+    "stable/fa_followup_history.txt": {
+      "chars": 1706,
+      "sha256": "c181ac47dcf46f1d67a51ffa846066b31a18fa6c25fe5427d3181c1c44b80823"
+    },
+    "stable/fa_memory_profile.txt": {
+      "chars": 1647,
+      "sha256": "dda30956403b28967da11119677250558323dc8d4b38942fcfc1c246d6b96942"
+    },
+    "stable/fa_multi_part.txt": {
+      "chars": 1754,
+      "sha256": "e6ad55f862cae486ce3daa51e407a08a58ec1a9eaef54c19781aded63e48e2f6"
+    },
+    "stable/fa_multi_source_years.txt": {
+      "chars": 2063,
+      "sha256": "6bec9af839df1ce232ac4628f3f3ba33c96519386e6d4c80a4883161b127cd3a"
+    },
+    "stable/fa_plain.txt": {
+      "chars": 1360,
+      "sha256": "8868365b913a6f505b17f02991451f51d1b5879734917b62c7ef545973128edc"
+    },
+    "stable/fa_registration_deadline.txt": {
+      "chars": 1559,
+      "sha256": "8c30f0eb17ef63d494ded53506aeebc798b3ce93ad85e12d521e889a6621c1f8"
+    },
+    "stable/fa_social.txt": {
+      "chars": 997,
+      "sha256": "af12f2a0eb66b9943d220b8d3c22388598ba288356b7d3c499ec333dc3b442f0"
+    },
+    "stable/fa_summer_units.txt": {
+      "chars": 1924,
+      "sha256": "d112345f7e28b3794e24e05d96694f8b857a3031139c1fb8c9fa9f35d1a317ad"
+    },
+    "stable/fa_table_request.txt": {
+      "chars": 1929,
+      "sha256": "971b03c01c93b0a165e3ff6e343df22c2e3e16f9fc6021b9fc43491558779672"
+    },
+    "stable/fa_table_source.txt": {
+      "chars": 1358,
+      "sha256": "bf15375515c934494475017dd61670e42bdd8a411e5c790b7246f5a1df8a1287"
+    },
+    "stable/fa_unanswerable.txt": {
+      "chars": 1352,
+      "sha256": "f967235e216c1775bdce26b1b1352633d591b4efbffb2832c70eab7582414fd8"
+    }
+  },
+  "paths": [
+    "stable",
+    "policy",
+    "benchmark"
+  ]
+}
