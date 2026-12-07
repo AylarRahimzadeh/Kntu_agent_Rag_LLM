@@ -288,6 +288,20 @@ POLICY_TEMPLATE_V4 = POLICY_TEMPLATE_V3.replace(
     1,
 )
 
+#: PE-T20 — JSON-only structured policy prompt. The legacy free-text policy
+#: (`policy.live`) remains the default/shadow path; this spec is used only when
+#: STRUCTURED_POLICY_MODE=enforce (and by the golden eval).
+STRUCTURED_POLICY_VERSION = "policy-structured-v1"
+STRUCTURED_OUTPUT_CONTRACT = (
+    "\n\n[فرمت خروجی]\n"
+    "فقط یک شیء JSON معتبر برگردان؛ هیچ متن دیگری بیرون JSON ننویس و از code fence "
+    "استفاده نکن. ساختار دقیق:\n"
+    '{{"decision":"answer|clarify|decline|redirect|social",'
+    '"answer_markdown":"...","citations":[1,2],"confidence":0.0,'
+    '"missing_info":[],"followup_question":null,"risk_flags":[]}}'
+)
+STRUCTURED_POLICY_TEMPLATE = POLICY_TEMPLATE_V4 + STRUCTURED_OUTPUT_CONTRACT
+
 
 LIVE_TOKEN_COUNTER = _counter_from_contract(_CITATION_BUDGET["token_counter"])
 
@@ -333,8 +347,29 @@ POLICY_SPEC = PromptSpec(
     },
 )
 
-CONDENSE_SPEC = PromptSpec(
-    id="condense.live",
+STRUCTURED_POLICY_SPEC = PromptSpec(
+    id="policy.structured",
+    version=STRUCTURED_POLICY_VERSION,
+    template=STRUCTURED_POLICY_TEMPLATE,
+    max_context_tokens=int(_POLICY_BUDGET["max_context_tokens"]),
+    token_counter=_counter_from_contract(_POLICY_BUDGET["token_counter"]),
+    legacy_template=POLICY_TEMPLATE_V4,
+    features={
+        "path": "agentic_v2",
+        "roles": ("system", "user"),
+        "numbered_sources": True,
+        "table_directive": True,
+        "memory_block": True,
+        "memory_sanitized": True,
+        "source_validity": True,
+        "source_data_rule": True,
+        "structured_output": True,
+        "citation_style": "SOURCE ID",
+        "budgeted": True,
+    },
+)
+
+CONDENSE_SPEC = PromptSpec(    id="condense.live",
     version=LEGACY_VERSION,
     template=CONDENSE_TEMPLATE_LEGACY_V1,
     max_context_tokens=int(_CONDENSE_BUDGET["max_context_tokens"]),
@@ -348,7 +383,9 @@ CONDENSE_SPEC = PromptSpec(
 )
 
 
-PROMPT_REGISTRY = PromptRegistry((CITATION_SPEC, POLICY_SPEC, CONDENSE_SPEC))
+PROMPT_REGISTRY = PromptRegistry(
+    (CITATION_SPEC, POLICY_SPEC, STRUCTURED_POLICY_SPEC, CONDENSE_SPEC)
+)
 
 # Common alias used by call sites and tests.
 REGISTRY = PROMPT_REGISTRY
@@ -386,6 +423,10 @@ __all__ = [
     "REGISTRY",
     "SOURCE_DATA_RULE",
     "STATUS_VALIDITY_RULE",
+    "STRUCTURED_OUTPUT_CONTRACT",
+    "STRUCTURED_POLICY_SPEC",
+    "STRUCTURED_POLICY_TEMPLATE",
+    "STRUCTURED_POLICY_VERSION",
     "TABLE_DIRECTIVE",
     "TokenCounter",
     "get_prompt_spec",

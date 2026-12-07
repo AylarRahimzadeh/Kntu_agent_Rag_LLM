@@ -761,6 +761,7 @@ async def get_answer(
     mock = False  # Phase 7.4: True when the turn was served by the keyword mock
     usage = None
     prompt = None
+    policy = None
     async for kind, payload in answer_events(
         question, session_id, agent_mode, student_facts=student_facts,
         stream=False, history=history, settings=settings,
@@ -771,6 +772,8 @@ async def get_answer(
             mock = bool(payload.get("mock", False))
             if payload.get("prompt") is not None:
                 prompt = payload["prompt"]
+            if payload.get("policy") is not None:
+                policy = payload["policy"]
         elif kind == "final":
             answer = payload["answer"]
             # v2 reveals the cited-only sources on `final`; the stable pipeline
@@ -783,5 +786,7 @@ async def get_answer(
                 usage = payload["usage"]
             if payload.get("prompt") is not None:
                 prompt = payload["prompt"]
+            if payload.get("policy") is not None:
+                policy = payload["policy"]
     return {"answer": answer, "sources": sources, "agent_steps": agent_steps,
-            "mock": mock, "usage": usage, "prompt": prompt}
+            "mock": mock, "usage": usage, "prompt": prompt, "policy": policy}

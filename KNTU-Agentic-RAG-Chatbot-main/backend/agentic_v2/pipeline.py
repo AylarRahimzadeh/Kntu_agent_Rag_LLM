@@ -396,6 +396,9 @@ async def answer_events(
 
     # 0) short-term memory supplied by the turn context (no DB here)
     history = list(history or [])
+    structured_mode = str(getattr(config, "STRUCTURED_POLICY_MODE", "shadow")).lower()
+    if structured_mode not in ("off", "shadow", "enforce"):
+        structured_mode = "shadow"
 
     # 1) standalone demo parity: no remote configured → keyword mock
     if not rag_remote.is_enabled():
@@ -431,19 +434,32 @@ async def answer_events(
             "agent_steps": None,
             "mock": False,
             "retrieval": evidence.get("retrieval"),
-            "prompt": pp.prompt_metadata(),
+            "prompt": (
+                pp.structured_prompt_metadata()
+                if structured_mode == "enforce"
+                else pp.prompt_metadata()
+            ),
         },
     )
 
     # 4) single streamed policy call (system/user split). Temperature is the
     #    admin panel's live setting (recommended 0 — see the settings hint).
-    messages, kept = pp.build_policy_messages(
-        question,
-        sources,
-        history=history,
-        summary="",
-        student_facts=_facts_as_prompt_list(student_facts),
-    )
+    if structured_mode == "enforce":
+        messages, kept = pp.build_structured_policy_messages(
+            question,
+            sources,
+            history=history,
+            summary="",
+            student_facts=_facts_as_prompt_list(student_facts),
+        )
+    else:
+        messages, kept = pp.build_policy_messages(
+            question,
+            sources,
+            history=history,
+            summary="",
+            student_facts=_facts_as_prompt_list(student_facts),
+        )
     settings = settings_service.load_settings()
     max_tokens = int(settings.get("max_tokens", 1024))
     max_tokens = min(max_tokens, int(config.CHAT_MAX_OUTPUT_TOKENS))
@@ -451,6 +467,91 @@ async def answer_events(
     prompt_tokens = token_budget.estimate_tokens(
         "\n".join(str(message.get("content") or "") for message in messages)
     )
+
+    # PE-T20 enforce: JSON-only call + deterministic enforcement. Shadow/off
+    # continue with the legacy free-text streaming path below.
+    if structured_mode == "enforce":
+        gen_started = time.perf_counter()
+        decision = None
+        try:
+            raw = await _chat(
+                messages, temperature=temperature, max_tokens=max_tokens
+            )
+            decision = pd.parse_policy_decision(raw, kept, question)
+            if decision.degraded:
+                repair_messages = list(messages) + [
+                    {"role": "assistant", "content": raw or ""},
+                    {"role": "user", "content": pd.REPAIR_INSTRUCTION},
+                ]
+                repaired_raw = await _chat(
+                    repair_messages,
+                    temperature=temperature,
+                    max_tokens=max_tokens,
+                )
+                repaired = pd.parse_policy_decision(repaired_raw, kept, question)
+                if not repaired.degraded:
+                    decision = repaired
+        except GenerationUnavailable as exc:
+            system_events.record(
+                "generation_offline",
+                "سرویس تولید پاسخ (LLM) در دسترس نبود؛ مسیر enforce به fallback "
+                "امن منتقل شد. جزئیات: {}".format(exc),
+                level="error",
+            )
+            decision = pd.safe_decline("generation_offline")
+
+        if decision is None:
+            decision = pd.safe_decline("structured_policy_empty")
+
+        enforced = pd.enforce_policy_decision(
+            decision,
+            sources,
+            min_confidence=float(
+                getattr(config, "STRUCTURED_POLICY_MIN_CONFIDENCE", 0.6)
+            ),
+            missing_citation_action=getattr(
+                config, "STRUCTURED_POLICY_MISSING_CITATION_ACTION", "clarify"
+            ),
+        )
+        pd.log_policy_decision(
+            enforced,
+            mode="enforce",
+            policy_id=pp.STRUCTURED_PROMPT_ID,
+            policy_version=pp.STRUCTURED_PROMPT_VERSION,
+        )
+        answer = enforced.answer_markdown
+        cited = list(enforced.citations)
+        shown = [dict(sources[i - 1]) for i in cited]
+        answer = pp.renumber_citations(answer, cited)
+        policy_meta = pd.policy_metadata(
+            enforced,
+            policy_version=pp.STRUCTURED_PROMPT_VERSION,
+            mode="enforce",
+        )
+        observability.log_stage(
+            "generation",
+            time.perf_counter() - gen_started,
+            kept_sources=kept,
+            structured_mode="enforce",
+        )
+        yield ("token", answer)
+        yield (
+            "final",
+            {
+                "answer": answer,
+                "sources": shown,
+                "mock": False,
+                "prompt": pp.structured_prompt_metadata(),
+                "policy": policy_meta,
+                "usage": {
+                    "prompt_tokens": prompt_tokens,
+                    "completion_tokens": token_budget.estimate_tokens(answer),
+                    "model": config.LMSTUDIO_MODEL,
+                    "estimated": True,
+                },
+            },
+        )
+        return
 
     accumulated: List[str] = []
     got_any = False
@@ -526,21 +627,23 @@ async def answer_events(
     answer = "".join(accumulated)
     cited = pp.cited_indices(answer, kept)
 
-    # PE-T20: shadow/log-only structured policy telemetry.  This never edits
-    # `answer`, `cited` or `shown`; it only records decision/confidence/version.
-    # `enforce` is accepted by the flag but intentionally remains log-only in
-    # this release — answer/citation enforcement is PP-T22/PE-T25 work.
-    structured_mode = str(getattr(config, "STRUCTURED_POLICY_MODE", "shadow")).lower()
-    if structured_mode not in ("off", "shadow", "enforce"):
-        structured_mode = "shadow"
-    if structured_mode != "off":
+    # PE-T20 shadow/log-only telemetry. It never edits the answer, citations or
+    # source cards; it only records decision/confidence/version. `enforce`
+    # returned above; `off` emits no policy metadata.
+    policy_meta: Dict[str, Any] = {}
+    if structured_mode == "shadow":
         try:
             decision = pd.shadow_decision(answer, question, kept)
             pd.log_policy_decision(
                 decision,
-                mode=structured_mode,
+                mode="shadow",
                 policy_id=pp.PROMPT_ID,
                 policy_version=pp.PROMPT_VERSION,
+            )
+            policy_meta = pd.policy_metadata(
+                decision,
+                policy_version=pp.PROMPT_VERSION,
+                mode="shadow",
             )
         except Exception:  # noqa: BLE001 — telemetry must never break the live turn
             logger.exception("structured policy telemetry failed; answer unchanged")
@@ -557,6 +660,7 @@ async def answer_events(
             "sources": shown,
             "mock": False,
             "prompt": pp.prompt_metadata(),
+            "policy": policy_meta,
             "usage": {
                 "prompt_tokens": prompt_tokens,
                 "completion_tokens": token_budget.estimate_tokens(answer),

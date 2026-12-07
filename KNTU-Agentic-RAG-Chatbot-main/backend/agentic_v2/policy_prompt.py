@@ -74,6 +74,16 @@ CONDENSE_TEMPLATE = prompt_registry.CONDENSE_TEMPLATE_LEGACY_V1
 # assistant default, so keep it SHORT; system/user split improves rule-following.
 POLICY_TEMPLATE = _POLICY_SPEC.template
 
+_STRUCTURED_SPEC = prompt_registry.get_prompt_spec("policy.structured")
+STRUCTURED_PROMPT_ID = _STRUCTURED_SPEC.id
+STRUCTURED_PROMPT_VERSION = _STRUCTURED_SPEC.version
+STRUCTURED_POLICY_TEMPLATE = _STRUCTURED_SPEC.template
+
+
+def structured_prompt_metadata() -> Dict[str, str]:
+    """Identity of the JSON-only structured prompt (PE-T20 enforce path)."""
+    return _STRUCTURED_SPEC.metadata()
+
 
 def _estimate_tokens(text: str) -> int:
     return _TOKEN_COUNTER(text)
@@ -165,13 +175,14 @@ def _facts_text(student_facts: Optional[List[Dict[str, Any]]]) -> str:
 
 
 def _render_system(
+    template: str,
     question: str,
     context: str,
     f_facts: str,
     summary: str,
     history: str,
 ) -> str:
-    system = POLICY_TEMPLATE.format(
+    system = template.format(
         student_facts=f_facts,
         summary=summary,
         history=history,
@@ -187,6 +198,7 @@ def _message_tokens(system: str, user: str) -> int:
 
 
 def _truncate_question_to_fit(
+    template: str,
     question: str,
     cap: int,
     f_facts: str,
@@ -196,11 +208,13 @@ def _truncate_question_to_fit(
 ) -> Tuple[str, str]:
     """Trim the user question until system+user fits the hard cap."""
     trimmed = question or ""
-    system = _render_system(trimmed, context, f_facts, summary, history)
+    system = _render_system(template, trimmed, context, f_facts, summary, history)
     while trimmed and _message_tokens(system, trimmed) > cap:
         cut = max(1, min(100, max(1, len(trimmed) // 10)))
         trimmed = trimmed[:-cut]
-        system = _render_system(trimmed, context, f_facts, summary, history)
+        system = _render_system(
+            template, trimmed, context, f_facts, summary, history
+        )
     return trimmed, system
 
 
@@ -217,12 +231,15 @@ def _hard_cap_system(system: str, user: str, cap: int) -> str:
     return system[:max_chars]
 
 
-def build_policy_messages(
+def _build_policy_messages(
     question: str,
     sources: List[Dict[str, Any]],
     history: Optional[List[Dict[str, str]]] = None,
     summary: str = "",
     student_facts: Optional[List[Dict[str, Any]]] = None,
+    template: str = POLICY_TEMPLATE,
+    prompt_id: str = PROMPT_ID,
+    prompt_version: str = PROMPT_VERSION,
 ) -> Tuple[List[Dict[str, str]], int]:
     """Assemble the policy call as (chat_messages, kept_source_count).
 
@@ -243,7 +260,7 @@ def build_policy_messages(
 
     # Reserve the prompt scaffolding (template + history + facts + question)
     # before spending the remaining input budget on sources.
-    base_system = _render_system(question, "", f_facts, summary_text, history_text)
+    base_system = _render_system(template, question, "", f_facts, summary_text, history_text)
     reserved = (
         _estimate_tokens(base_system)
         + _estimate_tokens(question)
@@ -282,7 +299,7 @@ def build_policy_messages(
         used += cost
     context = _CHUNK_SEPARATOR.join(kept_blocks) if kept_blocks else "—"
 
-    system = _render_system(question, context, f_facts, summary_text, history_text)
+    system = _render_system(template, question, context, f_facts, summary_text, history_text)
     user = (question or "").strip()
 
     # Hard cap #1: drop context blocks from the end until the total fits.
@@ -291,7 +308,7 @@ def build_policy_messages(
         kept -= 1
         context = _CHUNK_SEPARATOR.join(kept_blocks) if kept_blocks else "—"
         system = _render_system(
-            question, context, f_facts, summary_text, history_text
+            template, question, context, f_facts, summary_text, history_text
         )
 
     # Hard cap #2: minimal fallback (no sources/history/summary/memory), then
@@ -304,11 +321,11 @@ def build_policy_messages(
         kept_blocks = []
         kept = 0
         system = _render_system(
-            question, context, f_facts, summary_text, history_text
+            template, question, context, f_facts, summary_text, history_text
         )
         if _message_tokens(system, user) > cap:
             user, system = _truncate_question_to_fit(
-                question, cap, f_facts, summary_text, history_text, context
+                template, question, cap, f_facts, summary_text, history_text, context
             )
         logger.warning(
             "prompt.hard_cap_fallback cap=%d kept=%d", cap, kept
@@ -321,11 +338,51 @@ def build_policy_messages(
     ]
     logger.info(
         "prompt.build prompt_id=%s prompt_version=%s kept=%d",
-        PROMPT_ID,
-        PROMPT_VERSION,
+        prompt_id,
+        prompt_version,
         kept,
     )
     return messages, kept
+
+
+def build_policy_messages(
+    question: str,
+    sources: List[Dict[str, Any]],
+    history: Optional[List[Dict[str, str]]] = None,
+    summary: str = "",
+    student_facts: Optional[List[Dict[str, Any]]] = None,
+) -> Tuple[List[Dict[str, str]], int]:
+    """Free-text policy messages (legacy/default path)."""
+    return _build_policy_messages(
+        question,
+        sources,
+        history=history,
+        summary=summary,
+        student_facts=student_facts,
+        template=POLICY_TEMPLATE,
+        prompt_id=PROMPT_ID,
+        prompt_version=PROMPT_VERSION,
+    )
+
+
+def build_structured_policy_messages(
+    question: str,
+    sources: List[Dict[str, Any]],
+    history: Optional[List[Dict[str, str]]] = None,
+    summary: str = "",
+    student_facts: Optional[List[Dict[str, Any]]] = None,
+) -> Tuple[List[Dict[str, str]], int]:
+    """JSON-only policy messages for STRUCTURED_POLICY_MODE=enforce."""
+    return _build_policy_messages(
+        question,
+        sources,
+        history=history,
+        summary=summary,
+        student_facts=student_facts,
+        template=STRUCTURED_POLICY_TEMPLATE,
+        prompt_id=STRUCTURED_PROMPT_ID,
+        prompt_version=STRUCTURED_PROMPT_VERSION,
+    )
 
 
 def build_policy_prompt(

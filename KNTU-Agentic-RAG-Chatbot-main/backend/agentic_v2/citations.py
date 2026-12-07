@@ -104,6 +104,11 @@ def parse_citations(text: str, num_sources: int) -> CitationParseResult:
     )
 
 
+def strip_citations(text: str) -> str:
+    """Remove every citation-shaped bracket from text (non-answer decisions)."""
+    return _CITE_BRACKET_RE.sub("", text or "")
+
+
 def render_citation(
     indices: Iterable[int],
     *,
@@ -159,4 +164,5 @@ __all__ = [
     "parse_citations",
     "render_citation",
     "renumber_citations",
+    "strip_citations",
 ]

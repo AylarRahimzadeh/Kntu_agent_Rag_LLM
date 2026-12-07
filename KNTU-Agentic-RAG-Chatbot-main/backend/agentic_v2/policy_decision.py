@@ -25,11 +25,17 @@ from typing import Any, Dict, List, Literal, Optional, Sequence, Tuple
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from prompts import registry as prompt_registry
-from services import system_events
+from services import source_metadata, system_events
+
+from agentic_v2 import citations as citation_parser
 
 logger = logging.getLogger(__name__)
 
 SCHEMA_VERSION = "policy-decision-v1"
+REPAIR_INSTRUCTION = (
+    "خروجی قبلی JSON معتبر نبود. فقط یک شیء JSON معتبر با همان schema برگردان؛ "
+    "بدون code fence و بدون هیچ متن اضافه."
+)
 ALLOWED_DECISIONS: Tuple[str, ...] = (
     "answer",
     "clarify",
@@ -456,6 +462,166 @@ def shadow_decision(answer: str, question: str, num_sources: int) -> PolicyDecis
     return decision_from_answer(answer, question, num_sources)
 
 
+def _with_risk_flags(
+    decision: PolicyDecision, extra: Sequence[str]
+) -> List[str]:
+    return list(dict.fromkeys(list(decision.risk_flags) + list(extra)))
+
+
+def enforce_policy_decision(
+    decision: PolicyDecision,
+    sources: Optional[List[Dict[str, Any]]] = None,
+    *,
+    min_confidence: float = 0.6,
+    missing_citation_action: str = "clarify",
+    today: Optional[Any] = None,
+) -> PolicyDecision:
+    """Apply deterministic enforcement to a parsed structured decision.
+
+    - degraded output → safe decline;
+    - answer without a valid citation → clarify or decline;
+    - low-confidence answer → clarify (or decline when there is no answer);
+    - social/decline/redirect → all citations removed;
+    - stale/expired cited sources → ``stale_source`` risk flag.
+    """
+    if decision.degraded:
+        return safe_decline("degraded_policy_output")
+
+    source_list = list(sources or [])
+    num_sources = len(source_list)
+    risk_flags = list(decision.risk_flags)
+    repairs = list(decision.repairs)
+    answer = decision.answer_markdown
+    selected = [number for number in decision.citations if 1 <= number <= num_sources]
+
+    def _rebuild(
+        new_decision: str,
+        new_answer: Optional[str] = None,
+        new_citations: Optional[List[int]] = None,
+        new_followup: Optional[str] = None,
+        extra_risks: Optional[Sequence[str]] = None,
+        extra_repairs: Optional[Sequence[str]] = None,
+    ) -> PolicyDecision:
+        risks = list(dict.fromkeys(
+            risk_flags + list(extra_risks or [])
+        ))
+        return PolicyDecision(
+            decision=new_decision,
+            answer_markdown=answer if new_answer is None else new_answer,
+            citations=list(selected if new_citations is None else new_citations),
+            confidence=decision.confidence,
+            missing_info=list(decision.missing_info),
+            followup_question=(
+                decision.followup_question if new_followup is None else new_followup
+            ),
+            risk_flags=risks,
+            degraded=False,
+            source=decision.source,
+            repairs=list(dict.fromkeys(repairs + list(extra_repairs or []))),
+        )
+
+    # Non-answer decisions never carry citations or source cards.
+    if decision.decision in ("social", "decline", "redirect"):
+        cleaned = citation_parser.strip_citations(answer)
+        if not cleaned.strip():
+            cleaned = _SAFE_MESSAGES.get(decision.decision, prompt_registry.ABSTENTION_PHRASE)
+        return _rebuild(
+            decision.decision,
+            new_answer=cleaned,
+            new_citations=[],
+            extra_risks=["citations_removed_for_non_answer"]
+            if decision.citations else None,
+            extra_repairs=["stripped_non_answer_citations"]
+            if decision.citations else None,
+        )
+
+    if decision.decision == "clarify":
+        text_citations = list(
+            citation_parser.parse_citations(answer, num_sources).valid_indices
+        )
+        allowed = [number for number in selected if number in text_citations]
+        if not allowed:
+            allowed = text_citations
+        return _rebuild(
+            "clarify",
+            new_citations=allowed,
+            new_answer=answer or _SAFE_MESSAGES["clarify"],
+        )
+
+    # decision == "answer"
+    if decision.confidence < float(min_confidence):
+        risk_flags.append("low_confidence")
+        if not answer.strip():
+            return safe_decline("low_confidence_without_answer")
+        text_citations = list(
+            citation_parser.parse_citations(answer, num_sources).valid_indices
+        )
+        low_conf_citations = [
+            number for number in selected if number in text_citations
+        ]
+        return _rebuild(
+            "clarify",
+            new_answer=answer,
+            new_citations=low_conf_citations,
+            new_followup=decision.followup_question or _SAFE_MESSAGES["clarify"],
+            extra_risks=["low_confidence"],
+            extra_repairs=["downgraded_answer_to_clarify"],
+        )
+
+    # An answer is grounded only when the answer TEXT carries at least one valid
+    # citation that maps to a source card. JSON citations alone are not enough.
+    text_citations = list(
+        citation_parser.parse_citations(answer, num_sources).valid_indices
+    )
+    selected = [number for number in selected if number in text_citations]
+
+    if not selected:
+        risk_flags.append("answer_without_citation")
+        if str(missing_citation_action).lower() == "decline":
+            return safe_decline("answer_without_citation")
+        return _rebuild(
+            "clarify",
+            new_answer=answer or _SAFE_MESSAGES["clarify"],
+            new_citations=[],
+            new_followup=decision.followup_question or _SAFE_MESSAGES["clarify"],
+            extra_risks=["answer_without_citation"],
+            extra_repairs=["downgraded_answer_to_clarify"],
+        )
+
+    stale = []
+    for number in selected:
+        source = source_list[number - 1]
+        if source_metadata.validity_state(source, today=today) in ("stale", "expired"):
+            stale.append(number)
+    if stale:
+        risk_flags.append("stale_source")
+
+    return _rebuild(
+        "answer",
+        new_citations=selected,
+        extra_risks=["stale_source"] if stale else None,
+        extra_repairs=["enforced_citation_presence"]
+        if selected else None,
+    )
+
+
+def policy_metadata(
+    decision: PolicyDecision,
+    *,
+    policy_version: str,
+    mode: str,
+) -> Dict[str, Any]:
+    """Small metadata dict persisted on ChatTurn and returned on done/query."""
+    return {
+        "decision": decision.decision,
+        "confidence": float(decision.confidence),
+        "policy_version": policy_version,
+        "mode": mode,
+        "degraded": bool(decision.degraded),
+        "risk_flags": list(decision.risk_flags),
+    }
+
+
 def log_policy_decision(
     decision: PolicyDecision,
     *,
@@ -498,11 +664,14 @@ def log_policy_decision(
 __all__ = [
     "ALLOWED_DECISIONS",
     "PolicyDecision",
+    "REPAIR_INSTRUCTION",
     "SCHEMA_VERSION",
     "decision_from_answer",
+    "enforce_policy_decision",
     "extract_json_object",
     "log_policy_decision",
     "parse_policy_decision",
+    "policy_metadata",
     "safe_decline",
     "shadow_decision",
     "try_parse_policy_decision",

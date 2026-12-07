@@ -10,20 +10,25 @@ from prompts import registry
 from services import token_budget
 
 
-def test_registry_has_the_three_live_prompts():
+def test_registry_has_the_four_prompt_specs():
     assert set(registry.REGISTRY.ids()) == {
         "citation.live",
         "condense.live",
         "policy.live",
+        "policy.structured",
     }
-    assert len(registry.REGISTRY) == 3
+    assert len(registry.REGISTRY) == 4
 
 
 def test_every_spec_has_the_required_fields():
     for prompt_id, spec in registry.REGISTRY.items():
         assert spec.id == prompt_id
         assert spec.id
-        assert spec.version in (registry.LEGACY_VERSION, registry.CURRENT_VERSION)
+        assert spec.version in (
+            registry.LEGACY_VERSION,
+            registry.CURRENT_VERSION,
+            registry.STRUCTURED_POLICY_VERSION,
+        )
         assert isinstance(spec.template, str) and spec.template
         assert isinstance(spec.max_context_tokens, int)
         assert spec.max_context_tokens > 0
@@ -55,6 +60,16 @@ def test_legacy_template_is_retained_as_fallback():
     assert registry.CITATION_SPEC.legacy_template == registry.CITATION_TEMPLATE_V3
     assert registry.POLICY_SPEC.legacy_template == registry.POLICY_TEMPLATE_V3
     assert registry.CONDENSE_SPEC.legacy_template == registry.CONDENSE_SPEC.template
+
+
+def test_structured_policy_spec_is_json_only_and_retains_free_text_legacy():
+    spec = registry.get_prompt_spec("policy.structured")
+    assert spec.version == "policy-structured-v1"
+    assert spec.features["structured_output"] is True
+    assert "answer_markdown" in spec.template
+    assert "decision" in spec.template
+    assert spec.legacy_template == registry.POLICY_TEMPLATE_V4
+    assert registry.POLICY_SPEC.template == registry.POLICY_TEMPLATE_V4
 
 
 def test_status_and_source_data_rules_are_in_both_live_templates():
