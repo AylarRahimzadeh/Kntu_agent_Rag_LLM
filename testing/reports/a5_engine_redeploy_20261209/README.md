@@ -45,6 +45,19 @@ RAG_REMOTE_TIMEOUT=30
 7. مطمئن شو `bachelor-regulation_amendment-001` برنمی‌گردد.
 8. `reindex_pending=false` را ثبت کن.
 
+### Smoke harness آماده
+
+```powershell
+python testing/a5_smoke.py --base-url https://<tunnel> --api-key <key>
+python testing/a5_smoke.py --base-url https://<tunnel> --api-key <key> --json-out testing/reports/a5_engine_redeploy_20261209/smoke.json
+python testing/a5_smoke.py --base-url https://<tunnel> --api-key <key> --clear-reindex --yes
+```
+
+- بدون URL: خروجی `BLOCKED` با exit code 2.
+- بررسی‌ها: `/health` (۱۸۶۱/۱۸۶۱/۱۸۶۱)، `/chunks/status`، دو search برای metadata و absence سند duplicate.
+- `--clear-reindex` فقط بعد از PASS کامل و با `--yes` انجام می‌شود.
+- تست‌ها: `testing/tests/test_a5_smoke.py` — **8 passed**.
+
 checklist کامل: `testing/reports/p1_metadata_apply_20261209/redeploy_checklist.md`
 
 ## محدودیت‌ها
