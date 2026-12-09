@@ -1,0 +1,24 @@
+[
+  {
+    "doc_id": "doctorate-regulation-002",
+    "calendar": "jalali",
+    "canonical_date_format": "YYYY/MM/DD",
+    "changed": true,
+    "changed_fields": [
+      "approval_date",
+      "amendment_date"
+    ],
+    "before": {
+      "approval_date": "1396/06/14",
+      "amendment_date": "-"
+    },
+    "after": {
+      "approval_date": "1395/01/17",
+      "amendment_date": "1396/06/14"
+    },
+    "warnings": [],
+    "parent": null,
+    "reindex_pending": false,
+    "dry_run": true
+  }
+]

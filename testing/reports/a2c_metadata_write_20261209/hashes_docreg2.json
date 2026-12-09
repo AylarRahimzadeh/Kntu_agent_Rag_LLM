@@ -1,0 +1,14 @@
+{
+  "before": {
+    "manifest": "79021019db3586702ee7db8f3cff2c78f378c619f78353ed65a5f78d3694d17d",
+    "chunks": "f597568cd29f4f329f03cc751c16cf5f202d721a9d9167d0d7b95df643550864",
+    "articles": "c5534630d921c0326ff0ddf1b95ad947ef588f30967b55d405f0a33d7bef5a57",
+    "outline": "7bb3e495cdeaf52c96a361d7c6a050d74b5f44bb5845a974d2c1ffb3445c09c3"
+  },
+  "after": {
+    "manifest": "98d6dd91cc586baf0f45aee95f8dff2fa8a26196d348541a8868fae9ee646071",
+    "chunks": "75cb016c257e2f1f9d6b2a0dacd44cca3383a2edd32029d421ea1c6eed9dea4b",
+    "articles": "50953b099efedd61b1008adf45b8ff3241ef70ab9f970c0a90ee0a3c0667ac86",
+    "outline": "7bb3e495cdeaf52c96a361d7c6a050d74b5f44bb5845a974d2c1ffb3445c09c3"
+  }
+}

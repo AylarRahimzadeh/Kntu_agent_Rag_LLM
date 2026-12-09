@@ -1,0 +1,40 @@
+{
+  "doc_id": "doctorate-regulation-002",
+  "calendar": "jalali",
+  "canonical_date_format": "YYYY/MM/DD",
+  "changed": true,
+  "changed_fields": [
+    "approval_date",
+    "amendment_date"
+  ],
+  "before": {
+    "approval_date": "1396/06/14",
+    "amendment_date": "-"
+  },
+  "after": {
+    "approval_date": "1395/01/17",
+    "amendment_date": "1396/06/14"
+  },
+  "warnings": [],
+  "parent": null,
+  "reindex_pending": true,
+  "backup_dir": "D:\\Thesis\\kntu-rag-release\\dataset-audit\\backups\\metadata_20261209_194049_920111",
+  "audit_log": "D:\\Thesis\\kntu-rag-release\\dataset-audit\\audit\\metadata_edits.jsonl",
+  "manifest_path": "D:\\Thesis\\kntu-rag-release\\dataset-audit\\manifest.csv",
+  "knowledge_dir": "D:\\Thesis\\kntu-rag-release\\dataset-audit\\knowledge",
+  "dry_run": false,
+  "command": [
+    "C:\\Users\\USER\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+    "testing/metadata_edit.py",
+    "--doc-id",
+    "doctorate-regulation-002",
+    "--actor",
+    "a2c-docreg2-20261209",
+    "--set",
+    "approval_date=1395/01/17",
+    "--set",
+    "amendment_date=1396/06/14",
+    "--write",
+    "--yes"
+  ]
+}
