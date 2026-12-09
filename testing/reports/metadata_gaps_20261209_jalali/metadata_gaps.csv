@@ -1,0 +1,184 @@
+doc_id,title,status,approval_date,amendment_date,effective_date,valid_until,parent_doc_id,amends,supersedes,superseded_by,issues
+all-regulation_amendment-001,آئین نامه تسهیلات آموزشی دانشجویان شاهد و ایثارگر ضمیمه آئین نامه آموزشی دوره‌های کاردانی، کارشناسی ناپیوسته و پیوسته، کارشناسی ارشد و دکتری تخصصی,current,1393/9/4,,-,-,,-,-,-,missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+all-regulation-001,شیوه نامه اجرایی آموزش در کلیه مقاطع,current,1402/04/25,,-,-,,-,-,-,missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+all-guide-002,راهنمای انتخاب واحد در سامانه جامع دانشگاهی بهستان,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+all-guide-003,راهنمای درخواست گواهی اشتغال به تحصیل دانشجویان,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+all-guide-004,راهنمای پرداخت شهریه با کارت بانکی,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+all-regulation-002,شیوه نامه به کارگیری و نحوه فعالیت دستیار آموزشی در دانشگاه,current,1404/08/20,,-,-,,-,-,-,missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+bachelor-regulation_amendment-001,آئین نامه تسهیلات آموزشی دانشجویان شاهد و ایثارگر ضمیمه آئین نامه آموزشی دوره‌های کاردانی، کارشناسی ناپیوسته و پیوسته، کارشناسی ارشد و دکتری تخصصی,current,1393/9/4,,-,-,,-,-,-,missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+bachelor-regulation-001,آیین نامه تغییر رشته داخلی در دانشگاه صنعتی خواجه نصیرالدین طوسی,current,1396/06/13,,-,-,,-,-,-,missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+bachelor-guide-001,| امضاء دانشجو | امضاء استاد راهنما | امضاء مدیر گروه |,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+bachelor-guide-002,| امضاء دانشجو<br>تاریخ: | امضاء استاد راهنما<br>تاریخ: |,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+bachelor-guide-003,امضاء استاد راهنما,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+bachelor-curriculum-001,ویژگیهای دروس,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+bachelor-curriculum-002,برنامه پیشنهادی دروس مشترک دوره کارشناسی مهندسی برق ورودی 1400 و...,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+bachelor-curriculum-003,دروس عمومی:,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+bachelor-regulation-002,دستورالعمل اجرایی امتحانات مقطع کارشناسی,current,1392/10/09,,-,-,,-,-,-,missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+bachelor-regulation-003,دستورالعمل اجرایی پروژه کارشناسی,current,1402/06/01,,-,-,,-,-,-,missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+bachelor-form-001,فرم دفاع از پروژه کارشناسی,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+bachelor-curriculum-004,فهرست دروس کارشناسی مهندسی برق- گرایش الکترونیک: ورودی ۱۴۰۰ و مابعد,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+bachelor-curriculum-005,فهرست دروس کارشناسی مهندسی برق- گرایش بیوالکتریک ورودی ۱۴۰۰ و مابعد,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+bachelor-curriculum-006,فهرست دروس کارشناسی مهندسی برق- گرایش سیستم های دیجیتال ورودی ۱۴۰۰ و مابعد,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+bachelor-curriculum-007,فهرست دروس کارشناسی مهندسی برق- گرایش قدرت: ورودی ۱۴۰۰ و مابعد,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+bachelor-curriculum-008,فهرست دروس کارشناسی مهندسی برق- گرایش مخابرات: ورودی 1400 و مابعد,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+bachelor-curriculum-009,فهرست دروس کارشناسی مهندسی برق- گرایش کنترل: ورودی 1400 و مابعد,current,1403/07/04,,-,-,,-,-,-,missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+doctorate-guide-001,دریافت نسخه الکترونیکی پایان‌نامه/رساله,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+doctorate-regulation-001,آیین‌نامه اجرایی آموزش در مقطع دکترا,current,1397/03/01,,-,-,,-,-,-,missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+doctorate-form-001,اطلاعیه برگزاری جلسه دفاع از رساله دکتری,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+doctorate-form-002,اطلاعیه برگزاری جلسه دفاع از پیشنهادیه رساله دکتری,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+doctorate-regulation_amendment-001,الحاقیه دستورالعمل اجرایی دوره‌ی دکتری (Ph.D.) (پژوهش محور),current,1393/11/21,,-,-,,-,-,-,missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+doctorate-form-003,فرم درخواست برگزاری سمینار دکتری (نسخه ۱۳۹۳),current,1394/06/63,,-,-,,-,-,-,missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+doctorate-form-004,فرم درخواست برگزاری سمینار دکتری,current,1388/03/63,,-,-,,-,-,-,missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+doctorate-form-005,فرم درخواست تکمیل مدارک دانش‌آموختگی دکتری,current,1393/11/18,,-,-,,-,-,-,missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+doctorate-instruction-001,دستورالعمل اعلام بسندگی مهارت‌های زبان انگلیسی دانشجویان مقطع دکتری,current,1401/10/07,,-,-,,-,-,-,missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+doctorate-form-006,دفترچه خلاصه فعالیت‌های دوره دکتری,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+doctorate-guide-002,2. تکمیل فرم عودت شهریه و ارسال آن به ایمیل زیر:,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+doctorate-guide-003,روندنما و  راهنمای,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+doctorate-guide-004,روندنمای تصویب پیشنهادیه و ثبت در ایرانداک,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+doctorate-regulation-002,شیوه نامه حمایت از پروژه‌های عملی و تجربی,current,1396/06/14,,-,-,,-,-,-,missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+doctorate-form-007,صورتجلسه ارائه سمینار دکتری,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+doctorate-guide-005,فرم شماره ۱,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+doctorate-form-008,فرم خروج از کشور دانشجویان دکتری,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+doctorate-form-009,فرم درخواست برگزاری جلسه دفاع از رساله دکتری,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+doctorate-form-010,فرم درخواست تغییر عنوان رساله دکتری,current,1400/08/10,,-,-,,-,-,-,missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+doctorate-form-011,فرم درخواست کمیسیون بررسی موارد خاص دانشگاه,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+doctorate-form-012,فرم تقاضای شرکت در امتحان جامع دکتری,current,1393/11/21,,-,-,,-,-,-,missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+doctorate-form-013,فرم شهریه، بستانکاری و عودت وجه,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+doctorate-form-014,فرم گزارش کتبی پیشرفت کار دانشجو به استاد راهنما,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+doctorate-guide-006,2. مناسب است هر یک از گروه‌ها قبل از شروع هر نیمسال تحصیلی برنامه سمینار دانشجویان دکتری خود را تنظیم و به معاونت آموزشی و تحصیلات تکمیلی دانشکده جهت تنظیم زمان ارائه دهند. براساس فرم ۶۳۰۴,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+doctorate-guide-007,نکته های مهم در تدوین پیشنهاد رساله دکتری,current,1389/03/25,,-,-,,-,-,-,missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+doctorate-form-015,فرم هماهنگی جهت برگزاری جلسه دفاع از رساله دکتری,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+doctorate-form-016,فرم هماهنگی جهت برگزاری جلسه دفاع از پیشنهادیه رساله دکتری,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+doctorate-form-017,کاربرگ همکاری اساتید خارج از دانشگاه به عنوان استاد راهنما یا مشاور,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-curriculum-001,۱) گرایش مدارهای مجتمع الکترونیک,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-curriculum-002,ج) دروس تخصصی انتخابی: انتخاب دو درس به پیشنهاد استاد راهنما از چهار درس,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-curriculum-003,ج ) دروس تخصصی انتخابی: انتخاب دو درس به پیشنهاد استاد راهنما از چهار درس,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-calendar-001,تقویم آموزشی دانشگاه,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-curriculum-004,دروس تخصصی اختیاری (پنج درس با تائید استاد راهنما),current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-curriculum-005,دروس جبرانی (حداقل دو درس با تایید استاد راهنما),current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-curriculum-006,دروس جبرانی (حداقل دو درس با تائید استاد راهنما),current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-curriculum-007,مجموعه دروس گرایش سیستم هایالكترونیک دیجیتال 1404,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-curriculum-008,دروس تخصصی اختیاری (پنج درس با تائید استاد راهنما),current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-curriculum-009,برای مابقی دروس تأیید استاد راهنما و یا مدیر گروه مربوطه، در صورتی که استاد راهنما مشخص نشده باشد، ضروری است.,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-curriculum-010,۶- مجموعه دروس گرایش کنترل (جمعاً ۳۲ واحد),current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-curriculum-011,ج) دروس تخصصی انتخابی: انتخاب دو درس به پیشنهاد استاد راهنما از چهار درس,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-curriculum-012,(در طول دوره آموزشي بايستي 6 درس از دروس زير را بنا به صلاحديد استاد راهنماي پروژه و استاد راهنماي دوره اخذ گردد.),current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-curriculum-013,فصل دوم,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-form-001,فرم پیشنهاد عنوان پایان‌نامه کارشناسی ارشد,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-guide-001,راهنمای درخواست تعیین استاد راهنما و تصویب پروپوزال مقطع کارشناسی ارشد,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-guide-002,ثبت درخواست توسط دانشجو در پیشخوان خدمت بهستان (درخواست تعیین اولیه استاد راهنما و تصویب موضوع),current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-guide-003,قابل توجه دانشجویان کارشناسی ارشد ورودی ۱۴۰۵,current,1404/08/12,,-,-,,-,-,-,missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-guide-004,روند نمای خروج از کشور مخصوص سفرهای سیاحتی و زیارتی دانشجویان مقاطع کارشناسی ارشد و دکتری مشمول خدمت نظام وظیفه,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-guide-005,روند نمای صدور گواهی خروج از کشور مخصوص سفرهای علمی دانشجویان مقاطع کارشناسی ارشد و دکتری مشمول خدمت نظام وظیفه,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-form-002,فرم خروج از کشور دانشجویان کارشناسی ارشد,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-form-003,روندنما و راهنمای تصویری درخواست گواهی معدل دانشجویان سال آخر,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-guide-006,راهنمای تصویری فرآیند درخواست دفاع از پایان‌نامه کارشناسی ارشد در سامانه بهستان,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-guide-007,همانندجو، این راهنما را تا انتها,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-guide-008,مراحل و گردش کار مربوط به دفاع از پایان‌نامه در سامانه بهستان (ویژه دانشجویان کارشناسی ارشد),current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-guide-009,راهنمای ارسال درخواست و استفاده از کارپوشه,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-guide-010,راهنمای تصویری درخواست دستیار آموزشی ( درخواست همکاری دانشجو در حل تمرین درس ),current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-form-004,فرم تأیید موضوع سمینار کارشناسی ارشد,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-018,آنتن ۲,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-019,شبکه های مخابراتی,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-020,سیستم های پیچیده,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-021,Electromagnetic Compatibility,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-022,سیستم های ترکیبی,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-023,سیستم های ابعاد بزرگ,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-024,ریزموج 2,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-025,Optical Communication Networks,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-026,اصول سیستم‌های راداری,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-027,سلول های خورشیدی نیمه هادی و ارگانیکی,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-001,تئوری تخمین,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-002,تشخیص و شناسایی خطا,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-003,اتوماسیون صنعتی,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-004,سیستم های کنترل شبکه شده,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-005,ربات های موازی,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-006,رباتیک,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-029,CMOS مدارات مجتمع خطی پیشرفته,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-030,الکترونیک دیجیتال پیشرفته,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-031,الکترومغناطیس پیشرفته 1,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-028,"راهبردهای پیاده سازی:** ابزارهای طراحی، فرم های کاملاً ویژه و نیمه ویژه (Full custom, Semi-custom) پلتفرم های ویژه FPGA",current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-032,طراحي مدارهاي الكترونيكي فركانس بالا,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-033,توزیع انرژی الکتریکی,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-034,شبکههای الکتریکی هوشمند,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-035,الکترونیک ارگانیکی,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-007,ابزار دقیق زیستی,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-008,پردازش سیگنالهای پزشکی,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-009,آمار زیستی,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-010,Cryptography,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-011,پردازش تصاویر رقومی,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-012,Functional Brain Imaging Systems,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-013,هدف:** هدف از این درس آشنا ساختن دانشجویان با مبانی و همچنین طراحی ریزسیستم‌های قابل کاشت در بدن و علاوه بر آن بررسی برخی نکات عملی در طراحی، تست، و به کارگیری آنها می باشد.,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-014,Machine Vision,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-015,سیستم‌های تصویرگر پزشکی,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-016,Sound Processing in Medical Assessment,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-017,Statistical Pattern Recognition,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-036,بهره برداری از سیستم های قدرت پیشرفته,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-037,تئوری و کاربرد کلیدهای قدرت,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-038,دینامیک سیستم‌های قدرت ۱,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-039,دینامیک سیستم‌های قدرت 2,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-040,برنامه ریزی توسعه سیستمهای قدرت,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-041,بررسی و شناخت انرژی های نو,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-042,دینامیک سیستم‌ها,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-043,پردازش سیگنال دیجیتال پیشرفته,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-044,ریاضیات مهندسی پیشرفته,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-045,تئوری اطلاعات پیشرفته,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-046,فیزیک حالت جامد پیشرفته,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-047,طراحی و تحلیل مدارهای مجتمع فرکانس رادیویی,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-048,سیستم‌های بیومکاترونیک,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-049,Broadband Wireless Communication Systems,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-050,کدگذاری کانال,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-051,کنترل فرآیندهای اتفاقی,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-052,شبکه های انتقال داده,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-053,یادگیری ژرف,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-054,تئوری آشکارسازی,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-055,پردازش سیگنال دیجیتال,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-057,طراحی ماشین های الکتریکی,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-056,کیفیت توان الکتریکی,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-058,مهندسی آنالیز ریسک و عدم قطعیت,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-059,سیستم‌های قدرت انعطاف‌پذیر,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-060,نور فوریه,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-061,سیستم‌ها و کنترل‌کننده‌های مرتبه کسری,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-062,سيستم هاي سنتز فركانس و مدارهاي بازيابي داده,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-063,تئوری اطلاعات,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-064,مقدمه‌ای بر مهندسی سیستم و شناخت,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-065,مدارهای منطقی – سیستم دیجیتال 1,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-066,فراماده,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-067,مدلسازی و کنترل مبدلهای الکترونیک قدرت,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-068,شبکه های چند رسانه ای,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-069,نانو الکترونیک,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-070,نانواپتیک و نانوفوتونیک,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-071,نانوتکنولوژی,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-072,کنترل سیستم های عصبی – عضلانی,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-073,کنترل غیرخطی,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-074,روش‌های عددی بهینه‌سازی,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-075,سیستمهای مخابرات نوری,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-076,فیبر نوری,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-077,کنترل بهینه,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-078,Photonics,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-079,فیزیک آشکارسازها,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-080,قابلیت اعتماد (پایایی) سیستم‌های قدرت,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-081,طراحی شبکه های رادیویی,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-082,فرآیندهای تصادفی,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-083,کنترل مقاوم,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-084,شبیه‌سازی افزاره‌های نیمرسانا,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-085,شناسایی سیستم ها,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-086,معماری سیستمها و طراحی مهندسی,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-087,فناوری تراهرتز,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-088,Very Large Scale Integrated Circuits (VLSI),current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-089,فناوری نیروگاه‌های بادی,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-090,Wireless Networks,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-syllabus-091,شیوه نامه حمایت از پروژه های کارشناسی و کارشناسی ارشد عملی و تجربی,current,1395/1/17,,-,-,,-,-,-,missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-form-005,فرم مهمانی تک‌درس در سایر دانشگاه‌ها (کارشناسی ارشد),current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-guide-011,نحوه مشاهده شرح و جزئیات آرای صادر شده توسط کمیسیون موارد خاص دانشگاه,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-instruction-001,ضوابط تغییر عنوان پایان‌نامه/رساله,current,1400/8/10,,-,-,,-,-,-,missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-form-006,فرم درخواست تغییر عنوان پایان‌نامه کارشناسی ارشد,current,1400/08/10,,-,-,,-,-,-,missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-guide-012,در این راهنما به اختصار درخصوص چگونگی ثبت چکیده فارسی و انگلیسی پایان‌نامه و کلیدواژه‌ها ویژه فارغ‌التحصیلان کارشناسی‌ارشد آموزشی- پژوهشی، دکتری آموزشی- پژوهشی و دکتری پژوهش محور پرداخته شده است.,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-form-007,قالب نگارش پایان‌نامه کارشناسی ارشد,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-form-008,فرمت صفحه اول پروژه، پایان‌نامه و رساله,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-guide-013,دریافت نسخه الکترونیکی پایان نامه-رساله,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-guide-014,فهرست نکات مهم در نگارش انواع گزارش‌های پژوهشی (پروژه، پایان‌نامه و رساله),current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-form-009,بازبینه پیشنهاد عنوان پایان‌نامه کارشناسی ارشد,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+bachelor-master-regulation-001,آیین‌نامه استعدادهای درخشان,current,1393/05/05,,-,-,,-,-,-,missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+master-doctorate-guide-001,روندنمای همانند جویی و ثبت پایان نامه / رساله تحصیلات تکمیلی,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
+all-guide-001,راهنمای ورود به سامانه دروس دانشگاه خواجه نصیرالدین طوسی,current,-,,-,-,,-,-,-,missing_approval_date;missing_effective_date;missing_valid_until;missing_amends_or_supersedes
