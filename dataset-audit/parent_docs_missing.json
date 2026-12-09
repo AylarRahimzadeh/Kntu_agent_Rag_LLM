@@ -1,0 +1,38 @@
+{
+  "status": "missing_from_corpus",
+  "checked_on": "2026-12-10",
+  "calendar": "jalali",
+  "corpus": {
+    "manifest_rows": 183,
+    "source_files": 183,
+    "markdown_files": 183,
+    "orphan_markdown": 0
+  },
+  "documents": [
+    {
+      "doc_id": "all-regulation_amendment-001",
+      "parent_title": "آئین‌نامه آموزشی دوره‌های کاردانی، کارشناسی ناپیوسته و پیوسته، کارشناسی ارشد و دکتری تخصصی",
+      "parent_approval_date": null,
+      "current_parent_doc_id": "-",
+      "evidence": "عنوان الحاقیه: «ضمیمه آئین نامه آموزشی دوره‌های کاردانی، کارشناسی ناپیوسته و پیوسته، کارشناسی ارشد و دکتری تخصصی»؛ هیچ doc_id والدی در manifest موجود نیست.",
+      "decision": "parent_doc_id = '-' حفظ می‌شود؛ حدس زده نمی‌شود."
+    },
+    {
+      "doc_id": "doctorate-regulation_amendment-001",
+      "parent_title": "دستورالعمل اجرایی دوره دکترای آموزشی-پژوهشی",
+      "parent_approval_date": "1393/11/21",
+      "current_parent_doc_id": "-",
+      "evidence": "Markdown خط ۲۱ و ۴۲: الحاقیه پیوست دستورالعمل دکترای آموزشی-پژوهشی مصوب ۱۳۹۳/۱۱/۲۱ است؛ آن دستورالعمل در ۱۸۳ سند manifest نیست.",
+      "decision": "parent_doc_id = '-' حفظ می‌شود؛ حدس زده نمی‌شود."
+    },
+    {
+      "doc_id": "bachelor-regulation_amendment-001",
+      "parent_title": "same as all-regulation_amendment-001 (duplicate copy)",
+      "parent_approval_date": null,
+      "current_parent_doc_id": "-",
+      "evidence": "این رکورد duplicate_of=all-regulation_amendment-001 است و status=archived دارد؛ رابطهٔ والد جداگانه ندارد.",
+      "decision": "parent_doc_id = '-' حفظ می‌شود."
+    }
+  ],
+  "next_action": "برای رفع کامل، فایل منبع سند والد باید به final_database/final_database_md اضافه و manifest بازسازی شود؛ سپس parent_doc_id با dry-run و backup به‌روزرسانی شود. راه‌حل جایگزین: افزودن فیلد parent_title/parent_note به schema برای ثبت رابطهٔ متنی بدون doc_id."
+}

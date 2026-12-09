@@ -45,6 +45,9 @@ dry-run: `changed=True`، بدون warning.
 `all-regulation_amendment-001` و `doctorate-regulation_amendment-001` والدشان در ۱۸۳ سند موجود نیست.
 `parent_doc_id` فعلی `-` است و **قابل رفع بدون افزودن اسناد والد نیست**. هیچ حدسی زده نمی‌شود.
 
+**ثبت عدم موجودی:** `dataset-audit/parent_docs_missing.json` — شامل عنوان والد، تاریخ (در صورت وجود)، شاهد متنی، تصمیم `parent_doc_id=-` و اقدام بعدی.
+سند والد `all-regulation_amendment-001` عنوان دارد ولی تاریخ تصویب مشخصی در corpus ندارد؛ والد `doctorate-regulation_amendment-001` تاریخ `1393/11/21` دارد ولی خودِ سند در corpus نیست.
+
 ## ۵. `manifest_review.csv`
 
 این فایل مشتق‌شده از نظر `approving_body` از قبل نسبت به manifest کهنه است (مثلاً `bachelor-regulation_amendment-001`).
