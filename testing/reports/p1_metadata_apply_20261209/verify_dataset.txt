@@ -1,0 +1,57 @@
+========================================================================
+1) COVERAGE BY FOLDER
+folder                      files     md chunks articles
+Bachelar                       17     17    505       22
+Doctora                        28     28    177       37
+Master                        129    129    878        0
+Master and bachelar             1      1      6        5
+VC                              1      1     16        0
+aLL                             6      6    266       59
+master_and_doctora              1      1     13        0
+
+========================================================================
+2) INTEGRITY
+  manifest rows             183
+  unique doc_id             183
+  md missing                0
+  source missing            0
+  empty title               0
+  duplicates marked         1
+  docs with zero chunks     1
+  orphan md (no manifest)   0
+
+========================================================================
+3) METADATA FILL RATE (document level)
+  title            183/183  (100%)
+  degree           183/183  (100%)
+  doc_type         183/183  (100%)
+  audience         183/183  (100%)
+  track             91/183  (50%)
+  year              57/183  (31%)
+  article_count    183/183  (100%)
+  approving_body    30/183  (16%)
+  md_path          183/183  (100%)
+
+========================================================================
+4) CHUNKING
+  total chunks              1861
+  empty text                0
+  max token estimate        467
+  over 512 tokens           0
+  with cross_refs           39
+  with page                 317
+  quality flagged           0
+  roles                     {'section': 1487, 'article': 187, 'note': 187}
+
+  article docs:
+    all-regulation-001                 n=52  gaps=none
+    all-regulation-002                 n=7   gaps=none
+    bachelor-master-regulation-001     n=5   gaps=none
+    bachelor-regulation-001            n=5   gaps=none
+    bachelor-regulation-002            n=10  gaps=none
+    bachelor-regulation-003            n=7   gaps=none
+    doctorate-regulation-001           n=33  gaps=none
+    doctorate-regulation-002           n=4   gaps=none
+
+  outline docs:
+    docs=174  sections min/median/max = 0/3/32  single-section=41

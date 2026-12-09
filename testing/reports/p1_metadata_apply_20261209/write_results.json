@@ -1,0 +1,342 @@
+[
+  {
+    "doc_id": "all-regulation-001",
+    "calendar": "jalali",
+    "canonical_date_format": "YYYY/MM/DD",
+    "changed": true,
+    "changed_fields": [
+      "approval_date"
+    ],
+    "before": {
+      "approval_date": "1402/04/25"
+    },
+    "after": {
+      "approval_date": "1402/07/01"
+    },
+    "warnings": [],
+    "parent": null,
+    "reindex_pending": true,
+    "backup_dir": "D:\\Thesis\\kntu-rag-release\\dataset-audit\\backups\\metadata_20261209_160357_093886",
+    "audit_log": "D:\\Thesis\\kntu-rag-release\\dataset-audit\\audit\\metadata_edits.jsonl",
+    "manifest_path": "D:\\Thesis\\kntu-rag-release\\dataset-audit\\manifest.csv",
+    "knowledge_dir": "D:\\Thesis\\kntu-rag-release\\dataset-audit\\knowledge",
+    "dry_run": false,
+    "command": [
+      "C:\\Users\\USER\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+      "D:\\Thesis\\kntu-rag-release\\testing\\metadata_edit.py",
+      "--doc-id",
+      "all-regulation-001",
+      "--actor",
+      "p1-apply-20261209",
+      "--set",
+      "approval_date=1402/07/01",
+      "--write",
+      "--yes"
+    ]
+  },
+  {
+    "doc_id": "all-regulation_amendment-001",
+    "calendar": "jalali",
+    "canonical_date_format": "YYYY/MM/DD",
+    "changed": true,
+    "changed_fields": [
+      "approval_date",
+      "amendment_date"
+    ],
+    "before": {
+      "approval_date": "1393/9/4",
+      "amendment_date": "-"
+    },
+    "after": {
+      "approval_date": "1393/09/04",
+      "amendment_date": "1393/09/04"
+    },
+    "warnings": [],
+    "parent": null,
+    "reindex_pending": true,
+    "backup_dir": "D:\\Thesis\\kntu-rag-release\\dataset-audit\\backups\\metadata_20261209_160357_471162",
+    "audit_log": "D:\\Thesis\\kntu-rag-release\\dataset-audit\\audit\\metadata_edits.jsonl",
+    "manifest_path": "D:\\Thesis\\kntu-rag-release\\dataset-audit\\manifest.csv",
+    "knowledge_dir": "D:\\Thesis\\kntu-rag-release\\dataset-audit\\knowledge",
+    "dry_run": false,
+    "command": [
+      "C:\\Users\\USER\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+      "D:\\Thesis\\kntu-rag-release\\testing\\metadata_edit.py",
+      "--doc-id",
+      "all-regulation_amendment-001",
+      "--actor",
+      "p1-apply-20261209",
+      "--set",
+      "approval_date=1393/09/04",
+      "--set",
+      "amendment_date=1393/09/04",
+      "--write",
+      "--yes"
+    ]
+  },
+  {
+    "doc_id": "bachelor-master-regulation-001",
+    "calendar": "jalali",
+    "canonical_date_format": "YYYY/MM/DD",
+    "changed": true,
+    "changed_fields": [
+      "approval_date"
+    ],
+    "before": {
+      "approval_date": "1393/05/05"
+    },
+    "after": {
+      "approval_date": "1393/04/25"
+    },
+    "warnings": [],
+    "parent": null,
+    "reindex_pending": true,
+    "backup_dir": "D:\\Thesis\\kntu-rag-release\\dataset-audit\\backups\\metadata_20261209_160357_838491",
+    "audit_log": "D:\\Thesis\\kntu-rag-release\\dataset-audit\\audit\\metadata_edits.jsonl",
+    "manifest_path": "D:\\Thesis\\kntu-rag-release\\dataset-audit\\manifest.csv",
+    "knowledge_dir": "D:\\Thesis\\kntu-rag-release\\dataset-audit\\knowledge",
+    "dry_run": false,
+    "command": [
+      "C:\\Users\\USER\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+      "D:\\Thesis\\kntu-rag-release\\testing\\metadata_edit.py",
+      "--doc-id",
+      "bachelor-master-regulation-001",
+      "--actor",
+      "p1-apply-20261209",
+      "--set",
+      "approval_date=1393/04/25",
+      "--write",
+      "--yes"
+    ]
+  },
+  {
+    "doc_id": "bachelor-regulation-003",
+    "calendar": "jalali",
+    "canonical_date_format": "YYYY/MM/DD",
+    "changed": true,
+    "changed_fields": [
+      "effective_date"
+    ],
+    "before": {
+      "effective_date": "-"
+    },
+    "after": {
+      "effective_date": "1402/06/01"
+    },
+    "warnings": [],
+    "parent": null,
+    "reindex_pending": true,
+    "backup_dir": "D:\\Thesis\\kntu-rag-release\\dataset-audit\\backups\\metadata_20261209_160358_198040",
+    "audit_log": "D:\\Thesis\\kntu-rag-release\\dataset-audit\\audit\\metadata_edits.jsonl",
+    "manifest_path": "D:\\Thesis\\kntu-rag-release\\dataset-audit\\manifest.csv",
+    "knowledge_dir": "D:\\Thesis\\kntu-rag-release\\dataset-audit\\knowledge",
+    "dry_run": false,
+    "command": [
+      "C:\\Users\\USER\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+      "D:\\Thesis\\kntu-rag-release\\testing\\metadata_edit.py",
+      "--doc-id",
+      "bachelor-regulation-003",
+      "--actor",
+      "p1-apply-20261209",
+      "--set",
+      "effective_date=1402/06/01",
+      "--write",
+      "--yes"
+    ]
+  },
+  {
+    "doc_id": "bachelor-regulation_amendment-001",
+    "calendar": "jalali",
+    "canonical_date_format": "YYYY/MM/DD",
+    "changed": true,
+    "changed_fields": [
+      "status",
+      "approval_date",
+      "amendment_date"
+    ],
+    "before": {
+      "status": "current",
+      "approval_date": "1393/9/4",
+      "amendment_date": "-"
+    },
+    "after": {
+      "status": "archived",
+      "approval_date": "1393/09/04",
+      "amendment_date": "1393/09/04"
+    },
+    "warnings": [],
+    "parent": null,
+    "reindex_pending": true,
+    "backup_dir": "D:\\Thesis\\kntu-rag-release\\dataset-audit\\backups\\metadata_20261209_160358_565646",
+    "audit_log": "D:\\Thesis\\kntu-rag-release\\dataset-audit\\audit\\metadata_edits.jsonl",
+    "manifest_path": "D:\\Thesis\\kntu-rag-release\\dataset-audit\\manifest.csv",
+    "knowledge_dir": "D:\\Thesis\\kntu-rag-release\\dataset-audit\\knowledge",
+    "dry_run": false,
+    "command": [
+      "C:\\Users\\USER\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+      "D:\\Thesis\\kntu-rag-release\\testing\\metadata_edit.py",
+      "--doc-id",
+      "bachelor-regulation_amendment-001",
+      "--actor",
+      "p1-apply-20261209",
+      "--set",
+      "status=archived",
+      "--set",
+      "approval_date=1393/09/04",
+      "--set",
+      "amendment_date=1393/09/04",
+      "--write",
+      "--yes"
+    ]
+  },
+  {
+    "doc_id": "doctorate-regulation-001",
+    "calendar": "jalali",
+    "canonical_date_format": "YYYY/MM/DD",
+    "changed": true,
+    "changed_fields": [
+      "approval_date"
+    ],
+    "before": {
+      "approval_date": "1397/03/01"
+    },
+    "after": {
+      "approval_date": "1398/03/21"
+    },
+    "warnings": [],
+    "parent": null,
+    "reindex_pending": true,
+    "backup_dir": "D:\\Thesis\\kntu-rag-release\\dataset-audit\\backups\\metadata_20261209_160358_893084",
+    "audit_log": "D:\\Thesis\\kntu-rag-release\\dataset-audit\\audit\\metadata_edits.jsonl",
+    "manifest_path": "D:\\Thesis\\kntu-rag-release\\dataset-audit\\manifest.csv",
+    "knowledge_dir": "D:\\Thesis\\kntu-rag-release\\dataset-audit\\knowledge",
+    "dry_run": false,
+    "command": [
+      "C:\\Users\\USER\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+      "D:\\Thesis\\kntu-rag-release\\testing\\metadata_edit.py",
+      "--doc-id",
+      "doctorate-regulation-001",
+      "--actor",
+      "p1-apply-20261209",
+      "--set",
+      "approval_date=1398/03/21",
+      "--write",
+      "--yes"
+    ]
+  },
+  {
+    "doc_id": "doctorate-regulation_amendment-001",
+    "calendar": "jalali",
+    "canonical_date_format": "YYYY/MM/DD",
+    "changed": true,
+    "changed_fields": [
+      "approval_date",
+      "amendment_date",
+      "effective_date"
+    ],
+    "before": {
+      "approval_date": "1393/11/21",
+      "amendment_date": "-",
+      "effective_date": "-"
+    },
+    "after": {
+      "approval_date": "1394/02/01",
+      "amendment_date": "1394/02/01",
+      "effective_date": "1394/02/01"
+    },
+    "warnings": [],
+    "parent": null,
+    "reindex_pending": true,
+    "backup_dir": "D:\\Thesis\\kntu-rag-release\\dataset-audit\\backups\\metadata_20261209_160359_222034",
+    "audit_log": "D:\\Thesis\\kntu-rag-release\\dataset-audit\\audit\\metadata_edits.jsonl",
+    "manifest_path": "D:\\Thesis\\kntu-rag-release\\dataset-audit\\manifest.csv",
+    "knowledge_dir": "D:\\Thesis\\kntu-rag-release\\dataset-audit\\knowledge",
+    "dry_run": false,
+    "command": [
+      "C:\\Users\\USER\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+      "D:\\Thesis\\kntu-rag-release\\testing\\metadata_edit.py",
+      "--doc-id",
+      "doctorate-regulation_amendment-001",
+      "--actor",
+      "p1-apply-20261209",
+      "--set",
+      "approval_date=1394/02/01",
+      "--set",
+      "amendment_date=1394/02/01",
+      "--set",
+      "effective_date=1394/02/01",
+      "--write",
+      "--yes"
+    ]
+  },
+  {
+    "doc_id": "doctorate-form-003",
+    "calendar": "jalali",
+    "canonical_date_format": "YYYY/MM/DD",
+    "changed": true,
+    "changed_fields": [
+      "approval_date"
+    ],
+    "before": {
+      "approval_date": "1394/06/63"
+    },
+    "after": {
+      "approval_date": "1394/06/11"
+    },
+    "warnings": [],
+    "parent": null,
+    "reindex_pending": true,
+    "backup_dir": "D:\\Thesis\\kntu-rag-release\\dataset-audit\\backups\\metadata_20261209_160359_559412",
+    "audit_log": "D:\\Thesis\\kntu-rag-release\\dataset-audit\\audit\\metadata_edits.jsonl",
+    "manifest_path": "D:\\Thesis\\kntu-rag-release\\dataset-audit\\manifest.csv",
+    "knowledge_dir": "D:\\Thesis\\kntu-rag-release\\dataset-audit\\knowledge",
+    "dry_run": false,
+    "command": [
+      "C:\\Users\\USER\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+      "D:\\Thesis\\kntu-rag-release\\testing\\metadata_edit.py",
+      "--doc-id",
+      "doctorate-form-003",
+      "--actor",
+      "p1-apply-20261209",
+      "--set",
+      "approval_date=1394/06/11",
+      "--write",
+      "--yes"
+    ]
+  },
+  {
+    "doc_id": "doctorate-form-004",
+    "calendar": "jalali",
+    "canonical_date_format": "YYYY/MM/DD",
+    "changed": true,
+    "changed_fields": [
+      "approval_date"
+    ],
+    "before": {
+      "approval_date": "1388/03/63"
+    },
+    "after": {
+      "approval_date": "1388/03/09"
+    },
+    "warnings": [],
+    "parent": null,
+    "reindex_pending": true,
+    "backup_dir": "D:\\Thesis\\kntu-rag-release\\dataset-audit\\backups\\metadata_20261209_160359_903697",
+    "audit_log": "D:\\Thesis\\kntu-rag-release\\dataset-audit\\audit\\metadata_edits.jsonl",
+    "manifest_path": "D:\\Thesis\\kntu-rag-release\\dataset-audit\\manifest.csv",
+    "knowledge_dir": "D:\\Thesis\\kntu-rag-release\\dataset-audit\\knowledge",
+    "dry_run": false,
+    "command": [
+      "C:\\Users\\USER\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+      "D:\\Thesis\\kntu-rag-release\\testing\\metadata_edit.py",
+      "--doc-id",
+      "doctorate-form-004",
+      "--actor",
+      "p1-apply-20261209",
+      "--set",
+      "approval_date=1388/03/09",
+      "--write",
+      "--yes"
+    ]
+  }
+]

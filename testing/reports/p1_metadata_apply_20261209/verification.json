@@ -1,0 +1,155 @@
+{
+  "manifest": {
+    "rows": 183,
+    "added_columns": [
+      "amendment_date",
+      "parent_doc_id"
+    ],
+    "removed_columns": [],
+    "changed_documents": [
+      "all-regulation-001",
+      "all-regulation_amendment-001",
+      "bachelor-master-regulation-001",
+      "bachelor-regulation-003",
+      "bachelor-regulation_amendment-001",
+      "doctorate-form-003",
+      "doctorate-form-004",
+      "doctorate-regulation-001",
+      "doctorate-regulation_amendment-001"
+    ],
+    "changed_fields": {
+      "all-regulation-001": [
+        "approval_date"
+      ],
+      "all-regulation_amendment-001": [
+        "amendment_date",
+        "approval_date"
+      ],
+      "bachelor-master-regulation-001": [
+        "approval_date"
+      ],
+      "bachelor-regulation-003": [
+        "effective_date"
+      ],
+      "bachelor-regulation_amendment-001": [
+        "amendment_date",
+        "approval_date",
+        "status"
+      ],
+      "doctorate-form-003": [
+        "approval_date"
+      ],
+      "doctorate-form-004": [
+        "approval_date"
+      ],
+      "doctorate-regulation-001": [
+        "approval_date"
+      ],
+      "doctorate-regulation_amendment-001": [
+        "amendment_date",
+        "approval_date",
+        "effective_date"
+      ]
+    },
+    "schema_fill_only_documents": 174,
+    "unexpected_documents": [],
+    "missing_approved_documents": [],
+    "field_mismatch": {},
+    "format": {
+      "bom": true,
+      "crlf": 184,
+      "lf_only": 0
+    },
+    "invalid_dates": [],
+    "duplicate_status": "archived"
+  },
+  "chunks": {
+    "before": 1861,
+    "after": 1861,
+    "ids_before": 1861,
+    "ids_after": 1861,
+    "text_hash_before": "8e7c5de9658bfb55431a9160bf77146b777df7bc2911a3dcb69d3576fc56f78f",
+    "text_hash_after": "8e7c5de9658bfb55431a9160bf77146b777df7bc2911a3dcb69d3576fc56f78f",
+    "text_unchanged": true,
+    "changed_records_by_doc": {
+      "all-regulation-001": 199,
+      "all-regulation_amendment-001": 33,
+      "bachelor-master-regulation-001": 6,
+      "bachelor-regulation-003": 12,
+      "doctorate-form-003": 1,
+      "doctorate-form-004": 1,
+      "doctorate-regulation-001": 78,
+      "doctorate-regulation_amendment-001": 3
+    },
+    "unexpected_documents": [],
+    "missing_target_documents": [],
+    "total_changed_records": 333,
+    "metadata_mismatch": []
+  },
+  "articles": {
+    "records_per_document": {
+      "all-regulation-001": 1,
+      "all-regulation_amendment-001": 1,
+      "bachelor-master-regulation-001": 1,
+      "bachelor-regulation-003": 1,
+      "bachelor-regulation_amendment-001": 0,
+      "doctorate-form-003": 1,
+      "doctorate-form-004": 1,
+      "doctorate-regulation-001": 1,
+      "doctorate-regulation_amendment-001": 1
+    },
+    "metadata_mismatch": []
+  },
+  "outline": {
+    "metadata_mismatch": []
+  },
+  "knowledge_file_changes": {
+    "articles.jsonl": 16,
+    "outline.jsonl": 8
+  },
+  "audit": {
+    "path": "D:\\Thesis\\kntu-rag-release\\dataset-audit\\audit\\metadata_edits.jsonl",
+    "entries": 9,
+    "problems": []
+  },
+  "reindex": {
+    "state_file": "D:\\Thesis\\kntu-rag-release\\KNTU-Agentic-RAG-Chatbot-main\\backend\\index_state.json",
+    "state": {
+      "pending_reindex": true
+    }
+  },
+  "backup": {
+    "path": "D:\\Thesis\\kntu-rag-release\\dataset-audit\\backups\\p1_apply_20261209_193346",
+    "files": 8,
+    "integrity_ok": true
+  },
+  "hashes": {
+    "before": {
+      "manifest": "7988465a76fb5ac3a76ad4e187586def19ab0b07841637d1ba7fbb5baddf9128",
+      "chunks": "480a565d497632e82b3b8aa94ae891f39b2757bb44b592f5b46b456d37b16c17",
+      "articles": "0b1e94883184fc78d233643d58d45e513462b4f8ebf1d4c1531ed72dc3e74064",
+      "outline": "42db3e7ec454e91bf8222d78701b3554186c3cdc5825ab9f54f296e440e83d1e",
+      "manifest_review": "4a376de84a49dc79db5582754c054e0cc88768aa81d14e17322a0e6b8502134b"
+    },
+    "after": {
+      "manifest": "8f2274134dbab108c7914ec71eb53538525d925809dfaf8c578daa52efafc8d0",
+      "chunks": "f4bf9107fee7f036dc4e9e3888d9ec02623457d50a5f2d524ed086686a39aca5",
+      "articles": "745a7175b158ea8849376e533e50935679883f4c4ce41f566c2aa210bee037ad",
+      "outline": "35065e1c95ff4c687a96de5d52f433ec18fe1df3f6f40173ceeb7656cf9d8694",
+      "manifest_review": "ebf0bbb56c937ee1bc060d4c25f640d489ff91450ac12e3253fda35eedbe80b8"
+    }
+  },
+  "manifest_review": {
+    "path": "dataset-audit\\manifest_review.csv",
+    "rows": 2,
+    "changed_cells": [
+      {
+        "doc_id": "bachelor-regulation_amendment-001",
+        "field": "status",
+        "before": "current",
+        "after": "archived"
+      }
+    ],
+    "note": "approving_body in this derived audit mirror is already stale versus manifest.csv; it was not refreshed in this write."
+  }
+}

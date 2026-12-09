@@ -1,0 +1,5 @@
+documents: 182  chunks: 1861  pages: 1047
+regulation docs: 12  chunks: 388
+non-regulation docs: 170  chunks: 1473
+effective dates: 4  page fixes: 730
+read-only build; use --write to create the deliverable.
