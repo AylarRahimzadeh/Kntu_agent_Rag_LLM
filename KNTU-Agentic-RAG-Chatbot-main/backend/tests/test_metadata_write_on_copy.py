@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Validator --write tests on temporary copies (no real dataset writes)."""
+"""Validator --write tests on temporary copies (Jalali; no real writes)."""
 from __future__ import annotations
 
 import csv
@@ -23,8 +23,11 @@ FILLED = [
     {
         "doc_id": "doc-1",
         "status": "CURRENT",
+        "approval_date": "1403-1-1",
+        "amendment_date": "-",
         "effective_date": "1403/01/01",
         "valid_until": "1403/12/29",
+        "parent_doc_id": "-",
         "amends": "-",
         "supersedes": "-",
         "superseded_by": "-",
@@ -32,8 +35,11 @@ FILLED = [
     {
         "doc_id": "doc-2",
         "status": "superseded",
-        "effective_date": "2024-01-01",
-        "valid_until": "2024-12-31",
+        "approval_date": "1402/01/01",
+        "amendment_date": "1402/01/01",
+        "effective_date": "1402/01/01",
+        "valid_until": "1402/12/29",
+        "parent_doc_id": "-",
         "amends": "-",
         "supersedes": "doc-1",
         "superseded_by": "doc-3",
@@ -41,8 +47,11 @@ FILLED = [
     {
         "doc_id": "doc-3",
         "status": "current",
-        "effective_date": "2025-01-01",
+        "approval_date": "1404/01/01",
+        "amendment_date": "-",
+        "effective_date": "1404/01/01",
         "valid_until": "-",
+        "parent_doc_id": "-",
         "amends": "doc-1",
         "supersedes": "-",
         "superseded_by": "-",
@@ -70,7 +79,7 @@ def _prepare(tmp_path: Path):
     return manifest, source
 
 
-def test_write_on_copy_creates_backup_and_canonicalizes_dates(tmp_path):
+def test_write_on_copy_creates_backup_and_keeps_jalali(tmp_path):
     manifest, source = _prepare(tmp_path)
     original = source.read_bytes()
 
@@ -89,15 +98,14 @@ def test_write_on_copy_creates_backup_and_canonicalizes_dates(tmp_path):
     assert backups[0].read_bytes() == original
 
     rows = {row["doc_id"]: row for row in _read_rows(source)}
-    assert rows["doc-1"]["effective_date"] == "2024-03-20"
-    assert rows["doc-1"]["valid_until"] == "2025-03-19"
+    assert rows["doc-1"]["approval_date"] == "1403/01/01"
+    assert rows["doc-1"]["effective_date"] == "1403/01/01"
+    assert rows["doc-1"]["valid_until"] == "1403/12/29"
     assert rows["doc-1"]["status"] == "current"
 
-    # Rows without changes must stay byte-for-byte semantically identical.
-    expected_doc_2 = dict(FILLED[1])
-    expected_doc_3 = dict(FILLED[2])
-    assert rows["doc-2"] == expected_doc_2
-    assert rows["doc-3"] == expected_doc_3
+    # Rows without changes must stay semantically identical.
+    assert rows["doc-2"] == dict(FILLED[1])
+    assert rows["doc-3"] == dict(FILLED[2])
     assert not list(tmp_path.glob("filled.csv.tmp"))
 
 

@@ -5,9 +5,9 @@ Usage (from the repository root):
     python testing/metadata_validate.py --input my_metadata.csv
     python testing/metadata_validate.py --input my_metadata.csv --write --yes
 
-``--write`` requires ``--yes`` and creates a timestamped backup before
-rewriting the input. Use it on a copy until the dataset owner approves the
-filled values.
+All dates are Jalali; canonical storage is ``YYYY/MM/DD``.  ``--write``
+requires ``--yes`` and creates a timestamped backup before rewriting the input.
+Use it on a copy until the dataset owner approves the filled values.
 """
 from __future__ import annotations
 
@@ -18,16 +18,20 @@ from pathlib import Path
 
 try:
     from .metadata_tools import (
+        CANONICAL_DATE_FORMAT,
+        CALENDAR,
         load_csv_rows,
         normalize_rows,
-        validate_rows,
+        validate_rows_detailed,
         write_validated_csv,
     )
 except ImportError:  # executed as a script: python testing/metadata_validate.py
     from metadata_tools import (
+        CANONICAL_DATE_FORMAT,
+        CALENDAR,
         load_csv_rows,
         normalize_rows,
-        validate_rows,
+        validate_rows_detailed,
         write_validated_csv,
     )
 
@@ -56,13 +60,17 @@ def main(argv=None) -> int:
     rows = load_csv_rows(args.input)
     manifest_rows = load_csv_rows(args.manifest)
     manifest_ids = [row.get("doc_id", "") for row in manifest_rows]
-    errors = validate_rows(rows, manifest_ids)
+    result = validate_rows_detailed(rows, manifest_ids)
+    errors = result["errors"]
+    warnings = result["warnings"]
     report = {
         "dry_run": not args.write,
-        "canonical_date_format": "YYYY-MM-DD (Gregorian)",
+        "calendar": CALENDAR,
+        "canonical_date_format": CANONICAL_DATE_FORMAT,
         "input": str(args.input),
         "rows": len(rows),
         "errors": errors,
+        "warnings": warnings,
         "valid": not errors,
     }
     print(json.dumps(report, ensure_ascii=False, indent=2))

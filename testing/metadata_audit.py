@@ -63,7 +63,9 @@ def main(argv=None) -> int:
     )
 
     print("documents={}".format(audit["document_count"]))
+    print("calendar={}".format(audit["calendar"]))
     print("status_not_current={}".format(audit["status_not_current"]))
+    print("missing_approval_date={}".format(audit["missing_approval_date"]))
     print("missing_effective_date={}".format(audit["missing_effective_date"]))
     print("missing_valid_until={}".format(audit["missing_valid_until"]))
     print("missing_amends_or_supersedes={}".format(
