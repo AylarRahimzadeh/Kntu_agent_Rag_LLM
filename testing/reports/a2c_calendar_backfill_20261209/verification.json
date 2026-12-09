@@ -1,0 +1,132 @@
+{
+  "manifest": {
+    "fields": [
+      "doc_id",
+      "source_path",
+      "md_path",
+      "sha256",
+      "ext",
+      "bytes",
+      "pages",
+      "degree",
+      "degree_all",
+      "doc_type",
+      "audience",
+      "track",
+      "title",
+      "year",
+      "article_count",
+      "note_count",
+      "content_mode",
+      "status",
+      "approving_body",
+      "duplicate_of",
+      "flags",
+      "approval_date",
+      "effective_date",
+      "valid_until",
+      "effective_note",
+      "validity_note",
+      "keywords",
+      "topic",
+      "amends",
+      "supersedes",
+      "superseded_by",
+      "amendment_date",
+      "parent_doc_id",
+      "calendar"
+    ],
+    "rows": 183,
+    "all_jalali": true,
+    "format": {
+      "bom": true,
+      "crlf": 184,
+      "lf_only": 0
+    }
+  },
+  "knowledge": {
+    "chunks.jsonl": {
+      "before": 1861,
+      "after": 1861,
+      "bad_calendar": 0,
+      "content_same_ignoring_calendar": true
+    },
+    "articles.jsonl": {
+      "before": 182,
+      "after": 182,
+      "bad_calendar": 0,
+      "content_same_ignoring_calendar": true
+    },
+    "outline.jsonl": {
+      "before": 174,
+      "after": 174,
+      "bad_calendar": 0,
+      "content_same_ignoring_calendar": true
+    },
+    "cross_refs.jsonl": {
+      "before": 99,
+      "after": 99,
+      "bad_calendar": 0,
+      "content_same_ignoring_calendar": true
+    },
+    "gold_questions.jsonl": {
+      "before": 30,
+      "after": 30,
+      "bad_calendar": 0,
+      "content_same_ignoring_calendar": true
+    }
+  },
+  "audit": {
+    "entries": 1,
+    "last": {
+      "ts": "2026-12-09T19:46:22.038475+00:00",
+      "actor": "calendar-backfill",
+      "calendar": "jalali",
+      "manifest_changed_rows": 183,
+      "knowledge_changes": {
+        "articles.jsonl": 171,
+        "chunks.jsonl": 1505,
+        "outline.jsonl": 168
+      },
+      "backup_dir": "D:\\Thesis\\kntu-rag-release\\dataset-audit\\backups\\calendar_20261209_194621_841144",
+      "before": {
+        "manifest": "98d6dd91cc586baf0f45aee95f8dff2fa8a26196d348541a8868fae9ee646071",
+        "knowledge/articles.jsonl": "50953b099efedd61b1008adf45b8ff3241ef70ab9f970c0a90ee0a3c0667ac86",
+        "knowledge/chunks.jsonl": "75cb016c257e2f1f9d6b2a0dacd44cca3383a2edd32029d421ea1c6eed9dea4b",
+        "knowledge/cross_refs.jsonl": "d9d04fe4127a7a6ea4a682e2822017f144c04561b7a8c95ab743adccfced5cf1",
+        "knowledge/gold_questions.jsonl": "034ddb182b503178e3883481180b51fdfe27ed9dd52cd633fe61b348f3c7d11f",
+        "knowledge/outline.jsonl": "7bb3e495cdeaf52c96a361d7c6a050d74b5f44bb5845a974d2c1ffb3445c09c3"
+      },
+      "after": {
+        "manifest": "51b54f578b24da8b4528f20cce7977e475e93de16bf4998edf1a476b96cea113",
+        "knowledge/articles.jsonl": "2264e1c01ec2ac562a0c9c097ff08486c12ee35049afbb7c493729b1b8945c69",
+        "knowledge/chunks.jsonl": "e648ffdc744a47640c097b48d798f555f286b5154363203bcae39a5a4d178fa1",
+        "knowledge/cross_refs.jsonl": "d9d04fe4127a7a6ea4a682e2822017f144c04561b7a8c95ab743adccfced5cf1",
+        "knowledge/gold_questions.jsonl": "034ddb182b503178e3883481180b51fdfe27ed9dd52cd633fe61b348f3c7d11f",
+        "knowledge/outline.jsonl": "3b81ea8cce47a1fba65869aacabfd50224e70fd91a5e0676a0f6f1b9ab0b34ae"
+      }
+    }
+  },
+  "backup": {
+    "path": "D:\\Thesis\\kntu-rag-release\\dataset-audit\\backups\\calendar_20261209_194621_841144",
+    "integrity_ok": true
+  },
+  "hashes": {
+    "before": {
+      "manifest": "98d6dd91cc586baf0f45aee95f8dff2fa8a26196d348541a8868fae9ee646071",
+      "knowledge/articles.jsonl": "50953b099efedd61b1008adf45b8ff3241ef70ab9f970c0a90ee0a3c0667ac86",
+      "knowledge/chunks.jsonl": "75cb016c257e2f1f9d6b2a0dacd44cca3383a2edd32029d421ea1c6eed9dea4b",
+      "knowledge/cross_refs.jsonl": "d9d04fe4127a7a6ea4a682e2822017f144c04561b7a8c95ab743adccfced5cf1",
+      "knowledge/gold_questions.jsonl": "034ddb182b503178e3883481180b51fdfe27ed9dd52cd633fe61b348f3c7d11f",
+      "knowledge/outline.jsonl": "7bb3e495cdeaf52c96a361d7c6a050d74b5f44bb5845a974d2c1ffb3445c09c3"
+    },
+    "after": {
+      "manifest": "51b54f578b24da8b4528f20cce7977e475e93de16bf4998edf1a476b96cea113",
+      "knowledge/articles.jsonl": "2264e1c01ec2ac562a0c9c097ff08486c12ee35049afbb7c493729b1b8945c69",
+      "knowledge/chunks.jsonl": "e648ffdc744a47640c097b48d798f555f286b5154363203bcae39a5a4d178fa1",
+      "knowledge/cross_refs.jsonl": "d9d04fe4127a7a6ea4a682e2822017f144c04561b7a8c95ab743adccfced5cf1",
+      "knowledge/gold_questions.jsonl": "034ddb182b503178e3883481180b51fdfe27ed9dd52cd633fe61b348f3c7d11f",
+      "knowledge/outline.jsonl": "3b81ea8cce47a1fba65869aacabfd50224e70fd91a5e0676a0f6f1b9ab0b34ae"
+    }
+  }
+}

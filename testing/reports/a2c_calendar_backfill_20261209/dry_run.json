@@ -1,0 +1,33 @@
+{
+  "calendar": "jalali",
+  "changed": true,
+  "dry_run": true,
+  "manifest": {
+    "path": "D:\\Thesis\\kntu-rag-release\\dataset-audit\\manifest.csv",
+    "rows": 183,
+    "changed_rows": 183,
+    "added_column": true
+  },
+  "knowledge": {
+    "articles.jsonl": 171,
+    "chunks.jsonl": 1505,
+    "outline.jsonl": 168
+  },
+  "before": {
+    "manifest": "98d6dd91cc586baf0f45aee95f8dff2fa8a26196d348541a8868fae9ee646071",
+    "knowledge/articles.jsonl": "50953b099efedd61b1008adf45b8ff3241ef70ab9f970c0a90ee0a3c0667ac86",
+    "knowledge/chunks.jsonl": "75cb016c257e2f1f9d6b2a0dacd44cca3383a2edd32029d421ea1c6eed9dea4b",
+    "knowledge/cross_refs.jsonl": "d9d04fe4127a7a6ea4a682e2822017f144c04561b7a8c95ab743adccfced5cf1",
+    "knowledge/gold_questions.jsonl": "034ddb182b503178e3883481180b51fdfe27ed9dd52cd633fe61b348f3c7d11f",
+    "knowledge/outline.jsonl": "7bb3e495cdeaf52c96a361d7c6a050d74b5f44bb5845a974d2c1ffb3445c09c3"
+  },
+  "reindex_pending": false,
+  "after": {
+    "manifest": "98d6dd91cc586baf0f45aee95f8dff2fa8a26196d348541a8868fae9ee646071",
+    "knowledge/articles.jsonl": "50953b099efedd61b1008adf45b8ff3241ef70ab9f970c0a90ee0a3c0667ac86",
+    "knowledge/chunks.jsonl": "75cb016c257e2f1f9d6b2a0dacd44cca3383a2edd32029d421ea1c6eed9dea4b",
+    "knowledge/cross_refs.jsonl": "d9d04fe4127a7a6ea4a682e2822017f144c04561b7a8c95ab743adccfced5cf1",
+    "knowledge/gold_questions.jsonl": "034ddb182b503178e3883481180b51fdfe27ed9dd52cd633fe61b348f3c7d11f",
+    "knowledge/outline.jsonl": "7bb3e495cdeaf52c96a361d7c6a050d74b5f44bb5845a974d2c1ffb3445c09c3"
+  }
+}

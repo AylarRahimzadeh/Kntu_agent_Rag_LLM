@@ -1,0 +1,21 @@
+{
+  "calendar": "jalali",
+  "changed": false,
+  "dry_run": true,
+  "manifest": {
+    "path": "D:\\Thesis\\kntu-rag-release\\dataset-audit\\manifest.csv",
+    "rows": 183,
+    "changed_rows": 0,
+    "added_column": false
+  },
+  "knowledge": {},
+  "before": {
+    "manifest": "51b54f578b24da8b4528f20cce7977e475e93de16bf4998edf1a476b96cea113",
+    "knowledge/articles.jsonl": "2264e1c01ec2ac562a0c9c097ff08486c12ee35049afbb7c493729b1b8945c69",
+    "knowledge/chunks.jsonl": "e648ffdc744a47640c097b48d798f555f286b5154363203bcae39a5a4d178fa1",
+    "knowledge/cross_refs.jsonl": "d9d04fe4127a7a6ea4a682e2822017f144c04561b7a8c95ab743adccfced5cf1",
+    "knowledge/gold_questions.jsonl": "034ddb182b503178e3883481180b51fdfe27ed9dd52cd633fe61b348f3c7d11f",
+    "knowledge/outline.jsonl": "3b81ea8cce47a1fba65869aacabfd50224e70fd91a5e0676a0f6f1b9ab0b34ae"
+  },
+  "reindex_pending": false
+}
