@@ -40,6 +40,17 @@ APPROVED_METADATA_COLUMNS = (
     "topic",
 )
 
+# Values preserved across a rebuild when --merge-approved-metadata is used.
+# status/approving_body are base columns whose enriched values must survive too.
+MERGE_FIELDS = ("status", "approving_body") + APPROVED_METADATA_COLUMNS
+
+BASE_FIELDS = [
+    "doc_id", "source_path", "md_path", "sha256", "ext", "bytes", "pages",
+    "degree", "degree_all", "doc_type", "audience", "track", "title",
+    "year", "article_count", "note_count", "content_mode", "status",
+    "approving_body", "duplicate_of", "flags",
+]
+
 
 def _manifest_rows(path: pathlib.Path):
     if not path.exists():
@@ -98,7 +109,8 @@ def guard_metadata_loss(path: pathlib.Path, *, allow: bool = False) -> None:
         "  populated approving_body: {}\n"
         "  non-empty values in extra columns: {}\n"
         "Create a backup and merge these fields manually, or pass "
-        "--allow-metadata-loss if you intend to discard them.".format(
+        "--merge-approved-metadata to preserve them, or "
+        "--allow-metadata-loss to discard them.".format(
             path,
             ", ".join(summary["extra_columns"]) or "-",
             summary["non_current"],
@@ -106,6 +118,60 @@ def guard_metadata_loss(path: pathlib.Path, *, allow: bool = False) -> None:
             summary["extra_values"],
         )
     )
+
+
+def merged_fields(old_fields: list[str]) -> list[str]:
+    """Base schema plus the approved columns present in the old manifest."""
+    extra = [
+        name
+        for name in old_fields
+        if name not in BASE_FIELDS and name in APPROVED_METADATA_COLUMNS
+    ]
+    return list(BASE_FIELDS) + extra
+
+
+def merge_metadata(
+    rows: list[dict],
+    old_rows: list[dict],
+    old_fields: list[str],
+) -> list[dict]:
+    """Copy approved/enriched metadata from the old manifest by source path.
+
+    A unique sha256 fallback keeps metadata when a source file was moved.  The
+    old doc_id is reported when it changes; new docs keep their generated id.
+    """
+    old_by_source = {
+        str(row.get("source_path") or ""): row for row in old_rows
+    }
+    old_by_sha: dict[str, list[dict]] = {}
+    for row in old_rows:
+        old_by_sha.setdefault(str(row.get("sha256") or ""), []).append(row)
+
+    warnings: list[dict] = []
+    for row in rows:
+        old = old_by_source.get(str(row.get("source_path") or ""))
+        if old is None:
+            candidates = old_by_sha.get(str(row.get("sha256") or ""), [])
+            if len(candidates) == 1:
+                old = candidates[0]
+        if old is None:
+            continue
+        for field in MERGE_FIELDS:
+            if field in old_fields and field in old:
+                value = old.get(field)
+                if value not in (None, ""):
+                    row[field] = value
+        old_id = str(old.get("doc_id") or "").strip()
+        new_id = str(row.get("doc_id") or "").strip()
+        if old_id and old_id != new_id:
+            warnings.append(
+                {
+                    "source_path": row.get("source_path"),
+                    "old_doc_id": old_id,
+                    "new_doc_id": new_id,
+                }
+            )
+    return warnings
 
 TOP_DEGREE = {
     "aLL": ["all"],
@@ -230,10 +296,17 @@ def classify(rel: pathlib.Path, fm: dict, text: str) -> dict:
 
 
 def main() -> None:
+    merge = "--merge-approved-metadata" in sys.argv
+    allow_loss = "--allow-metadata-loss" in sys.argv
+    if merge and allow_loss:
+        raise SystemExit(
+            "choose one: --merge-approved-metadata or --allow-metadata-loss"
+        )
     guard_metadata_loss(
         AUDIT / "manifest.csv",
-        allow="--allow-metadata-loss" in sys.argv,
+        allow=allow_loss or merge,
     )
+    old_fields, old_rows = _manifest_rows(AUDIT / "manifest.csv")
     md_by_source = {}
     for md in MD_ROOT.rglob("*.md"):
         fm = frontmatter(md.read_text(encoding="utf-8"))
@@ -356,10 +429,23 @@ def main() -> None:
             r["duplicate_of"] = canon["doc_id"]
             r["flags"] = "; ".join(x for x in (r["flags"], "duplicate") if x)
 
-    fields = ["doc_id", "source_path", "md_path", "sha256", "ext", "bytes", "pages",
-              "degree", "degree_all", "doc_type", "audience", "track", "title",
-              "year", "article_count", "note_count", "content_mode", "status",
-              "approving_body", "duplicate_of", "flags"]
+    if merge and old_rows:
+        unknown = [
+            name
+            for name in old_fields
+            if name not in BASE_FIELDS and name not in APPROVED_METADATA_COLUMNS
+        ]
+        if unknown:
+            print("warning: dropping unknown manifest columns: " + ", ".join(unknown))
+        for warning in merge_metadata(rows, old_rows, old_fields):
+            print(
+                "warning: doc_id changed for {source_path}: "
+                "{old_doc_id} -> {new_doc_id}".format(**warning)
+            )
+        fields = merged_fields(old_fields)
+    else:
+        fields = list(BASE_FIELDS)
+
     with (AUDIT / "manifest.csv").open("w", newline="", encoding="utf-8-sig") as fh:
         w = csv.DictWriter(fh, fieldnames=fields)
         w.writeheader()
