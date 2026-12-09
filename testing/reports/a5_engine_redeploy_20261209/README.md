@@ -41,6 +41,13 @@
 
 ## برای تکمیل A5
 
+> ⚠️ اگر notebook با `RAG_INDEX_SEED=1` و dataset قدیمی restart شود، index با
+> chunks قدیمی seed می‌شود و push فعلی از بین می‌رود. یا dataset
+> `kntu-phase3-chunks` را با `dataset-audit/knowledge/chunks.jsonl` جدید
+> جایگزین کن، یا با `RAG_INDEX_SEED=0` restart کن و بعد `POST /chunks` بزن.
+
+bundle آماده: `deploy/a5_engine_20261210/README.md`
+
 1. کد `Agentic-RAG-Edu-main/serving/phase3_indexer.py` و
    `serving/engine_manager.py` (نسخهٔ حاوی `calendar`/`amendment_date`/
    `effective_date`/`parent_doc_id`/`build_id`) را به notebook Kaggle برسان.
