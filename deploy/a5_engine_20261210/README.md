@@ -65,6 +65,60 @@ upload/
   chunks.jsonl
 ```
 
+## زیپ آمادهٔ engine
+
+```
+D:\Thesis\kntu-rag-release\deploy\a5_engine_20261210\upload\Agentic-RAG-Edu-engine-a5-20261210.zip
+```
+
+- ۱۸۳ فایل، ~۰.۹۴ MB
+- شامل `serving/`, `modules/`, `pipeline/`, `core/`, `config/`, `requirements.txt` و
+  `A5_DEPLOY_README.md`
+- پنج فایل A5 داخل زیپ هستند.
+
+روش جایگزینی در Kaggle:
+
+```python
+# 1) backup
+!cd /kaggle/working && rm -rf project_old && mv project project_old
+# 2) extract
+!cd /kaggle/working && mkdir project && unzip -q /kaggle/working/Agentic-RAG-Edu-engine-a5-20261210.zip -d project
+# 3) restart kernel, then run the engine cells again
+```
+
+## اجرای smoke از کجا؟
+
+دستور باید از **ریشهٔ ریپوی `kntu-rag-release`** اجرا شود، نه از `backend/` یا `testing/`:
+
+```powershell
+cd D:\Thesis\kntu-rag-release
+$env:RAG_REMOTE_URL = "https://unsnap-reapply-confetti.ngrok-free.dev"
+$env:RAG_REMOTE_API_KEY = "<your-real-key>"
+python testing\a5_smoke.py
+```
+
+یا بدون نوشتن کلید در history:
+
+```powershell
+$envFile = "D:\Thesis\final_match\KNTU-Agentic-RAG-Chatbot-main\backend\.env"
+Get-Content $envFile | ForEach-Object {
+  if ($_ -match '^\s*([^#=]+)=(.*)$') {
+    Set-Item -Path "Env:$($matches[1].Trim())" -Value $matches[2].Trim()
+  }
+}
+cd D:\Thesis\kntu-rag-release
+python testing\a5_smoke.py
+```
+
+### خطاهای رایج
+
+- `can't open file ... testing\a5_smoke.py`: از مسیر اشتباه اجرا شده؛ از ریشهٔ
+  `kntu-rag-release` اجرا کن.
+- `401 Unauthorized`: `RAG_REMOTE_API_KEY` تنظیم نشده یا `<key>` را با کلید واقعی
+  جایگزین نکرده‌ای.
+- `The '<' operator is reserved`: PowerShell دستور `<key>` را redirection می‌بیند؛
+  از متغیر محیطی یا کلید واقعی استفاده کن.
+
 ## مراحل
 
 1. پنج فایل کد را در notebook جایگزین کن (یا repo را به همان نسخه به‌روزرسانی کن).
