@@ -10,15 +10,18 @@
 
 ## فایل‌هایی که باید در notebook جایگزین شوند
 
-از همین ریپو:
+همهٔ این پنج فایل از commit `8dc5035` (PE-T22 prep) لازم‌اند:
 
-```
-Agentic-RAG-Edu-main/serving/phase3_indexer.py
-Agentic-RAG-Edu-main/serving/engine_manager.py
-```
+| فایل | چرا لازم است |
+|---|---|
+| `serving/phase3_indexer.py` | `amendment_date`/`parent_doc_id` و `build_id` را در metadata chunk می‌نویسد |
+| `serving/engine_manager.py` | `_to_source` فیلدهای `amendment_date`/`parent_doc_id`/`calendar`/`effective_date`/`valid_until` را برمی‌گرداند |
+| `modules/vector_store/chroma_store.py` | default metadata keys برای `amendment_date`/`parent_doc_id`/`calendar` را نگه می‌دارد |
+| `pipeline/rag_orchestrator.py` | فیلدهای metadata را در source/prompt عبور می‌دهد |
+| `modules/generation/rag_prompt.py` | header پرامپت شامل اصلاحیه/اعتبار/سند والد می‌شود |
 
-این دو فایل شامل `calendar`، `amendment_date`، `effective_date`،
-`parent_doc_id`، `superseded_by` و `build_id` در metadata هستند.
+> `serving/app.py` لازم نیست؛ endpointهای `/chunks` و `/chunks/status` در نسخهٔ
+> deployشده وجود دارند (همین الان با آن‌ها push کردیم).
 
 ## دیتاست chunks
 
@@ -44,25 +47,43 @@ sha256 = e648ffdc744a47640c097b48d798f555f286b5154363203bcae39a5a4d178fa1
 > - با `RAG_INDEX_SEED=0` restart کن و بعد از بالا آمدن دوباره
 >   `POST /chunks` را با chunks جدید بزن.
 
-## مراحل
-
-1. دو فایل کد را در notebook جایگزین کن (یا repo را به همان نسخه به‌روزرسانی کن).
-2. chunks جدید را در dataset قرار بده یا `RAG_INDEX_SEED=0` بگذار.
-3. notebook را restart کن.
-4. اگر seed صفر است:
+## ساخت bundle آماده
 
 ```powershell
-python testing/a5_smoke.py --base-url https://unsnap-reapply-confetti.ngrok-free.dev --api-key <key>
+powershell -ExecutionPolicy Bypass -File deploy\a5_engine_20261210\prepare_upload.ps1
 ```
 
-اگر index خالی بود، اول chunks را push کن:
+خروجی در `deploy/a5_engine_20261210/upload/` ساخته می‌شود:
+
+```
+upload/
+  serving/phase3_indexer.py
+  serving/engine_manager.py
+  modules/vector_store/chroma_store.py
+  pipeline/rag_orchestrator.py
+  modules/generation/rag_prompt.py
+  chunks.jsonl
+```
+
+## مراحل
+
+1. پنج فایل کد را در notebook جایگزین کن (یا repo را به همان نسخه به‌روزرسانی کن).
+2. chunks جدید را در dataset قرار بده یا `RAG_INDEX_SEED=0` بگذار.
+3. notebook را restart کن.
+4. اگر seed صفر است، اول chunks را push کن:
 
 ```
 POST /chunks
 {"chunks": [...], "build_id": "phase3-v1", "replace_all": true, "finalize": true}
 ```
 
-5. smoke باید این‌ها را پاس کند:
+5. smoke:
+
+```powershell
+python testing/a5_smoke.py --base-url https://unsnap-reapply-confetti.ngrok-free.dev --api-key <key>
+```
+
+6. smoke باید این‌ها را پاس کند:
 
 - `/health`: ۱۸۶۱/۱۸۶۱/۱۸۶۱
 - `/chunks/status?build_id=phase3-v1`: phase3_count=۱۸۶۱
@@ -71,7 +92,7 @@ POST /chunks
   `effective_date=1394/02/01`
 - `bachelor-regulation_amendment-001` در sources نباشد
 
-6. فقط بعد از PASS:
+7. فقط بعد از PASS:
 
 ```powershell
 python testing/a5_smoke.py --base-url ... --api-key ... --clear-reindex --yes

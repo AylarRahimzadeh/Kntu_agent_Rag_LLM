@@ -149,3 +149,6 @@ Report/**/__pycache__/
 # =============================================================================
 KNTU-Agentic-RAG-Chatbot-main/docs/ui/roadmap/
 KNTU-Agentic-RAG-Chatbot-main/phase5-*
+
+# A5 engine upload bundle (regenerate with prepare_upload.ps1)
+deploy/a5_engine_20261210/upload/
