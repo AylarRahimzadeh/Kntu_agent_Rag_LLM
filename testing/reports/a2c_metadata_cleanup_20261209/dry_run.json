@@ -1,0 +1,65 @@
+[
+  {
+    "doc_id": "master-syllabus-091",
+    "calendar": "jalali",
+    "canonical_date_format": "YYYY/MM/DD",
+    "changed": true,
+    "changed_fields": [
+      "approval_date"
+    ],
+    "before": {
+      "approval_date": "1395/1/17"
+    },
+    "after": {
+      "approval_date": "1395/01/17"
+    },
+    "warnings": [],
+    "parent": null,
+    "reindex_pending": false,
+    "dry_run": true,
+    "reason": "Canonicalize the existing 1395/1/17 value; no semantic change."
+  },
+  {
+    "doc_id": "master-instruction-001",
+    "calendar": "jalali",
+    "canonical_date_format": "YYYY/MM/DD",
+    "changed": true,
+    "changed_fields": [
+      "approval_date"
+    ],
+    "before": {
+      "approval_date": "1400/8/10"
+    },
+    "after": {
+      "approval_date": "1400/08/10"
+    },
+    "warnings": [],
+    "parent": null,
+    "reindex_pending": false,
+    "dry_run": true,
+    "reason": "Canonicalize the existing 1400/8/10 value; no semantic change."
+  },
+  {
+    "doc_id": "doctorate-regulation-002",
+    "calendar": "jalali",
+    "canonical_date_format": "YYYY/MM/DD",
+    "changed": true,
+    "changed_fields": [
+      "approval_date",
+      "amendment_date"
+    ],
+    "before": {
+      "approval_date": "1396/06/14",
+      "amendment_date": "-"
+    },
+    "after": {
+      "approval_date": "1395/01/17",
+      "amendment_date": "1396/06/14"
+    },
+    "warnings": [],
+    "parent": null,
+    "reindex_pending": false,
+    "dry_run": true,
+    "reason": "Line 60: initial approval 1395/01/17, revision 1396/06/14. Needs owner approval because it changes the current approval_date."
+  }
+]
