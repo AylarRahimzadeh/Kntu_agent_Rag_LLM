@@ -1,68 +1,79 @@
-# A5 — Engine redeploy (2026-12-09)
+# A5 — Engine redeploy / smoke (2026-12-10)
 
-## وضعیت: BLOCKED
+## وضعیت: PARTIAL — chunks جدید push شد؛ کد engine هنوز قدیمی است
 
-در این محیط هیچ engine ریموتی configure نشده و دسترسی deploy/restart به Kaggle یا سرور وجود ندارد. بنابراین هیچ تماس واقعی با `/health`، `/chunks/status`، `/index` یا `/search` انجام نشد و هیچ عدد یا smoke جعلی ثبت نشد.
+سرور Kaggle بالا بود و با `RAG_REMOTE_URL` موجود در `.env` چک شد. دادهٔ جدید با
+`POST /chunks` روی index رفت، ولی smoke نشان داد نسخهٔ کد deployشده هنوز
+`calendar` / `amendment_date` / `effective_date` را برنمی‌گرداند.
 
-## شواهد (read-only)
+## شواهد
 
 | بررسی | نتیجه |
 |---|---|
-| `RAG_REMOTE_URL` | خالی / تنظیم‌نشده |
-| `RAG_REMOTE_API_KEY` | خالی / تنظیم‌نشده |
-| `backend/.env` | وجود ندارد؛ فقط `.env.example` هست |
-| `config.remote_enabled()` | `False` |
-| `rag_remote.is_enabled()` | `False` |
-| دسترسی deploy/restart | در این workspace وجود ندارد |
-| `GET /health` | انجام نشد (URL نداریم) |
-| `GET /chunks/status` | انجام نشد (URL نداریم) |
+| `GET /health` | ۲۰۰ — `indexed=1861`, `phase3=1861`, `bm25=1861`, model `BAAI/bge-m3` |
+| `/chunks/status` (بدون build_id) | ۲۰۰ — phase3=1861، bm25=1861، chroma=1861 |
+| `/chunks/status?build_id=phase3-v1` | ۲۰۰ — **phase3=0**، bm25=1861 |
+| `POST /chunks` (replace_all=true, finalize=true) | ۲۰۰ — **1861 indexed**، ۱۴۸ ثانیه |
+| search `all-regulation-001` | `approval_date=1402/07/01` ✅ (دادهٔ جدید) |
+| search `all-regulation-001` | `calendar=null` ❌ |
+| search `doctorate-regulation_amendment-001` | `amendment_date=null`, `effective_date=null` ❌ |
+| `bachelor-regulation_amendment-001` در sources | ۰ ✅ |
 
-```
-RAG_REMOTE_URL=
-RAG_REMOTE_API_KEY=
-RAG_REMOTE_TIMEOUT=30
+### تفسیر
+
+- دادهٔ جدید **در index هست**؛ `approval_date` قدیمی (`1402/04/25`) به
+  `1402/07/01` تغییر کرد.
+- `phase3_count=0` با `build_id=phase3-v1` یعنی `phase3_indexer.to_chunk`
+  فعلی engine فیلد `build_id` را در metadata ذخیره نمی‌کند.
+- `calendar`/`amendment_date`/`effective_date` در source card برنمی‌گردند؛
+  یعنی `_to_source`/`phase3_indexer` deployشده نسخهٔ قبل از A5 هستند.
+
+**نتیجه:** push داده انجام شد، ولی **کد engine باید redeploy/restart شود**.
+
+## فایل‌های شواهد
+
+| فایل | توضیح |
+|---|---|
+| `pre_push_status.json` | وضعیت قبل از push |
+| `chunks_push.json` | پاسخ ۲۰۰ و ۱۸۶۱ indexed |
+| `smoke.json` | smoke قبل از push (FAIL) |
+| `smoke_after_push.json` | smoke بعد از push (FAIL جزئی: فقط calendar/amendment/effective) |
+
+## برای تکمیل A5
+
+1. کد `Agentic-RAG-Edu-main/serving/phase3_indexer.py` و
+   `serving/engine_manager.py` (نسخهٔ حاوی `calendar`/`amendment_date`/
+   `effective_date`/`parent_doc_id`/`build_id`) را به notebook Kaggle برسان.
+2. notebook را restart کن (با `RAG_PHASE3_CHUNKS` روی chunks جدید).
+3. پس از restart، `POST /chunks` با `replace_all=true`, `finalize=true` را دوباره بزن
+   (یا `POST /index` اگر dataset به‌روز شده است).
+4. `/chunks/status?build_id=phase3-v1` باید `phase3_count=1861` بدهد.
+5. smoke:
+
+```powershell
+python testing/a5_smoke.py --base-url https://unsnap-reapply-confetti.ngrok-free.dev --api-key <key>
 ```
 
-## وضعیت دیتاست/کد
+6. فقط بعد از PASS کامل:
+
+```powershell
+python testing/a5_smoke.py --base-url ... --api-key ... --clear-reindex --yes
+```
+
+`reindex_pending` عمداً `true` مانده است.
+
+## دیتاست
 
 | مورد | مقدار |
 |---|---|
 | `chunks.jsonl` | ۱۸۶۱ chunk |
-| hash `chunks.jsonl` | `f4bf9107fee7f036dc4e9e3888d9ec02623457d50a5f2d524ed086686a39aca5` |
-| `manifest.csv` hash | `8f2274134dbab108c7914ec71eb53538525d925809dfaf8c578daa52efafc8d0` |
-| `reindex_pending` | `true` (`backend/index_state.json`) |
-| کد `_to_source` | فیلدهای metadata جدید را برمی‌گرداند |
-| کد `phase3_indexer.to_chunk` | فیلدهای metadata جدید را map می‌کند |
-
-## برای رفع BLOCKED
-
-1. `RAG_REMOTE_URL` و `RAG_REMOTE_API_KEY` را در `.env` یا environment تنظیم کن.
-2. کد engine حاوی metadata جدید را deploy/restart کن.
-3. `RAG_PHASE3_CHUNKS` را به `chunks.jsonl` جدید تنظیم کن.
-4. `POST /index` یا `POST /chunks` با `replace_all=true` و `finalize=true`.
-5. `/health` و `/chunks/status?build_id=phase3-v1` را چک کن: **۱۸۶۱ / ۱۸۶۱**.
-6. smoke: `approval_date=1402/07/01` برای `all-regulation-001` و `amendment_date=1394/02/01` / `effective_date=1394/02/01` برای `doctorate-regulation_amendment-001`.
-7. مطمئن شو `bachelor-regulation_amendment-001` برنمی‌گردد.
-8. `reindex_pending=false` را ثبت کن.
-
-### Smoke harness آماده
-
-```powershell
-python testing/a5_smoke.py --base-url https://<tunnel> --api-key <key>
-python testing/a5_smoke.py --base-url https://<tunnel> --api-key <key> --json-out testing/reports/a5_engine_redeploy_20261209/smoke.json
-python testing/a5_smoke.py --base-url https://<tunnel> --api-key <key> --clear-reindex --yes
-```
-
-- بدون URL: خروجی `BLOCKED` با exit code 2.
-- بررسی‌ها: `/health` (۱۸۶۱/۱۸۶۱/۱۸۶۱)، `/chunks/status`، دو search برای metadata و absence سند duplicate.
-- `--clear-reindex` فقط بعد از PASS کامل و با `--yes` انجام می‌شود.
-- تست‌ها: `testing/tests/test_a5_smoke.py` — **8 passed**.
-
-checklist کامل: `testing/reports/p1_metadata_apply_20261209/redeploy_checklist.md`
+| hash `chunks.jsonl` | `e648ffdc744a47640c097b48d798f555f286b5154363203bcae39a5a4d178fa1` |
+| `manifest.csv` hash | `51b54f578b24da8b4528f20cce7977e475e93de16bf4998edf1a476b96cea113` |
+| `reindex_pending` | `true` |
 
 ## محدودیت‌ها
 
-- هیچ engine call انجام نشد.
+- دسترسی Kaggle API/notebook برای redeploy کد وجود ندارد؛ فقط data push از
+  طریق endpoint انجام شد.
 - هیچ LLM generation call انجام نشد.
-- هیچ write جدید روی manifest/chunks/final_database انجام نشد.
-- هیچ push انجام نشد.
+- کلید API در هیچ فایل commit‌شده‌ای نوشته نشد.

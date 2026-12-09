@@ -1,0 +1,13 @@
+{
+  "status_code": 200,
+  "elapsed_seconds": 148.2,
+  "body": {
+    "build_id": "phase3-v1",
+    "indexed_chunks": 1861,
+    "chroma_count": 1861,
+    "bm25_count": 1861,
+    "upserted_chunks": 1861,
+    "embedding_model": "BAAI/bge-m3",
+    "collection": "persian_rag__baai_bge_m3"
+  }
+}

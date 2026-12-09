@@ -1,0 +1,81 @@
+{
+  "task": "A5 smoke",
+  "base_url": "https://unsnap-reapply-confetti.ngrok-free.dev",
+  "build_id": "phase3-v1",
+  "expected_chunks": 1861,
+  "checks": {
+    "health": {
+      "ok": true,
+      "checks": {
+        "status_ok": true,
+        "phase3_count": true,
+        "indexed_count": true,
+        "bm25_count": true,
+        "phase3_path_set": true
+      },
+      "observed": {
+        "phase3_chunks": 1861,
+        "indexed_chunks": 1861,
+        "bm25_chunks": 1861,
+        "phase3_chunks_path": "/kaggle/input/datasets/aylarrahimzadeh/kntu-phase3-chunks/chunks.jsonl",
+        "embedding_model": "BAAI/bge-m3"
+      }
+    },
+    "chunks_status": {
+      "ok": false,
+      "checks": {
+        "phase3_count": false,
+        "bm25_count": true,
+        "chroma_count": true,
+        "build_id": true
+      },
+      "observed": {
+        "phase3_count": 0,
+        "bm25_count": 1861,
+        "chroma_count": 1861,
+        "build_id": "phase3-v1",
+        "collection": "persian_rag__baai_bge_m3"
+      }
+    },
+    "searches": [
+      {
+        "ok": false,
+        "missing_doc": false,
+        "checks": {
+          "approval_date": false,
+          "status": true,
+          "calendar": false
+        },
+        "observed": {
+          "approval_date": "1402/04/25",
+          "status": "current",
+          "calendar": null
+        },
+        "doc_id": "all-regulation-001",
+        "source_count": 12
+      },
+      {
+        "ok": false,
+        "missing_doc": false,
+        "checks": {
+          "amendment_date": false,
+          "effective_date": false
+        },
+        "observed": {
+          "amendment_date": null,
+          "effective_date": null
+        },
+        "doc_id": "doctorate-regulation_amendment-001",
+        "source_count": 12
+      }
+    ],
+    "forbidden": {
+      "ok": true,
+      "found": 0,
+      "doc_id": "bachelor-regulation_amendment-001"
+    }
+  },
+  "passed": false,
+  "status": "FAIL",
+  "reindex_pending_cleared": false
+}

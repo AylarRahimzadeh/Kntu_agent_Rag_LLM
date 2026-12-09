@@ -1,33 +1,41 @@
 {
   "task": "A5",
-  "status": "BLOCKED",
-  "checked_at": "2026-12-09T16:46:39.071246+00:00",
-  "reason": "RAG_REMOTE_URL and RAG_REMOTE_API_KEY are not configured; no deploy access to the remote engine.",
-  "evidence": {
-    "remote_url_set": false,
-    "remote_api_key_set": false,
-    "remote_enabled": false,
-    "backend_env_exists": false,
-    "health_called": false,
-    "chunks_status_called": false,
-    "reindex_called": false,
-    "search_called": false
+  "status": "PARTIAL",
+  "checked_at": "2026-12-09T21:43:14.129982+00:00",
+  "server_up": true,
+  "base_url": "https://unsnap-reapply-confetti.ngrok-free.dev",
+  "health": {
+    "indexed_chunks": 1861,
+    "phase3_chunks": 1861,
+    "bm25_chunks": 1861,
+    "embedding_model": "BAAI/bge-m3"
   },
-  "dataset": {
-    "chunks": 1861,
-    "chunks_sha256": "f4bf9107fee7f036dc4e9e3888d9ec02623457d50a5f2d524ed086686a39aca5",
-    "reindex_pending": {
-      "pending_reindex": true
-    }
+  "chunks_status": {
+    "phase3_count_with_build_id": 0,
+    "bm25_count": 1861,
+    "chroma_count": 1861
   },
-  "unblock": [
-    "set RAG_REMOTE_URL + RAG_REMOTE_API_KEY",
-    "deploy/restart engine with metadata code",
-    "set RAG_PHASE3_CHUNKS",
-    "POST /index or POST /chunks replace_all",
-    "verify 1861/1861 and BM25",
-    "smoke approval/amendment/effective metadata",
-    "set reindex_pending=false"
-  ],
-  "notes": "No fabricated health/index/smoke numbers."
+  "chunks_push": {
+    "status_code": 200,
+    "indexed_chunks": 1861,
+    "elapsed_seconds": 148.2,
+    "build_id": "phase3-v1"
+  },
+  "smoke_after_push": {
+    "passed": false,
+    "approval_date": "1402/07/01",
+    "calendar": null,
+    "amendment_date": null,
+    "effective_date": null,
+    "forbidden_doc_found": 0
+  },
+  "blocker": "Deployed engine code predates A5 metadata mapping (build_id/calendar/amendment_date/effective_date absent); code redeploy/restart required.",
+  "reindex_pending": {
+    "pending_reindex": true
+  },
+  "chunks_sha256": "e648ffdc744a47640c097b48d798f555f286b5154363203bcae39a5a4d178fa1",
+  "notes": [
+    "Chunks were pushed successfully; approval_date proves the new data is indexed.",
+    "No API key was written to a committed file."
+  ]
 }

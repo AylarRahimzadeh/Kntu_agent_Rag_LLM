@@ -1,0 +1,42 @@
+{
+  "status_all": {
+    "status": 200,
+    "body": {
+      "embedding_model": "BAAI/bge-m3",
+      "collection": "persian_rag__baai_bge_m3",
+      "chroma_count": 1861,
+      "phase3_count": 1861,
+      "bm25_count": 1861,
+      "build_id": null,
+      "boot_id": "2ce6cf1a4b194658b0ebfdf4ff4c2c39"
+    }
+  },
+  "status_phase3": {
+    "status": 200,
+    "body": {
+      "embedding_model": "BAAI/bge-m3",
+      "collection": "persian_rag__baai_bge_m3",
+      "chroma_count": 1861,
+      "phase3_count": 0,
+      "bm25_count": 1861,
+      "build_id": "phase3-v1",
+      "boot_id": "2ce6cf1a4b194658b0ebfdf4ff4c2c39"
+    }
+  },
+  "health": {
+    "status": 200,
+    "body": {
+      "status": "ok",
+      "boot_id": "2ce6cf1a4b194658b0ebfdf4ff4c2c39",
+      "embedding_model": "BAAI/bge-m3",
+      "reranker_model": "BAAI/bge-reranker-v2-m3",
+      "collection": "persian_rag__baai_bge_m3",
+      "indexed_chunks": 1861,
+      "phase3_chunks": 1861,
+      "bm25_chunks": 1861,
+      "device": "cuda",
+      "docs_dir": null,
+      "phase3_chunks_path": "/kaggle/input/datasets/aylarrahimzadeh/kntu-phase3-chunks/chunks.jsonl"
+    }
+  }
+}
