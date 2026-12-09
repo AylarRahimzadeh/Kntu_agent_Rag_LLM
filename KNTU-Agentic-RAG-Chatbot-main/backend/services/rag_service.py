@@ -28,7 +28,7 @@ import time
 from typing import Any, Dict, List, Optional
 
 import config
-from services import generation_service, observability, rag_remote, settings_service, system_events, token_budget
+from services import generation_service, observability, query_router, rag_remote, settings_service, system_events, token_budget
 from agentic_v2 import citation_verifier as cv
 
 logger = logging.getLogger(__name__)
@@ -769,6 +769,54 @@ async def answer_events(
             ):
                 yield event
             return
+
+    # C4: deterministic pre-router for the stable path too.
+    router_mode = str(
+        getattr(config, "DETERMINISTIC_ROUTER_MODE", "enforce")
+    ).strip().lower()
+    if router_mode not in ("off", "shadow", "enforce"):
+        router_mode = "enforce"
+    pre_route = query_router.resolve_route(question, router_mode)
+    if pre_route and router_mode == "enforce":
+        decision = query_router.decision_for_route(pre_route)
+        prompt_meta = generation_service.prompt_metadata()
+        observability.incr("router_{}".format(pre_route))
+        yield (
+            "meta",
+            {
+                "sources": [],
+                "agent_steps": None,
+                "mock": False,
+                "retrieval": {"router": pre_route},
+                "prompt": prompt_meta,
+                "router": {"route": pre_route, "version": query_router.ROUTER_VERSION},
+            },
+        )
+        yield ("token", decision.answer_markdown)
+        yield (
+            "final",
+            {
+                "answer": decision.answer_markdown,
+                "sources": [],
+                "mock": False,
+                "policy": query_router.policy_metadata(decision),
+                "prompt": prompt_meta,
+                "truncated": False,
+                "finish_reason": None,
+                "usage": {
+                    "prompt_tokens": token_budget.estimate_tokens(question),
+                    "completion_tokens": token_budget.estimate_tokens(
+                        decision.answer_markdown
+                    ),
+                    "model": "deterministic-router",
+                    "estimated": True,
+                },
+                "router": {"route": pre_route, "version": query_router.ROUTER_VERSION},
+            },
+        )
+        return
+    if pre_route and router_mode == "shadow":
+        logger.info("C4 router shadow: %s", pre_route)
 
     if rag_remote.is_enabled():
         try:

@@ -294,6 +294,16 @@ STRUCTURED_POLICY_MISSING_CITATION_ACTION = os.environ.get(
 if STRUCTURED_POLICY_MISSING_CITATION_ACTION not in ("clarify", "decline"):
     STRUCTURED_POLICY_MISSING_CITATION_ACTION = "clarify"
 
+# C4 deterministic pre-router:
+#   off     → disabled
+#   shadow  → classify + log, still call retrieval/LLM
+#   enforce → empty/social/out-of-scope/no-source answered without an LLM call
+DETERMINISTIC_ROUTER_MODE = os.environ.get(
+    "DETERMINISTIC_ROUTER_MODE", "enforce"
+).strip().lower()
+if DETERMINISTIC_ROUTER_MODE not in ("off", "shadow", "enforce"):
+    DETERMINISTIC_ROUTER_MODE = "enforce"
+
 # PE-T31 citation verifier scaffold: off (default) | log.
 CITATION_VERIFIER_MODE = os.environ.get(
     "CITATION_VERIFIER_MODE", "off"

@@ -39,7 +39,7 @@ import httpx
 import config
 from database import SessionLocal
 from models import ChatMessage
-from services import observability, rag_remote, settings_service, system_events, token_budget
+from services import observability, query_router, rag_remote, settings_service, system_events, token_budget
 from agentic_v2 import citation_verifier as cv
 from agentic_v2 import fusion
 from agentic_v2 import policy_decision as pd
@@ -241,6 +241,57 @@ async def _mock_events(
     yield ("final", {"answer": mock["answer"], "mock": True})
 
 
+async def _router_events(
+    route: str,
+    question: str,
+    *,
+    structured_mode: str,
+    retrieval: Optional[dict] = None,
+) -> AsyncIterator[Event]:
+    """Emit a deterministic pre-router turn — no retrieval, no LLM."""
+    decision = query_router.decision_for_route(route)
+    prompt_meta = (
+        pp.structured_prompt_metadata()
+        if structured_mode == "enforce"
+        else pp.prompt_metadata()
+    )
+    observability.incr("router_{}".format(route))
+    router_meta = {"route": route, "version": query_router.ROUTER_VERSION}
+    yield (
+        "meta",
+        {
+            "sources": [],
+            "agent_steps": None,
+            "mock": False,
+            "retrieval": retrieval or {"router": route},
+            "prompt": prompt_meta,
+            "router": router_meta,
+        },
+    )
+    yield ("token", decision.answer_markdown)
+    yield (
+        "final",
+        {
+            "answer": decision.answer_markdown,
+            "sources": [],
+            "mock": False,
+            "policy": query_router.policy_metadata(decision),
+            "prompt": prompt_meta,
+            "truncated": False,
+            "finish_reason": None,
+            "usage": {
+                "prompt_tokens": token_budget.estimate_tokens(question),
+                "completion_tokens": token_budget.estimate_tokens(
+                    decision.answer_markdown
+                ),
+                "model": "deterministic-router",
+                "estimated": True,
+            },
+            "router": router_meta,
+        },
+    )
+
+
 async def collect_evidence(
     question: str,
     history: List[Dict[str, str]],
@@ -425,6 +476,24 @@ async def answer_events(
     if structured_mode not in ("off", "shadow", "enforce"):
         structured_mode = "shadow"
 
+    # C4: deterministic pre-router (empty / social / clearly off-topic).
+    router_mode = str(
+        getattr(config, "DETERMINISTIC_ROUTER_MODE", "enforce")
+    ).strip().lower()
+    if router_mode not in ("off", "shadow", "enforce"):
+        router_mode = "enforce"
+    pre_route = query_router.resolve_route(question, router_mode)
+    if pre_route and router_mode == "enforce":
+        async for event in _router_events(
+            pre_route,
+            question,
+            structured_mode=structured_mode,
+        ):
+            yield event
+        return
+    if pre_route and router_mode == "shadow":
+        logger.info("C4 router shadow: %s", pre_route)
+
     # 1) standalone demo parity: no remote configured → keyword mock
     if not rag_remote.is_enabled():
         async for event in _mock_events(question, agent_mode, student_facts):
@@ -448,6 +517,20 @@ async def answer_events(
             yield event
         return
     sources = evidence["sources"]
+
+    # C4: zero sources is a deterministic decline — never spend an LLM call.
+    no_source_route = query_router.classify_no_source(sources)
+    if no_source_route and router_mode == "enforce":
+        async for event in _router_events(
+            no_source_route,
+            question,
+            structured_mode=structured_mode,
+            retrieval=evidence.get("retrieval"),
+        ):
+            yield event
+        return
+    if no_source_route and router_mode == "shadow":
+        logger.info("C4 router shadow: no_source")
 
     # 3) meta first — sources intentionally EMPTY (cited-only set is revealed
     #    on `final`, so weak/uncited retrievals are never rendered).
