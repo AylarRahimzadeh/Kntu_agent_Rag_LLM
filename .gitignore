@@ -53,6 +53,8 @@ index_state.json
 import_report.json
 KNTU-Agentic-RAG-Chatbot-main/backend/uploaded_docs/
 dataset-audit/knowledge/metadata_overrides.json
+dataset-audit/backups/
+dataset-audit/audit/
 
 # =============================================================================
 # Logs and editor/OS noise
