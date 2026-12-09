@@ -123,6 +123,10 @@ def prepare(input_path: Path, out_path: Path) -> Dict[str, Any]:
     }
 
 
+def _has_value(value: Any) -> bool:
+    return value is not None and str(value).strip() != ""
+
+
 def validate(input_path: Path, out_path: Optional[Path] = None) -> Dict[str, Any]:
     rows = load_jsonl(input_path)
     categories = Counter(row.get("category") for row in rows)
@@ -134,13 +138,11 @@ def validate(input_path: Path, out_path: Optional[Path] = None) -> Dict[str, Any
         "time_sensitive": sum(1 for row in rows if _as_bool(row.get("time_sensitive"))),
         "table_based": sum(1 for row in rows if _as_bool(row.get("table_based"))),
     }
+    label_fields = ("degree", "time_sensitive", "table_based", "multi_part")
     missing_labels = [
         row.get("id")
         for row in rows
-        if not row.get("degree")
-        or not row.get("time_sensitive")
-        or not row.get("table_based")
-        or not row.get("multi_part")
+        if any(not _has_value(row.get(field)) for field in label_fields)
     ]
     gaps = {
         "total": max(0, TARGETS["total_min"] - counts["total"]),

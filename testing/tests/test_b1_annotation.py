@@ -92,6 +92,19 @@ def test_validate_reports_gaps_and_missing_labels(tmp_path):
     assert report["accepted"] is False
 
 
+def test_false_boolean_labels_count_as_present(tmp_path):
+    source = tmp_path / "gold.jsonl"
+    _write_jsonl(source, [{
+        **ROWS[0],
+        "degree": "master",
+        "time_sensitive": False,
+        "table_based": False,
+        "multi_part": False,
+    }])
+    report = b1.validate(source)
+    assert report["missing_labels"] == 0
+
+
 def test_freeze_writes_hash(tmp_path):
     source = tmp_path / "gold.jsonl"
     out = tmp_path / "freeze.json"
