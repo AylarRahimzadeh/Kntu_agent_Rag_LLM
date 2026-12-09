@@ -55,7 +55,7 @@ def main(argv=None) -> int:
     audit = audit_metadata(manifest_rows, chunk_rows)
     stamp = args.timestamp or datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
     output_dir = args.out / "metadata_gaps_{}".format(stamp)
-    readme, csv_path = write_audit_report(
+    readme, csv_path, template_path = write_audit_report(
         audit,
         output_dir,
         manifest_path=args.manifest,
@@ -70,8 +70,10 @@ def main(argv=None) -> int:
         audit["missing_amends_or_supersedes"]
     ))
     print("documents_needing_review={}".format(audit["documents_needing_review"]))
+    print("missing_from_chunks={}".format(",".join(audit["missing_from_chunks"])))
     print("readme={}".format(readme))
     print("csv={}".format(csv_path))
+    print("template={}".format(template_path))
     return 0
 
 

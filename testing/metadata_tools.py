@@ -16,12 +16,22 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Sequence, Tuple
 
+import jdatetime
+
 ALLOWED_STATUSES = {"current", "superseded", "archived", "amended", "draft"}
 DATE_COLUMNS = ("effective_date", "valid_until")
 LINK_COLUMNS = ("amends", "supersedes")
 REQUIRED_VALIDATION_COLUMNS = ("doc_id", "status", "effective_date", "valid_until")
-_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+_DATE_RE = re.compile(r"^(\d{4})[-/](\d{1,2})[-/](\d{1,2})$")
 _EMPTY_VALUES = {"", "-", "—", "none", "null"}
+_TO_ASCII_DIGITS = {ord(c): str(i) for i, c in enumerate("۰۱۲۳۴۵۶۷۸۹")}
+_TO_ASCII_DIGITS.update({ord(c): str(i) for i, c in enumerate("٠١٢٣٤٥٦٧٨٩")})
+
+
+class DateParseError(ValueError):
+    def __init__(self, code: str) -> None:
+        super().__init__(code)
+        self.code = code
 
 
 def _clean(value: Any) -> str:
@@ -30,6 +40,45 @@ def _clean(value: Any) -> str:
 
 def _is_missing(value: Any) -> bool:
     return _clean(value).lower() in _EMPTY_VALUES
+
+
+def parse_date_value(value: Any) -> Tuple[Any, str]:
+    """Parse Gregorian or Jalali date; return ``(date|None, calendar)``.
+
+    Canonical storage is Gregorian ``YYYY-MM-DD``. Input may be:
+      * Gregorian ``YYYY-MM-DD`` or ``YYYY/MM/DD`` (year >= 1700);
+      * Jalali ``YYYY/MM/DD`` or ``YYYY-MM-DD`` (year < 1700).
+
+    Jalali conversion uses the ``jdatetime`` library.
+    """
+    text = _clean(value).translate(_TO_ASCII_DIGITS)
+    if text.lower() in _EMPTY_VALUES:
+        return None, "empty"
+    match = _DATE_RE.match(text)
+    if not match:
+        raise DateParseError("invalid_date_format")
+    year, month, day = (int(part) for part in match.groups())
+    if not (1 <= month <= 12 and 1 <= day <= 31):
+        raise DateParseError("invalid_date")
+    if year < 1700:
+        try:
+            gregorian = jdatetime.date(year, month, day).togregorian()
+        except ValueError as exc:
+            raise DateParseError("invalid_date") from exc
+        return (
+            date(gregorian.year, gregorian.month, gregorian.day),
+            "jalali",
+        )
+    try:
+        return date(year, month, day), "gregorian"
+    except ValueError as exc:
+        raise DateParseError("invalid_date") from exc
+
+
+def normalize_date_value(value: Any) -> str:
+    """Return canonical Gregorian ``YYYY-MM-DD`` or ``-`` for an empty value."""
+    parsed, _calendar = parse_date_value(value)
+    return parsed.isoformat() if parsed else "-"
 
 
 def load_csv_rows(path: Path) -> List[Dict[str, str]]:
@@ -75,6 +124,7 @@ def audit_metadata(
     ]
 
     gap_rows: List[Dict[str, str]] = []
+    documents: List[Dict[str, str]] = []
     for row in docs:
         issues: List[str] = []
         status = _clean(row.get("status")).lower()
@@ -86,26 +136,35 @@ def audit_metadata(
             issues.append("missing_valid_until")
         if all(_is_missing(row.get(column)) for column in LINK_COLUMNS):
             issues.append("missing_amends_or_supersedes")
-        if not issues:
-            continue
-        gap_rows.append(
-            {
-                "doc_id": _clean(row.get("doc_id")),
-                "title": _clean(row.get("title")),
-                "status": _clean(row.get("status")),
-                "effective_date": _clean(row.get("effective_date")),
-                "valid_until": _clean(row.get("valid_until")),
-                "amends": _clean(row.get("amends")),
-                "supersedes": _clean(row.get("supersedes")),
-                "superseded_by": _clean(row.get("superseded_by")),
-                "issues": ";".join(issues),
-            }
-        )
+        entry = {
+            "doc_id": _clean(row.get("doc_id")),
+            "title": _clean(row.get("title")),
+            "doc_type": _clean(row.get("doc_type")),
+            "status": _clean(row.get("status")),
+            "effective_date": _clean(row.get("effective_date")),
+            "valid_until": _clean(row.get("valid_until")),
+            "amends": _clean(row.get("amends")),
+            "supersedes": _clean(row.get("supersedes")),
+            "superseded_by": _clean(row.get("superseded_by")),
+            "issues": ";".join(issues),
+        }
+        documents.append(entry)
+        if issues:
+            gap_rows.append(entry)
 
     manifest_ids = {_clean(row.get("doc_id")) for row in docs}
     chunk_ids = {_clean(row.get("doc_id")) for row in chunk_rows}
     missing_from_chunks = sorted(manifest_ids - chunk_ids)
     chunks_without_manifest = sorted(chunk_ids - manifest_ids)
+    priority_missing_chunks = [
+        entry for entry in documents if entry["doc_id"] in missing_from_chunks
+    ]
+    priority_regulation_docs = [
+        entry["doc_id"]
+        for entry in documents
+        if entry["doc_type"] in ("regulation", "regulation_amendment")
+        and entry["issues"]
+    ]
 
     return {
         "document_count": len(docs),
@@ -118,6 +177,9 @@ def audit_metadata(
         "documents_needing_review": len(gap_rows),
         "missing_from_chunks": missing_from_chunks,
         "chunks_without_manifest": chunks_without_manifest,
+        "priority_missing_chunks": priority_missing_chunks,
+        "priority_regulation_docs": priority_regulation_docs,
+        "documents": documents,
         "gaps": gap_rows,
     }
 
@@ -128,8 +190,8 @@ def write_audit_report(
     *,
     manifest_path: Path,
     chunks_path: Path,
-) -> Tuple[Path, Path]:
-    """Write README.md + metadata_gaps.csv under output_dir (never in dataset)."""
+) -> Tuple[Path, Path, Path]:
+    """Write README.md + gaps CSV + fill template under output_dir."""
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
     csv_path = output_dir / "metadata_gaps.csv"
@@ -142,6 +204,25 @@ def write_audit_report(
         writer.writeheader()
         for row in audit["gaps"]:
             writer.writerow({key: row.get(key, "") for key in fieldnames})
+
+    template_path = output_dir / "metadata_fill_template.csv"
+    template_fields = [
+        "doc_id", "status", "effective_date", "valid_until", "amends", "supersedes",
+    ]
+    with template_path.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=template_fields)
+        writer.writeheader()
+        for row in audit.get("documents", []):
+            writer.writerow(
+                {
+                    "doc_id": row.get("doc_id", ""),
+                    "status": row.get("status", "current") or "current",
+                    "effective_date": row.get("effective_date", "-") or "-",
+                    "valid_until": row.get("valid_until", "-") or "-",
+                    "amends": row.get("amends", "-") or "-",
+                    "supersedes": row.get("supersedes", "-") or "-",
+                }
+            )
 
     readme_path = output_dir / "README.md"
     lines = [
@@ -165,12 +246,40 @@ def write_audit_report(
         f"| بدون supersedes/amends | {audit['missing_amends_or_supersedes']} |",
         f"| اسناد نیازمند بررسی | {audit['documents_needing_review']} |",
         "",
-        "## نکات",
-        "- `-` در manifest به‌معنای مقدار ثبت‌نشده در نظر گرفته شده است.",
-        "- تاریخ‌های Jalali موجود در manifest در این گزارش validate نشده‌اند؛ "
-        "ابزار validator ورودی دستی با فرمت `YYYY-MM-DD` را بررسی می‌کند.",
-        "- فهرست کامل doc_idها در `metadata_gaps.csv` است.",
+        "## فرمت تاریخ (canonical)",
+        "- ذخیره‌سازی نهایی: **Gregorian `YYYY-MM-DD`**.",
+        "- ورودی مجاز: Gregorian `YYYY-MM-DD` یا `YYYY/MM/DD` (سال >= 1700) "
+        "و Jalali `YYYY/MM/DD` یا `YYYY-MM-DD` (سال < 1700).",
+        "- تبدیل Jalali → Gregorian با کتابخانه `jdatetime` انجام می‌شود و "
+        "validator در حالت `--write` تاریخ‌ها را به فرمت canonical تبدیل می‌کند.",
+        "",
+        "## فایل پر کردن",
+        f"- `metadata_fill_template.csv` با {audit['document_count']} ردیف.",
+        "- ستون‌ها: `doc_id,status,effective_date,valid_until,amends,supersedes`.",
+        "- `-` به‌معنای مقدار نامشخص/بدون ارتباط است.",
+        "",
+        "## اولویت بررسی",
     ]
+    if audit.get("priority_missing_chunks"):
+        ids = [item["doc_id"] for item in audit["priority_missing_chunks"]]
+        lines.append(
+            "- **P0 — بدون chunk:** " + ", ".join(ids)
+        )
+    if audit.get("priority_regulation_docs"):
+        lines.append(
+            "- **P1 — regulation/regulation_amendment:** "
+            + ", ".join(audit["priority_regulation_docs"])
+        )
+    lines.extend(
+        [
+            "- **P2 — سایر اسناد:** ابتدا `effective_date` و `valid_until` "
+            "ثبت شود، سپس `amends`/`supersedes`.",
+            "",
+            "## نکات",
+            "- `-` در manifest به‌معنای مقدار ثبت‌نشده در نظر گرفته شده است.",
+            "- فهرست کامل doc_idها در `metadata_gaps.csv` است.",
+        ]
+    )
     if audit["missing_from_chunks"]:
         lines.append(
             "- doc_idهای manifest بدون chunk: "
@@ -185,11 +294,7 @@ def write_audit_report(
         )
     lines.append("")
     readme_path.write_text("\n".join(lines), encoding="utf-8", newline="")
-    return readme_path, csv_path
-
-
-def _parse_iso_date(value: str) -> date:
-    return date.fromisoformat(value)
+    return readme_path, csv_path, template_path
 
 
 def validate_rows(
@@ -233,27 +338,20 @@ def validate_rows(
             value = _clean(row.get(column))
             if value == "-":
                 continue
-            if not _DATE_RE.match(value):
+            try:
+                parsed, _calendar = parse_date_value(value)
+            except DateParseError as exc:
                 errors.append(
                     {
                         "row": index,
                         "field": column,
                         "value": value,
-                        "error": "invalid_date_format",
+                        "error": exc.code,
                     }
                 )
                 continue
-            try:
-                parsed_dates[column] = _parse_iso_date(value)
-            except ValueError:
-                errors.append(
-                    {
-                        "row": index,
-                        "field": column,
-                        "value": value,
-                        "error": "invalid_date",
-                    }
-                )
+            if parsed is not None:
+                parsed_dates[column] = parsed
 
         if (
             "effective_date" in parsed_dates
@@ -277,7 +375,10 @@ def normalize_rows(rows: Sequence[Dict[str, Any]]) -> List[Dict[str, str]]:
         out = {key: _clean(value) for key, value in row.items()}
         out["status"] = out.get("status", "").lower()
         for column in DATE_COLUMNS:
-            out[column] = out.get(column) or "-"
+            try:
+                out[column] = normalize_date_value(out.get(column))
+            except DateParseError:
+                out[column] = out.get(column) or "-"
         normalized.append(out)
     return normalized
 
@@ -304,12 +405,15 @@ def write_validated_csv(
 __all__ = [
     "ALLOWED_STATUSES",
     "DATE_COLUMNS",
+    "DateParseError",
     "LINK_COLUMNS",
     "REQUIRED_VALIDATION_COLUMNS",
     "audit_metadata",
     "load_chunk_rows",
     "load_csv_rows",
+    "normalize_date_value",
     "normalize_rows",
+    "parse_date_value",
     "validate_rows",
     "write_audit_report",
     "write_validated_csv",

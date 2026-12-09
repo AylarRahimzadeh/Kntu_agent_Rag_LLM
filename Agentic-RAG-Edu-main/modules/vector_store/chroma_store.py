@@ -118,6 +118,7 @@ class ChromaDBStore(BaseVectorStore):
         "track": "",
         "effective_date": "",
         "valid_until": "",
+        "superseded_by": "",
         # Phase-7 structural/provenance fields (chunks_v2).  Defaults keep v1
         # collections readable without a re-index.
         "scope": "",

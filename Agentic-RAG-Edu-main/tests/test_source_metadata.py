@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from types import SimpleNamespace
 
+import pytest
+
 from serving.engine_manager import EngineManager
 
 
@@ -53,3 +55,28 @@ def test_to_source_defaults_missing_validity_fields_to_none():
     assert source["effective_date"] is None
     assert source["valid_until"] is None
     assert source["superseded_by"] is None
+
+
+def test_phase3_indexer_keeps_validity_metadata():
+    pytest.importorskip("chromadb")
+    from serving.phase3_indexer import Phase3Indexer
+
+    indexer = Phase3Indexer.__new__(Phase3Indexer)
+    indexer._normalize = lambda text: text
+    chunk = indexer.to_chunk(
+        {
+            "chunk_id": "c1",
+            "doc_id": "d1",
+            "text": "متن",
+            "hierarchy_path": "بخش ۱",
+            "status": "superseded",
+            "effective_date": "1398/07/01",
+            "valid_until": "1400/12/29",
+            "superseded_by": "آیین‌نامه ۱۴۰۲",
+        },
+        build_id="test",
+    )
+    assert chunk.metadata["status"] == "superseded"
+    assert chunk.metadata["effective_date"] == "1398/07/01"
+    assert chunk.metadata["valid_until"] == "1400/12/29"
+    assert chunk.metadata["superseded_by"] == "آیین‌نامه ۱۴۰۲"

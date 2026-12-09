@@ -58,6 +58,7 @@ def main(argv=None) -> int:
     errors = validate_rows(rows, manifest_ids)
     report = {
         "dry_run": not args.write,
+        "canonical_date_format": "YYYY-MM-DD (Gregorian)",
         "input": str(args.input),
         "rows": len(rows),
         "errors": errors,

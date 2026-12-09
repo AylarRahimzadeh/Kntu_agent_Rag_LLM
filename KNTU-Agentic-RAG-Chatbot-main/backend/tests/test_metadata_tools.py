@@ -5,6 +5,7 @@ from __future__ import annotations
 import csv
 import json
 import sys
+from datetime import date as date_cls
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -70,20 +71,88 @@ def test_audit_counts_required_gaps():
 
 def test_audit_writes_only_to_output_dir(tmp_path):
     audit = metadata_tools.audit_metadata(MANIFEST, [])
-    readme, csv_path = metadata_tools.write_audit_report(
+    readme, csv_path, template_path = metadata_tools.write_audit_report(
         audit,
         tmp_path / "report",
         manifest_path=tmp_path / "manifest.csv",
         chunks_path=tmp_path / "chunks.jsonl",
     )
-    assert readme.exists() and csv_path.exists()
+    assert readme.exists() and csv_path.exists() and template_path.exists()
     text = readme.read_text(encoding="utf-8")
     assert "Metadata gaps audit" in text
     assert "بدون effective_date" in text
+    assert "Gregorian" in text
     with csv_path.open("r", encoding="utf-8") as handle:
         rows = list(csv.DictReader(handle))
     assert len(rows) == 2
     assert {row["doc_id"] for row in rows} == {"doc-1", "doc-2"}
+    with template_path.open("r", encoding="utf-8") as handle:
+        template_rows = list(csv.DictReader(handle))
+    assert len(template_rows) == 3
+    assert set(template_rows[0]) == {
+        "doc_id", "status", "effective_date", "valid_until", "amends", "supersedes",
+    }
+
+
+def test_parse_date_value_supports_gregorian_and_jalali():
+    assert metadata_tools.parse_date_value("2024-03-20") == (
+        date_cls(2024, 3, 20), "gregorian"
+    )
+    assert metadata_tools.parse_date_value("2024/03/20") == (
+        date_cls(2024, 3, 20), "gregorian"
+    )
+    assert metadata_tools.parse_date_value("1403/01/01") == (
+        date_cls(2024, 3, 20), "jalali"
+    )
+    assert metadata_tools.parse_date_value("1403-01-01") == (
+        date_cls(2024, 3, 20), "jalali"
+    )
+    assert metadata_tools.parse_date_value("۱۴۰۳/۰۱/۰۱") == (
+        date_cls(2024, 3, 20), "jalali"
+    )
+    assert metadata_tools.parse_date_value("-") == (None, "empty")
+
+
+def test_validator_accepts_mixed_jalali_and_gregorian():
+    rows = [
+        {
+            "doc_id": "doc-1",
+            "status": "current",
+            "effective_date": "1403/01/01",
+            "valid_until": "2024-12-31",
+        },
+        {
+            "doc_id": "doc-2",
+            "status": "current",
+            "effective_date": "2024-01-01",
+            "valid_until": "1403/12/29",
+        },
+    ]
+    assert metadata_tools.validate_rows(rows, ["doc-1", "doc-2"]) == []
+
+
+def test_validator_rejects_invalid_jalali_date():
+    rows = [{
+        "doc_id": "doc-1",
+        "status": "current",
+        "effective_date": "1403/13/01",
+        "valid_until": "-",
+    }]
+    errors = metadata_tools.validate_rows(rows, ["doc-1"])
+    assert any(error["error"] == "invalid_date" for error in errors)
+
+
+def test_normalize_rows_converts_jalali_to_gregorian():
+    rows = [{
+        "doc_id": "d",
+        "status": "CURRENT",
+        "effective_date": "1403/01/01",
+        "valid_until": "1403/12/29",
+    }]
+    normalized = metadata_tools.normalize_rows(rows)
+    assert normalized[0]["effective_date"] == "2024-03-20"
+    assert normalized[0]["valid_until"] == "2025-03-19"
+    assert normalized[0]["status"] == "current"
 
 
 def test_validator_accepts_valid_rows():
@@ -111,7 +180,7 @@ def test_validator_rejects_invalid_status():
 
 
 def test_validator_rejects_invalid_date_format():
-    rows = [{"doc_id": "doc-1", "status": "current", "effective_date": "2024/01/01", "valid_until": "-"}]
+    rows = [{"doc_id": "doc-1", "status": "current", "effective_date": "2024.01.01", "valid_until": "-"}]
     errors = metadata_tools.validate_rows(rows, ["doc-1"])
     assert any(error["error"] == "invalid_date_format" for error in errors)
 

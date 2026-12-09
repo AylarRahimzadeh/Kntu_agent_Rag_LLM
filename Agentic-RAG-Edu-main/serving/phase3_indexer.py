@@ -220,6 +220,7 @@ class Phase3Indexer:
             "metadata_status": str(record.get("metadata_status") or ""),
             "effective_date": str(record.get("effective_date") or ""),
             "valid_until": str(record.get("valid_until") or ""),
+            "superseded_by": str(record.get("superseded_by") or ""),
             "token_estimate": _int_or_zero(record.get("token_estimate")),
             "build_id": build_id,
             "corpus": "phase3",
