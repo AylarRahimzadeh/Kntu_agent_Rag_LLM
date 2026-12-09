@@ -2,12 +2,15 @@
 
 ## وضعیت
 
-**مورد ۱ (canonical dates) انجام شد** — commit `52ec5a6`، گزارش write: `../a2c_metadata_write_20261209/`.
-**مورد ۲ (`doctorate-regulation-002`) هنوز منتظر تأیید صریح است.**
-مورد ۳ (calendar) و merge کامل rebuild باز است.
+**A2c از نظر داده‌ای بسته شد:**
 
-- `manifest.csv` / `chunks.jsonl` / `final_database` برای مورد ۲ تغییر نکردند.
-- dry-run فقط با `testing/metadata_edit.py` (بدون `--write`) اجرا شد.
+- مورد ۱ (canonical dates) ✅ `52ec5a6`
+- مورد ۲ (`doctorate-regulation-002`) ✅ `540b0a4`
+- merge کامل rebuild ✅ `7278bed`
+- ستون `calendar` + backfill ✅ `73532ce` / `8960ee6`
+- فقط `parent_doc_id` دو الحاقیه باز است (والدها در corpus نیستند).
+
+گزارش write: `../a2c_metadata_write_20261209/`؛ گزارش calendar: `../a2c_calendar_backfill_20261209/`.
 
 ## ۱. دو تاریخ غیرcanonical خارج از P1
 
@@ -34,15 +37,8 @@ dry-run: `changed=True`، بدون warning.
 
 ## ۳. ستون `calendar` در manifest
 
-وضعیت فعلی: `calendar` در manifest نیست؛ chunks مقدار `jalali` دارند.
-
-گزینه‌ها:
-
-- **A)** افزودن `calendar` به `EDITABLE_FIELDS` و نوشتن `jalali` برای همهٔ ۱۸۳ ردیف با یک write کنترل‌شده.
-- **B)** افزودن ستون در `build_manifest.py` و اجرای rebuild — **توصیه نمی‌شود** تا merge کامل پیاده شود.
-- **C)** نگه‌داشتن وضعیت فعلی و اتکا به `calendar=jalali` در chunks؛ ساده‌ترین ولی ناسازگار با `METADATA_SCHEMA`.
-
-پیشنهاد: گزینه A در یک جلسهٔ write جدا، بعد از تأیید.
+✅ انجام شد: ستون `calendar` به manifest اضافه شد و `jalali` برای همهٔ ۱۸۳ ردیف و ۱۵۰۵ chunk / ۱۷۱ article / ۱۶۸ outline پر شد.
+گزارش: `../a2c_calendar_backfill_20261209/` — commitهای `73532ce` و `8960ee6`.
 
 ## ۴. `parent_doc_id` دو الحاقیه
 
