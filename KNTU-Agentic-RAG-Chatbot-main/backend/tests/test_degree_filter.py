@@ -107,3 +107,123 @@ def test_coerce_sources_keeps_phase3_image_and_page():
     assert sources[0]["image_url"] == "/static/assets/aLL/payment-guide/page-1.png"
     assert sources[0]["page"] == 17
     assert sources[0]["article_no"] == 43
+
+
+def _filters_require_current(filters) -> bool:
+    if not filters:
+        return False
+    if filters.get("status") == "current":
+        return True
+    return any(
+        clause.get("status") == "current"
+        for clause in filters.get("$and", [])
+        if isinstance(clause, dict)
+    )
+
+
+def test_search_without_degree_always_sends_status_filter(monkeypatch):
+    calls = []
+
+    async def fake_search(question, top_k=None, agent_mode="rag", filters=None):
+        calls.append(filters)
+        return {
+            "sources": [{
+                "doc_name": "x",
+                "excerpt": "y",
+                "node_path": "",
+                "score": 0.9,
+                "retriever": "rerank",
+                "status": "current",
+            }],
+            "agent_steps": None,
+            "boot_id": "b1",
+        }
+
+    monkeypatch.setattr(rag_service.rag_remote, "search", fake_search)
+    monkeypatch.setattr(rag_service.settings_service, "note_engine_boot", lambda _: False)
+
+    _sources, _steps, meta = asyncio.run(rag_service._search_real("q", "rag"))
+
+    assert calls == [{"status": "current"}]
+    assert _filters_require_current(calls[0])
+    assert meta["degree"] is None
+    assert meta["filters_applied"] == {"status": "current"}
+    assert meta["filter_fallback"] is False
+
+
+def test_search_with_degree_sends_status_and_degree(monkeypatch):
+    calls = []
+
+    async def fake_search(question, top_k=None, agent_mode="rag", filters=None):
+        calls.append(filters)
+        return {
+            "sources": [{
+                "doc_name": "x",
+                "excerpt": "y",
+                "node_path": "",
+                "score": 0.9,
+                "retriever": "rerank",
+                "status": "current",
+            }],
+            "agent_steps": None,
+            "boot_id": "b1",
+        }
+
+    monkeypatch.setattr(rag_service.rag_remote, "search", fake_search)
+    monkeypatch.setattr(rag_service.settings_service, "note_engine_boot", lambda _: False)
+
+    _sources, _steps, meta = asyncio.run(
+        rag_service._search_real("q", "rag", student_facts={"مقطع": "ارشد"})
+    )
+
+    assert calls == [rag_service._degree_filter("master")]
+    assert _filters_require_current(calls[0])
+    assert meta["degree"] == "master"
+    assert meta["filter_fallback"] is False
+
+
+def test_search_without_degree_zero_results_does_not_fallback(monkeypatch):
+    calls = []
+
+    async def fake_search(question, top_k=None, agent_mode="rag", filters=None):
+        calls.append(filters)
+        return {"sources": [], "agent_steps": None, "boot_id": "b1"}
+
+    monkeypatch.setattr(rag_service.rag_remote, "search", fake_search)
+    monkeypatch.setattr(rag_service.settings_service, "note_engine_boot", lambda _: False)
+
+    sources, _steps, meta = asyncio.run(rag_service._search_real("q", "rag"))
+
+    assert calls == [{"status": "current"}]
+    assert sources == []
+    assert meta["filter_fallback"] is False
+    assert meta["filters_applied"] == {"status": "current"}
+
+
+def test_search_requests_only_current_sources(monkeypatch):
+    """A superseded chunk must never be requested: every search sends status=current."""
+    seen = []
+
+    async def fake_search(question, top_k=None, agent_mode="rag", filters=None):
+        seen.append(filters)
+        assert _filters_require_current(filters)
+        return {
+            "sources": [{
+                "doc_name": "x",
+                "excerpt": "y",
+                "node_path": "",
+                "score": 0.9,
+                "retriever": "rerank",
+                "status": "current",
+            }],
+            "agent_steps": None,
+            "boot_id": "b1",
+        }
+
+    monkeypatch.setattr(rag_service.rag_remote, "search", fake_search)
+    monkeypatch.setattr(rag_service.settings_service, "note_engine_boot", lambda _: False)
+
+    for facts in (None, {"مقطع": "کارشناسی"}):
+        asyncio.run(rag_service._search_real("q", "rag", student_facts=facts))
+    assert len(seen) == 2
+    assert all(_filters_require_current(filters) for filters in seen)

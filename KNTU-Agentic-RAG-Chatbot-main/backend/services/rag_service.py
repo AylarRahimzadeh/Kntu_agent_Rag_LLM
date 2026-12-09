@@ -461,7 +461,7 @@ async def _search_real(
     a bachelor-only regulation just to fill the top-k.
     """
     degree = _degree_from_facts(student_facts)
-    filters = _degree_filter(degree) if degree else None
+    filters = _degree_filter(degree) if degree else {"status": "current"}
 
     _search_started = time.perf_counter()
     data = await rag_remote.search(
@@ -485,7 +485,7 @@ async def _search_real(
         "filtered_count": len(sources),
     }
 
-    if filters and not sources:
+    if degree and not sources:
         fallback_filters = {"status": "current"}
         fallback_started = time.perf_counter()
         data = await rag_remote.search(
