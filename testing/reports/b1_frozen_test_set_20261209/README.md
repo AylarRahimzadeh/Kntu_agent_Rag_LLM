@@ -42,6 +42,15 @@ lexical overlap فعلی: `high=59`, `mixed=53`, `none=8`, `paraphrase=7`.
 
 پوشش: ۲۳ سند؛ بیشترین سهم `Dastour_Alamal_PhD.md` (۱۵)، `shiveh_nameh_amoozesh.md` (۱۴)، `4_OCR.md` (۱۳).
 
+## Mapping به production
+
+`production_doc_map.json`:
+
+- ۸ از ۹ سند اصلی benchmark با شاهد عنوان/تاریخ به doc_idهای production map شدند.
+- `aeen_nameh_kahad.md` («آیین‌نامه دوره‌های کهاد») در ۱۸۳ سند production نیست.
+- ۱۴ سند `project_only` جزو corpus ارزیابی‌اند و به production map نشده‌اند.
+- سؤال‌هایی که به سند unmapped ارجاع می‌دهند برای ارزیابی retrieval روی production قابل استفاده نیستند تا سند اضافه شود یا سؤال کنار گذاشته شود.
+
 ## شکاف اصلی
 
 1. **negative ۸ → ۲۰**: ۱۲ پرسش جدید که پاسخشان در corpus نیست؛ باید refusal/abstention را بسنجند.
@@ -69,6 +78,7 @@ lexical overlap فعلی: `high=59`, `mixed=53`, `none=8`, `paraphrase=7`.
 | `validate_v1.json` | اعتبارسنجی ماشینی نسخهٔ ۱۲۷ سؤالی؛ `accepted=false` |
 | `annotation_worklist.csv` | ۱۲۷ سؤال + labelهای پیشنهادی برای annotator |
 | `gap_worklist.csv` | ۶۵ slot خالی برای ۱۲ negative + ۱۳ multi_hop + ۲۰ time_sensitive + ۲۰ table_based |
+| `production_doc_map.json` | mapping تأییدشدهٔ ۸/۹ سند اصلی به doc_idهای production؛ «کهاد» unmapped |
 | `annotation_template.csv` | ستون‌های استاندارد annotation |
 
 ## Annotation kit
