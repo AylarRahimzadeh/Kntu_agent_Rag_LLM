@@ -133,6 +133,34 @@ python testing\a5_smoke.py
 - `The '<' operator is reserved`: PowerShell دستور `<key>` را redirection می‌بیند؛
   از متغیر محیطی یا کلید واقعی استفاده کن.
 
+## اگر boot_id عوض شد ولی smoke هنوز FAIL است
+
+`boot_id` عوض شدن یعنی kernel restart شده، ولی اگر `/chunks/status?build_id=phase3-v1`
+هنوز 0 است و `calendar` null می‌ماند، یعنی **کد جدید load نشده**.
+شایع‌ترین علت: Cell 1 دوباره `rm -rf project && git clone` را اجرا کرده و زیپ را
+پاک/بازنویسی کرده است.
+
+راه درست:
+
+1. Cell 1 (clone) را اجرا کن.
+2. زیپ را در `/kaggle/working/` آپلود کن.
+3. سلول `deploy/a5_engine_20261210/kaggle_patch_cell.py` را در notebook اجرا کن
+   (بعد از Cell 1 و قبل از Cell 4).
+4. kernel را restart کن.
+5. **Cell 1 را دوباره اجرا نکن**؛ فقط Cell 2b/3/4 را اجرا کن.
+6. smoke.
+
+### تشخیص سریع در Kaggle
+
+```python
+import serving.phase3_indexer as p
+print(p.__file__)
+print("amendment_date" in open(p.__file__, encoding="utf-8").read())
+```
+
+اگر `False` بود، فایل قدیمی load شده است. مسیر `p.__file__` باید داخل
+`/kaggle/working/project/serving/` باشد، نه `project_old` یا مسیر دیگری.
+
 ## مراحل
 
 1. پنج فایل کد را در notebook جایگزین کن (یا repo را به همان نسخه به‌روزرسانی کن).
