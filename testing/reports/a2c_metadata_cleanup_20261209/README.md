@@ -2,11 +2,12 @@
 
 ## وضعیت
 
-**پیشنهاد + dry-run؛ هیچ write واقعی انجام نشده.**
+**مورد ۱ (canonical dates) انجام شد** — commit `52ec5a6`، گزارش write: `../a2c_metadata_write_20261209/`.
+**مورد ۲ (`doctorate-regulation-002`) هنوز منتظر تأیید صریح است.**
+مورد ۳ (calendar) و merge کامل rebuild باز است.
 
-- `manifest.csv` / `chunks.jsonl` / `final_database` تغییر نکردند.
+- `manifest.csv` / `chunks.jsonl` / `final_database` برای مورد ۲ تغییر نکردند.
 - dry-run فقط با `testing/metadata_edit.py` (بدون `--write`) اجرا شد.
-- برای هر write واقعی، backup + تأیید جدا لازم است.
 
 ## ۱. دو تاریخ غیرcanonical خارج از P1
 
@@ -81,18 +82,13 @@ REFUSING to overwrite .../manifest.csv ...
 | `master-instruction-001` | approval_date | `1400/8/10` | `1400/08/10` |
 | `doctorate-regulation-002` | approval_date, amendment_date | `1396/06/14`, `-` | `1395/01/17`, `1396/06/14` |
 
-## ۸. درخواست تأیید
+## ۸. وضعیت تأیید
 
-اگر مورد ۱ + ۲ تأیید شود، write واقعی در یک جلسهٔ جدا با backup انجام می‌شود:
-
-```text
-APPROVE A2c: master-syllabus-091, master-instruction-001, doctorate-regulation-002
-```
-
-اگر فقط canonicalization مورد ۱ تأیید شود:
+- مورد ۱ (دو تاریخ canonical) ✅ انجام شد — commit `52ec5a6`.
+- مورد ۲ (`doctorate-regulation-002`) هنوز نیاز به تأیید صریح دارد:
 
 ```text
-APPROVE A2c: canonical dates only
+APPROVE A2c: doctorate-regulation-002
 ```
 
-مورد ۳ (calendar) و merge کامل rebuild به تأیید/جلسهٔ جدا نیاز دارند.
+- مورد ۳ (calendar) و merge کامل rebuild به تأیید/جلسهٔ جدا نیاز دارند.
