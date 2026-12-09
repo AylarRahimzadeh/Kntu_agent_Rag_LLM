@@ -194,6 +194,63 @@ python testing/a5_smoke.py --base-url https://unsnap-reapply-confetti.ngrok-free
 python testing/a5_smoke.py --base-url ... --api-key ... --clear-reindex --yes
 ```
 
+## نسخهٔ patched نوتبوک (پیشنهادی)
+
+نسخهٔ آمادهٔ `run-backend-v2.ipynb` با سه تغییر:
+
+```
+C:\Users\USER\Downloads\run-backend-v2-a5.ipynb
+```
+
+### تغییر ۱ — سلول overlay بعد از Cell 1
+
+یک سلول جدید بلافاصله بعد از clone اضافه شده که زیپ A5 را **بی‌قید و شرط**
+روی `PROJECT_DIR` باز می‌کند، هر پنج فایل را چک می‌کند و اگر زیپ پیدا نشود
+`RuntimeError` می‌دهد.
+
+نکتهٔ مهم: منطق overlay قبلی فقط وقتی اجرا می‌شد که
+`serving/phase3_indexer.py` **وجود نداشته باشد**. چون clone همان فایل را دارد
+(نسخهٔ قدیمی)، هیچ overlayای اعمال نمی‌شد و علت اصلی FAIL همین بود.
+سلول جدید این شرط را دور می‌زند.
+
+### تغییر ۲ — `FRESH_INDEX = True` + گارد corpus
+
+- `FRESH_INDEX = True` (یک‌بار) تا index با `to_chunk` جدید بازساخته شود؛
+  کش قبلی در `/tmp/kntu_rag_serving_phase3_<hash>` با کد قدیمی ساخته شده و
+  فیلدهای جدید را ندارد.
+- `EXPECTED_CORPUS_HASH = "e648ffdc744a"`: اگر dataset قدیمی وصل باشد،
+  notebook به‌جای ساختن بی‌صدا از corpus قدیمی، خطا می‌دهد.
+- چک می‌کند `serving/phase3_indexer.py` واقعاً `amendment_date` داشته باشد
+  (قبل از `create_app`).
+
+بعد از PASS شدن smoke، `FRESH_INDEX` را به `False` برگردان تا restart بعدی
+۲–۳ دقیقه صرف rebuild نکند.
+
+### تغییر ۳ — تست پذیرش در سلول تونل
+
+سلول ngrok حالا بعد از search:
+- `/chunks/status?build_id=phase3-v1` را چک می‌کند و اگر `phase3_count=0`
+  بود خطا می‌دهد؛
+- همان دو caseـی `testing/a5_smoke.py` را با `top_k=12` و تطبیق `doc_id`
+  اجرا می‌کند و `calendar`/`approval_date`/`amendment_date`/`effective_date`
+  را assert می‌کند.
+
+### ترتیب اجرا
+
+1. Cell 1 — clone
+2. **سلول A5 overlay** (جدید)
+3. Cell 2 — dataset/chunks + corpus hash
+4. Cell 1b (pip) فقط بار اول؛ بعدش restart
+5. Cell 3/4 — verify + (base64 overlay؛ skip می‌شود)
+6. Cell 5 — settings (`FRESH_INDEX=True`)
+7. Cell 6 — `create_app`
+8. Cell 7 — tunnel + تست پذیرش
+9. از لپ‌تاپ: `run_smoke.ps1`
+
+> سلول base64 (overlay قدیمی ۲۰۲۶-۱۲-۰۳) دست‌نخورده مانده؛ چون
+> `serving/phase3_indexer.py` بعد از clone وجود دارد، هیچ‌وقت اجرا نمی‌شود و
+> فقط یک تلهٔ گمراه‌کننده است — کامنت هشدار به آن اضافه شده.
+
 ## Rollback
 
 اگر index خراب شد، `POST /index` با dataset فعلی (یا chunks جدید) آن را
