@@ -66,7 +66,36 @@ lexical overlap فعلی: `high=59`, `mixed=53`, `none=8`, `paraphrase=7`.
 | فایل | توضیح |
 |---|---|
 | `inventory.json` | hashها، توزیع، پوشش اسناد، gap analysis |
-| `annotation_template.csv` | ستون‌های استاندارد برای ۶۵ سؤال جدید |
+| `validate_v1.json` | اعتبارسنجی ماشینی نسخهٔ ۱۲۷ سؤالی؛ `accepted=false` |
+| `annotation_worklist.csv` | ۱۲۷ سؤال + labelهای پیشنهادی برای annotator |
+| `gap_worklist.csv` | ۶۵ slot خالی برای ۱۲ negative + ۱۳ multi_hop + ۲۰ time_sensitive + ۲۰ table_based |
+| `annotation_template.csv` | ستون‌های استاندارد annotation |
+
+## Annotation kit
+
+`testing/b1_annotation.py` (بدون LLM/engine call):
+
+```powershell
+python testing/b1_annotation.py prepare  --input <gold.jsonl> --out <worklist.csv>
+python testing/b1_annotation.py validate --input <gold.jsonl> --out <report.json>
+python testing/b1_annotation.py freeze   --input <gold.jsonl> --out <manifest.json> --version v2
+python testing/b1_annotation.py kappa    --a <annotator_a.csv> --b <annotator_b.csv> --column degree_final
+```
+
+- `prepare`: labelهای پیشنهادی `degree` (از query)، `time_sensitive`، `multi_part` را پر می‌کند؛ `table_based` را دستی می‌گذارد. ستون‌های `*_final` خالی می‌مانند.
+- `validate`: counts/gaps/missing labels را چک می‌کند و `accepted` را فقط وقتی true می‌دهد که همهٔ quotaها و labelها کامل باشند.
+- `freeze`: hash + distribution + version را ثبت می‌کند.
+- `kappa`: Cohen's kappa روی دو CSV annotator.
+
+تست‌ها: `testing/tests/test_b1_annotation.py` — **5 passed**.
+
+## مسیر annotation
+
+1. `annotation_worklist.csv` را دو annotator پر کنند (`degree_final`, `time_sensitive_final`, `table_based_final`, `multi_part_final`).
+2. `gap_worklist.csv` را با ۶۵ سؤال evidence-based پر کنند.
+3. ۳۰٪ نمونه را هر دو annotator کدگذاری کنند و `kappa` را ثبت کنند.
+4. `validate` تا `accepted=true` تکرار شود؛ سپس `freeze --version v2-b1-192`.
+5. تا آن زمان B1 **partial** است.
 
 ## محدودیت‌ها
 

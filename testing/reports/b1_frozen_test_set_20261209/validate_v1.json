@@ -1,0 +1,60 @@
+{
+  "input": "Agentic-RAG-Edu-main\\evaluation\\dataset\\gold_qa_extended.jsonl",
+  "sha256": "86d3cda956ca60f7584d435e1f41d969e336d572751a9bb36ea7ad7f32d7d053",
+  "calendar": "jalali",
+  "targets": {
+    "total_min": 100,
+    "negative_min": 20,
+    "multi_hop_min": 20,
+    "time_sensitive_min": 20,
+    "table_based_min": 20
+  },
+  "counts": {
+    "total": 127,
+    "negative": 8,
+    "multi_hop": 7,
+    "time_sensitive": 0,
+    "table_based": 0
+  },
+  "categories": {
+    "factual": 31,
+    "numeric": 68,
+    "multi_hop": 7,
+    "negative": 8,
+    "conditional": 13
+  },
+  "degrees": {
+    "missing": 127
+  },
+  "gaps": {
+    "total": 0,
+    "negative": 12,
+    "multi_hop": 13,
+    "time_sensitive": 20,
+    "table_based": 20
+  },
+  "missing_labels": 127,
+  "missing_label_ids": [
+    "q001",
+    "q002",
+    "q003",
+    "q004",
+    "q005",
+    "q006",
+    "q007",
+    "q008",
+    "q009",
+    "q010",
+    "q011",
+    "q012",
+    "q013",
+    "q014",
+    "q015",
+    "q016",
+    "q017",
+    "q018",
+    "q019",
+    "q020"
+  ],
+  "accepted": false
+}
