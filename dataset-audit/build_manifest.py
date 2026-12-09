@@ -11,6 +11,7 @@ import hashlib
 import json
 import pathlib
 import re
+import sys
 import unicodedata
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -19,6 +20,92 @@ MD_ROOT = HERE.parent / "final_database_md"
 AUDIT = HERE
 
 FA = str.maketrans("\u06f0\u06f1\u06f2\u06f3\u06f4\u06f5\u06f6\u06f7\u06f8\u06f9", "0123456789")
+
+# Columns added after the original 21-field build (Phase 2/4 and A2b). A plain
+# rebuild would silently drop them, so the guard below refuses to overwrite a
+# manifest that carries any of them.
+APPROVED_METADATA_COLUMNS = (
+    "calendar",
+    "approval_date",
+    "amendment_date",
+    "effective_date",
+    "valid_until",
+    "effective_note",
+    "validity_note",
+    "parent_doc_id",
+    "amends",
+    "supersedes",
+    "superseded_by",
+    "keywords",
+    "topic",
+)
+
+
+def _manifest_rows(path: pathlib.Path):
+    if not path.exists():
+        return [], []
+    with path.open("r", encoding="utf-8-sig", newline="") as fh:
+        reader = csv.DictReader(fh)
+        return list(reader.fieldnames or []), [dict(row) for row in reader]
+
+
+def approved_metadata_summary(path: pathlib.Path) -> dict:
+    """Count approved metadata that a plain rebuild would discard."""
+    fields, rows = _manifest_rows(path)
+    extra_columns = [name for name in APPROVED_METADATA_COLUMNS if name in fields]
+    non_current = sum(
+        1
+        for row in rows
+        if (row.get("status") or "current").strip().lower() != "current"
+    )
+    populated_body = sum(
+        1
+        for row in rows
+        if (row.get("approving_body") or "-").strip() not in ("", "-")
+    )
+    extra_values = sum(
+        1
+        for row in rows
+        for name in extra_columns
+        if (row.get(name) or "").strip() not in ("", "-")
+    )
+    return {
+        "rows": len(rows),
+        "extra_columns": extra_columns,
+        "non_current": non_current,
+        "populated_approving_body": populated_body,
+        "extra_values": extra_values,
+    }
+
+
+def guard_metadata_loss(path: pathlib.Path, *, allow: bool = False) -> None:
+    """Abort a plain rebuild when it would drop approved/enriched metadata."""
+    summary = approved_metadata_summary(path)
+    if summary["rows"] == 0 or allow:
+        return
+    if not (
+        summary["extra_columns"]
+        or summary["non_current"]
+        or summary["populated_approving_body"]
+        or summary["extra_values"]
+    ):
+        return
+    raise SystemExit(
+        "REFUSING to overwrite {}: the existing manifest contains approved "
+        "metadata that this script would drop.\n"
+        "  extra columns: {}\n"
+        "  non-current rows: {}\n"
+        "  populated approving_body: {}\n"
+        "  non-empty values in extra columns: {}\n"
+        "Create a backup and merge these fields manually, or pass "
+        "--allow-metadata-loss if you intend to discard them.".format(
+            path,
+            ", ".join(summary["extra_columns"]) or "-",
+            summary["non_current"],
+            summary["populated_approving_body"],
+            summary["extra_values"],
+        )
+    )
 
 TOP_DEGREE = {
     "aLL": ["all"],
@@ -143,6 +230,10 @@ def classify(rel: pathlib.Path, fm: dict, text: str) -> dict:
 
 
 def main() -> None:
+    guard_metadata_loss(
+        AUDIT / "manifest.csv",
+        allow="--allow-metadata-loss" in sys.argv,
+    )
     md_by_source = {}
     for md in MD_ROOT.rglob("*.md"):
         fm = frontmatter(md.read_text(encoding="utf-8"))
