@@ -5,8 +5,9 @@ Usage (from the repository root):
     python testing/metadata_validate.py --input my_metadata.csv
     python testing/metadata_validate.py --input my_metadata.csv --write --yes
 
-``--write`` is intentionally disabled in the current release workflow; it also
-requires ``--yes`` and creates a timestamped backup before rewriting the input.
+``--write`` requires ``--yes`` and creates a timestamped backup before
+rewriting the input. Use it on a copy until the dataset owner approves the
+filled values.
 """
 from __future__ import annotations
 

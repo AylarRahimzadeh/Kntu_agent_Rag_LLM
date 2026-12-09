@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import csv
-import json
 import sys
 from datetime import date as date_cls
 from pathlib import Path
@@ -49,6 +48,20 @@ MANIFEST = [
 ]
 
 
+def _filled(**overrides):
+    row = {
+        "doc_id": "doc-1",
+        "status": "current",
+        "effective_date": "-",
+        "valid_until": "-",
+        "amends": "-",
+        "supersedes": "-",
+        "superseded_by": "-",
+    }
+    row.update(overrides)
+    return row
+
+
 def _write_csv(path: Path, rows, fieldnames=None):
     fieldnames = fieldnames or list(rows[0].keys())
     with path.open("w", encoding="utf-8", newline="") as handle:
@@ -82,6 +95,7 @@ def test_audit_writes_only_to_output_dir(tmp_path):
     assert "Metadata gaps audit" in text
     assert "بدون effective_date" in text
     assert "Gregorian" in text
+    assert "superseded_by" in text
     with csv_path.open("r", encoding="utf-8") as handle:
         rows = list(csv.DictReader(handle))
     assert len(rows) == 2
@@ -90,8 +104,11 @@ def test_audit_writes_only_to_output_dir(tmp_path):
         template_rows = list(csv.DictReader(handle))
     assert len(template_rows) == 3
     assert set(template_rows[0]) == {
-        "doc_id", "status", "effective_date", "valid_until", "amends", "supersedes",
+        "doc_id", "status", "effective_date", "valid_until",
+        "amends", "supersedes", "superseded_by",
     }
+    by_id = {row["doc_id"]: row for row in template_rows}
+    assert by_id["doc-2"]["superseded_by"] == "doc-3"
 
 
 def test_parse_date_value_supports_gregorian_and_jalali():
@@ -115,40 +132,25 @@ def test_parse_date_value_supports_gregorian_and_jalali():
 
 def test_validator_accepts_mixed_jalali_and_gregorian():
     rows = [
-        {
-            "doc_id": "doc-1",
-            "status": "current",
-            "effective_date": "1403/01/01",
-            "valid_until": "2024-12-31",
-        },
-        {
-            "doc_id": "doc-2",
-            "status": "current",
-            "effective_date": "2024-01-01",
-            "valid_until": "1403/12/29",
-        },
+        _filled(effective_date="1403/01/01", valid_until="2024-12-31"),
+        _filled(
+            doc_id="doc-2",
+            effective_date="2024-01-01",
+            valid_until="1403/12/29",
+        ),
     ]
     assert metadata_tools.validate_rows(rows, ["doc-1", "doc-2"]) == []
 
 
 def test_validator_rejects_invalid_jalali_date():
-    rows = [{
-        "doc_id": "doc-1",
-        "status": "current",
-        "effective_date": "1403/13/01",
-        "valid_until": "-",
-    }]
+    rows = [_filled(effective_date="1403/13/01")]
     errors = metadata_tools.validate_rows(rows, ["doc-1"])
     assert any(error["error"] == "invalid_date" for error in errors)
 
 
 def test_normalize_rows_converts_jalali_to_gregorian():
-    rows = [{
-        "doc_id": "d",
-        "status": "CURRENT",
-        "effective_date": "1403/01/01",
-        "valid_until": "1403/12/29",
-    }]
+    rows = [_filled(effective_date="1403/01/01", valid_until="1403/12/29")]
+    rows[0]["status"] = "CURRENT"
     normalized = metadata_tools.normalize_rows(rows)
     assert normalized[0]["effective_date"] == "2024-03-20"
     assert normalized[0]["valid_until"] == "2025-03-19"
@@ -157,44 +159,102 @@ def test_normalize_rows_converts_jalali_to_gregorian():
 
 def test_validator_accepts_valid_rows():
     rows = [
-        {
-            "doc_id": "doc-1",
-            "status": "current",
-            "effective_date": "2024-01-01",
-            "valid_until": "2024-12-31",
-        },
-        {
-            "doc_id": "doc-2",
-            "status": "draft",
-            "effective_date": "2025-01-01",
-            "valid_until": "-",
-        },
+        _filled(),
+        _filled(
+            doc_id="doc-2",
+            status="draft",
+            effective_date="2025-01-01",
+        ),
     ]
     assert metadata_tools.validate_rows(rows, ["doc-1", "doc-2"]) == []
 
 
 def test_validator_rejects_invalid_status():
-    rows = [{"doc_id": "doc-1", "status": "live", "effective_date": "-", "valid_until": "-"}]
+    rows = [_filled(status="live")]
     errors = metadata_tools.validate_rows(rows, ["doc-1"])
     assert any(error["error"] == "invalid_status" for error in errors)
 
 
 def test_validator_rejects_invalid_date_format():
-    rows = [{"doc_id": "doc-1", "status": "current", "effective_date": "2024.01.01", "valid_until": "-"}]
+    rows = [_filled(effective_date="2024.01.01")]
     errors = metadata_tools.validate_rows(rows, ["doc-1"])
     assert any(error["error"] == "invalid_date_format" for error in errors)
 
 
 def test_validator_rejects_valid_until_before_effective():
-    rows = [{"doc_id": "doc-1", "status": "current", "effective_date": "2024-12-31", "valid_until": "2024-01-01"}]
+    rows = [_filled(effective_date="2024-12-31", valid_until="2024-01-01")]
     errors = metadata_tools.validate_rows(rows, ["doc-1"])
-    assert any(error["error"] == "valid_until_before_effective_date" for error in errors)
+    assert any(
+        error["error"] == "valid_until_before_effective_date"
+        for error in errors
+    )
 
 
 def test_validator_rejects_unknown_doc_id():
-    rows = [{"doc_id": "missing", "status": "current", "effective_date": "-", "valid_until": "-"}]
+    rows = [_filled(doc_id="missing")]
     errors = metadata_tools.validate_rows(rows, ["doc-1"])
     assert any(error["error"] == "doc_id_not_in_manifest" for error in errors)
+
+
+def test_validator_rejects_missing_required_columns():
+    rows = [{
+        "doc_id": "doc-1",
+        "status": "current",
+        "effective_date": "-",
+        "valid_until": "-",
+    }]
+    errors = metadata_tools.validate_rows(rows, ["doc-1"])
+    missing = {error["field"] for error in errors if error["error"] == "missing_column"}
+    assert missing == {"amends", "supersedes", "superseded_by"}
+
+
+def test_validator_accepts_valid_references():
+    rows = [
+        _filled(
+            status="superseded",
+            amends="doc-1",
+            supersedes="doc-3",
+            superseded_by="doc-2",
+        )
+    ]
+    assert metadata_tools.validate_rows(rows, ["doc-1", "doc-2", "doc-3"]) == []
+
+
+def test_validator_accepts_node_level_reference():
+    rows = [_filled(status="superseded", superseded_by="doc-2:a12")]
+    assert metadata_tools.validate_rows(rows, ["doc-1", "doc-2"]) == []
+
+
+def test_validator_rejects_unknown_references():
+    rows = [
+        _filled(
+            status="superseded",
+            amends="missing-a",
+            supersedes="missing-b",
+            superseded_by="missing-c",
+        )
+    ]
+    errors = metadata_tools.validate_rows(rows, ["doc-1", "doc-2"])
+    fields = {
+        error["field"]
+        for error in errors
+        if error["error"] == "reference_not_in_manifest"
+    }
+    assert fields == {"amends", "supersedes", "superseded_by"}
+
+
+def test_validator_requires_superseded_by_for_superseded_status():
+    rows = [_filled(status="superseded")]
+    errors = metadata_tools.validate_rows(rows, ["doc-1"])
+    assert any(
+        error["error"] == "superseded_requires_superseded_by"
+        for error in errors
+    )
+
+
+def test_validator_accepts_superseded_with_superseded_by():
+    rows = [_filled(status="superseded", superseded_by="doc-2")]
+    assert metadata_tools.validate_rows(rows, ["doc-1", "doc-2"]) == []
 
 
 def test_validator_dry_run_does_not_modify_input(tmp_path):
@@ -203,7 +263,7 @@ def test_validator_dry_run_does_not_modify_input(tmp_path):
     _write_csv(manifest, [{"doc_id": "doc-1"}])
     _write_csv(
         source,
-        [{"doc_id": "doc-1", "status": "current", "effective_date": "2024-01-01", "valid_until": "2024-12-31"}],
+        [_filled(effective_date="2024-01-01", valid_until="2024-12-31")],
     )
     before = source.read_bytes()
     rc = metadata_validate.main(
@@ -220,7 +280,7 @@ def test_validator_write_requires_yes(tmp_path):
     _write_csv(manifest, [{"doc_id": "doc-1"}])
     _write_csv(
         source,
-        [{"doc_id": "doc-1", "status": "current", "effective_date": "2024-01-01", "valid_until": "2024-12-31"}],
+        [_filled(effective_date="2024-01-01", valid_until="2024-12-31")],
     )
     before = source.read_bytes()
     rc = metadata_validate.main(
@@ -232,7 +292,7 @@ def test_validator_write_requires_yes(tmp_path):
 
 
 def test_normalize_rows_lowercases_status_and_fills_dates():
-    rows = [{"doc_id": "d", "status": "CURRENT", "effective_date": "", "valid_until": ""}]
+    rows = [_filled(status="CURRENT", effective_date="", valid_until="")]
     normalized = metadata_tools.normalize_rows(rows)
     assert normalized[0]["status"] == "current"
     assert normalized[0]["effective_date"] == "-"

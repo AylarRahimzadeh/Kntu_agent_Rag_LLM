@@ -21,7 +21,12 @@ import jdatetime
 ALLOWED_STATUSES = {"current", "superseded", "archived", "amended", "draft"}
 DATE_COLUMNS = ("effective_date", "valid_until")
 LINK_COLUMNS = ("amends", "supersedes")
-REQUIRED_VALIDATION_COLUMNS = ("doc_id", "status", "effective_date", "valid_until")
+REFERENCE_COLUMNS = ("amends", "supersedes", "superseded_by")
+REQUIRED_VALIDATION_COLUMNS = (
+    "doc_id", "status", "effective_date", "valid_until",
+    "amends", "supersedes", "superseded_by",
+)
+TEMPLATE_COLUMNS = REQUIRED_VALIDATION_COLUMNS
 _DATE_RE = re.compile(r"^(\d{4})[-/](\d{1,2})[-/](\d{1,2})$")
 _EMPTY_VALUES = {"", "-", "—", "none", "null"}
 _TO_ASCII_DIGITS = {ord(c): str(i) for i, c in enumerate("۰۱۲۳۴۵۶۷۸۹")}
@@ -40,6 +45,18 @@ def _clean(value: Any) -> str:
 
 def _is_missing(value: Any) -> bool:
     return _clean(value).lower() in _EMPTY_VALUES
+
+
+def _reference_target(value: Any) -> str:
+    """Return the doc_id part of a document/node reference.
+
+    ``METADATA_SCHEMA.md`` allows references such as ``doc-1`` and
+    ``doc-1:a12``; both are accepted, but the base doc_id must exist.
+    """
+    text = _clean(value)
+    if _is_missing(text):
+        return ""
+    return text.split(":", 1)[0].strip()
 
 
 def parse_date_value(value: Any) -> Tuple[Any, str]:
@@ -206,9 +223,7 @@ def write_audit_report(
             writer.writerow({key: row.get(key, "") for key in fieldnames})
 
     template_path = output_dir / "metadata_fill_template.csv"
-    template_fields = [
-        "doc_id", "status", "effective_date", "valid_until", "amends", "supersedes",
-    ]
+    template_fields = list(TEMPLATE_COLUMNS)
     with template_path.open("w", encoding="utf-8", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=template_fields)
         writer.writeheader()
@@ -221,6 +236,7 @@ def write_audit_report(
                     "valid_until": row.get("valid_until", "-") or "-",
                     "amends": row.get("amends", "-") or "-",
                     "supersedes": row.get("supersedes", "-") or "-",
+                    "superseded_by": row.get("superseded_by", "-") or "-",
                 }
             )
 
@@ -255,8 +271,16 @@ def write_audit_report(
         "",
         "## فایل پر کردن",
         f"- `metadata_fill_template.csv` با {audit['document_count']} ردیف.",
-        "- ستون‌ها: `doc_id,status,effective_date,valid_until,amends,supersedes`.",
+        "- ستون‌ها: `doc_id,status,effective_date,valid_until,amends,supersedes,superseded_by`.",
         "- `-` به‌معنای مقدار نامشخص/بدون ارتباط است.",
+        "",
+        "## قواعد اعتبارسنجی",
+        "- `status` فقط یکی از `current`, `superseded`, `archived`, `amended`, `draft`.",
+        "- تاریخ‌ها پس از canonicalization باید Gregorian `YYYY-MM-DD` باشند.",
+        "- `valid_until` نباید قبل از `effective_date` باشد.",
+        "- `amends`, `supersedes`, `superseded_by` باید به `doc_id` موجود در manifest "
+        "اشاره کنند (`doc_id:aN` هم پذیرفته می‌شود).",
+        "- اگر `status=superseded` باشد، `superseded_by` الزامی است.",
         "",
         "## اولویت بررسی",
     ]
@@ -366,6 +390,31 @@ def validate_rows(
                     "error": "valid_until_before_effective_date",
                 }
             )
+
+        for column in REFERENCE_COLUMNS:
+            value = _clean(row.get(column))
+            if _is_missing(value):
+                continue
+            target = _reference_target(value)
+            if target not in manifest_set:
+                errors.append(
+                    {
+                        "row": index,
+                        "field": column,
+                        "value": value,
+                        "error": "reference_not_in_manifest",
+                    }
+                )
+
+        if status == "superseded" and _is_missing(row.get("superseded_by")):
+            errors.append(
+                {
+                    "row": index,
+                    "field": "superseded_by",
+                    "value": _clean(row.get("superseded_by")),
+                    "error": "superseded_requires_superseded_by",
+                }
+            )
     return errors
 
 
@@ -383,22 +432,30 @@ def normalize_rows(rows: Sequence[Dict[str, Any]]) -> List[Dict[str, str]]:
     return normalized
 
 
+def _csv_fieldnames(path: Path) -> List[str]:
+    with Path(path).open("r", encoding="utf-8-sig", newline="") as handle:
+        reader = csv.reader(handle)
+        return next(reader, [])
+
+
 def write_validated_csv(
     input_path: Path,
     rows: Sequence[Dict[str, Any]],
 ) -> Path:
-    """Backup the input, then write normalized rows back to it."""
+    """Backup the input, then atomically write normalized rows back to it."""
     input_path = Path(input_path)
-    stamp = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S_%f")
     backup = input_path.with_name(
         "{}.bak.{}".format(input_path.name, stamp)
     )
     shutil.copy2(input_path, backup)
-    fieldnames = list(rows[0].keys()) if rows else []
-    with input_path.open("w", encoding="utf-8", newline="") as handle:
+    fieldnames = list(rows[0].keys()) if rows else _csv_fieldnames(input_path)
+    temp_path = input_path.with_name(input_path.name + ".tmp")
+    with temp_path.open("w", encoding="utf-8", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=fieldnames)
         writer.writeheader()
         writer.writerows(rows)
+    temp_path.replace(input_path)
     return backup
 
 
@@ -407,7 +464,9 @@ __all__ = [
     "DATE_COLUMNS",
     "DateParseError",
     "LINK_COLUMNS",
+    "REFERENCE_COLUMNS",
     "REQUIRED_VALIDATION_COLUMNS",
+    "TEMPLATE_COLUMNS",
     "audit_metadata",
     "load_chunk_rows",
     "load_csv_rows",
