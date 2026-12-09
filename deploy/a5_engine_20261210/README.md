@@ -71,10 +71,18 @@ upload/
 D:\Thesis\kntu-rag-release\deploy\a5_engine_20261210\upload\Agentic-RAG-Edu-engine-a5-20261210.zip
 ```
 
-- ۱۸۳ فایل، ~۰.۹۴ MB
+- ۱۸۳ فایل، ~۰.۹۵ MB
+- نسخهٔ کپی‌شده روی Desktop:
+  `C:\Users\USER\Desktop\Agentic-RAG-Edu-engine-a5-20261210.zip`
 - شامل `serving/`, `modules/`, `pipeline/`, `core/`, `config/`, `requirements.txt` و
   `A5_DEPLOY_README.md`
 - پنج فایل A5 داخل زیپ هستند.
+
+ساخت مجدد با PowerShell:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File deploy\a5_engine_20261210\build_engine_zip.ps1
+```
 
 روش جایگزینی در Kaggle:
 
@@ -88,7 +96,13 @@ D:\Thesis\kntu-rag-release\deploy\a5_engine_20261210\upload\Agentic-RAG-Edu-engi
 
 ## اجرای smoke از کجا؟
 
-دستور باید از **ریشهٔ ریپوی `kntu-rag-release`** اجرا شود، نه از `backend/` یا `testing/`:
+ساده‌ترین راه (env خودکار از `.env`):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File deploy\a5_engine_20261210\run_smoke.ps1
+```
+
+یا دستی از **ریشهٔ ریپوی `kntu-rag-release`**، نه از `backend/` یا `testing/`:
 
 ```powershell
 cd D:\Thesis\kntu-rag-release
