@@ -1,0 +1,120 @@
+{
+  "session": "A2b",
+  "calendar": "jalali",
+  "canonical_date_format": "YYYY/MM/DD",
+  "approval": "user message: APPROVE",
+  "approved_on": "2026-12-09",
+  "actor": "p1-apply-20261209",
+  "dataset": {
+    "manifest": "dataset-audit/manifest.csv",
+    "knowledge_dir": "dataset-audit/knowledge"
+  },
+  "notes": [
+    "Only the fields listed in `set` are written.",
+    "parent_doc_id stays '-' because the parent documents are not in the 183-row manifest.",
+    "bachelor-regulation_amendment-001 is archived; duplicate_of is already set and is not edited.",
+    "doctorate-regulation_amendment-001 effective_date is inferred from final approval; flagged in the approval table.",
+    "doctorate-form-003/004 approval_date is the form revision date printed on the source .doc."
+  ],
+  "patches": [
+    {
+      "doc_id": "all-regulation-001",
+      "current": {
+        "approval_date": "1402/04/25"
+      },
+      "set": {
+        "approval_date": "1402/07/01"
+      },
+      "reason": "Markdown line 635: approved in session 584/ت/1402-1401 on 1402/07/01; 1402/04/25 is the ministry letter date (line 20)."
+    },
+    {
+      "doc_id": "all-regulation_amendment-001",
+      "current": {
+        "approval_date": "1393/9/4",
+        "amendment_date": "-"
+      },
+      "set": {
+        "approval_date": "1393/09/04",
+        "amendment_date": "1393/09/04"
+      },
+      "reason": "Markdown line 201: approved in the 1393/9/4 session; canonicalisation plus separate amendment_date."
+    },
+    {
+      "doc_id": "bachelor-master-regulation-001",
+      "current": {
+        "approval_date": "1393/05/05"
+      },
+      "set": {
+        "approval_date": "1393/04/25"
+      },
+      "reason": "Markdown line 30: approved in the 1393/04/25 session; 1393/05/05 is the letter date (line 13)."
+    },
+    {
+      "doc_id": "bachelor-regulation-003",
+      "current": {
+        "effective_date": "-"
+      },
+      "set": {
+        "effective_date": "1402/06/01"
+      },
+      "reason": "Markdown line 66: approved 1402/06/01 and effective from the approval date."
+    },
+    {
+      "doc_id": "bachelor-regulation_amendment-001",
+      "current": {
+        "status": "current",
+        "approval_date": "1393/9/4"
+      },
+      "set": {
+        "status": "archived",
+        "approval_date": "1393/09/04",
+        "amendment_date": "1393/09/04"
+      },
+      "reason": "Duplicate of all-regulation_amendment-001 (identical sha256, duplicate_of already set); archived, not superseded."
+    },
+    {
+      "doc_id": "doctorate-regulation-001",
+      "current": {
+        "approval_date": "1397/03/01"
+      },
+      "set": {
+        "approval_date": "1398/03/21"
+      },
+      "reason": "Markdown line 700: approved in session 2-98 on 1398/03/21; 1397/03/01 is the ministry letter date (line 73)."
+    },
+    {
+      "doc_id": "doctorate-regulation_amendment-001",
+      "current": {
+        "approval_date": "1393/11/21",
+        "amendment_date": "-",
+        "effective_date": "-"
+      },
+      "set": {
+        "approval_date": "1394/02/01",
+        "amendment_date": "1394/02/01",
+        "effective_date": "1394/02/01"
+      },
+      "reason": "Markdown line 42: final approval 1394/02/01; 1393/11/21 is the parent instruction date (lines 21 and 42)."
+    },
+    {
+      "doc_id": "doctorate-form-003",
+      "current": {
+        "approval_date": "1394/06/63"
+      },
+      "set": {
+        "approval_date": "1394/06/11"
+      },
+      "reason": "Source .doc text '6305-11/06/1394' = 1394/06/11 + form 6305; the markdown concatenated day and form code."
+    },
+    {
+      "doc_id": "doctorate-form-004",
+      "current": {
+        "approval_date": "1388/03/63"
+      },
+      "set": {
+        "approval_date": "1388/03/09"
+      },
+      "reason": "Source .doc text '6305-09/03/1388' = 1388/03/09 + form 6305; sibling forms 6306/6303 are also 1388/03/09."
+    }
+  ]
+}
