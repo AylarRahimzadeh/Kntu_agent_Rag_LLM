@@ -1,0 +1,111 @@
+{
+  "base_version": "v1-extended-127",
+  "frozen_at": "2026-11-14",
+  "documents": 23,
+  "questions_total": 127,
+  "files": {
+    "gold_qa_extended.jsonl": "D:\\Thesis\\kntu-rag-release\\Agentic-RAG-Edu-main\\evaluation\\dataset\\gold_qa_extended.jsonl",
+    "resolved_gold_extended.jsonl": "D:\\Thesis\\kntu-rag-release\\Agentic-RAG-Edu-main\\evaluation\\dataset\\resolved_gold_extended.jsonl",
+    "EXTENDED_MANIFEST.json": "D:\\Thesis\\kntu-rag-release\\Agentic-RAG-Edu-main\\evaluation\\dataset\\EXTENDED_MANIFEST.json"
+  },
+  "hashes": {
+    "gold_qa_extended.jsonl": "86d3cda956ca60f7584d435e1f41d969e336d572751a9bb36ea7ad7f32d7d053",
+    "resolved_gold_extended.jsonl": "1837e823144001cdcb7dc87489678b48c6ad380f38aa3b4485047a397871fef5",
+    "EXTENDED_MANIFEST.json": "3458ecfa9a1885d43be215d32566863a01a20005f9180bc3fdb77202c1dbbc2d"
+  },
+  "hash_verification": {
+    "checked": {
+      "gold_qa_extended.jsonl": {
+        "expected": "86d3cda956ca60f7584d435e1f41d969e336d572751a9bb36ea7ad7f32d7d053",
+        "actual": "86d3cda956ca60f7584d435e1f41d969e336d572751a9bb36ea7ad7f32d7d053",
+        "ok": true
+      },
+      "resolved_gold_extended.jsonl": {
+        "expected": "1837e823144001cdcb7dc87489678b48c6ad380f38aa3b4485047a397871fef5",
+        "actual": "1837e823144001cdcb7dc87489678b48c6ad380f38aa3b4485047a397871fef5",
+        "ok": true
+      }
+    },
+    "ok": true
+  },
+  "categories": {
+    "factual": 31,
+    "numeric": 68,
+    "multi_hop": 7,
+    "negative": 8,
+    "conditional": 13
+  },
+  "sources": {
+    "human_verified": 126,
+    "llm_generated_unverified": 1
+  },
+  "lexical_overlap": {
+    "high": 59,
+    "paraphrase": 7,
+    "mixed": 53,
+    "none": 8
+  },
+  "document_coverage": {
+    "10_text.md": 3,
+    "11_text.md": 3,
+    "12_text.md": 3,
+    "13_text.md": 3,
+    "14_text.md": 3,
+    "15_text.md": 3,
+    "2_text.md": 6,
+    "3_text.md": 3,
+    "4_OCR.md": 13,
+    "4_text.md": 3,
+    "5_OCR.md": 3,
+    "6_OCR.md": 10,
+    "7_OCR.md": 4,
+    "7_text.md": 6,
+    "Dastour_Alamal_PhD.md": 15,
+    "aeen_nameh_kahad.md": 8,
+    "dastoorolamal_emtehanat.md": 8,
+    "elhaghiyeh_phd_pajouhesh_mehvar.md": 3,
+    "paziresh_esteedad_derakhshan.md": 6,
+    "shiveh_nameh_amoozesh.md": 14,
+    "shiveh_nameh_dastyar_amoozeshi.md": 7,
+    "taghir_reshteh_dakheli.md": 6,
+    "tashilat_shahed_isarghar.md": 7
+  },
+  "b1_targets": {
+    "total_min": 100,
+    "negative_min": 20,
+    "multi_hop_min": 20,
+    "time_sensitive_min": 20,
+    "table_based_min": 20,
+    "degrees": [
+      "bachelor",
+      "master",
+      "doctorate",
+      "all"
+    ],
+    "annotators": 2,
+    "kappa_sample_ratio": 0.3
+  },
+  "current": {
+    "total": 127,
+    "negative": 8,
+    "multi_hop": 7,
+    "time_sensitive": 0,
+    "table_based": 0,
+    "degree_labels": 0,
+    "annotator_ids": 0,
+    "kappa": null
+  },
+  "gaps": {
+    "total": 0,
+    "negative": 12,
+    "multi_hop": 13,
+    "time_sensitive": 20,
+    "table_based": 20
+  },
+  "notes": [
+    "This frozen set covers a 23-document evaluation corpus, not the 183-document production manifest.",
+    "It is already human_verified for 126/127 questions but has no per-annotator IDs or kappa.",
+    "time_sensitive and table_based are not labelled in the current schema.",
+    "No new questions were generated in this session."
+  ]
+}
