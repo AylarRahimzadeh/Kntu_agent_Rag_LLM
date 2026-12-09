@@ -397,6 +397,39 @@ _DEGREE_LABELS: tuple[tuple[str, str], ...] = (
 )
 
 
+def _normalise_degree_text(value: object) -> str:
+    """Normalise Persian/English degree text for substring matching."""
+    text = str(value or "").lower()
+    text = text.replace("\u200c", " ")  # ZWNJ -> space
+    text = text.replace("ي", "ی").replace("ك", "ک")  # Arabic yeh/kaf -> Persian
+    text = text.replace(".", "")  # "Ph.D." -> "phd"
+    return " ".join(text.split())
+
+
+def _match_degree(value: object) -> Optional[str]:
+    """Longest-label-first degree match, shared by query and profile paths."""
+    text = _normalise_degree_text(value)
+    if not text:
+        return None
+    # "کارشناسی ارشد" must win over "کارشناسی".
+    for label, degree in sorted(_DEGREE_LABELS, key=lambda item: len(item[0]), reverse=True):
+        if _normalise_degree_text(label) in text:
+            return degree
+    return None
+
+
+def _degree_from_query(question: Optional[str]) -> Optional[str]:
+    """Extract an explicit degree from the user's question."""
+    return _match_degree(question)
+
+
+def _resolve_degree(
+    question: Optional[str], student_facts: Optional[dict]
+) -> Optional[str]:
+    """Query wins over the profile; no evidence means no degree filter."""
+    return _degree_from_query(question) or _degree_from_facts(student_facts)
+
+
 def _degree_from_facts(student_facts: Optional[dict]) -> Optional[str]:
     """Extract an explicit degree from StudentFact memory.
 
@@ -414,11 +447,7 @@ def _degree_from_facts(student_facts: Optional[dict]) -> Optional[str]:
             break
     if not raw:
         return None
-    lowered = raw.lower()
-    for label, degree in _DEGREE_LABELS:
-        if label.lower() in lowered:
-            return degree
-    return None
+    return _match_degree(raw)
 
 
 def _degree_filter(degree: str) -> dict:
@@ -453,14 +482,14 @@ async def _search_real(
     ``retrieval_top_k``); ``None`` keeps the engine as the authority
     (stable-pipeline behaviour, unchanged).
 
-    Phase-3 degree filter: when the student has an explicit degree fact, the
-    first search is filtered.  If that returns ZERO sources, the filter is
-    relaxed to ``status=current`` (never immediately to the full corpus) and
-    the fallback is marked in ``retrieval_meta`` and on every source.  A
+    Phase-3 degree filter: an explicit degree in the question wins over the
+    student profile.  The first search is filtered by that degree; if it returns
+    ZERO sources, only the degree part is relaxed (``status=current`` remains)
+    and the fallback is marked in ``retrieval_meta`` and on every source.  A
     non-zero but short result is kept as-is so a master student is never shown
     a bachelor-only regulation just to fill the top-k.
     """
-    degree = _degree_from_facts(student_facts)
+    degree = _resolve_degree(question, student_facts)
     filters = _degree_filter(degree) if degree else {"status": "current"}
 
     _search_started = time.perf_counter()
