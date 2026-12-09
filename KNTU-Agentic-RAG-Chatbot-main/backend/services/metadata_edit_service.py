@@ -136,6 +136,32 @@ def _normalise_existing(field: str, value: Any) -> str:
     return _clean(value) or "-"
 
 
+def _raw_or_normalised(field: str, value: Any) -> str:
+    """Return the value as stored, falling back to the normal form when empty.
+
+    Audit entries use this so a canonicalisation edit (``1393/9/4`` ->
+    ``1393/09/04``) records the real before value, not the normalised one.
+    """
+    text = _clean(value)
+    if text:
+        return text
+    return _normalise_existing(field, value)
+
+
+def _field_changed(field: str, current_value: Any, value: str) -> bool:
+    """Whether ``value`` must be written for ``field``.
+
+    A date/status patch is also a change when the stored text is not canonical,
+    even if the semantic value is identical.  Without this, a manifest holding
+    ``1393/9/4`` would never be rewritten to the approved ``1393/09/04``.
+    """
+    if _normalise_existing(field, current_value) != value:
+        return True
+    if field in DATE_FIELDS or field == "status":
+        return _clean(current_value) != value
+    return False
+
+
 def _load_manifest(path: Path) -> Tuple[List[str], List[Dict[str, str]]]:
     with Path(path).open("r", encoding="utf-8-sig", newline="") as handle:
         reader = csv.DictReader(handle)
@@ -147,13 +173,36 @@ def _load_manifest(path: Path) -> Tuple[List[str], List[Dict[str, str]]]:
     return fieldnames, rows
 
 
-def _manifest_csv_text(fieldnames: Sequence[str], rows: Sequence[Dict[str, Any]]) -> str:
+def _manifest_format(path: Path) -> Dict[str, str]:
+    """Detect the manifest's BOM and line ending style.
+
+    The manifest is the dataset's source of truth; an edit must not silently
+    reformat the whole file.  ``utf-8-sig`` keeps the BOM when present and the
+    detected line terminator keeps CRLF/LF stable.
+    """
+    raw = Path(path).read_bytes()
+    encoding = "utf-8-sig" if raw.startswith(b"\xef\xbb\xbf") else "utf-8"
+    crlf = raw.count(b"\r\n")
+    lf = raw.count(b"\n") - crlf
+    return {
+        "encoding": encoding,
+        "lineterminator": "\r\n" if crlf > lf else "\n",
+    }
+
+
+def _manifest_csv_text(
+    fieldnames: Sequence[str],
+    rows: Sequence[Dict[str, Any]],
+    *,
+    lineterminator: str = "\n",
+) -> str:
     buffer = io.StringIO()
     writer = csv.DictWriter(
         buffer,
         fieldnames=list(fieldnames),
-        lineterminator="\n",
+        lineterminator=lineterminator,
         extrasaction="ignore",
+        restval="-",
     )
     writer.writeheader()
     writer.writerows(rows)
@@ -442,10 +491,10 @@ def update_document_metadata(
     changed_fields = [
         field
         for field, value in normalized.items()
-        if _normalise_existing(field, current.get(field)) != value
+        if _field_changed(field, current.get(field), value)
     ]
     before = {
-        field: _normalise_existing(field, current.get(field))
+        field: _raw_or_normalised(field, current.get(field))
         for field in normalized
     }
     after = {field: normalized[field] for field in normalized}
@@ -469,6 +518,7 @@ def update_document_metadata(
         return base_result
 
     backup_dir = _backup_dataset(manifest_path, knowledge_dir, backup_root)
+    manifest_format = _manifest_format(manifest_path)
 
     new_rows: List[Dict[str, Any]] = []
     for row in rows:
@@ -497,8 +547,12 @@ def update_document_metadata(
     try:
         manifest_tmp = manifest_path.with_name(manifest_path.name + ".tmp")
         manifest_tmp.write_text(
-            _manifest_csv_text(fieldnames, new_rows),
-            encoding="utf-8",
+            _manifest_csv_text(
+                fieldnames,
+                new_rows,
+                lineterminator=manifest_format["lineterminator"],
+            ),
+            encoding=manifest_format["encoding"],
             newline="",
         )
         staged.append((manifest_tmp, manifest_path))

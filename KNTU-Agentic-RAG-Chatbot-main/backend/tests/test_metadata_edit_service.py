@@ -319,3 +319,50 @@ def test_failure_restores_manifest_from_backup(tmp_path, monkeypatch):
         )
     assert manifest.read_bytes() == original
     assert not list(knowledge.glob("*.tmp"))
+
+
+def _rewrite_manifest(manifest: Path, rows) -> None:
+    """Rewrite the fixture manifest with a BOM and CRLF line endings."""
+    with manifest.open("w", encoding="utf-8-sig", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=FIELDS)
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def test_write_canonicalizes_unpadded_date_and_preserves_format(tmp_path):
+    manifest, knowledge = _fixture(tmp_path)
+    rows = _read_manifest(manifest)
+    for row in rows:
+        if row["doc_id"] == "doc-1":
+            row["approval_date"] = "1403/1/1"
+    _rewrite_manifest(manifest, rows)
+
+    result = _call(manifest, knowledge, {"approval_date": "1403/01/01"}, write=True)
+
+    assert result["changed"] is True
+    assert "approval_date" in result["changed_fields"]
+    assert result["before"]["approval_date"] == "1403/1/1"
+
+    raw = manifest.read_bytes()
+    assert raw.startswith(b"\xef\xbb\xbf")
+    assert b"\r\n" in raw
+
+    row = {r["doc_id"]: r for r in _read_manifest(manifest)}["doc-1"]
+    assert row["approval_date"] == "1403/01/01"
+
+    audit = _read_jsonl(tmp_path / "audit.jsonl")[-1]
+    assert audit["before"]["approval_date"] == "1403/1/1"
+    assert audit["after"]["approval_date"] == "1403/01/01"
+
+    second = _call(manifest, knowledge, {"approval_date": "1403/01/01"}, write=True)
+    assert second["changed"] is False
+
+
+def test_new_optional_columns_default_to_dash(tmp_path):
+    manifest, knowledge = _fixture(tmp_path)
+    _call(manifest, knowledge, {"approval_date": "1402/07/01"}, write=True)
+
+    rows = {r["doc_id"]: r for r in _read_manifest(manifest)}
+    assert rows["doc-1"]["amendment_date"] == "-"
+    assert rows["doc-2"]["amendment_date"] == "-"
+    assert rows["doc-2"]["parent_doc_id"] == "-"
