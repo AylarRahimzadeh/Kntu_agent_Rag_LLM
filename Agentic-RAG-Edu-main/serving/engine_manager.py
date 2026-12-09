@@ -486,6 +486,7 @@ class EngineManager:
             "regulation_key": str(meta.get("regulation_key") or "").strip() or None,
             "regulation_year": year or None,
             "approval_date": str(meta.get("approval_date") or "").strip() or None,
+            "amendment_date": str(meta.get("amendment_date") or "").strip() or None,
             "issued_by": str(meta.get("issued_by") or "").strip() or None,
             "is_current": bool(meta.get("is_current", True)),
             # Phase-3 knowledge-base metadata (None/0 when absent on an older
@@ -500,7 +501,9 @@ class EngineManager:
             "status": str(meta.get("status") or "").strip() or None,
             "effective_date": str(meta.get("effective_date") or "").strip() or None,
             "valid_until": str(meta.get("valid_until") or "").strip() or None,
+            "parent_doc_id": str(meta.get("parent_doc_id") or "").strip() or None,
             "superseded_by": str(meta.get("superseded_by") or "").strip() or None,
+            "calendar": str(meta.get("calendar") or "jalali"),
             "degree": list(meta.get("degree") or []),
             "year_label": str(meta.get("year_label") or "").strip() or None,
             # Node-coverage manifest (decoded by ChromaDBStore) — lets the

@@ -216,8 +216,16 @@ class RAGOrchestrator:
             "regulation_key",
             "regulation_year",
             "approval_date",
+            "amendment_date",
             "issued_by",
             "is_current",
+            "status",
+            "effective_date",
+            "valid_until",
+            "parent_doc_id",
+            "superseded_by",
+            "amends",
+            "supersedes",
             "calendar",
         )
         source = metadata or {}

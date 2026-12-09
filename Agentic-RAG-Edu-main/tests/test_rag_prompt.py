@@ -76,7 +76,10 @@ def test_compact_citation_header_uses_v2_metadata():
         "clause_no": 1,
         "page": 17,
         "status": "current",
+        "amendment_date": "1402/06/01",
         "effective_date": "1402/05/01",
+        "valid_until": "1404/12/29",
+        "parent_doc_id": "all-regulation-000",
         "topic": "آموزشی",
         # Bulky audit-only fields: must never appear in the prompt.
         "text_original": "متن اصلی محرمانه",
@@ -96,7 +99,10 @@ def test_compact_citation_header_uses_v2_metadata():
         "بند: 1",
         "صفحه: 17",
         "وضعیت: جاری",
+        "اصلاحیه: 1402/06/01",
         "اجرا: 1402/05/01",
+        "اعتبار تا: 1404/12/29",
+        "سند والد: all-regulation-000",
         "موضوع: آموزشی",
         "متن اصلاح‌شده ماده چهل و سه.",
     ):

@@ -249,7 +249,10 @@ class CitationPromptBuilder:
         clause_no = _positive_int(meta.get("clause_no"))
         page = _positive_int(meta.get("page"))
         status = _clean_text(meta.get("status"))
+        amendment_date = _clean_text(meta.get("amendment_date"))
         effective_date = _clean_text(meta.get("effective_date"))
+        valid_until = _clean_text(meta.get("valid_until"))
+        parent_doc_id = _clean_text(meta.get("parent_doc_id"))
         topic = _clean_text(meta.get("topic"))
 
         if title:
@@ -268,8 +271,14 @@ class CitationPromptBuilder:
             identity.append(f"صفحه: {page}")
         if status:
             identity.append(f"وضعیت: {_STATUS_LABELS.get(status, status)}")
+        if amendment_date:
+            identity.append(f"اصلاحیه: {amendment_date}")
         if effective_date:
             identity.append(f"اجرا: {effective_date}")
+        if valid_until:
+            identity.append(f"اعتبار تا: {valid_until}")
+        if parent_doc_id:
+            identity.append(f"سند والد: {parent_doc_id}")
         # Topic is useful but optional; include it only while the header stays
         # compact.  240 characters is far below one retrieved chunk's budget.
         if topic and len(" | ".join(identity)) <= 240:

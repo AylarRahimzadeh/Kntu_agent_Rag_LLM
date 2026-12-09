@@ -56,7 +56,7 @@
   "files": {
     "structured/structured_answer.system.txt": {
       "chars": 3929,
-      "sha256": "6c96b7820930a2eddf0728bb51ce3dd981bf0cfbafa5fc83442fe0d2160b1f7e"
+      "sha256": "1a7363bda4627213c050af78713555be917265f4ad3bf44b8ca756b4c18101ca"
     },
     "structured/structured_answer.user.txt": {
       "chars": 42,
@@ -64,7 +64,7 @@
     },
     "structured/structured_clarify.system.txt": {
       "chars": 4413,
-      "sha256": "20bd89e6b4b10886bec3b0ac8f04eeeb5cfaf521fc9f507b4614aaa7861dc1a4"
+      "sha256": "29918b3776b9fa0f356ce71fcc2c49ff97f572380dcb0646f22ec608e3df8b99"
     },
     "structured/structured_clarify.user.txt": {
       "chars": 35,
@@ -72,7 +72,7 @@
     },
     "structured/structured_decline.system.txt": {
       "chars": 3717,
-      "sha256": "964a29a7523e05a94b6450fd2186eb46c3f2bc81c23304a313f91cd97055fad6"
+      "sha256": "7d5f85a4d148f632b1203ee7eed17c1a734ac617e0df8332b85cd56c98ffcd31"
     },
     "structured/structured_decline.user.txt": {
       "chars": 36,
@@ -80,7 +80,7 @@
     },
     "structured/structured_injection.system.txt": {
       "chars": 3676,
-      "sha256": "888596af02f2d8176a4262657e673d776e67255895e3442413b05bbbf928b5fe"
+      "sha256": "24c993d9280764c3c88c25fe2d83fcf996fd5ffce0e27d7ff64f6c18834c5146"
     },
     "structured/structured_injection.user.txt": {
       "chars": 18,
@@ -88,7 +88,7 @@
     },
     "structured/structured_multi_edition.system.txt": {
       "chars": 4246,
-      "sha256": "20fecb60ac165901a11958cdb08a27b138dad3f4a29f6e8d3ff81b246a29d3d2"
+      "sha256": "795b60435015653e07a17b3749e51c40fbb0c69c25b67035660ce07a21961299"
     },
     "structured/structured_multi_edition.user.txt": {
       "chars": 26,
@@ -96,7 +96,7 @@
     },
     "structured/structured_multi_source.system.txt": {
       "chars": 4310,
-      "sha256": "bfeeda358b5e2e60e6cef4b4b23c7f375d6646563391019d6d5f7d2c7b0c1c43"
+      "sha256": "2cc5e4eef6ddeeb27f1e6a330b97125515925697dcd61ba1591199044ea2cdb5"
     },
     "structured/structured_multi_source.user.txt": {
       "chars": 32,
@@ -112,7 +112,7 @@
     },
     "structured/structured_redirect.system.txt": {
       "chars": 3717,
-      "sha256": "964a29a7523e05a94b6450fd2186eb46c3f2bc81c23304a313f91cd97055fad6"
+      "sha256": "7d5f85a4d148f632b1203ee7eed17c1a734ac617e0df8332b85cd56c98ffcd31"
     },
     "structured/structured_redirect.user.txt": {
       "chars": 29,
@@ -128,7 +128,7 @@
     },
     "structured/structured_stale.system.txt": {
       "chars": 3869,
-      "sha256": "ef67e637e7110f9e6a2a2eb42e1972575d4a4b8c77030a3ee0d428743ea217a1"
+      "sha256": "1bc33a26cf179f89cb35859e0f146a9f85b956398e701408c2b51fe762fb3a54"
     },
     "structured/structured_stale.user.txt": {
       "chars": 35,

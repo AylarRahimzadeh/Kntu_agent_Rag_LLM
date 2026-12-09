@@ -2,24 +2,27 @@
 """Source status/validity helpers for the live prompts (PE-T22).
 
 The retrieval engine carries regulation metadata such as ``status``,
-``effective_date``, ``valid_until`` and ``superseded_by``. This module turns
-that metadata into compact prompt-header lines and a human warning when a
-source is not current or has expired.
+``approval_date``, ``amendment_date``, ``effective_date``, ``valid_until``,
+``parent_doc_id`` and ``superseded_by``.  This module turns that metadata into
+compact prompt-header lines and a human warning when a source is not current
+or has expired.
 
-Dates may be Gregorian (``YYYY-MM-DD``) or Jalali (``YYYY/MM/DD``); both are
-normalised for comparison against today. Parsing is best-effort: an unknown
-format never breaks a chat turn.
+All dates are **Jalali**.  ``YYYY-MM-DD`` is accepted only as a separator
+variant of the same Jalali date.  There is no Jalali ↔ Gregorian conversion;
+comparisons use ``jdatetime`` and ``jdatetime.date.today()``.
 """
 from __future__ import annotations
 
 import re
-from datetime import date
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional
+
+import jdatetime
 
 STATUS_LABELS = {
     "current": "جاری",
     "superseded": "منسوخ",
     "archived": "بایگانی‌شده",
+    "amended": "اصلاح‌شده",
     "expired": "منقضی",
 }
 _EMPTY_VALUES = {"", "-", "none", "null", "nan"}
@@ -48,65 +51,42 @@ def _status(source: Dict[str, Any]) -> str:
     return status
 
 
-def _jalali_to_gregorian(jy: int, jm: int, jd: int) -> date:
-    """Convert a Jalali date to Gregorian using the standard 33-year cycle."""
-    jy += 1595
-    days = -355668 + (365 * jy) + ((jy // 33) * 8) + (((jy % 33) + 3) // 4) + jd
-    if jm < 7:
-        days += (jm - 1) * 31
-    else:
-        days += ((jm - 7) * 30) + 186
-    gy = 400 * (days // 146097)
-    days %= 146097
-    if days > 36524:
-        days -= 1
-        gy += 100 * (days // 36524)
-        days %= 36524
-        if days >= 365:
-            days += 1
-    gy += 4 * (days // 1461)
-    days %= 1461
-    if days > 365:
-        gy += (days - 1) // 365
-        days = (days - 1) % 365
-    gd = days + 1
-    leap = gy % 4 == 0 and (gy % 100 != 0 or gy % 400 == 0)
-    month_days = [
-        0, 31, 29 if leap else 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31,
-    ]
-    gm = 1
-    while gm <= 12 and gd > month_days[gm]:
-        gd -= month_days[gm]
-        gm += 1
-    return date(gy, gm, gd)
+def parse_date(value: Any) -> Optional[jdatetime.date]:
+    """Parse a Jalali ``YYYY/MM/DD`` (or ``YYYY-MM-DD``) date.
 
-
-def parse_date(value: Any) -> Optional[date]:
-    """Parse Gregorian/Jalali ``YYYY-MM-DD`` or ``YYYY/MM/DD``; else ``None``."""
+    Gregorian years (``year >= 1700``) and malformed values return ``None``;
+    no conversion is attempted.
+    """
     text = _clean(value).translate(_DIGIT_MAP)
     match = _DATE_RE.match(text)
     if not match:
         return None
     year, month, day = (int(part) for part in match.groups())
+    if year >= 1700:
+        return None
     if not (1 <= month <= 12 and 1 <= day <= 31):
         return None
     try:
-        if year < 1700:
-            return _jalali_to_gregorian(year, month, day)
-        return date(year, month, day)
+        return jdatetime.date(year, month, day)
     except (TypeError, ValueError):
         return None
 
 
-def is_expired(valid_until: Any, today: Optional[date] = None) -> Optional[bool]:
+def is_expired(
+    valid_until: Any,
+    today: Optional[jdatetime.date] = None,
+) -> Optional[bool]:
     """``True``/``False`` when a date is parseable, ``None`` when unknown."""
     parsed = parse_date(valid_until)
     if parsed is None:
         return None
-    return parsed < (today or date.today())
+    return parsed < (today or jdatetime.date.today())
 
 
-def validity_state(source: Dict[str, Any], today: Optional[date] = None) -> str:
+def validity_state(
+    source: Dict[str, Any],
+    today: Optional[jdatetime.date] = None,
+) -> str:
     """Return ``current``, ``stale``, ``expired`` or ``unknown``."""
     status = _status(source)
     expired = is_expired(source.get("valid_until"), today=today)
@@ -119,7 +99,10 @@ def validity_state(source: Dict[str, Any], today: Optional[date] = None) -> str:
     return "unknown"
 
 
-def warning_note(source: Dict[str, Any], today: Optional[date] = None) -> str:
+def warning_note(
+    source: Dict[str, Any],
+    today: Optional[jdatetime.date] = None,
+) -> str:
     """Persian warning for a stale/expired source; empty when fine/unknown."""
     parts: List[str] = []
     status = _status(source)
@@ -148,12 +131,18 @@ def validity_fields(
     status = _status(source)
     if status:
         lines.append("وضعیت: {}".format(status_label(status)))
+    amendment_date = _clean(source.get("amendment_date"))
+    if amendment_date:
+        lines.append("تاریخ اصلاحیه: {}".format(fmt(amendment_date)))
     effective_date = _clean(source.get("effective_date"))
     if effective_date:
         lines.append("تاریخ اجرا: {}".format(fmt(effective_date)))
     valid_until = _clean(source.get("valid_until"))
     if valid_until:
         lines.append("اعتبار تا: {}".format(fmt(valid_until)))
+    parent_doc_id = _clean(source.get("parent_doc_id"))
+    if parent_doc_id:
+        lines.append("سند والد: {}".format(parent_doc_id))
     superseded_by = _clean(source.get("superseded_by"))
     if superseded_by:
         lines.append("جایگزین‌شده با: {}".format(fmt(superseded_by)))

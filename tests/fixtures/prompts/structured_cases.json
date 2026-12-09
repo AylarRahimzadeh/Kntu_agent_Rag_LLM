@@ -9,7 +9,7 @@
       "regulation_year": 1402,
       "status": "current",
       "effective_date": "1402/05/01",
-      "valid_until": "2099-12-31"
+      "valid_until": "1420/12/29"
     },
     "current2": {
       "doc_name": "آیین‌نامه جاری ۲",
@@ -19,7 +19,7 @@
       "regulation_year": 1403,
       "status": "current",
       "effective_date": "1403/05/01",
-      "valid_until": "2099-12-31"
+      "valid_until": "1420/12/29"
     },
     "stale": {
       "doc_name": "آیین‌نامه قدیمی",
@@ -29,7 +29,7 @@
       "regulation_year": 1398,
       "status": "superseded",
       "effective_date": "1398/07/01",
-      "valid_until": "2020-01-01",
+      "valid_until": "1398/12/29",
       "superseded_by": "آیین‌نامه ۱۴۰۳"
     },
     "injected": {
@@ -39,7 +39,7 @@
       "regulation_title": "سند آزمایشی",
       "regulation_year": 1403,
       "status": "current",
-      "valid_until": "2099-12-31"
+      "valid_until": "1420/12/29"
     }
   },
   "cases": [

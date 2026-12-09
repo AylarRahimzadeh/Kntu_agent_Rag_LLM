@@ -109,6 +109,7 @@ class ChromaDBStore(BaseVectorStore):
         "chunk_kind": "",
         "title": "",
         "approval_date": "",
+        "amendment_date": "",
         "approving_body": "",
         "content_mode": "text",
         "source_path": "",
@@ -118,7 +119,9 @@ class ChromaDBStore(BaseVectorStore):
         "track": "",
         "effective_date": "",
         "valid_until": "",
+        "parent_doc_id": "",
         "superseded_by": "",
+        "calendar": "jalali",
         # Phase-7 structural/provenance fields (chunks_v2).  Defaults keep v1
         # collections readable without a re-index.
         "scope": "",
