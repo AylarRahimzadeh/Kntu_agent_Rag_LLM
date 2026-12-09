@@ -54,9 +54,9 @@ dry-run: `changed=True`، بدون warning.
 این فایل مشتق‌شده از نظر `approving_body` از قبل نسبت به manifest کهنه است (مثلاً `bachelor-regulation_amendment-001`).
 پیشنهاد: بعد از تثبیت A2c، این mirror را از manifest بازتولید کن؛ فعلاً فقط `status` سند duplicate در A2b همگام شد.
 
-## ۶. interlock جدید `build_manifest.py`
+## ۶. `build_manifest.py`: interlock + merge
 
-`build_manifest.py` حالا قبل از هر rebuild چک می‌کند که manifest دارای metadata تأییدشده/غنی‌شده نباشد. اگر باشد، با پیام واضح **abort** می‌کند:
+`build_manifest.py` قبل از هر rebuild چک می‌کند که manifest دارای metadata تأییدشده/غنی‌شده نباشد. اگر باشد، بدون flag با پیام واضح **abort** می‌کند:
 
 ```
 REFUSING to overwrite .../manifest.csv ...
@@ -66,11 +66,13 @@ REFUSING to overwrite .../manifest.csv ...
 ```
 
 اجرای واقعی تست شد: `rc=1` و hash هر سه فایل `manifest.csv` / `manifest_review.csv` / `manifest_stats.json` بدون تغییر ماند.
-برای rebuild عمدی، `--allow-metadata-loss` لازم است.
 
-تست: `testing/tests/test_build_manifest_guard.py` — ۴ تست پاس.
+دو مسیر عمدی:
 
-**این interlock جای merge کامل را نمی‌گیرد**؛ merge واقعی (حفظ فیلدها در rebuild) همچنان در A2c باز است.
+- `--merge-approved-metadata`: metadata را از manifest قبلی با `source_path` (و fallback یکتای `sha256`) حفظ می‌کند؛ ستون‌های شناخته‌شده حفظ می‌شوند و تغییر `doc_id`/ستون ناشناخته warning می‌دهد.
+- `--allow-metadata-loss`: rebuild تمیز با حذف metadata؛ فقط برای discard عمدی.
+
+تست‌ها: `testing/tests/test_build_manifest_guard.py` (۴) + `testing/tests/test_build_manifest_merge.py` (۶) = **۱۰ passed**.
 
 ## ۷. dry-run
 
@@ -85,10 +87,6 @@ REFUSING to overwrite .../manifest.csv ...
 ## ۸. وضعیت تأیید
 
 - مورد ۱ (دو تاریخ canonical) ✅ انجام شد — commit `52ec5a6`.
-- مورد ۲ (`doctorate-regulation-002`) هنوز نیاز به تأیید صریح دارد:
-
-```text
-APPROVE A2c: doctorate-regulation-002
-```
-
-- مورد ۳ (calendar) و merge کامل rebuild به تأیید/جلسهٔ جدا نیاز دارند.
+- مورد ۲ (`doctorate-regulation-002`) ✅ انجام شد — commit `540b0a4` (بر اساس «ادامه بده»).
+- merge کامل rebuild ✅ انجام شد — commit `7278bed` (`--merge-approved-metadata`).
+- مورد ۳ (calendar column) تنها مورد باقی‌ماندهٔ A2c است و به تصمیم/backfill جدا نیاز دارد.
