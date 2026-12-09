@@ -17,7 +17,9 @@ import Badge from '../../components/ui/Badge'
 import EmptyState from '../../components/ui/EmptyState'
 import Markdown from '../../components/ui/Markdown'
 import Skeleton from '../../components/ui/Skeleton'
-import { Field, Input, Select } from '../../components/ui/Field'
+import { Input } from '../../components/ui/Field'
+import DocumentMetadataModal from '../../components/admin/DocumentMetadataModal'
+import { useAuth } from '../../context/AuthContext'
 import { useToast } from '../../context/ToastContext'
 import * as datasetService from '../../services/datasetService'
 
@@ -107,6 +109,8 @@ function groupArticles(doc) {
 
 export default function DatasetPage() {
   const toast = useToast()
+  const { currentUser } = useAuth()
+  const isSuper = currentUser?.admin_level === 'super'
   const [filters, setFilters] = useState({
     degree: '',
     doc_type: '',
@@ -129,14 +133,7 @@ export default function DatasetPage() {
   const [inDocQ, setInDocQ] = useState('')
   const [matches, setMatches] = useState([])
   const [sentences, setSentences] = useState(null)
-  const [editing, setEditing] = useState(false)
-  const [editForm, setEditForm] = useState({
-    year: '',
-    approving_body: '',
-    topic: '',
-    status: 'current',
-  })
-  const [saving, setSaving] = useState(false)
+  const [metadataOpen, setMetadataOpen] = useState(false)
   const [fileLoading, setFileLoading] = useState(false)
 
   const loadList = useCallback(async () => {
@@ -179,12 +176,6 @@ export default function DatasetPage() {
       .then((data) => {
         if (cancelled) return
         setDoc(data)
-        setEditForm({
-          year: data.year === '-' ? '' : data.year || '',
-          approving_body: data.approving_body === '-' ? '' : data.approving_body || '',
-          topic: data.topic || '',
-          status: data.status || 'current',
-        })
         const first = data.articles?.[0]
         if (first) {
           setActiveArticle(first.article_no)
@@ -301,31 +292,6 @@ export default function DatasetPage() {
       toast.error(error?.response?.data?.detail || 'دریافت فایل اصلی ناموفق بود')
     } finally {
       setFileLoading(false)
-    }
-  }
-
-  const saveMetadata = async () => {
-    if (!doc) return
-    setSaving(true)
-    try {
-      const updated = await datasetService.patchDocument(doc.doc_id, {
-        year: editForm.year || '-',
-        approving_body: editForm.approving_body || '-',
-        topic: editForm.topic || '',
-        status: editForm.status,
-      })
-      setDoc(updated)
-      setEditing(false)
-      toast.success(
-        updated.reindex_pending
-          ? 'ذخیره شد؛ بازسازی ایندکس/متادیتای موتور لازم است'
-          : 'فراداده ذخیره شد',
-      )
-      loadList()
-    } catch (error) {
-      toast.error(error?.response?.data?.detail || 'ذخیرهٔ فراداده ناموفق بود')
-    } finally {
-      setSaving(false)
     }
   }
 
@@ -498,6 +464,9 @@ export default function DatasetPage() {
                           {STATUS_LABELS[doc.status] || doc.status}
                         </Badge>
                         {doc.has_overrides && <Badge variant="warning">ویرایش‌شده</Badge>}
+                        {doc.reindex_pending && (
+                          <Badge variant="warning">بازسازی ایندکس لازم است</Badge>
+                        )}
                       </div>
                     </div>
                     <div className="flex flex-wrap gap-2">
@@ -519,14 +488,16 @@ export default function DatasetPage() {
                         <DocumentTextIcon className="h-4 w-4" />
                         {fullLoading ? 'در حال بارگذاری…' : 'متن کامل'}
                       </button>
-                      <button
-                        type="button"
-                        onClick={() => setEditing((value) => !value)}
-                        className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-borderSubtle px-3 text-sm text-ink ui-hover-surface"
-                      >
-                        <PencilSquareIcon className="h-4 w-4" />
-                        ویرایش فراداده
-                      </button>
+                      {isSuper && (
+                        <button
+                          type="button"
+                          onClick={() => setMetadataOpen(true)}
+                          className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-borderSubtle px-3 text-sm text-ink ui-hover-surface"
+                        >
+                          <PencilSquareIcon className="h-4 w-4" />
+                          ویرایش فراداده
+                        </button>
+                      )}
                     </div>
                   </div>
                   {doc.duplicate_of && (
@@ -539,43 +510,6 @@ export default function DatasetPage() {
                       سرفصل این سند در داده کامل نیست؛ متن از واحدهای استخراج‌شده نمایش داده می‌شود.
                       برای جدول اصلی از دکمهٔ «متن کامل» استفاده کنید.
                     </p>
-                  )}
-                  {editing && (
-                    <div className="mt-3 grid gap-3 rounded-xl border border-borderSubtle bg-surfaceSubtle p-3 md:grid-cols-2">
-                      <Field label="سال">
-                        <Input value={editForm.year} onChange={(e) => setEditForm((p) => ({ ...p, year: e.target.value }))} placeholder="۱۴۰۲ یا -" />
-                      </Field>
-                      <Field label="مرجع تصویب">
-                        <Input value={editForm.approving_body} onChange={(e) => setEditForm((p) => ({ ...p, approving_body: e.target.value }))} />
-                      </Field>
-                      <Field label="موضوع">
-                        <Input value={editForm.topic} onChange={(e) => setEditForm((p) => ({ ...p, topic: e.target.value }))} />
-                      </Field>
-                      <Field label="وضعیت">
-                        <Select value={editForm.status} onChange={(e) => setEditForm((p) => ({ ...p, status: e.target.value }))}>
-                          {Object.entries(STATUS_LABELS).map(([value, label]) => (
-                            <option key={value} value={value}>{label}</option>
-                          ))}
-                        </Select>
-                      </Field>
-                      <div className="flex gap-2 md:col-span-2">
-                        <button
-                          type="button"
-                          disabled={saving}
-                          onClick={saveMetadata}
-                          className="h-10 rounded-lg bg-kntu-navy px-4 text-sm font-medium text-white disabled:opacity-50 dark:bg-kntu-navyLight dark:text-night-950"
-                        >
-                          {saving ? 'در حال ذخیره…' : 'ذخیره'}
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setEditing(false)}
-                          className="h-10 rounded-lg border border-borderSubtle px-4 text-sm ui-hover-surface"
-                        >
-                          انصراف
-                        </button>
-                      </div>
-                    </div>
                   )}
                 </header>
 
@@ -807,6 +741,17 @@ export default function DatasetPage() {
           </section>
         </div>
       </ContentContainer>
+
+      <DocumentMetadataModal
+        doc={doc}
+        open={metadataOpen}
+        variant="dataset"
+        onClose={() => setMetadataOpen(false)}
+        onSaved={(updated) => {
+          setDoc((prev) => ({ ...(prev || {}), ...(updated || {}) }))
+          loadList()
+        }}
+      />
     </>
   )
 }

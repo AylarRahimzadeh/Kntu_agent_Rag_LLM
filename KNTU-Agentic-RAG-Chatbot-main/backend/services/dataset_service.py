@@ -6,12 +6,12 @@ article/note tree, ``knowledge/outline.jsonl`` holds the non-article outline,
 and ``final_database/`` holds the original files.  Nothing here indexes or
 rewrites the corpus.
 
-Metadata edits are stored in a small sidecar JSON (``metadata_overrides.json``)
-instead of mutating the generated manifest.  That keeps the audit trail
-reversible and lets the indexer/owner decide when to rebuild retrieval
-metadata.  The API response exposes ``has_overrides`` and the service records
-``reindex_pending`` so a status/degree change never silently diverges from
-Chroma without a visible marker.
+The legacy sidecar JSON (``metadata_overrides.json``) is still supported for
+year/approving_body/topic edits.  The supervisor-only Jalali metadata path
+(``/api/admin/dataset/{doc_id}/metadata``) delegates to
+``metadata_edit_service``, which writes the manifest and knowledge JSONL with a
+timestamped backup and sets ``reindex_pending``.  Both paths expose
+``reindex_pending`` so a metadata change never silently diverges from Chroma.
 """
 
 from __future__ import annotations
@@ -194,6 +194,20 @@ def _apply_overrides(row: dict, overrides: Dict[str, dict]) -> dict:
     return merged
 
 
+def _parent_approval_date(row: dict) -> str:
+    """Read the parent's Jalali approval date via ``parent_doc_id``.
+
+    The parent date is intentionally never stored on the child row.
+    """
+    parent_id = str(row.get("parent_doc_id") or "").strip()
+    if parent_id in ("", "-"):
+        return "-"
+    for candidate in _load_manifest():
+        if candidate.get("doc_id") == parent_id:
+            return candidate.get("approval_date") or "-"
+    return "-"
+
+
 def _doc_payload(row: dict, articles: Dict[str, dict]) -> dict:
     doc = articles.get(row["doc_id"]) or {}
     return {
@@ -211,8 +225,14 @@ def _doc_payload(row: dict, articles: Dict[str, dict]) -> dict:
         "topic": row.get("topic") or "",
         "approving_body": row.get("approving_body") or "-",
         "approval_date": row.get("approval_date") or "-",
+        "amendment_date": row.get("amendment_date") or "-",
         "effective_date": row.get("effective_date") or "-",
         "valid_until": row.get("valid_until") or "-",
+        "parent_doc_id": row.get("parent_doc_id") or "-",
+        "parent_approval_date": _parent_approval_date(row),
+        "amends": row.get("amends") or "-",
+        "supersedes": row.get("supersedes") or "-",
+        "superseded_by": row.get("superseded_by") or "-",
         "article_count": _as_int(row.get("article_count")),
         "note_count": _as_int(row.get("note_count")),
         "content_mode": row.get("content_mode") or "text",
@@ -369,6 +389,12 @@ def get_document(doc_id: str) -> dict:
         }
         for section in outline
     ]
+    try:
+        from services import settings_service
+
+        payload["reindex_pending"] = settings_service.is_reindex_pending()
+    except Exception:  # pragma: no cover - optional in unit tests
+        payload["reindex_pending"] = False
     return payload
 
 

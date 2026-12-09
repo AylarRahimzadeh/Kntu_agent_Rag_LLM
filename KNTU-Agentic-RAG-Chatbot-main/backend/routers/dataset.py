@@ -14,8 +14,9 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from fastapi.responses import FileResponse
 
 from routers.admin import _require_admin as _require_officer
-from schemas import DatasetPatch
-from services import dataset_service
+from routers.admin import _require_super_admin
+from schemas import DatasetMetadataPatch, DatasetPatch
+from services import dataset_service, metadata_edit_service
 
 router = APIRouter(prefix="/admin/dataset", tags=["dataset"])
 
@@ -143,13 +144,46 @@ def get_dataset_file(
     )
 
 
+@router.patch("/{doc_id}/metadata")
+def patch_dataset_metadata(
+    doc_id: str,
+    body: DatasetMetadataPatch,
+    actor: dict = Depends(_require_super_admin),
+):
+    """Supervisor-only Jalali metadata edit (manifest + knowledge JSONL).
+
+    The shared service validates, backs up, writes atomically, appends an audit
+    entry and sets ``reindex_pending``.
+    """
+    patch = body.model_dump(exclude_unset=True)
+    try:
+        result = metadata_edit_service.update_document_metadata(
+            doc_id, patch, actor=actor.get("username"), write=True
+        )
+    except metadata_edit_service.MetadataValidationError as exc:
+        if any(
+            error.get("code") == "doc_id_not_in_manifest"
+            for error in exc.errors
+        ):
+            raise HTTPException(status_code=404, detail="سند یافت نشد")
+        raise HTTPException(
+            status_code=422,
+            detail={"errors": exc.errors, "warnings": exc.warnings},
+        ) from exc
+    document = dataset_service.get_document(doc_id)
+    document["metadata_update"] = result
+    document["parent"] = result.get("parent")
+    document["reindex_pending"] = bool(result.get("reindex_pending"))
+    return document
+
+
 @router.patch("/{doc_id}")
 def patch_dataset_document(
     doc_id: str,
     body: DatasetPatch,
-    actor: dict = Depends(_require_officer),
+    actor: dict = Depends(_require_super_admin),
 ):
-    """Edit year/approving_body/topic/status in the reversible sidecar."""
+    """Legacy sidecar edit (supervisor only); new edits use ``/metadata``."""
     patch = body.model_dump(exclude_unset=True)
     try:
         return dataset_service.update_document(

@@ -167,11 +167,13 @@ class Source(BaseModel):
     regulation_key: Optional[str] = None
     regulation_year: Optional[int] = None
     approval_date: Optional[str] = None
+    amendment_date: Optional[str] = None
     issued_by: Optional[str] = None
     is_current: Optional[bool] = None
     status: Optional[str] = None
     effective_date: Optional[str] = None
     valid_until: Optional[str] = None
+    parent_doc_id: Optional[str] = None
     superseded_by: Optional[str] = None
 
 
@@ -478,12 +480,30 @@ class SavedAnswerOut(BaseModel):
 
 
 class DatasetPatch(BaseModel):
-    """Editable document-level metadata (sidecar, never the manifest)."""
+    """Legacy sidecar fields (year/approving_body/topic/status)."""
 
     year: Optional[str] = None
     approving_body: Optional[str] = None
     topic: Optional[str] = None
     status: Optional[str] = None
+
+
+class DatasetMetadataPatch(BaseModel):
+    """Supervisor-editable Jalali metadata written to manifest + JSONL.
+
+    Dates must be Jalali ``YYYY/MM/DD`` (``YYYY-MM-DD`` is accepted only as a
+    separator variant).  Missing values may be sent as ``-`` or ``null``.
+    """
+
+    status: Optional[str] = None
+    approval_date: Optional[str] = None
+    amendment_date: Optional[str] = None
+    effective_date: Optional[str] = None
+    valid_until: Optional[str] = None
+    parent_doc_id: Optional[str] = None
+    amends: Optional[str] = None
+    supersedes: Optional[str] = None
+    superseded_by: Optional[str] = None
 
 
 # ---------- Announcements ----------

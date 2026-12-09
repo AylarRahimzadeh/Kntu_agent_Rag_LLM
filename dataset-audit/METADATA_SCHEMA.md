@@ -28,10 +28,29 @@
 | `article_count` | int | ۰ اگر ماده‌محور نیست | پارسر |
 | `note_count` | int | تعداد «تبصره» | پارسر |
 | `content_mode` | enum | `text` `image` | فرانت‌متر مارک‌داون |
-| `status` | enum | `current` `superseded` `amended` `draft` | فعلاً همه `current` |
+| `status` | enum | `current` `superseded` `archived` `amended` `draft` | بازبینی |
 | `approving_body` | string | `-` تا زمان استخراج | فاز ۲ |
+| `calendar` | enum | ثابت `jalali` | قرارداد |
+| `approval_date` | string? | Jalali `YYYY/MM/DD` یا `-` | متن سند |
+| `amendment_date` | string? | Jalali `YYYY/MM/DD` یا `-` | متن الحاقیه/اصلاحیه |
+| `effective_date` | string? | Jalali `YYYY/MM/DD` یا `-` | متن سند |
+| `valid_until` | string? | Jalali `YYYY/MM/DD` یا `-` | متن سند |
+| `parent_doc_id` | string? | `doc_id` سند والد یا `-` | رابطهٔ الحاقیه |
+| `amends` | string? | `doc_id` یا `-` | رابطهٔ حقوقی |
+| `supersedes` | string? | `doc_id` یا `-` | رابطهٔ حقوقی |
+| `superseded_by` | string? | `doc_id` یا `-` | رابطهٔ حقوقی |
 | `duplicate_of` | string? | `doc_id` نسخهٔ اصلی | هش یکسان |
 | `flags` | list | `duplicate` `image doc` `broken_font` `doc_type guessed` … | کیفیت |
+
+### قاعدهٔ تاریخ
+
+- همهٔ تاریخ‌ها **شمسی** هستند؛ canonical: `YYYY/MM/DD`.
+- ورودی `YYYY-MM-DD` فقط از نظر جداکننده پذیرفته می‌شود؛ همان تاریخ شمسی
+  است و هیچ تبدیل Jalali↔Gregorian انجام نمی‌شود.
+- سال `>= 1700` میلادی است و رد می‌شود.
+- نبود تاریخ مجاز است (`-` یا خالی).
+- `parent_approval_date` ذخیره نمی‌شود؛ API/UI آن را از `parent_doc_id` و ردیف
+  والد می‌خواند.
 
 ### توزیع فعلی
 
@@ -71,10 +90,13 @@
 | `track` | enum? | از سند |
 | `topic` | list | `آموزشی` `پژوهشی` `شهریه` `انتظامی` `پذیرش` `پایان‌نامه` `تقویم` |
 | `approving_body` | string | شورای دانشگاه / هیئت امنا / … |
-| `approval_date` | string? | ۱۴۰۲/۰۴/۲۵ |
-| `effective_date` | string? | تاریخ اجرا |
-| `valid_until` | string? | اعتبار |
-| `status` | enum | `current` `superseded` `amended` |
+| `calendar` | enum | ثابت `jalali` |
+| `approval_date` | string? | Jalali `YYYY/MM/DD` |
+| `amendment_date` | string? | Jalali `YYYY/MM/DD` (الحاقیه) |
+| `effective_date` | string? | Jalali `YYYY/MM/DD` (تاریخ اجرا) |
+| `valid_until` | string? | Jalali `YYYY/MM/DD` (اعتبار) |
+| `status` | enum | `current` `superseded` `archived` `amended` `draft` |
+| `parent_doc_id` | string? | `doc_id` سند والد |
 | `supersedes` / `superseded_by` | string? | `doc_id` یا `doc_id:aN` |
 | `keywords` | list | استخراج‌شده + دستی |
 | `cross_refs` | list | `node_id`هایی که این چانک به آن‌ها ارجاع می‌دهد |
@@ -120,12 +142,14 @@ where = {"$and": [
 | فیلد | وضعیت |
 |---|---|
 | `approving_body` | استخراج خودکار شد (۱۳ سند مقرره‌ای + انتشار در چانک‌ها) |
-| `approval_date` | برای ۱۳/۱۳ سند مقرره‌ای استخراج شد |
+| `approval_date` | برای ۱۳/۱۳ سند مقرره‌ای استخراج شد (Jalali) |
+| `amendment_date` | برای الحاقیه‌ها جدا از `approval_date` ثبت می‌شود |
+| `parent_doc_id` | فقط اگر سند والد در manifest باشد؛ در غیر این صورت warning |
 | `effective_date` | فقط اگر تاریخ صریح باشد؛ در غیر این صورت `effective_note` = «از تاریخ تصویب» |
 | `valid_until` | در متن‌ها ذکر نشده → `-` |
 | `topic` | با قواعد کلیدواژه‌ای پر شد |
 | `keywords` | TF-IDF؛ ۱۰۰٪ چانک‌ها |
-| `status` | همه `current`؛ نسخهٔ منسوخ در پایگاه نیست |
+| `status` | `superseded` بدون `superseded_by` فقط warning است |
 | `supersedes` | نیاز به تشخیص نسخه‌ها |
 | `cross_refs` | فقط درون‌سندی |
 | `page` | ۲۹۶ از ۱۳۷۸ چانک |

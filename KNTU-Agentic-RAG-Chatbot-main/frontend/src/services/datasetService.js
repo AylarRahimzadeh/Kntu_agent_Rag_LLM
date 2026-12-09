@@ -48,8 +48,18 @@ export async function searchDocument(docId, q, limit = 30) {
 }
 
 export async function patchDocument(docId, patch) {
+  // Legacy sidecar fields (year/approving_body/topic/status); supervisor only.
   const { data } = await api.patch(
     `/admin/dataset/${encodeURIComponent(docId)}`,
+    patch,
+  )
+  return data
+}
+
+export async function patchDocumentMetadata(docId, patch) {
+  // Jalali metadata written to manifest + knowledge JSONL by the shared service.
+  const { data } = await api.patch(
+    `/admin/dataset/${encodeURIComponent(docId)}/metadata`,
     patch,
   )
   return data
