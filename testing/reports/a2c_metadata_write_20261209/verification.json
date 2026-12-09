@@ -1,0 +1,86 @@
+{
+  "targets": [
+    "master-syllabus-091",
+    "master-instruction-001"
+  ],
+  "manifest": {
+    "rows": 183,
+    "fields_changed": {
+      "master-instruction-001": [
+        "approval_date"
+      ],
+      "master-syllabus-091": [
+        "approval_date"
+      ]
+    },
+    "changed_cells": {
+      "master-instruction-001": {
+        "approval_date": {
+          "before": "1400/8/10",
+          "after": "1400/08/10"
+        }
+      },
+      "master-syllabus-091": {
+        "approval_date": {
+          "before": "1395/1/17",
+          "after": "1395/01/17"
+        }
+      }
+    },
+    "unexpected_docs": [],
+    "invalid_dates": [],
+    "format": {
+      "bom": true,
+      "crlf": 184,
+      "lf_only": 0
+    }
+  },
+  "chunks": {
+    "before": 1861,
+    "after": 1861,
+    "text_hash_before": "8e7c5de9658bfb55431a9160bf77146b777df7bc2911a3dcb69d3576fc56f78f",
+    "text_hash_after": "8e7c5de9658bfb55431a9160bf77146b777df7bc2911a3dcb69d3576fc56f78f",
+    "text_unchanged": true,
+    "changed_by_doc": {
+      "master-instruction-001": 5,
+      "master-syllabus-091": 12
+    },
+    "total_changed": 17,
+    "unexpected_docs": [],
+    "metadata_mismatch": []
+  },
+  "articles": {
+    "master-syllabus-091": 1,
+    "master-instruction-001": 1
+  },
+  "outline": {
+    "master-syllabus-091": 1,
+    "master-instruction-001": 1
+  },
+  "audit": {
+    "entries_total": 11,
+    "target_entries": 2,
+    "problems": []
+  },
+  "reindex": {
+    "pending_reindex": true
+  },
+  "backup": {
+    "path": "D:\\Thesis\\kntu-rag-release\\dataset-audit\\backups\\a2c_canonical_20261209_213838",
+    "integrity_ok": true
+  },
+  "hashes": {
+    "before": {
+      "manifest": "8f2274134dbab108c7914ec71eb53538525d925809dfaf8c578daa52efafc8d0",
+      "chunks": "f4bf9107fee7f036dc4e9e3888d9ec02623457d50a5f2d524ed086686a39aca5",
+      "articles": "745a7175b158ea8849376e533e50935679883f4c4ce41f566c2aa210bee037ad",
+      "outline": "35065e1c95ff4c687a96de5d52f433ec18fe1df3f6f40173ceeb7656cf9d8694"
+    },
+    "after": {
+      "manifest": "79021019db3586702ee7db8f3cff2c78f378c619f78353ed65a5f78d3694d17d",
+      "chunks": "f597568cd29f4f329f03cc751c16cf5f202d721a9d9167d0d7b95df643550864",
+      "articles": "c5534630d921c0326ff0ddf1b95ad947ef588f30967b55d405f0a33d7bef5a57",
+      "outline": "7bb3e495cdeaf52c96a361d7c6a050d74b5f44bb5845a974d2c1ffb3445c09c3"
+    }
+  }
+}

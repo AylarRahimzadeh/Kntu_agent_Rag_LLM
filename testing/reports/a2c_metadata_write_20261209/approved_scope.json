@@ -1,0 +1,23 @@
+{
+  "session": "A2c-write",
+  "calendar": "jalali",
+  "approved_by_user": "1 رو شروع کن (start A2c write)",
+  "scope": "canonical dates only",
+  "held_for_explicit_approval": [
+    "doctorate-regulation-002: approval_date 1396/06/14 -> 1395/01/17 and amendment_date -> 1396/06/14 (semantic change)"
+  ],
+  "patches": [
+    {
+      "doc_id": "master-syllabus-091",
+      "current": {"approval_date": "1395/1/17"},
+      "set": {"approval_date": "1395/01/17"},
+      "reason": "Zero-padding only; the Jalali date is unchanged."
+    },
+    {
+      "doc_id": "master-instruction-001",
+      "current": {"approval_date": "1400/8/10"},
+      "set": {"approval_date": "1400/08/10"},
+      "reason": "Zero-padding only; the Jalali date is unchanged."
+    }
+  ]
+}

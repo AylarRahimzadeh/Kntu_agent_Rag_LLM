@@ -1,0 +1,72 @@
+[
+  {
+    "doc_id": "master-syllabus-091",
+    "calendar": "jalali",
+    "canonical_date_format": "YYYY/MM/DD",
+    "changed": true,
+    "changed_fields": [
+      "approval_date"
+    ],
+    "before": {
+      "approval_date": "1395/1/17"
+    },
+    "after": {
+      "approval_date": "1395/01/17"
+    },
+    "warnings": [],
+    "parent": null,
+    "reindex_pending": true,
+    "backup_dir": "D:\\Thesis\\kntu-rag-release\\dataset-audit\\backups\\metadata_20261209_180844_913924",
+    "audit_log": "D:\\Thesis\\kntu-rag-release\\dataset-audit\\audit\\metadata_edits.jsonl",
+    "manifest_path": "D:\\Thesis\\kntu-rag-release\\dataset-audit\\manifest.csv",
+    "knowledge_dir": "D:\\Thesis\\kntu-rag-release\\dataset-audit\\knowledge",
+    "dry_run": false,
+    "command": [
+      "C:\\Users\\USER\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+      "testing/metadata_edit.py",
+      "--doc-id",
+      "master-syllabus-091",
+      "--actor",
+      "a2c-canonical-20261209",
+      "--set",
+      "approval_date=1395/01/17",
+      "--write",
+      "--yes"
+    ]
+  },
+  {
+    "doc_id": "master-instruction-001",
+    "calendar": "jalali",
+    "canonical_date_format": "YYYY/MM/DD",
+    "changed": true,
+    "changed_fields": [
+      "approval_date"
+    ],
+    "before": {
+      "approval_date": "1400/8/10"
+    },
+    "after": {
+      "approval_date": "1400/08/10"
+    },
+    "warnings": [],
+    "parent": null,
+    "reindex_pending": true,
+    "backup_dir": "D:\\Thesis\\kntu-rag-release\\dataset-audit\\backups\\metadata_20261209_180845_275544",
+    "audit_log": "D:\\Thesis\\kntu-rag-release\\dataset-audit\\audit\\metadata_edits.jsonl",
+    "manifest_path": "D:\\Thesis\\kntu-rag-release\\dataset-audit\\manifest.csv",
+    "knowledge_dir": "D:\\Thesis\\kntu-rag-release\\dataset-audit\\knowledge",
+    "dry_run": false,
+    "command": [
+      "C:\\Users\\USER\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+      "testing/metadata_edit.py",
+      "--doc-id",
+      "master-instruction-001",
+      "--actor",
+      "a2c-canonical-20261209",
+      "--set",
+      "approval_date=1400/08/10",
+      "--write",
+      "--yes"
+    ]
+  }
+]
