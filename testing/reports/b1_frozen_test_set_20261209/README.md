@@ -1,89 +1,90 @@
-# B1 — Frozen test set inventory (2026-12-09)
+# B1 — Frozen test set (base v1 + candidate v2)
 
 ## خلاصه
 
-یک بنچمارک human-verified با **۱۲۷ پرسش** از قبل وجود دارد: `v1-extended-127`.
-این مجموعه **hash-verified** است و شرط «≥ ۱۰۰ سؤال» را برآورده می‌کند، ولی **B1 کامل نیست**:
+- **Base:** `v1-extended-127` — ۱۲۷ سؤال، ۲۶/۱۲۷ human-verified، hash-verified.
+- **Candidate v2:** `v2-b1-192-candidate` — ۱۹۲ سؤال، همهٔ quotaهای B1 از نظر تعداد پر شده‌اند.
+- **Final acceptance:** هنوز **نه**؛ ۶۶ سؤال/لیبل نیاز به بازبینی انسانی و kappa دارد.
 
-- ۱۲۶ از ۱۲۷ پرسش `human_verified` هستند.
-- category quotaهای B1 (negative 20، multi_hop 20، time_sensitive 20، table_based 20) کامل نیست.
-- labelهای `degree`، `time_sensitive`، `table_based` در schema فعلی وجود ندارند.
-- annotator ID و Cohen's kappa ثبت نشده‌اند.
-- مجموعه روی **۲۳ سند evaluation corpus** است، نه ۱۸۳ سند production.
+هیچ LLM generation call انجام نشد. ۴۵ سؤال از legacy 500 انتخاب شده‌اند (unverified) و ۲۰ سؤال جدولی از ردیف‌های قابل‌مشاهدهٔ جدول‌های eval corpus authored شده‌اند (pending human).
 
-هیچ سؤال جدیدی در این جلسه ساخته نشد؛ هیچ LLM generation call انجام نشد.
+---
 
-## فایل‌های پایه (فریز موجود)
+## Base — `v1-extended-127`
 
 | فایل | hash |
 |---|---|
 | `gold_qa_extended.jsonl` | `86d3cda956ca60f7584d435e1f41d969e336d572751a9bb36ea7ad7f32d7d053` |
 | `resolved_gold_extended.jsonl` | `1837e823144001cdcb7dc87489678b48c6ad380f38aa3b4485047a397871fef5` |
-| `EXTENDED_MANIFEST.json` | hash در `inventory.json` |
 
-`EXTENDED_MANIFEST.json` نسخه `v1-extended-127`، تاریخ فریز `2026-11-14`، ۲۳ سند و ۱۴۰/۱۴۰ resolved pair را ثبت کرده است. بازبینی hashها: **OK**.
+- نسخه `v1-extended-127`، فریز `2026-11-14`، ۲۳ سند، ۱۴۰/۱۴۰ resolved pair.
+- ۱۲۶/۱۲۷ `human_verified`؛ ۱ مورد `llm_generated_unverified`.
+- توزیع: factual ۳۱، numeric ۶۸، conditional ۱۳، multi_hop ۷، negative ۸.
 
-## توزیع فعلی
+---
 
-| دسته | تعداد فعلی | هدف B1 | gap |
-|---|---:|---:|---:|
-| total | ۱۲۷ | ≥۱۰۰ | ✅ |
-| factual | ۳۱ | — | — |
-| numeric | ۶۸ | — | — |
+## Candidate v2 — `v2-b1-192-candidate`
+
+فایل: `gold_qa_b1_v2_candidate.jsonl`
+SHA256: `688ae4b4afeb48a94ebd6ee33bda4a6142caa72ba8cb25036fe9422dcc3eccd4`
+
+| دسته | تعداد | هدف B1 | وضعیت |
+|---|---:|---:|---|
+| total | ۱۹۲ | ≥۱۰۰ | ✅ |
+| factual | ۳۶ | — | — |
+| numeric | ۱۰۱ | — | — |
 | conditional | ۱۳ | — | — |
-| negative | ۸ | ≥۲۰ | **+۱۲** |
-| multi_hop | ۷ | ≥۲۰ | **+۱۳** |
-| time_sensitive | ۰ (label ندارد) | ≥۲۰ | **+۲۰** |
-| table_based | ۰ (label ندارد) | ≥۲۰ | **+۲۰** |
-| degree labels | ۰ | توزیع per-degree | **نیاز به label** |
-| annotator IDs / kappa | ندارد | ۲ annotator + kappa | **نیاز به فرایند** |
+| negative | ۲۰ | ≥۲۰ | ✅ |
+| multi_hop | ۲۲ | ≥۲۰ | ✅ (۲ مورد overlap با time-sensitive) |
+| time_sensitive | ۷۷ | ≥۲۰ | ✅ (label heuristic؛ نیاز به بازبینی) |
+| table_based | ۲۰ | ≥۲۰ | ✅ |
+| degree labels | ۱۹۲ | per-degree | ✅ mechanical |
+| annotator IDs / kappa | ندارد | ۲ annotator | ⛔ pending |
 
-lexical overlap فعلی: `high=59`, `mixed=53`, `none=8`, `paraphrase=7`.
+توزیع degree: `bachelor=50`, `master=10`, `doctorate=43`, `all=89`.
 
-پوشش: ۲۳ سند؛ بیشترین سهم `Dastour_Alamal_PhD.md` (۱۵)، `shiveh_nameh_amoozesh.md` (۱۴)، `4_OCR.md` (۱۳).
+### Provenance
+
+| منبع | تعداد |
+|---|---:|
+| base `human_verified` | ۱۲۶ |
+| base `llm_generated_unverified` | ۱ |
+| legacy 500 selected (negative/multi/time) | ۴۵ |
+| table questions authored from visible rows | ۲۰ |
+| **pending human review** | **۶۶** |
+
+### فایل‌های candidate
+
+| فایل | توضیح |
+|---|---|
+| `gold_qa_b1_v2_candidate.jsonl` | ۱۹۲ سؤال با labelها |
+| `validate_v2_candidate.json` | `accepted=true` **mechanically** (quota/label کامل) |
+| `freeze_v2_candidate.json` | `status=candidate_pending_human`, `accepted=false`, `kappa=null` |
+| `annotation_worklist_v2.csv` | ۱۹۲ ردیف برای بازبینی دو annotator |
+| `build_b1_v2.py` | سازندهٔ reproducible candidate |
+
+> `validate` فقط quota/label را می‌سنجد. `freeze_v2_candidate.json` عمداً `accepted=false` دارد تا با human verification/kappa اشتباه گرفته نشود.
+
+### Table questions
+
+۲۰ سؤال جدولی از ردیف‌های جدول‌های `3_text`، `10_text`، `11_text`، `14_text`، `15_text` ساخته شدند؛ هر رکورد `evidence_quote` دارد (مثلاً «الکترونیک ۳ (۳)» یا «جمع واحدهای دروس عمومی: ۲۲»). این اسناد در eval corpus هستند و `table_based=true` دارند.
+
+---
 
 ## Mapping به production
 
 `production_doc_map.json`:
 
-- ۸ از ۹ سند اصلی benchmark با شاهد عنوان/تاریخ به doc_idهای production map شدند.
+- ۸ از ۹ سند اصلی benchmark به doc_idهای production map شدند.
 - `aeen_nameh_kahad.md` («آیین‌نامه دوره‌های کهاد») در ۱۸۳ سند production نیست.
-- ۱۴ سند `project_only` جزو corpus ارزیابی‌اند و به production map نشده‌اند.
-- سؤال‌هایی که به سند unmapped ارجاع می‌دهند برای ارزیابی retrieval روی production قابل استفاده نیستند تا سند اضافه شود یا سؤال کنار گذاشته شود.
+- ۱۴ سند `project_only` جزو eval corpus هستند.
+- سؤال‌های متکی به اسناد unmapped برای ارزیابی production آماده نیستند.
 
-## شکاف اصلی
-
-1. **negative ۸ → ۲۰**: ۱۲ پرسش جدید که پاسخشان در corpus نیست؛ باید refusal/abstention را بسنجند.
-2. **multi_hop ۷ → ۲۰**: ۱۳ پرسش ترکیبی از دو یا چند ماده/سند.
-3. **time_sensitive ۰ → ۲۰**: پرسش‌هایی که به `status`/`approval_date`/`amendment_date`/`effective_date`/`valid_until` و نسخهٔ منسوخ وابسته‌اند. این‌ها بعد از A2b حالا داده دارند.
-4. **table_based ۰ → ۲۰**: پرسش از گره‌های جدولی؛ corpus جدول دارد ولی label ندارد.
-5. **degree**: label مستقل `bachelor/master/doctorate/all` برای هر پرسش لازم است.
-6. **۲۳ سند vs ۱۸۳ سند**: باید تصمیم گرفته شود B1 روی evaluation corpus می‌ماند یا به production manifest map/گسترش می‌یابد.
-7. **kappa**: حداقل ۳۰٪ نمونه توسط دو annotator کدگذاری شود؛ target پیشنهادی Cohen's kappa ≥ ۰.۷.
-
-## مسیر پیشنهادی B1 v2
-
-- مجموعهٔ ۱۲۷ سؤال فعلی **دست‌نخورده** بماند.
-- ۶۵ سؤال جدید اضافه شود: `12 negative + 13 multi_hop + 20 time_sensitive + 20 table_based` → مجموع **۱۹۲**.
-- هر سؤال جدید با `relevant_doc`, `relevant_node`, `evidence_quote`, `ground_truth_answer` و `degree` ثبت شود.
-- ۳۰٪ نمونه دوباره annotate شود؛ اختلاف‌ها adjudicate و kappa ثبت شود.
-- نسخه جدید: `v2-b1-192` با hash ترکیبی corpus + questions.
-- تا قبل از این، وضعیت B1: **PARTIAL / candidate** است، نه accepted.
-
-## فایل‌های این گزارش
-
-| فایل | توضیح |
-|---|---|
-| `inventory.json` | hashها، توزیع، پوشش اسناد، gap analysis |
-| `validate_v1.json` | اعتبارسنجی ماشینی نسخهٔ ۱۲۷ سؤالی؛ `accepted=false` |
-| `annotation_worklist.csv` | ۱۲۷ سؤال + labelهای پیشنهادی برای annotator |
-| `gap_worklist.csv` | ۶۵ slot خالی برای ۱۲ negative + ۱۳ multi_hop + ۲۰ time_sensitive + ۲۰ table_based |
-| `production_doc_map.json` | mapping تأییدشدهٔ ۸/۹ سند اصلی به doc_idهای production؛ «کهاد» unmapped |
-| `annotation_template.csv` | ستون‌های استاندارد annotation |
+---
 
 ## Annotation kit
 
-`testing/b1_annotation.py` (بدون LLM/engine call):
+`testing/b1_annotation.py`:
 
 ```powershell
 python testing/b1_annotation.py prepare  --input <gold.jsonl> --out <worklist.csv>
@@ -92,24 +93,27 @@ python testing/b1_annotation.py freeze   --input <gold.jsonl> --out <manifest.js
 python testing/b1_annotation.py kappa    --a <annotator_a.csv> --b <annotator_b.csv> --column degree_final
 ```
 
-- `prepare`: labelهای پیشنهادی `degree` (از query)، `time_sensitive`، `multi_part` را پر می‌کند؛ `table_based` را دستی می‌گذارد. ستون‌های `*_final` خالی می‌مانند.
-- `validate`: counts/gaps/missing labels را چک می‌کند و `accepted` را فقط وقتی true می‌دهد که همهٔ quotaها و labelها کامل باشند.
-- `freeze`: hash + distribution + version را ثبت می‌کند.
-- `kappa`: Cohen's kappa روی دو CSV annotator.
+- `prepare`: labelهای پیشنهادی `degree`/`time_sensitive`/`multi_part`؛ `table_based` دستی.
+- `validate`: quota/gap/missing-label.
+- `freeze`: hash/version/distribution.
+- `kappa`: Cohen's kappa روی دو CSV.
 
-تست‌ها: `testing/tests/test_b1_annotation.py` — **5 passed**.
+تست‌ها: `testing/tests/test_b1_annotation.py` — **6 passed**.
 
-## مسیر annotation
+---
 
-1. `annotation_worklist.csv` را دو annotator پر کنند (`degree_final`, `time_sensitive_final`, `table_based_final`, `multi_part_final`).
-2. `gap_worklist.csv` را با ۶۵ سؤال evidence-based پر کنند.
-3. ۳۰٪ نمونه را هر دو annotator کدگذاری کنند و `kappa` را ثبت کنند.
-4. `validate` تا `accepted=true` تکرار شود؛ سپس `freeze --version v2-b1-192`.
-5. تا آن زمان B1 **partial** است.
+## مسیر نهایی‌سازی
+
+1. دو annotator `annotation_worklist_v2.csv` را بازبینی کنند (`degree_final`, `time_sensitive_final`, `table_based_final`, `multi_part_final`).
+2. ۶۶ سؤال/لیبل pending تأیید/اصلاح شوند.
+3. ۳۰٪ نمونه دوباره کدگذاری و `kappa` ثبت شود.
+4. `validate` و `freeze --version v2-b1-192-final` با `accepted=true` و `kappa` واقعی.
+5. تا آن زمان B1 **candidate** است، نه final.
 
 ## محدودیت‌ها
 
-- هیچ سؤال جدیدی generate نشد (برای جلوگیری از ground truth تأییدنشده).
-- هیچ LLM generation call انجام نشد.
-- هیچ تغییری در دیتاست production یا manifest/chunks انجام نشد.
-- دو annotator واقعی در این محیط وجود ندارد؛ kappa باید در جلسهٔ انسانی ثبت شود.
+- ۴۵ سؤال legacy از `gold_qa_500` هنوز `llm_generated_unverified` هستند.
+- ۲۰ سؤال جدولی authored هستند و نیاز به بازبینی انسانی دارند.
+- `multi_hop=22` و `time_sensitive=77` به‌دلیل overlap و heuristic بودن labelهاست؛ annotator باید tighten کند.
+- kappa واقعی هنوز نداریم؛ هیچ عددی جعل نشد.
+- هیچ تغییری در manifest/chunks/final_database انجام نشد.
