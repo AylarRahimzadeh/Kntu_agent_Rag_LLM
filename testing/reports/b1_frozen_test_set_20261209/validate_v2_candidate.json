@@ -1,0 +1,42 @@
+{
+  "input": "D:\\Thesis\\kntu-rag-release\\testing\\reports\\b1_frozen_test_set_20261209\\gold_qa_b1_v2_candidate.jsonl",
+  "sha256": "688ae4b4afeb48a94ebd6ee33bda4a6142caa72ba8cb25036fe9422dcc3eccd4",
+  "calendar": "jalali",
+  "targets": {
+    "total_min": 100,
+    "negative_min": 20,
+    "multi_hop_min": 20,
+    "time_sensitive_min": 20,
+    "table_based_min": 20
+  },
+  "counts": {
+    "total": 192,
+    "negative": 20,
+    "multi_hop": 22,
+    "time_sensitive": 77,
+    "table_based": 20
+  },
+  "categories": {
+    "factual": 36,
+    "numeric": 101,
+    "multi_hop": 22,
+    "negative": 20,
+    "conditional": 13
+  },
+  "degrees": {
+    "bachelor": 50,
+    "all": 89,
+    "doctorate": 43,
+    "master": 10
+  },
+  "gaps": {
+    "total": 0,
+    "negative": 0,
+    "multi_hop": 0,
+    "time_sensitive": 0,
+    "table_based": 0
+  },
+  "missing_labels": 0,
+  "missing_label_ids": [],
+  "accepted": true
+}
