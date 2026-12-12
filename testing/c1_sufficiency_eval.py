@@ -51,6 +51,7 @@ async def main(argv: Optional[List[str]] = None) -> int:
         if not sources:
             continue
         assessment = await evidence.assess(item["question"], sources)
+        await asyncio.sleep(0.2)  # avoid 429 from the local LM server
         rows.append(
             {
                 "id": item["id"],

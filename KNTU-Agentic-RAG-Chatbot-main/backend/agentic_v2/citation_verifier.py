@@ -162,12 +162,27 @@ class LlmVerifier:
             "max_tokens": 160,
             "messages": [{"role": "user", "content": prompt}],
         }
-        async with httpx.AsyncClient(timeout=self.timeout) as client:
-            response = await client.post(
-                f"{self.base_url}/chat/completions", json=payload, headers=headers
-            )
-            response.raise_for_status()
-            return response.json()["choices"][0]["message"]["content"]
+        last_exc: Exception = RuntimeError("not attempted")
+        for attempt in range(2):
+            try:
+                async with httpx.AsyncClient(timeout=self.timeout) as client:
+                    response = await client.post(
+                        f"{self.base_url}/chat/completions",
+                        json=payload,
+                        headers=headers,
+                    )
+                    response.raise_for_status()
+                    return response.json()["choices"][0]["message"]["content"]
+            except httpx.HTTPStatusError as exc:
+                last_exc = exc
+                # 429/5xx from the local server: one short retry is enough.
+                if attempt == 0:
+                    import asyncio
+
+                    await asyncio.sleep(1.0)
+                    continue
+                raise
+        raise last_exc
 
     async def verify(
         self, claim: str, source: Dict[str, Any]

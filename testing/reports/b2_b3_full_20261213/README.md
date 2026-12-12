@@ -100,3 +100,32 @@ python testing\b1_real_eval.py `
   (نگاه کن به `PRODUCTION_REBUILD.md`).
 - این baseline با BERT-fa ثبت شده؛ اگر مدل engine عوض شود، اعداد قابل
   مقایسه نیستند.
+
+
+## C2 — نتیجهٔ citation verifier (log-only)
+
+اجرا روی ۸۹ پاسخ citationدار (۱۸۱ claim، ۱۹۹ جفت claim/source):
+
+| وضعیت | تعداد |
+|---|---:|
+| supported | ۱۶۸ |
+| unsupported | ۱۰ |
+| unknown | ۲۱ (به‌خاطر قطع تونل LM Studio: HTTP 404) |
+
+**citation precision = ۹۴.۴٪** روی جفت‌های تصمیم‌گرفته‌شده
+(۱۶۸ / ۱۷۸) و compliance = ۱۰۰٪. هدف C2 (≥۷۰٪) برآورده می‌شود، ولی ۲۱ جفت
+نامعلوم باید بعد از پایدار شدن تونل دوباره سنجیده شوند.
+
+> علت unknownها معنایی نیست: `HTTPStatusError` از سمت LM Studio در انتهای اجرا
+> (تونل ngrok قطع شد). verifier نیز عمداً fail-open است.
+
+## C1 — سنجش مسدود شد
+
+اجرای `testing/c1_sufficiency_eval.py` در همان بازهٔ قطعی تونل انجام شد و هر
+۸۹ ارزیابی `unknown` برگشت؛ بنابراین فایل `c1_sufficiency.json` با
+`status=BLOCKED` علامت‌گذاری شد و هیچ عدد false-answer/false-decline از آن
+نباید نقل شود. بعد از برگشت LM Studio دوباره اجرا می‌شود:
+
+```powershell
+python testing\c1_sufficiency_eval.py --run testing\reports\b2_b3_full_20261213
+```

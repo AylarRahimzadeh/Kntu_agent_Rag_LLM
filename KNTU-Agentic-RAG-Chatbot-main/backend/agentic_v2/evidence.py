@@ -109,16 +109,33 @@ async def assess(
         "max_tokens": 200,
         "messages": [{"role": "user", "content": prompt}],
     }
-    try:
-        async with httpx.AsyncClient(timeout=timeout) as client:
-            response = await client.post(
-                f"{base}/chat/completions", json=payload, headers=headers
-            )
-            response.raise_for_status()
-            text = response.json()["choices"][0]["message"]["content"]
-    except Exception as exc:  # noqa: BLE001 — never break a turn
-        logger.debug("evidence assessor failed: %s", exc)
-        return EvidenceAssessment("unknown", 0.0, f"assessor unavailable: {type(exc).__name__}")
+    text = None
+    last_exc: Exception = RuntimeError("not attempted")
+    for attempt in range(2):
+        try:
+            async with httpx.AsyncClient(timeout=timeout) as client:
+                response = await client.post(
+                    f"{base}/chat/completions", json=payload, headers=headers
+                )
+                response.raise_for_status()
+                text = response.json()["choices"][0]["message"]["content"]
+            break
+        except httpx.HTTPStatusError as exc:
+            last_exc = exc
+            if attempt == 0:
+                import asyncio
+
+                await asyncio.sleep(1.0)
+                continue
+            break
+        except Exception as exc:  # noqa: BLE001 — never break a turn
+            last_exc = exc
+            break
+    if text is None:
+        logger.debug("evidence assessor failed: %s", last_exc)
+        return EvidenceAssessment(
+            "unknown", 0.0, f"assessor unavailable: {type(last_exc).__name__}"
+        )
     parsed = _parse(text)
     if parsed is None:
         return EvidenceAssessment("unknown", 0.0, "unparseable assessor output")

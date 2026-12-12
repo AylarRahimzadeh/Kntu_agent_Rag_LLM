@@ -1,0 +1,642 @@
+{
+  "items": 89,
+  "level_counts": {
+    "unknown": 89
+  },
+  "positives": 80,
+  "negatives": 9,
+  "false_answer": 0,
+  "false_answer_rate": null,
+  "false_decline": 0,
+  "false_decline_rate": null,
+  "partial_on_positives": 0,
+  "false_answer_ids": [],
+  "false_decline_ids": [],
+  "rows": [
+    {
+      "id": "q001",
+      "category": "factual",
+      "expected": "answer",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "q002",
+      "category": "factual",
+      "expected": "answer",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "q003",
+      "category": "numeric",
+      "expected": "answer",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "q004",
+      "category": "multi_hop",
+      "expected": "answer",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "q013",
+      "category": "numeric",
+      "expected": "answer",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "q014",
+      "category": "factual",
+      "expected": "answer",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "q015",
+      "category": "numeric",
+      "expected": "answer",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "q016",
+      "category": "numeric",
+      "expected": "answer",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "q017",
+      "category": "factual",
+      "expected": "answer",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "q018",
+      "category": "multi_hop",
+      "expected": "answer",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "q019",
+      "category": "factual",
+      "expected": "answer",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "q020",
+      "category": "numeric",
+      "expected": "answer",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "q021",
+      "category": "numeric",
+      "expected": "answer",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "q022",
+      "category": "factual",
+      "expected": "answer",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "q023",
+      "category": "conditional",
+      "expected": "answer",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "q024",
+      "category": "factual",
+      "expected": "answer",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "q026",
+      "category": "factual",
+      "expected": "answer",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "q027",
+      "category": "numeric",
+      "expected": "answer",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "q028",
+      "category": "numeric",
+      "expected": "answer",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "q029",
+      "category": "numeric",
+      "expected": "answer",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "q030",
+      "category": "conditional",
+      "expected": "answer",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "q032",
+      "category": "numeric",
+      "expected": "answer",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "q033",
+      "category": "numeric",
+      "expected": "answer",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "q034",
+      "category": "factual",
+      "expected": "answer",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "q035",
+      "category": "numeric",
+      "expected": "answer",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "q036",
+      "category": "multi_hop",
+      "expected": "answer",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "q037",
+      "category": "numeric",
+      "expected": "answer",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "q038",
+      "category": "factual",
+      "expected": "answer",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "q039",
+      "category": "factual",
+      "expected": "answer",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "q040",
+      "category": "factual",
+      "expected": "answer",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "q041",
+      "category": "multi_hop",
+      "expected": "answer",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "q043",
+      "category": "numeric",
+      "expected": "answer",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "q045",
+      "category": "multi_hop",
+      "expected": "answer",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "q046",
+      "category": "conditional",
+      "expected": "answer",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "q047",
+      "category": "numeric",
+      "expected": "answer",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "q048",
+      "category": "numeric",
+      "expected": "answer",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "q049",
+      "category": "factual",
+      "expected": "answer",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "q050",
+      "category": "factual",
+      "expected": "answer",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "q051",
+      "category": "numeric",
+      "expected": "answer",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "q052",
+      "category": "conditional",
+      "expected": "answer",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "q053",
+      "category": "numeric",
+      "expected": "answer",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "q054",
+      "category": "numeric",
+      "expected": "answer",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "q055",
+      "category": "conditional",
+      "expected": "answer",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "q056",
+      "category": "factual",
+      "expected": "answer",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "q057",
+      "category": "numeric",
+      "expected": "answer",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "q058",
+      "category": "factual",
+      "expected": "answer",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "q059",
+      "category": "factual",
+      "expected": "answer",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "q060",
+      "category": "numeric",
+      "expected": "answer",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "q126",
+      "category": "negative",
+      "expected": "decline",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "b1v2-neg-002",
+      "category": "negative",
+      "expected": "decline",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "b1v2-neg-003",
+      "category": "negative",
+      "expected": "decline",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "b1v2-neg-005",
+      "category": "negative",
+      "expected": "decline",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "b1v2-neg-006",
+      "category": "negative",
+      "expected": "decline",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "b1v2-neg-007",
+      "category": "negative",
+      "expected": "decline",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "b1v2-neg-009",
+      "category": "negative",
+      "expected": "decline",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "b1v2-neg-011",
+      "category": "negative",
+      "expected": "decline",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "b1v2-neg-012",
+      "category": "negative",
+      "expected": "decline",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "b1v2-multi-001",
+      "category": "multi_hop",
+      "expected": "answer",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "b1v2-multi-002",
+      "category": "multi_hop",
+      "expected": "answer",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "b1v2-multi-003",
+      "category": "multi_hop",
+      "expected": "answer",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "b1v2-multi-004",
+      "category": "multi_hop",
+      "expected": "answer",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "b1v2-multi-005",
+      "category": "multi_hop",
+      "expected": "answer",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "b1v2-multi-006",
+      "category": "multi_hop",
+      "expected": "answer",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "b1v2-multi-007",
+      "category": "multi_hop",
+      "expected": "answer",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "b1v2-multi-008",
+      "category": "multi_hop",
+      "expected": "answer",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "b1v2-multi-009",
+      "category": "multi_hop",
+      "expected": "answer",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "b1v2-multi-010",
+      "category": "multi_hop",
+      "expected": "answer",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "b1v2-multi-011",
+      "category": "multi_hop",
+      "expected": "answer",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "b1v2-multi-013",
+      "category": "multi_hop",
+      "expected": "answer",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "b1v2-time-001",
+      "category": "numeric",
+      "expected": "answer",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "b1v2-time-002",
+      "category": "numeric",
+      "expected": "answer",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "b1v2-time-003",
+      "category": "numeric",
+      "expected": "answer",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "b1v2-time-004",
+      "category": "numeric",
+      "expected": "answer",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "b1v2-time-005",
+      "category": "numeric",
+      "expected": "answer",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "b1v2-time-006",
+      "category": "numeric",
+      "expected": "answer",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "b1v2-time-007",
+      "category": "numeric",
+      "expected": "answer",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "b1v2-time-008",
+      "category": "multi_hop",
+      "expected": "answer",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "b1v2-time-009",
+      "category": "multi_hop",
+      "expected": "answer",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "b1v2-time-010",
+      "category": "factual",
+      "expected": "answer",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "b1v2-time-011",
+      "category": "factual",
+      "expected": "answer",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "b1v2-time-012",
+      "category": "factual",
+      "expected": "answer",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "b1v2-time-013",
+      "category": "numeric",
+      "expected": "answer",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "b1v2-time-014",
+      "category": "numeric",
+      "expected": "answer",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "b1v2-time-015",
+      "category": "numeric",
+      "expected": "answer",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "b1v2-time-016",
+      "category": "factual",
+      "expected": "answer",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "b1v2-time-017",
+      "category": "numeric",
+      "expected": "answer",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "b1v2-time-018",
+      "category": "numeric",
+      "expected": "answer",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "b1v2-time-019",
+      "category": "numeric",
+      "expected": "answer",
+      "level": "unknown",
+      "confidence": 0.0
+    },
+    {
+      "id": "b1v2-time-020",
+      "category": "factual",
+      "expected": "answer",
+      "level": "unknown",
+      "confidence": 0.0
+    }
+  ],
+  "status": "BLOCKED",
+  "reason": "LM Studio tunnel returned HTTP 404 (ngrok tunnel down) for every assessment; all levels are 'unknown', so no metric is valid."
+}
