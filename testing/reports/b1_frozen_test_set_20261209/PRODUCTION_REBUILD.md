@@ -73,6 +73,25 @@ abزار: `testing/b1_production_audit.py` → `b1_production_audit.json`
    - `table_based` / `time_sensitive` / `degree` را صریح داشته باشد.
 4. بازبینی انسانی همان packet/kappa قبلی، روی مجموعهٔ جدید.
 
+## یافتهٔ مهم: جدول در کورپس production وجود ندارد
+
+بررسی `dataset-audit/knowledge/chunks.jsonl` (۱۸۶۱ chunk) و ۱۸۳ فایل
+`final_database_md`:
+
+- هیچ جدول markdown واقعی (خطوط `| ... |` با ردیف جداکننده) وجود ندارد؛
+  ۰ chunk جدولی.
+- جدول‌های eval corpus (`3_text.md`، `10_text.md`، ...) در تبدیل PDF به متن
+  ساختارشان حفظ شده بود، ولی در production این ساختار از دست رفته است.
+
+نتیجه: **۲۰ سؤال table_based قابل بازسازی از corpus فعلی نیست** مگر:
+
+1. اسناد جدول‌دار به کورپس production اضافه شوند (تغییر دامنهٔ پایان‌نامه)، یا
+2. `table_based` از B1-production حذف و به‌عنوان محدودیت مستند شود، یا
+3. برچسب «table_based» به «list/numeric lookup» تنزل داده شود — که از نظر
+   علمی درست نیست و توصیه نمی‌شود.
+
+پیشنهاد: گزینهٔ ۲ + ثبت محدودیت، تا زمانی که اسناد جدول‌دار اضافه نشوند.
+
 ## وضعیت فعلی اجرا
 
 - audit انجام شد و `b1_production_kept.jsonl` (۱۰۴ ردیف) ساخته شد.
