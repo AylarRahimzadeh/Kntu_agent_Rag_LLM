@@ -1,5 +1,10 @@
 # A5 — Engine redeploy / smoke (2026-12-10)
 
+> **SUPERSEDED (2026-12-12):** این وضعیت PARTIAL با redeploy نهایی بسته شد.
+> گزارش قبولی: `testing/reports/a5_final_pass_20261212/`.
+> علت واقعی `phase3_count=0` علاوه بر کد قدیمی، باگ `where` چندکلیدی ChromaDB
+> بود (commit `b5a0e66`).
+
 ## وضعیت: PARTIAL — chunks جدید push شد؛ کد engine هنوز قدیمی است
 
 سرور Kaggle بالا بود و با `RAG_REMOTE_URL` موجود در `.env` چک شد. دادهٔ جدید با
