@@ -67,7 +67,9 @@ def test_verify_answer_counts_pairs_without_editing():
 
 def test_get_verifier_modes():
     assert cv.get_verifier("off") is None
-    assert isinstance(cv.get_verifier("log"), cv.NullVerifier)
+    # `log` now prefers the real LLM verifier when LM Studio is configured, and
+    # degrades to the NullVerifier (all `unknown`) when it is not.
+    assert isinstance(cv.get_verifier("log"), (cv.NullVerifier, cv.LlmVerifier))
     assert cv.get_verifier("unknown") is None
 
 

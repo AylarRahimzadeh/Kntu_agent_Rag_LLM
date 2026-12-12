@@ -9,11 +9,15 @@ any citation.
 """
 from __future__ import annotations
 
+import json
 import logging
 import re
 from dataclasses import dataclass
 from typing import Any, Dict, List, Optional, Protocol, Sequence
 
+import httpx
+
+import config
 from agentic_v2 import citations
 
 logger = logging.getLogger(__name__)
@@ -114,13 +118,115 @@ def extract_claim_units(answer: str, num_sources: int) -> List[ClaimUnit]:
     return units
 
 
+class LlmVerifier:
+    """LLM claim/source verifier (LM Studio, OpenAI-compatible).
+
+    Log-only in this release: it never edits the answer. One short completion
+    per (claim, cited source) pair; any transport/parse failure becomes
+    ``unknown`` so verification can never break a chat turn.
+    """
+
+    name = "llm-lmstudio"
+
+    PROMPT = (
+        "تو یک ارزیاب سند هستی. فقط با توجه به «شاهد» تصمیم بگیر آیا «ادعا» "
+        "در آن پشتیبانی می‌شود.\n"
+        "خروجی فقط یک JSON: {{\"status\": \"supported|unsupported|unknown\", "
+        "\"reason\": \"کوتاه\"}}\n"
+        "- supported: شاهد مستقیماً همان معنا/عدد را می‌گوید.\n"
+        "- unsupported: شاهد خلاف آن یا چیز دیگری می‌گوید.\n"
+        "- unknown: شاهد برای تصمیم کافی نیست.\n\n"
+        "ادعا:\n{claim}\n\nشاهد:\n{evidence}"
+    )
+
+    def __init__(
+        self,
+        *,
+        base_url: str,
+        model: str,
+        api_key: str = "",
+        timeout: float = 60.0,
+    ) -> None:
+        self.base_url = base_url.rstrip("/")
+        self.model = model
+        self.api_key = api_key
+        self.timeout = timeout
+
+    async def _complete(self, prompt: str) -> str:
+        headers = {"Content-Type": "application/json"}
+        if self.api_key:
+            headers["Authorization"] = f"Bearer {self.api_key}"
+        payload = {
+            "model": self.model,
+            "temperature": 0,
+            "max_tokens": 160,
+            "messages": [{"role": "user", "content": prompt}],
+        }
+        async with httpx.AsyncClient(timeout=self.timeout) as client:
+            response = await client.post(
+                f"{self.base_url}/chat/completions", json=payload, headers=headers
+            )
+            response.raise_for_status()
+            return response.json()["choices"][0]["message"]["content"]
+
+    async def verify(
+        self, claim: str, source: Dict[str, Any]
+    ) -> VerificationResult:
+        evidence = str(source.get("excerpt") or "")
+        prompt = self.PROMPT.format(claim=claim[:1500], evidence=evidence[:3000])
+        try:
+            text = await self._complete(prompt)
+        except Exception as exc:  # noqa: BLE001 — never break the turn
+            logger.debug("citation verifier call failed: %s", exc)
+            return VerificationResult(
+                status="unknown",
+                reason=f"verifier unavailable: {type(exc).__name__}",
+                verifier_name=self.name,
+            )
+        parsed = self._parse(text)
+        if parsed is None:
+            return VerificationResult(
+                status="unknown",
+                reason="unparseable verifier output",
+                verifier_name=self.name,
+            )
+        return VerificationResult(
+            status=parsed["status"],
+            reason=str(parsed.get("reason") or "")[:200],
+            verifier_name=self.name,
+        )
+
+    @staticmethod
+    def _parse(text: str) -> Optional[dict]:
+        start = text.find("{")
+        end = text.rfind("}")
+        if start < 0 or end <= start:
+            return None
+        try:
+            data = json.loads(text[start:end + 1])
+        except ValueError:
+            return None
+        status = str(data.get("status") or "").strip().lower()
+        if status not in ALLOWED_STATUSES:
+            return None
+        return {"status": status, "reason": data.get("reason")}
+
+
 def get_verifier(mode: Optional[str]) -> Optional[CitationVerifier]:
-    """Factory: off → None, log → NullVerifier (no real model in this release)."""
+    """Factory: off → None; log → LLM verifier when LM Studio is configured."""
     normalized = str(mode or "off").strip().lower()
     if normalized not in ("off", "log"):
         normalized = "off"
     if normalized == "off":
         return None
+    base_url = (getattr(config, "LMSTUDIO_BASE_URL", "") or "").rstrip("/")
+    model = getattr(config, "LMSTUDIO_MODEL", "") or ""
+    if base_url and model:
+        return LlmVerifier(
+            base_url=base_url,
+            model=model,
+            api_key=getattr(config, "LMSTUDIO_API_KEY", "") or "",
+        )
     return NullVerifier()
 
 
@@ -186,6 +292,7 @@ __all__ = [
     "ClaimUnit",
     "CitationVerifier",
     "FakeVerifier",
+    "LlmVerifier",
     "MAX_CLAIMS",
     "MAX_PAIRS",
     "NullVerifier",
