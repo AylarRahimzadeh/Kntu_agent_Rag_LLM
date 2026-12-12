@@ -41,6 +41,7 @@ from database import SessionLocal
 from models import ChatMessage
 from services import observability, query_router, rag_remote, settings_service, system_events, token_budget
 from agentic_v2 import citation_verifier as cv
+from agentic_v2 import evidence
 from agentic_v2 import fusion
 from agentic_v2 import policy_decision as pd
 from agentic_v2 import policy_prompt as pp
@@ -618,6 +619,12 @@ async def answer_events(
         if decision is None:
             decision = pd.safe_decline("structured_policy_empty")
 
+        evidence_assessment = None
+        evidence_mode = str(
+            getattr(config, "EVIDENCE_SUFFICIENCY_MODE", "off")
+        ).lower()
+        if evidence_mode in ("shadow", "enforce"):
+            evidence_assessment = await evidence.assess(question, sources)
         enforced = pd.enforce_policy_decision(
             decision,
             sources,
@@ -629,6 +636,14 @@ async def answer_events(
             ),
             question=question,
         )
+        if evidence_mode == "enforce" and evidence_assessment is not None:
+            enforced = evidence.apply_sufficiency(
+                enforced,
+                evidence_assessment,
+                min_confidence=float(
+                    getattr(config, "EVIDENCE_SUFFICIENCY_MIN_CONFIDENCE", 0.6)
+                ),
+            )
         pd.log_policy_decision(
             enforced,
             mode="enforce",
@@ -644,6 +659,14 @@ async def answer_events(
             policy_version=pp.STRUCTURED_PROMPT_VERSION,
             mode="enforce",
         )
+        if evidence_assessment is not None:
+            policy_meta.update(
+                {
+                    "evidence_level": evidence_assessment.level,
+                    "evidence_confidence": evidence_assessment.confidence,
+                    "evidence_reason": evidence_assessment.reason,
+                }
+            )
         finish_reason = finish_state.get("finish_reason")
         truncated = finish_reason in ("length", "max_tokens")
         if truncated:
@@ -780,6 +803,17 @@ async def answer_events(
                 policy_version=pp.PROMPT_VERSION,
                 mode="shadow",
             )
+            if str(getattr(config, "EVIDENCE_SUFFICIENCY_MODE", "off")).lower() in (
+                "shadow", "enforce"
+            ):
+                assessment = await evidence.assess(question, kept)
+                policy_meta.update(
+                    {
+                        "evidence_level": assessment.level,
+                        "evidence_confidence": assessment.confidence,
+                        "evidence_reason": assessment.reason,
+                    }
+                )
         except Exception:  # noqa: BLE001 — telemetry must never break the live turn
             logger.exception("structured policy telemetry failed; answer unchanged")
 

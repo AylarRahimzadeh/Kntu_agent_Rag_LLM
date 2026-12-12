@@ -273,6 +273,19 @@ DUAL_RETRIEVAL_ENGINE_RERANK = os.environ.get(
     "DUAL_RETRIEVAL_ENGINE_RERANK", "0"
 ).strip().lower() in ("1", "true", "yes", "on")
 
+# C1 — evidence sufficiency (LLM classifier over the retrieved sources).
+#   off     → no extra call
+#   shadow  → assess + record evidence_level/confidence, answer unchanged
+#   enforce → none => decline, partial => clarify (only for `answer` decisions)
+EVIDENCE_SUFFICIENCY_MODE = os.environ.get(
+    "EVIDENCE_SUFFICIENCY_MODE", "off"
+).strip().lower()
+if EVIDENCE_SUFFICIENCY_MODE not in ("off", "shadow", "enforce"):
+    EVIDENCE_SUFFICIENCY_MODE = "off"
+EVIDENCE_SUFFICIENCY_MIN_CONFIDENCE = float(
+    os.environ.get("EVIDENCE_SUFFICIENCY_MIN_CONFIDENCE", "0.6")
+)
+
 # ---------------------------------------------------------------------------
 # Chat concurrency / DB pool
 # ---------------------------------------------------------------------------
