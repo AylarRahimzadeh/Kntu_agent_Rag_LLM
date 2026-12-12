@@ -98,6 +98,13 @@ async def lifespan(app: FastAPI):
         )
     yield
 
+    # D3: release pooled connections to the engine cleanly.
+    try:
+        await rag_remote.aclose()
+        rag_remote.close()
+    except Exception:  # noqa: BLE001 — shutdown must not raise
+        logger.debug("remote RAG client shutdown failed", exc_info=True)
+
 
 app = FastAPI(
     title="KNTU RAG Chatbot API",

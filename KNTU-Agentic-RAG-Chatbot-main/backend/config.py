@@ -253,6 +253,19 @@ RAG_REMOTE_URL = os.environ.get("RAG_REMOTE_URL", "").rstrip("/")
 RAG_REMOTE_API_KEY = os.environ.get("RAG_REMOTE_API_KEY", "")
 RAG_REMOTE_TIMEOUT = float(os.environ.get("RAG_REMOTE_TIMEOUT", "30"))
 
+# D3 — remote resilience. The tunnel (ngrok free) is the flakiest hop, so the
+# client retries transport errors with jitter inside a fixed budget, then opens
+# a circuit breaker instead of queueing more doomed calls. 0 disables a knob.
+RAG_REMOTE_RETRIES = int(os.environ.get("RAG_REMOTE_RETRIES", "2"))
+RAG_REMOTE_RETRY_BACKOFF = float(os.environ.get("RAG_REMOTE_RETRY_BACKOFF", "0.5"))
+RAG_REMOTE_RETRY_MAX_DELAY = float(os.environ.get("RAG_REMOTE_RETRY_MAX_DELAY", "4"))
+RAG_REMOTE_BREAKER_THRESHOLD = int(os.environ.get("RAG_REMOTE_BREAKER_THRESHOLD", "5"))
+RAG_REMOTE_BREAKER_COOLDOWN = float(os.environ.get("RAG_REMOTE_BREAKER_COOLDOWN", "30"))
+
+# D3 — whole-turn deadline. 0 disables it. Sum of retrieval + generation on the
+# GPU host can legitimately take a while, hence the generous default.
+TURN_DEADLINE_SECONDS = float(os.environ.get("TURN_DEADLINE_SECONDS", "180"))
+
 # ---------------------------------------------------------------------------
 # Chat concurrency / DB pool
 # ---------------------------------------------------------------------------

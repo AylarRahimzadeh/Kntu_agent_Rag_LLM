@@ -45,6 +45,7 @@ from services import (
     observability,
     operations_service,
     prompt_service,
+    rag_remote,
     settings_service,
     system_events,
     users_service,
@@ -110,6 +111,12 @@ def metrics(_: dict = Depends(_require_admin)):
     return {
         "observability": observability.snapshot(),
         "chat_guard": chat_guard.stats(),
+        # D3: the demo's most fragile hop is the ngrok tunnel, so its breaker
+        # state is exposed next to the chat counters.
+        "remote": {
+            "enabled": rag_remote.is_enabled(),
+            "circuit": rag_remote.breaker_state(),
+        },
     }
 
 

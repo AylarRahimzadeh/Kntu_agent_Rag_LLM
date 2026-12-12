@@ -13,6 +13,7 @@ import asyncio
 import json
 import logging
 import time
+from contextlib import nullcontext
 from typing import List, Optional
 
 from fastapi import APIRouter, Depends, Header, HTTPException
@@ -24,6 +25,7 @@ from config import (
     CHAT_MAX_INPUT_TOKENS,
     CHAT_MAX_OUTPUT_TOKENS,
     SUGGESTED_QUESTIONS,
+    TURN_DEADLINE_SECONDS,
 )
 from database import get_db
 from models import ChatMessage, ChatSession, ChatTurn
@@ -163,14 +165,32 @@ async def query(
         turn_id = context.turn_id
         observability.bind_session(context.session_id)
 
-        result = await rag_service.get_answer(
-            context.question,
-            context.session_id,
-            context.agent_mode,
-            student_facts=context.student_facts,
-            history=list(context.history),
-            settings=context.settings_snapshot,
-        )
+        # D3: bound the whole turn. A stalled engine or LLM used to hold the
+        # admission slot (and a DB-free turn row) forever.
+        _deadline = float(TURN_DEADLINE_SECONDS or 0)
+        try:
+            async with (asyncio.timeout(_deadline) if _deadline > 0 else nullcontext()):
+                result = await rag_service.get_answer(
+                    context.question,
+                    context.session_id,
+                    context.agent_mode,
+                    student_facts=context.student_facts,
+                    history=list(context.history),
+                    settings=context.settings_snapshot,
+                )
+        except TimeoutError:
+            observability.incr("chat_deadline")
+            if turn_id is not None:
+                try:
+                    chat_turn_service.set_turn_status(
+                        turn_id, "failed", error_code="turn_deadline"
+                    )
+                except Exception:
+                    logger.exception("could not mark turn %s deadline", turn_id)
+            raise HTTPException(
+                status_code=504,
+                detail="پاسخ‌دهی بیش از حد طول کشید؛ لطفاً دوباره تلاش کنید.",
+            ) from None
         answer_text = result.get("answer") or ""
         prompt_meta = result.get("prompt") or {}
         policy_meta = result.get("policy") or {}
@@ -226,6 +246,9 @@ async def query(
                 )
             except Exception:
                 logger.exception("could not mark turn %s failed (persistence)", turn_id)
+        raise
+    except HTTPException:
+        # Already classified (e.g. 504 turn_deadline) and persisted above.
         raise
     except Exception:
         observability.incr("chat_error")

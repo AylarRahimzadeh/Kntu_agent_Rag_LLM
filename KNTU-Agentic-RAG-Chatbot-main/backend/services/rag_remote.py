@@ -48,8 +48,11 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import random
 import ssl
+import threading
 import time
+import weakref
 from typing import Any, Dict, Optional
 
 import httpx
@@ -58,12 +61,169 @@ import config
 
 logger = logging.getLogger(__name__)
 
+
+class RemoteUnavailable(RuntimeError):
+    """Raised when the remote RAG service cannot be reached or returns an error."""
+
+
 # Free ngrok tunnels are occasionally flaky — a TLS connection can be torn down
 # mid-request ("EOF occurred in violation of protocol"). Those are transport
-# errors (not HTTP status errors), so they are safe to retry a couple of times
-# before giving up and falling back to the mock.
-_RETRIES = 3                # extra attempts after the first (4 total) — flaky VPN insurance
-_RETRY_BACKOFF = 0.8        # seconds, multiplied by attempt number
+# errors (not HTTP status errors), so they are retried with jitter inside a
+# fixed budget, then the breaker opens instead of hammering a dead tunnel.
+_RETRIES = 3                # legacy default; runtime uses config.RAG_REMOTE_RETRIES
+_RETRY_BACKOFF = 0.8        # legacy default; runtime uses config.RAG_REMOTE_RETRY_BACKOFF
+
+
+def _retries() -> int:
+    """Extra attempts after the first (0 disables retries)."""
+    return max(0, int(getattr(config, "RAG_REMOTE_RETRIES", _RETRIES)))
+
+
+def _retry_delay(attempt: int) -> float:
+    """Exponential backoff with jitter, capped by ``RAG_REMOTE_RETRY_MAX_DELAY``.
+
+    ``attempt`` is 0-based. Full jitter (uniform in ``[base/2, base]``) keeps
+    concurrent turns from retrying in lock-step after a tunnel hiccup.
+    """
+    base = float(getattr(config, "RAG_REMOTE_RETRY_BACKOFF", _RETRY_BACKOFF))
+    cap = float(getattr(config, "RAG_REMOTE_RETRY_MAX_DELAY", 4.0))
+    delay = min(cap, base * (2 ** max(0, attempt)))
+    if delay <= 0:
+        return 0.0
+    return random.uniform(delay / 2, delay)
+
+
+class CircuitBreaker:
+    """Tiny consecutive-failure breaker for the remote engine.
+
+    ``closed`` → calls flow; after ``threshold`` transport failures it opens for
+    ``cooldown`` seconds; the next call is a single ``half_open`` probe — success
+    closes it, failure re-opens it. Kept dependency-free so the async and sync
+    call paths can share one instance.
+    """
+
+    def __init__(self) -> None:
+        self._lock = threading.Lock()
+        self.reset()
+
+    def reset(self) -> None:
+        with self._lock:
+            self.state = "closed"
+            self.failures = 0
+            self.opened_at = 0.0
+            self.trips = 0
+
+    def allow(self) -> bool:
+        with self._lock:
+            if self.state != "open":
+                return True
+            cooldown = float(getattr(config, "RAG_REMOTE_BREAKER_COOLDOWN", 30.0))
+            if time.monotonic() - self.opened_at >= cooldown:
+                self.state = "half_open"
+                logger.info("Remote RAG circuit half-open: probing the engine.")
+                return True
+            return False
+
+    def record_success(self) -> None:
+        with self._lock:
+            if self.state != "closed":
+                logger.info("Remote RAG circuit closed after a successful call.")
+            self.state = "closed"
+            self.failures = 0
+
+    def record_failure(self) -> None:
+        with self._lock:
+            threshold = int(getattr(config, "RAG_REMOTE_BREAKER_THRESHOLD", 5))
+            if threshold <= 0:
+                return
+            self.failures += 1
+            if self.state == "half_open" or self.failures >= threshold:
+                self.state = "open"
+                self.opened_at = time.monotonic()
+                self.trips += 1
+                logger.warning(
+                    "Remote RAG circuit OPEN after %d consecutive failures "
+                    "(cooldown %.0fs).",
+                    self.failures,
+                    float(getattr(config, "RAG_REMOTE_BREAKER_COOLDOWN", 30.0)),
+                )
+
+
+_BREAKER = CircuitBreaker()
+
+
+def breaker_state() -> str:
+    """Exposed for /admin/metrics and tests."""
+    return _BREAKER.state
+
+
+def reset_breaker() -> None:
+    """Clear breaker state (tests and admin recovery)."""
+    _BREAKER.reset()
+
+
+class _CircuitOpen(RemoteUnavailable):
+    """Raised when the breaker refuses a call (never leaves the process)."""
+
+
+def _guard_circuit(path: str) -> None:
+    if not _BREAKER.allow():
+        raise _CircuitOpen(
+            f"remote RAG '{path}' skipped: circuit open after repeated failures"
+        )
+
+
+# ---------------------------------------------------------------------------
+# Shared HTTP clients (D3)
+# ---------------------------------------------------------------------------
+# One AsyncClient per running event loop and one process-wide sync client — a
+# fresh TLS handshake per request was the main latency cost on the tunnel.
+_async_clients: "weakref.WeakKeyDictionary[Any, httpx.AsyncClient]" = (
+    weakref.WeakKeyDictionary()
+)
+_sync_client: Optional[httpx.Client] = None
+_clients_lock = threading.Lock()
+
+
+def _async_client() -> httpx.AsyncClient:
+    loop = asyncio.get_running_loop()
+    client = _async_clients.get(loop)
+    if client is None or client.is_closed:
+        client = httpx.AsyncClient(timeout=config.RAG_REMOTE_TIMEOUT, verify=_SSL_CONTEXT)
+        _async_clients[loop] = client
+    return client
+
+
+def _sync_http_client() -> httpx.Client:
+    global _sync_client
+    with _clients_lock:
+        if _sync_client is None or _sync_client.is_closed:
+            _sync_client = httpx.Client(
+                timeout=config.RAG_REMOTE_TIMEOUT, verify=_SSL_CONTEXT
+            )
+        return _sync_client
+
+
+async def aclose() -> None:
+    """Close every async client (FastAPI shutdown). Safe to call repeatedly."""
+    for client in list(_async_clients.values()):
+        try:
+            await client.aclose()
+        except Exception:  # noqa: BLE001 — shutdown must not raise
+            logger.debug("async client close failed", exc_info=True)
+    _async_clients.clear()
+
+
+def close() -> None:
+    """Close the shared sync client (FastAPI shutdown)."""
+    global _sync_client
+    with _clients_lock:
+        if _sync_client is not None:
+            try:
+                _sync_client.close()
+            except Exception:  # noqa: BLE001
+                logger.debug("sync client close failed", exc_info=True)
+            _sync_client = None
 
 
 def _build_ssl_context() -> ssl.SSLContext:
@@ -83,10 +243,6 @@ def _build_ssl_context() -> ssl.SSLContext:
 
 # Built once and reused by every request (sync + async).
 _SSL_CONTEXT = _build_ssl_context()
-
-
-class RemoteUnavailable(RuntimeError):
-    """Raised when the remote RAG service cannot be reached or returns an error."""
 
 
 def is_enabled() -> bool:
@@ -120,6 +276,35 @@ def _wrap_errors(path: str, exc: Exception) -> "RemoteUnavailable":
 # Async — used on the chat hot path
 # ---------------------------------------------------------------------------
 
+async def _post_json(path: str, payload: Dict[str, Any]) -> Dict[str, Any]:
+    """POST with a bounded, jittered retry budget and the shared breaker."""
+    _guard_circuit(path)
+    attempts = _retries()
+    last_exc: Exception = RemoteUnavailable(f"{path} not attempted")
+    for attempt in range(attempts + 1):
+        try:
+            resp = await _async_client().post(
+                _url(path), json=payload, headers=_headers()
+            )
+            resp.raise_for_status()
+            data = resp.json()
+            _BREAKER.record_success()
+            return data
+        except httpx.TransportError as exc:          # connect/read/SSL — transient
+            last_exc = exc
+            if attempt < attempts:
+                await asyncio.sleep(_retry_delay(attempt))
+                continue
+            _BREAKER.record_failure()
+            raise _wrap_errors(path, exc) from exc
+        except (httpx.HTTPError, ValueError) as exc:  # status/parse — don't retry
+            # The tunnel answered, so connectivity is fine; only transport
+            # failures should count towards opening the breaker.
+            _BREAKER.record_success()
+            raise _wrap_errors(path, exc) from exc
+    raise _wrap_errors(path, last_exc)
+
+
 async def search(
     question: str,
     top_k: Optional[int] = None,
@@ -138,24 +323,7 @@ async def search(
         payload["top_k"] = top_k
     if filters:
         payload["filters"] = filters
-    last_exc: Exception = RemoteUnavailable("/search not attempted")
-    for attempt in range(_RETRIES + 1):
-        try:
-            async with httpx.AsyncClient(
-                timeout=config.RAG_REMOTE_TIMEOUT, verify=_SSL_CONTEXT,
-            ) as client:
-                resp = await client.post(_url("/search"), json=payload, headers=_headers())
-                resp.raise_for_status()
-                return resp.json()
-        except httpx.TransportError as exc:          # connect/read/SSL — transient
-            last_exc = exc
-            if attempt < _RETRIES:
-                await asyncio.sleep(_RETRY_BACKOFF * (attempt + 1))
-                continue
-            raise _wrap_errors("/search", exc) from exc
-        except (httpx.HTTPError, ValueError) as exc:  # status/parse — don't retry
-            raise _wrap_errors("/search", exc) from exc
-    raise _wrap_errors("/search", last_exc)
+    return await _post_json("/search", payload)
 
 
 async def rerank(queries: list, passages: list) -> Dict[str, Any]:
@@ -168,24 +336,7 @@ async def rerank(queries: list, passages: list) -> Dict[str, Any]:
     back to rank fusion (CW-RRF) and surface the degradation.
     """
     payload: Dict[str, Any] = {"queries": list(queries or []), "passages": list(passages or [])}
-    last_exc: Exception = RemoteUnavailable("/rerank not attempted")
-    for attempt in range(_RETRIES + 1):
-        try:
-            async with httpx.AsyncClient(
-                timeout=config.RAG_REMOTE_TIMEOUT, verify=_SSL_CONTEXT,
-            ) as client:
-                resp = await client.post(_url("/rerank"), json=payload, headers=_headers())
-                resp.raise_for_status()
-                return resp.json()
-        except httpx.TransportError as exc:          # connect/read/SSL — transient
-            last_exc = exc
-            if attempt < _RETRIES:
-                await asyncio.sleep(_RETRY_BACKOFF * (attempt + 1))
-                continue
-            raise _wrap_errors("/rerank", exc) from exc
-        except (httpx.HTTPError, ValueError) as exc:  # status/parse — don't retry
-            raise _wrap_errors("/rerank", exc) from exc
-    raise _wrap_errors("/rerank", last_exc)
+    return await _post_json("/rerank", payload)
 
 
 # ---------------------------------------------------------------------------
@@ -199,22 +350,31 @@ def _request_sync(
     timeout: Optional[float] = None,
 ) -> Dict[str, Any]:
     """One sync request with retry on transient transport (TLS/connection) errors."""
+    _guard_circuit(path)
+    attempts = _retries()
     last_exc: Exception = RemoteUnavailable(f"{path} not attempted")
-    for attempt in range(_RETRIES + 1):
+    for attempt in range(attempts + 1):
         try:
-            with httpx.Client(
-                timeout=timeout or config.RAG_REMOTE_TIMEOUT, verify=_SSL_CONTEXT,
-            ) as client:
-                resp = client.request(method, _url(path), json=body, headers=_headers())
-                resp.raise_for_status()
-                return resp.json()
+            resp = _sync_http_client().request(
+                method,
+                _url(path),
+                json=body,
+                headers=_headers(),
+                timeout=timeout or config.RAG_REMOTE_TIMEOUT,
+            )
+            resp.raise_for_status()
+            data = resp.json()
+            _BREAKER.record_success()
+            return data
         except httpx.TransportError as exc:          # connect/read/SSL — transient, retry
             last_exc = exc
-            if attempt < _RETRIES:
-                time.sleep(_RETRY_BACKOFF * (attempt + 1))
+            if attempt < attempts:
+                time.sleep(_retry_delay(attempt))
                 continue
+            _BREAKER.record_failure()
             raise _wrap_errors(path, exc) from exc
         except (httpx.HTTPError, ValueError) as exc:  # status/parse — don't retry
+            _BREAKER.record_success()
             raise _wrap_errors(path, exc) from exc
     raise _wrap_errors(path, last_exc)
 
@@ -243,11 +403,16 @@ def probe_health(timeout: float = 3.0) -> Dict[str, Any]:
     dashboard only needs a fast yes/no, and a dead ngrok tunnel must not hold
     the page for the full retry window.
     """
+    # Deliberately bypasses the breaker: the probe is how an operator (and the
+    # dashboard) discovers that the tunnel is back after the breaker opened.
     try:
-        with httpx.Client(timeout=timeout, verify=_SSL_CONTEXT) as client:
-            resp = client.get(_url("/health"), headers=_headers())
-            resp.raise_for_status()
-            return resp.json()
+        resp = _sync_http_client().get(
+            _url("/health"), headers=_headers(), timeout=timeout
+        )
+        resp.raise_for_status()
+        data = resp.json()
+        _BREAKER.record_success()
+        return data
     except (httpx.HTTPError, ValueError) as exc:
         raise RemoteUnavailable(f"health probe failed: {exc}") from exc
 
