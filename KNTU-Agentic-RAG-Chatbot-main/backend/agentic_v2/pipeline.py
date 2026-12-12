@@ -347,6 +347,7 @@ async def collect_evidence(
             "rag",
             top_k=per_search_budget,
             student_facts=student_facts,
+            rerank=config.DUAL_RETRIEVAL_ENGINE_RERANK,
         )
         observability.log_stage(
             "search.condensed", time.perf_counter() - started,
@@ -355,7 +356,8 @@ async def collect_evidence(
         return sources
 
     primary_task = rag_service._search_real(
-        question, "rag", top_k=per_search_budget, student_facts=student_facts
+        question, "rag", top_k=per_search_budget, student_facts=student_facts,
+        rerank=config.DUAL_RETRIEVAL_ENGINE_RERANK,
     )
     results = await asyncio.gather(
         primary_task, _search_condensed(), return_exceptions=True

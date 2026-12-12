@@ -288,6 +288,41 @@ python testing/a5_smoke.py --base-url https://unsnap-reapply-confetti.ngrok-free
 python testing/a5_smoke.py --base-url ... --api-key ... --clear-reindex --yes
 ```
 
+## به‌روزرسانی D1 (2026-12-12) — زیپ ۱۸۷ فایلی
+
+بار واقعی نشان داد `search`/`rerank`/`health` همگی یک `RLock` مشترک دارند:
+throughput در ~۱.۷۵ rps صقف می‌خورد و `health p99` تا ۶ ثانیه می‌رسد.
+جزئیات و اعداد: `testing/reports/d1d2_engine_20261212/`.
+
+تغییرات داخل زیپ جدید:
+
+| فایل | تغییر |
+|---|---|
+| `utils/rwlock.py` (جدید) | read/write lock با سقف خوانندهٔ هم‌زمان |
+| `serving/engine_manager.py` | reader برای search/rerank/get_settings/chunks_status، writer برای تغییرات؛ `health` کاملاً lock-free؛ `search(rerank=...)` |
+| `pipeline/rag_orchestrator.py` | `search(rerank=False)` بدون over-retrieval و بدون cross-encoder داخلی |
+| `serving/app.py` | `SearchRequest.rerank` |
+
+### تأیید بعد از redeploy
+
+```python
+h = requests.get(f"{LOCAL}/health").json()
+print(h["code_rev"], h["max_concurrent_searches"])   # 2026-12-12-d1  4
+```
+
+`/search` با `{"rerank": false}` باید `"reranked": false` و
+`"retriever": "hybrid"` برگرداند.
+
+### rollback
+
+اگر رفتار عجیب شد، زیپ قبلی را آپلود کن:
+
+```
+C:\Users\USER\Desktop\Agentic-RAG-Edu-engine-a5-20261210-pre-d1.zip
+```
+
+یا فقط `RAG_MAX_CONCURRENT_SEARCHES=1` بگذار (رفتار سریال قبلی، بدون rollback).
+
 ## نسخهٔ patched نوتبوک (پیشنهادی)
 
 نسخهٔ آمادهٔ `run-backend-v2.ipynb` با سه تغییر:

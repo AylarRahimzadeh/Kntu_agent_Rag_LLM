@@ -315,6 +315,7 @@ class RAGOrchestrator:
         top_k: int = 5,
         retrieve_k: Optional[int] = None,
         filters: Optional[dict] = None,
+        rerank: bool = True,
     ) -> list[Chunk]:
         """Retrieve the most relevant chunks for a Persian question.
 
@@ -341,6 +342,10 @@ class RAGOrchestrator:
                         double-count it.
             filters: Optional metadata filter (Chroma-style ``where`` dict)
                 applied to both dense and sparse retrieval before fusion.
+            rerank: When ``False`` the cross-encoder pass is skipped and the
+                hybrid retrieval ranking is returned (truncated to ``top_k``).
+                Used by the dual-retrieval client, which batches one ``/rerank``
+                over both arms instead of paying for two engine-side passes.
 
         Returns:
             Ranked list of ``Chunk`` objects, most relevant first.
@@ -350,11 +355,12 @@ class RAGOrchestrator:
         # the same top_k=5 chunks that retrieval already ranked would add
         # latency without improving result quality. An explicit ``retrieve_k``
         # overrides the multiplier (the caller already knows the pool size).
+        rerank_on = bool(rerank) and self._reranker is not None
         if retrieve_k is not None:
             retrieve_k = max(int(retrieve_k), top_k)
         else:
             retrieve_k = (
-                top_k * self._top_k_multiplier if self._reranker is not None else top_k
+                top_k * self._top_k_multiplier if rerank_on else top_k
             )
 
         self._logger.debug(
@@ -369,11 +375,13 @@ class RAGOrchestrator:
         )
         candidates = _promote_article(candidates, article_no)
 
-        if self._reranker is not None:
+        if rerank_on:
             candidates = self._reranker.rerank(normalized_question, candidates)
             # Promote before the final cut: an exact «ماده ۴۳» intent must not
             # be dropped merely because the cross-encoder placed it at rank 5.
             candidates = _promote_article(candidates, article_no)[:top_k]
+        else:
+            candidates = candidates[:top_k]
 
         self._logger.debug(
             "Search complete. retrieved=%d returned=%d",

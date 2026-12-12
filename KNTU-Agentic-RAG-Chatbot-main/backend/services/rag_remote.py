@@ -310,6 +310,7 @@ async def search(
     top_k: Optional[int] = None,
     agent_mode: str = "rag",
     filters: Optional[Dict[str, Any]] = None,
+    rerank: Optional[bool] = None,
 ) -> Dict[str, Any]:
     """Retrieve ranked sources for a question. Raises RemoteUnavailable on failure.
 
@@ -323,6 +324,8 @@ async def search(
         payload["top_k"] = top_k
     if filters:
         payload["filters"] = filters
+    if rerank is not None:
+        payload["rerank"] = bool(rerank)
     return await _post_json("/search", payload)
 
 

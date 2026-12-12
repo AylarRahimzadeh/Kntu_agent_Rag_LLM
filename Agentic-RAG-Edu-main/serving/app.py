@@ -75,6 +75,9 @@ class SearchRequest(BaseModel):
     # Phase 3: optional Chroma-style metadata filter, constructed by the
     # laptop backend from the student's explicit degree fact.
     filters: Optional[Dict[str, Any]] = None
+    # D1: None → engine's admin setting; False → skip the engine-side
+    # cross-encoder because the client will batch one /rerank over both arms.
+    rerank: Optional[bool] = None
 
 
 class DocumentIn(BaseModel):
@@ -167,6 +170,7 @@ def create_app(
                 top_k=body.top_k,
                 agent_mode=body.agent_mode,
                 filters=body.filters,
+                rerank=body.rerank,
             )
         except Exception as exc:  # noqa: BLE001 — surface as 500 with detail
             logger.exception("search failed")

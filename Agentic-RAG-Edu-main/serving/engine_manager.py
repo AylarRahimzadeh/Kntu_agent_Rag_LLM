@@ -34,6 +34,7 @@ from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional
 
 from serving.registry import EMBEDDERS, RERANKERS, EmbedderSpec, RerankerSpec
+from utils.rwlock import ReadWriteLock
 
 logger = logging.getLogger("rag_service.engine")
 
@@ -90,7 +91,11 @@ class EngineManager:
         seed_index: bool = True,
         phase3_chunks_path: Optional[str] = None,
     ) -> None:
-        self._lock = threading.RLock()
+        # D1: searches are read-only; only index/settings mutations are
+        # exclusive.  RAG_MAX_CONCURRENT_SEARCHES bounds GPU pressure.
+        self._lock = ReadWriteLock(
+            max_readers=int(os.environ.get("RAG_MAX_CONCURRENT_SEARCHES", "4"))
+        )
         # Fresh id per process — lets the web app detect a Kaggle restart (the
         # engine's in-memory settings reset to defaults on restart) and re-push
         # its persisted settings so the student chat always reflects the panel.
@@ -408,7 +413,7 @@ class EngineManager:
 
     def update_settings(self, new: Dict[str, Any]) -> Dict[str, Any]:
         """Merge + apply settings. Returns {settings, requires_reindex, collection}."""
-        with self._lock:
+        with self._lock.write():
             prev = dict(self._settings)
             merged = dict(prev)
             merged.update({k: v for k, v in (new or {}).items() if v is not None})
@@ -442,7 +447,7 @@ class EngineManager:
         return self.update_settings(dict(defaults))
 
     def get_settings(self) -> Dict[str, Any]:
-        with self._lock:
+        with self._lock.read():
             return dict(self._settings)
 
     def _display_score(self, raw: float) -> float:
@@ -455,10 +460,14 @@ class EngineManager:
             return round(1.0 / (1.0 + math.exp(-raw)), 3)
         return round(min(1.0, max(0.0, raw)), 3)
 
-    def _to_source(self, chunk: Any, rank: int) -> Dict[str, Any]:
+    def _to_source(
+        self, chunk: Any, rank: int, *, reranked: Optional[bool] = None
+    ) -> Dict[str, Any]:
         meta = getattr(chunk, "metadata", None) or {}
         raw = meta.get(_RERANK_SCORE_KEY)
-        if self._reranker is not None and raw is not None:
+        if reranked is None:
+            reranked = self._reranker is not None
+        if reranked and raw is not None:
             # Real cross-encoder relevance score, normalised per the model's scale.
             score = self._display_score(float(raw))
         else:
@@ -477,7 +486,7 @@ class EngineManager:
             "excerpt": text,
             "node_path": getattr(chunk, "hierarchy_path", "") or "",
             "score": score,
-            "retriever": "rerank" if self._reranker is not None else "hybrid",
+            "retriever": "rerank" if reranked else "hybrid",
             # Stable identity for client-side dedup across dual-retrieval lists.
             "chunk_id": getattr(chunk, "chunk_id", None),
             "doc_id": getattr(chunk, "doc_id", None),
@@ -518,6 +527,7 @@ class EngineManager:
         top_k: Optional[int] = None,
         agent_mode: str = "rag",
         filters: Optional[Dict[str, Any]] = None,
+        rerank: Optional[bool] = None,
     ) -> Dict[str, Any]:
         """Retrieve ranked sources. Returns {sources, agent_steps}.
 
@@ -527,9 +537,17 @@ class EngineManager:
         When reranking is off, ``retrieval_top_k`` is the final count directly.
         The pool is passed explicitly so the orchestrator's internal ×N
         multiplier does not double-count the admin's Top-K.
+
+        ``rerank=None`` (default) follows the admin setting. ``rerank=False``
+        skips the engine-side cross-encoder for THIS call so the agentic client
+        can run one batched ``/rerank`` over both retrieval arms instead of two
+        per-arm passes (D1). The returned pool is then ``top_k``/``retrieval_k``
+        hybrid candidates, which is exactly what the client re-ranks.
         """
-        with self._lock:
-            rerank_on = bool(self._settings.get("rerank_enabled", True))
+        with self._lock.read():
+            configured = bool(self._settings.get("rerank_enabled", True))
+            rerank_on = configured if rerank is None else bool(rerank)
+            rerank_on = rerank_on and self._reranker is not None
             retrieval_k = max(1, int(self._settings.get("retrieval_top_k", 8)))
             if rerank_on:
                 final_k = top_k or max(1, int(self._settings.get("rerank_top_k", 5)))
@@ -538,17 +556,22 @@ class EngineManager:
             final_k = max(1, final_k)
             # Reranker chooses `final_k` out of a pool of `retrieval_k` (never
             # fewer than the final count).
-            pool = max(retrieval_k, final_k)
+            pool = max(retrieval_k, final_k) if rerank_on else final_k
             chunks = self._orch.search(
-                question, top_k=final_k, retrieve_k=pool, filters=filters
+                question, top_k=final_k, retrieve_k=pool, filters=filters,
+                rerank=rerank_on,
             )
-            sources = [self._to_source(c, i) for i, c in enumerate(chunks)]
+            sources = [
+                self._to_source(c, i, reranked=rerank_on)
+                for i, c in enumerate(chunks)
+            ]
         return {
             "sources": sources,
             "agent_steps": None,
             "boot_id": self._boot_id,
             "filters_applied": filters,
             "filter_fallback": False,
+            "reranked": rerank_on,
         }
 
     def rerank(self, queries: List[str], passages: List[str]) -> Dict[str, Any]:
@@ -565,7 +588,7 @@ class EngineManager:
         Raises ``ValueError`` when reranking is disabled (client falls back to
         rank fusion — this must be VISIBLE, so it is logged loudly here too).
         """
-        with self._lock:
+        with self._lock.read():
             if self._reranker is None:
                 logger.warning(
                     "POST /rerank requested but NO reranker is active "
@@ -596,7 +619,7 @@ class EngineManager:
         collection exists but no chunk file is configured, the route refuses
         instead of silently destroying 1,861 chunks with a re-chunked seed.
         """
-        with self._lock:
+        with self._lock.write():
             emb_model = self._settings["embedding_model"]
 
             if self._phase3_chunks_path and self._phase3_chunks_path.exists():
@@ -673,7 +696,7 @@ class EngineManager:
         idempotent by ``chunk_id`` and rebuilds BM25 from exactly the stored
         rows, so repeating a build never duplicates records.
         """
-        with self._lock:
+        with self._lock.write():
             from serving.phase3_indexer import Phase3Indexer
 
             if not records:
@@ -712,7 +735,7 @@ class EngineManager:
 
     def chunks_status(self, build_id: Optional[str] = None) -> Dict[str, Any]:
         """Report Chroma/BM25 counts and the active Phase-3 build id."""
-        with self._lock:
+        with self._lock.read():
             # ChromaDB accepts only one top-level `where` key, so the build
             # filter has to be an explicit `$and`.  Passing a 2-key dict raised
             # ValueError, which the old `except: pass` turned into a silent
@@ -773,7 +796,7 @@ class EngineManager:
         Returns:
             ``{doc_id, name, indexed_chunks}`` (indexed_chunks = collection total).
         """
-        with self._lock:
+        with self._lock.write():
             # A frozen Phase-3 corpus must not be polluted by a re-chunked
             # upload (different ids, missing article/page metadata).  The
             # ingestion wizard is still available before the corpus is built.
@@ -801,7 +824,7 @@ class EngineManager:
 
     def delete_document(self, doc_id: str) -> Dict[str, Any]:
         """Remove one document's chunks from the active collection."""
-        with self._lock:
+        with self._lock.write():
             allow_uploads = os.environ.get("RAG_ALLOW_UPLOADS", "0").strip().lower() in (
                 "1", "true", "yes", "on",
             )
@@ -818,26 +841,38 @@ class EngineManager:
                     "indexed_chunks": self._store.count()}
 
     def health(self) -> Dict[str, Any]:
-        with self._lock:
-            try:
-                count = self._store.count()
-                phase3_count = self._store.count_filtered({"corpus": "phase3"})
-            except Exception:  # noqa: BLE001
-                count = None
-                phase3_count = None
-            s = self._settings
-            return {
-                "status": "ok",
-                "boot_id": self._boot_id,
-                "embedding_model": s.get("embedding_model"),
-                "reranker_model": s.get("reranker_model") if self._reranker else None,
-                "collection": self.collection_for(s.get("embedding_model", "")),
-                "indexed_chunks": count,
-                "phase3_chunks": phase3_count,
-                "bm25_chunks": len(getattr(self._retriever, "_bm25_chunks", []) or []),
-                "device": self._device,
-                "docs_dir": str(self._docs_dir) if self._docs_dir else None,
-                "phase3_chunks_path": (
-                    str(self._phase3_chunks_path) if self._phase3_chunks_path else None
-                ),
-            }
+        """Liveness probe — deliberately lock-free (D1).
+
+        Health used to take the same lock as ``search``, so a single 1.2 s
+        search starved it and the load test measured a 2 s p99. Chroma counts
+        are cheap and thread-safe; a concurrent rebuild only makes them raise,
+        which is handled here.
+        """
+        try:
+            count = self._store.count()
+            phase3_count = self._store.count_filtered({"corpus": "phase3"})
+        except Exception:  # noqa: BLE001
+            count = None
+            phase3_count = None
+        s = self._settings
+        return {
+            "status": "ok",
+            "boot_id": self._boot_id,
+            "embedding_model": s.get("embedding_model"),
+            "reranker_model": s.get("reranker_model") if self._reranker else None,
+            "collection": self.collection_for(s.get("embedding_model", "")),
+            "indexed_chunks": count,
+            "phase3_chunks": phase3_count,
+            "bm25_chunks": len(getattr(self._retriever, "_bm25_chunks", []) or []),
+            "device": self._device,
+            # Deployment marker: lets the laptop confirm which engine build is
+            # actually live after a Kaggle redeploy.
+            "code_rev": "2026-12-12-d1",
+            "max_concurrent_searches": int(
+                os.environ.get("RAG_MAX_CONCURRENT_SEARCHES", "4")
+            ),
+            "docs_dir": str(self._docs_dir) if self._docs_dir else None,
+            "phase3_chunks_path": (
+                str(self._phase3_chunks_path) if self._phase3_chunks_path else None
+            ),
+        }

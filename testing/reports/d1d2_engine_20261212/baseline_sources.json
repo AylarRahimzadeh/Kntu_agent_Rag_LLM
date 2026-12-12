@@ -1,0 +1,938 @@
+[
+  {
+    "question": "شرایط فارغ‌التحصیلی در شیوه‌نامه اجرایی آموزش چیست؟",
+    "latency_s": 2.458,
+    "sources": [
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a1",
+        "score": 0.609,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a45:n1",
+        "score": 0.59,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a52:p2",
+        "score": 0.46,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a20",
+        "score": 0.379,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a16:n1",
+        "score": 0.375,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a52",
+        "score": 0.169,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a41:n2",
+        "score": 0.069,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a2:n1",
+        "score": 0.041,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a45:n2",
+        "score": 0.011,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a17:n4",
+        "score": 0.005,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a20:n4",
+        "score": 0.004,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a25",
+        "score": 0.003,
+        "status": "current"
+      }
+    ]
+  },
+  {
+    "question": "حداقل واحد لازم برای فارغ‌التحصیلی کارشناسی چقدر است؟",
+    "latency_s": 1.411,
+    "sources": [
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a24",
+        "score": 0.883,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a52:p5",
+        "score": 0.835,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a24:n1",
+        "score": 0.732,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a52:p4",
+        "score": 0.715,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a30",
+        "score": 0.244,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a12",
+        "score": 0.206,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a39:n6",
+        "score": 0.07,
+        "status": "current"
+      },
+      {
+        "doc_id": "bachelor-curriculum-002",
+        "chunk_id": "bachelor-curriculum-002:s049",
+        "score": 0.047,
+        "status": "current"
+      },
+      {
+        "doc_id": "bachelor-curriculum-002",
+        "chunk_id": "bachelor-curriculum-002:s048",
+        "score": 0.035,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a39:n8",
+        "score": 0.033,
+        "status": "current"
+      },
+      {
+        "doc_id": "doctorate-regulation-001",
+        "chunk_id": "doctorate-regulation-001:a22:n6",
+        "score": 0.014,
+        "status": "current"
+      },
+      {
+        "doc_id": "master-guide-003",
+        "chunk_id": "master-guide-003:s002",
+        "score": 0.001,
+        "status": "current"
+      }
+    ]
+  },
+  {
+    "question": "مدت مجاز تحصیل در دوره کارشناسی پیوسته چند نیمسال است؟",
+    "latency_s": 1.436,
+    "sources": [
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a14",
+        "score": 0.999,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a14:n4",
+        "score": 0.998,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a14:n1",
+        "score": 0.995,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a16:n6",
+        "score": 0.988,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation_amendment-001",
+        "chunk_id": "all-regulation_amendment-001:m06",
+        "score": 0.985,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a19",
+        "score": 0.982,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a26",
+        "score": 0.96,
+        "status": "current"
+      },
+      {
+        "doc_id": "master-guide-003",
+        "chunk_id": "master-guide-003:s001:p2",
+        "score": 0.955,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a39:n2",
+        "score": 0.899,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a39",
+        "score": 0.517,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a44:n5",
+        "score": 0.437,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a52:p5",
+        "score": 0.059,
+        "status": "current"
+      }
+    ]
+  },
+  {
+    "question": "الحاقیه دستورالعمل دکتری پژوهش محور چه تاریخ تصویب و اجرایی دارد؟",
+    "latency_s": 1.44,
+    "sources": [
+      {
+        "doc_id": "doctorate-regulation_amendment-001",
+        "chunk_id": "doctorate-regulation_amendment-001:b002",
+        "score": 0.996,
+        "status": "current"
+      },
+      {
+        "doc_id": "doctorate-regulation_amendment-001",
+        "chunk_id": "doctorate-regulation_amendment-001:m01",
+        "score": 0.989,
+        "status": "current"
+      },
+      {
+        "doc_id": "doctorate-regulation-001",
+        "chunk_id": "doctorate-regulation-001:a33",
+        "score": 0.704,
+        "status": "current"
+      },
+      {
+        "doc_id": "bachelor-regulation-002",
+        "chunk_id": "bachelor-regulation-002:a10",
+        "score": 0.222,
+        "status": "current"
+      },
+      {
+        "doc_id": "bachelor-regulation-003",
+        "chunk_id": "bachelor-regulation-003:a7",
+        "score": 0.091,
+        "status": "current"
+      },
+      {
+        "doc_id": "master-instruction-001",
+        "chunk_id": "master-instruction-001:s002",
+        "score": 0.062,
+        "status": "current"
+      },
+      {
+        "doc_id": "doctorate-regulation-001",
+        "chunk_id": "doctorate-regulation-001:a1",
+        "score": 0.058,
+        "status": "current"
+      },
+      {
+        "doc_id": "doctorate-regulation_amendment-001",
+        "chunk_id": "doctorate-regulation_amendment-001:b001",
+        "score": 0.014,
+        "status": "current"
+      },
+      {
+        "doc_id": "doctorate-regulation-001",
+        "chunk_id": "doctorate-regulation-001:a4:n0",
+        "score": 0.007,
+        "status": "current"
+      },
+      {
+        "doc_id": "doctorate-regulation-001",
+        "chunk_id": "doctorate-regulation-001:a14:n1",
+        "score": 0.0,
+        "status": "current"
+      },
+      {
+        "doc_id": "doctorate-regulation-001",
+        "chunk_id": "doctorate-regulation-001:a12:n1",
+        "score": 0.0,
+        "status": "current"
+      },
+      {
+        "doc_id": "master-guide-012",
+        "chunk_id": "master-guide-012:s002",
+        "score": 0.0,
+        "status": "current"
+      }
+    ]
+  },
+  {
+    "question": "آیین‌نامه استخدامی اعضای هیئت علمی چه شرایطی دارد؟",
+    "latency_s": 1.409,
+    "sources": [
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a52:p7",
+        "score": 0.327,
+        "status": "current"
+      },
+      {
+        "doc_id": "doctorate-regulation-001",
+        "chunk_id": "doctorate-regulation-001:a12",
+        "score": 0.232,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a45:n1",
+        "score": 0.187,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a45",
+        "score": 0.138,
+        "status": "current"
+      },
+      {
+        "doc_id": "doctorate-regulation-001",
+        "chunk_id": "doctorate-regulation-001:a23:n5",
+        "score": 0.115,
+        "status": "current"
+      },
+      {
+        "doc_id": "doctorate-regulation-001",
+        "chunk_id": "doctorate-regulation-001:a22:n6",
+        "score": 0.082,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a22",
+        "score": 0.069,
+        "status": "current"
+      },
+      {
+        "doc_id": "doctorate-regulation-001",
+        "chunk_id": "doctorate-regulation-001:a13",
+        "score": 0.065,
+        "status": "current"
+      },
+      {
+        "doc_id": "doctorate-regulation-001",
+        "chunk_id": "doctorate-regulation-001:a12:n2",
+        "score": 0.032,
+        "status": "current"
+      },
+      {
+        "doc_id": "bachelor-master-regulation-001",
+        "chunk_id": "bachelor-master-regulation-001:a5",
+        "score": 0.004,
+        "status": "current"
+      },
+      {
+        "doc_id": "master-guide-014",
+        "chunk_id": "master-guide-014:s018",
+        "score": 0.0,
+        "status": "current"
+      },
+      {
+        "doc_id": "master-guide-014",
+        "chunk_id": "master-guide-014:b001",
+        "score": 0.0,
+        "status": "current"
+      }
+    ]
+  },
+  {
+    "question": "تبصره ماده ۴۳ شیوه‌نامه اجرایی آموزش چه می‌گوید؟",
+    "latency_s": 1.332,
+    "sources": [
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a43",
+        "score": 0.019,
+        "status": "current"
+      },
+      {
+        "doc_id": "doctorate-regulation-001",
+        "chunk_id": "doctorate-regulation-001:a33",
+        "score": 0.569,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a52",
+        "score": 0.399,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a8:n3",
+        "score": 0.124,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a37:n3",
+        "score": 0.025,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a17:n7",
+        "score": 0.005,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a26:n2",
+        "score": 0.004,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a32:n1",
+        "score": 0.003,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a33:n1",
+        "score": 0.002,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a8:n1",
+        "score": 0.001,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a30:n3",
+        "score": 0.0,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a20:n2",
+        "score": 0.0,
+        "status": "current"
+      }
+    ]
+  },
+  {
+    "question": "شرایط انتقالی و مهمانی دانشجویان چیست؟",
+    "latency_s": 1.347,
+    "sources": [
+      {
+        "doc_id": "all-regulation_amendment-001",
+        "chunk_id": "all-regulation_amendment-001:m18",
+        "score": 0.681,
+        "status": "current"
+      },
+      {
+        "doc_id": "master-form-005",
+        "chunk_id": "master-form-005:s001",
+        "score": 0.641,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a30:n7",
+        "score": 0.499,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation_amendment-001",
+        "chunk_id": "all-regulation_amendment-001:m20",
+        "score": 0.335,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a20:n4",
+        "score": 0.326,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a2:n1",
+        "score": 0.136,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a33:n2",
+        "score": 0.115,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a12:n1",
+        "score": 0.023,
+        "status": "current"
+      },
+      {
+        "doc_id": "doctorate-regulation-001",
+        "chunk_id": "doctorate-regulation-001:a3:n2",
+        "score": 0.007,
+        "status": "current"
+      },
+      {
+        "doc_id": "master-syllabus-024",
+        "chunk_id": "master-syllabus-024:s002",
+        "score": 0.0,
+        "status": "current"
+      },
+      {
+        "doc_id": "master-guide-014",
+        "chunk_id": "master-guide-014:b001:p2",
+        "score": 0.0,
+        "status": "current"
+      },
+      {
+        "doc_id": "master-guide-014",
+        "chunk_id": "master-guide-014:b001",
+        "score": 0.0,
+        "status": "current"
+      }
+    ]
+  },
+  {
+    "question": "نحوه اعتراض به نتایج امتحانات چگونه است؟",
+    "latency_s": 1.381,
+    "sources": [
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a8:n2",
+        "score": 0.37,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a13:n2",
+        "score": 0.315,
+        "status": "current"
+      },
+      {
+        "doc_id": "doctorate-regulation-001",
+        "chunk_id": "doctorate-regulation-001:a10",
+        "score": 0.024,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a41:n6",
+        "score": 0.015,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a27:n1",
+        "score": 0.005,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a19:n1",
+        "score": 0.004,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a44:n4",
+        "score": 0.003,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a8",
+        "score": 0.002,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a41:n5",
+        "score": 0.001,
+        "status": "current"
+      },
+      {
+        "doc_id": "master-guide-011",
+        "chunk_id": "master-guide-011:b001",
+        "score": 0.0,
+        "status": "current"
+      },
+      {
+        "doc_id": "master-guide-014",
+        "chunk_id": "master-guide-014:b001",
+        "score": 0.0,
+        "status": "current"
+      },
+      {
+        "doc_id": "master-syllabus-051",
+        "chunk_id": "master-syllabus-051:s001",
+        "score": 0.0,
+        "status": "current"
+      }
+    ]
+  },
+  {
+    "question": "حداقل معدل برای مشروط نشدن چقدر است؟",
+    "latency_s": 0.909,
+    "sources": [
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a16",
+        "score": 0.891,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a29",
+        "score": 0.843,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a16:n6",
+        "score": 0.553,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a30:n1",
+        "score": 0.457,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a18:n5",
+        "score": 0.453,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a29:n1",
+        "score": 0.369,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation_amendment-001",
+        "chunk_id": "all-regulation_amendment-001:m12",
+        "score": 0.069,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation_amendment-001",
+        "chunk_id": "all-regulation_amendment-001:m21",
+        "score": 0.038,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation_amendment-001",
+        "chunk_id": "all-regulation_amendment-001:m24",
+        "score": 0.037,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a41",
+        "score": 0.027,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a24",
+        "score": 0.023,
+        "status": "current"
+      },
+      {
+        "doc_id": "master-form-003",
+        "chunk_id": "master-form-003:s001",
+        "score": 0.0,
+        "status": "current"
+      }
+    ]
+  },
+  {
+    "question": "شرایط پذیرش دانشجوی دکتری بدون آزمون چیست؟",
+    "latency_s": 1.679,
+    "sources": [
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a45:n1",
+        "score": 0.782,
+        "status": "current"
+      },
+      {
+        "doc_id": "doctorate-regulation-001",
+        "chunk_id": "doctorate-regulation-001:a3",
+        "score": 0.767,
+        "status": "current"
+      },
+      {
+        "doc_id": "doctorate-regulation-001",
+        "chunk_id": "doctorate-regulation-001:a12",
+        "score": 0.762,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a44:n5",
+        "score": 0.651,
+        "status": "current"
+      },
+      {
+        "doc_id": "doctorate-regulation-001",
+        "chunk_id": "doctorate-regulation-001:a3:n2",
+        "score": 0.299,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a2:n1",
+        "score": 0.241,
+        "status": "current"
+      },
+      {
+        "doc_id": "doctorate-instruction-001",
+        "chunk_id": "doctorate-instruction-001:s002",
+        "score": 0.153,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a20:n3",
+        "score": 0.102,
+        "status": "current"
+      },
+      {
+        "doc_id": "doctorate-regulation-001",
+        "chunk_id": "doctorate-regulation-001:a2",
+        "score": 0.099,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation_amendment-001",
+        "chunk_id": "all-regulation_amendment-001:m31",
+        "score": 0.09,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation_amendment-001",
+        "chunk_id": "all-regulation_amendment-001:m32",
+        "score": 0.031,
+        "status": "current"
+      },
+      {
+        "doc_id": "doctorate-regulation-001",
+        "chunk_id": "doctorate-regulation-001:a26:n3",
+        "score": 0.024,
+        "status": "current"
+      }
+    ]
+  },
+  {
+    "question": "آیین‌نامه پوشش و انضباطی دانشجویان چه می‌گوید؟",
+    "latency_s": 1.313,
+    "sources": [
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a52",
+        "score": 0.339,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a7:n5",
+        "score": 0.062,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a1",
+        "score": 0.06,
+        "status": "current"
+      },
+      {
+        "doc_id": "doctorate-regulation-001",
+        "chunk_id": "doctorate-regulation-001:a33",
+        "score": 0.038,
+        "status": "current"
+      },
+      {
+        "doc_id": "bachelor-regulation-002",
+        "chunk_id": "bachelor-regulation-002:a3",
+        "score": 0.025,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a11:n2",
+        "score": 0.013,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a2:n1",
+        "score": 0.008,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a52:p2",
+        "score": 0.004,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a4",
+        "score": 0.001,
+        "status": "current"
+      },
+      {
+        "doc_id": "master-syllabus-025",
+        "chunk_id": "master-syllabus-025:s001",
+        "score": 0.0,
+        "status": "current"
+      },
+      {
+        "doc_id": "master-guide-014",
+        "chunk_id": "master-guide-014:b001:p2",
+        "score": 0.0,
+        "status": "current"
+      },
+      {
+        "doc_id": "master-guide-014",
+        "chunk_id": "master-guide-014:b001",
+        "score": 0.0,
+        "status": "current"
+      }
+    ]
+  },
+  {
+    "question": "نحوه درخواست مرخصی تحصیلی چگونه است؟",
+    "latency_s": 0.727,
+    "sources": [
+      {
+        "doc_id": "doctorate-regulation-001",
+        "chunk_id": "doctorate-regulation-001:a7",
+        "score": 0.973,
+        "status": "current"
+      },
+      {
+        "doc_id": "doctorate-regulation-001",
+        "chunk_id": "doctorate-regulation-001:a7:n1",
+        "score": 0.938,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a39:n3",
+        "score": 0.891,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a19",
+        "score": 0.852,
+        "status": "current"
+      },
+      {
+        "doc_id": "bachelor-regulation-002",
+        "chunk_id": "bachelor-regulation-002:a7:n0",
+        "score": 0.579,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a27",
+        "score": 0.408,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a9:n1",
+        "score": 0.125,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a11:n3",
+        "score": 0.072,
+        "status": "current"
+      },
+      {
+        "doc_id": "doctorate-regulation-001",
+        "chunk_id": "doctorate-regulation-001:a30:n2",
+        "score": 0.062,
+        "status": "current"
+      },
+      {
+        "doc_id": "master-guide-009",
+        "chunk_id": "master-guide-009:s001",
+        "score": 0.019,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a31",
+        "score": 0.017,
+        "status": "current"
+      },
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a11:n1",
+        "score": 0.006,
+        "status": "current"
+      }
+    ]
+  }
+]

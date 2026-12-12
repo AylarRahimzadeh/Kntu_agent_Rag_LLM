@@ -474,6 +474,7 @@ async def _search_real(
     agent_mode: str,
     top_k: Optional[int] = None,
     student_facts: Optional[dict] = None,
+    rerank: Optional[bool] = None,
 ):
     """Run remote retrieval; returns ``(sources, agent_steps, retrieval_meta)``.
 
@@ -492,19 +493,25 @@ async def _search_real(
     degree = _resolve_degree(question, student_facts)
     filters = _degree_filter(degree) if degree else {"status": "current"}
 
+    async def _call_search(filters_: dict) -> Dict[str, Any]:
+        # `rerank` is forwarded only when the caller decides; omitting it keeps
+        # the engine's admin setting (and keeps older fakes/clients compatible).
+        kwargs: Dict[str, Any] = {"filters": filters_}
+        if rerank is not None:
+            kwargs["rerank"] = rerank
+        return await rag_remote.search(
+            question, top_k=top_k, agent_mode=agent_mode, **kwargs
+        )
+
     _search_started = time.perf_counter()
-    data = await rag_remote.search(
-        question, top_k=top_k, agent_mode=agent_mode, filters=filters
-    )
+    data = await _call_search(filters)
     observability.log_stage("search", time.perf_counter() - _search_started, top_k=top_k)
     # The engine keeps settings in memory and resets to defaults on a Kaggle
     # restart. A new boot id means that happened — re-push the admin's settings
     # and retry, so the answer reflects the panel rather than the engine defaults.
     if settings_service.note_engine_boot(data.get("boot_id")):
         if settings_service.sync_to_remote():
-            data = await rag_remote.search(
-                question, top_k=top_k, agent_mode=agent_mode, filters=filters
-            )
+            data = await _call_search(filters)
 
     sources = _coerce_sources(data.get("sources"))
     retrieval_meta: Dict[str, Any] = {
@@ -517,12 +524,7 @@ async def _search_real(
     if degree and not sources:
         fallback_filters = {"status": "current"}
         fallback_started = time.perf_counter()
-        data = await rag_remote.search(
-            question,
-            top_k=top_k,
-            agent_mode=agent_mode,
-            filters=fallback_filters,
-        )
+        data = await _call_search(fallback_filters)
         observability.log_stage(
             "search.degree_fallback",
             time.perf_counter() - fallback_started,

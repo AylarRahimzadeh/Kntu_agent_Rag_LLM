@@ -266,6 +266,13 @@ RAG_REMOTE_BREAKER_COOLDOWN = float(os.environ.get("RAG_REMOTE_BREAKER_COOLDOWN"
 # GPU host can legitimately take a while, hence the generous default.
 TURN_DEADLINE_SECONDS = float(os.environ.get("TURN_DEADLINE_SECONDS", "180"))
 
+# D1: the two retrieval arms of the agentic pipeline skip the engine-side
+# cross-encoder, because the client sends ONE batched /rerank over both arms.
+# Set to 1 to restore the historical per-arm engine reranking.
+DUAL_RETRIEVAL_ENGINE_RERANK = os.environ.get(
+    "DUAL_RETRIEVAL_ENGINE_RERANK", "0"
+).strip().lower() in ("1", "true", "yes", "on")
+
 # ---------------------------------------------------------------------------
 # Chat concurrency / DB pool
 # ---------------------------------------------------------------------------
