@@ -3,42 +3,30 @@
   "dataset": "D:\\Thesis\\kntu-rag-release\\testing\\reports\\b1_frozen_test_set_20261209\\gold_qa_b1_v2_candidate.jsonl",
   "production_manifest_rows": 183,
   "total": 192,
-  "kept": 104,
-  "dropped": 88,
+  "kept": 167,
+  "dropped": 25,
   "kept_by_category": {
-    "factual": 24,
-    "numeric": 34,
+    "factual": 29,
+    "numeric": 88,
     "multi_hop": 20,
     "negative": 20,
-    "conditional": 6
+    "conditional": 10
   },
   "dropped_by_category": {
-    "numeric": 67,
-    "conditional": 7,
-    "factual": 12,
+    "numeric": 13,
+    "conditional": 3,
+    "factual": 7,
     "multi_hop": 2
   },
   "dropped_by_doc": {
     "4_OCR.md": 11,
     "6_OCR.md": 10,
-    "10_text.md": 8,
-    "3_text.md": 8,
-    "11_text.md": 7,
-    "aeen_nameh_kahad.md": 6,
-    "7_text.md": 6,
-    "2_text.md": 6,
-    "14_text.md": 6,
-    "15_text.md": 6,
-    "7_OCR.md": 4,
-    "5_OCR.md": 3,
-    "12_text.md": 3,
-    "13_text.md": 3,
-    "4_text.md": 3
+    "aeen_nameh_kahad.md": 6
   },
   "quotas": {
     "total": {
       "required": 100,
-      "kept": 104,
+      "kept": 167,
       "gap": 0
     },
     "negative": {
@@ -48,18 +36,18 @@
     },
     "multi_hop": {
       "required": 20,
-      "kept": 31,
+      "kept": 34,
       "gap": 0
     },
     "time_sensitive": {
       "required": 20,
-      "kept": 56,
+      "kept": 61,
       "gap": 0
     },
     "table_based": {
       "required": 20,
-      "kept": 0,
-      "gap": 20
+      "kept": 20,
+      "gap": 0
     }
   },
   "negative_without_evidence_doc": [
@@ -106,9 +94,7 @@
     "b1v2-neg-011",
     "b1v2-neg-012"
   ],
-  "needs_replacement": {
-    "table_based": 20
-  },
+  "needs_replacement": {},
   "dropped_ids": [
     "q006",
     "q007",
@@ -133,70 +119,7 @@
     "q077",
     "q078",
     "q079",
-    "q080",
-    "q081",
-    "q082",
-    "q083",
-    "q084",
-    "q085",
-    "q086",
-    "q087",
-    "q088",
-    "q089",
-    "q090",
-    "q091",
-    "q092",
-    "q093",
-    "q094",
-    "q095",
-    "q096",
-    "q097",
-    "q098",
-    "q099",
-    "q100",
-    "q101",
-    "q102",
-    "q103",
-    "q104",
-    "q105",
-    "q106",
-    "q107",
-    "q108",
-    "q109",
-    "q110",
-    "q111",
-    "q112",
-    "q113",
-    "q114",
-    "q115",
-    "q116",
-    "q117",
-    "q118",
-    "q119",
-    "q120",
-    "q121",
-    "q122",
     "q123",
-    "q124",
-    "b1v2-table-001",
-    "b1v2-table-002",
-    "b1v2-table-003",
-    "b1v2-table-004",
-    "b1v2-table-005",
-    "b1v2-table-006",
-    "b1v2-table-007",
-    "b1v2-table-008",
-    "b1v2-table-009",
-    "b1v2-table-010",
-    "b1v2-table-011",
-    "b1v2-table-012",
-    "b1v2-table-013",
-    "b1v2-table-014",
-    "b1v2-table-015",
-    "b1v2-table-016",
-    "b1v2-table-017",
-    "b1v2-table-018",
-    "b1v2-table-019",
-    "b1v2-table-020"
+    "q124"
   ]
 }

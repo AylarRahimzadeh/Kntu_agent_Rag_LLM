@@ -2,7 +2,7 @@
   "version": "b1-doc-map-v1",
   "eval_dataset_version": "v1-extended-127",
   "production_manifest_rows": 183,
-  "mapped_originals": 8,
+  "mapped_originals": 20,
   "total_originals": 9,
   "mapped_project_only": 0,
   "total_project_only": 14,
@@ -70,6 +70,102 @@
       "production_title": "آئین نامه تسهیلات آموزشی دانشجویان شاهد و ایثارگر ضمیمه آئین نامه آموزشی دوره‌های ...",
       "confidence": "high",
       "evidence": "Active copy; bachelor-regulation_amendment-001 is the archived duplicate."
+    },
+    {
+      "eval_doc": "10_text.md",
+      "eval_title": "فهرست دروس کارشناسی مهندسی برق- گرایش الکترونیک: ورودی ۱۴۰۰ و مابعد",
+      "production_doc_id": "bachelor-curriculum-004",
+      "production_title": "فهرست دروس کارشناسی مهندسی برق- گرایش الکترونیک: ورودی ۱۴۰۰ و مابعد",
+      "confidence": "high",
+      "evidence": "source sha256 match (a172857132c9…)"
+    },
+    {
+      "eval_doc": "11_text.md",
+      "eval_title": "فهرست دروس کارشناسی مهندسی برق- گرایش سیستم های دیجیتال ورودی ۱۴۰۰ و مابعد",
+      "production_doc_id": "bachelor-curriculum-006",
+      "production_title": "فهرست دروس کارشناسی مهندسی برق- گرایش سیستم های دیجیتال ورودی ۱۴۰۰ و مابعد",
+      "confidence": "high",
+      "evidence": "source sha256 match (b4a16492027c…)"
+    },
+    {
+      "eval_doc": "12_text.md",
+      "eval_title": "فهرست دروس کارشناسی مهندسی برق- گرایش قدرت: ورودی ۱۴۰۰ و مابعد",
+      "production_doc_id": "bachelor-curriculum-007",
+      "production_title": "فهرست دروس کارشناسی مهندسی برق- گرایش قدرت: ورودی ۱۴۰۰ و مابعد",
+      "confidence": "high",
+      "evidence": "source sha256 match (48cc0769e272…)"
+    },
+    {
+      "eval_doc": "13_text.md",
+      "eval_title": "فهرست دروس کارشناسی مهندسی برق- گرایش کنترل: ورودی 1400 و مابعد",
+      "production_doc_id": "bachelor-curriculum-009",
+      "production_title": "فهرست دروس کارشناسی مهندسی برق- گرایش کنترل: ورودی 1400 و مابعد",
+      "confidence": "high",
+      "evidence": "source sha256 match (3980bf4e9a10…)"
+    },
+    {
+      "eval_doc": "14_text.md",
+      "eval_title": "فهرست دروس کارشناسی مهندسی برق- گرایش مخابرات: ورودی 1400 و مابعد",
+      "production_doc_id": "bachelor-curriculum-008",
+      "production_title": "فهرست دروس کارشناسی مهندسی برق- گرایش مخابرات: ورودی 1400 و مابعد",
+      "confidence": "high",
+      "evidence": "source sha256 match (403c87ad744f…)"
+    },
+    {
+      "eval_doc": "15_text.md",
+      "eval_title": "فهرست دروس کارشناسی مهندسی برق- گرایش بیوالکتریک ورودی ۱۴۰۰ و مابعد",
+      "production_doc_id": "bachelor-curriculum-005",
+      "production_title": "فهرست دروس کارشناسی مهندسی برق- گرایش بیوالکتریک ورودی ۱۴۰۰ و مابعد",
+      "confidence": "high",
+      "evidence": "source sha256 match (70b0862e8d1b…)"
+    },
+    {
+      "eval_doc": "2_text.md",
+      "eval_title": "برنامه درسی کارشناسی مهندسی برق",
+      "production_doc_id": "bachelor-curriculum-001",
+      "production_title": "ویژگیهای دروس",
+      "confidence": "high",
+      "evidence": "source sha256 match (d5019f303fa3…)"
+    },
+    {
+      "eval_doc": "3_text.md",
+      "eval_title": "برنامه پیشنهادی دروس مشترک دوره کارشناسی مهندسی برق",
+      "production_doc_id": "bachelor-curriculum-002",
+      "production_title": "برنامه پیشنهادی دروس مشترک دوره کارشناسی مهندسی برق ورودی 1400 و...",
+      "confidence": "high",
+      "evidence": "content similarity 0.994"
+    },
+    {
+      "eval_doc": "4_text.md",
+      "eval_title": "دروس عمومی:",
+      "production_doc_id": "bachelor-curriculum-003",
+      "production_title": "دروس عمومی:",
+      "confidence": "high",
+      "evidence": "content similarity 1.000"
+    },
+    {
+      "eval_doc": "5_OCR.md",
+      "eval_title": "روندنمای همانند جویی و ثبت پایان نامه / رساله تحصیلات تکمیلی",
+      "production_doc_id": "master-doctorate-guide-001",
+      "production_title": "روندنمای همانند جویی و ثبت پایان نامه / رساله تحصیلات تکمیلی",
+      "confidence": "high",
+      "evidence": "content similarity 0.955"
+    },
+    {
+      "eval_doc": "7_OCR.md",
+      "eval_title": "شیوه نامه حمایت از پروژه‌های عملی و تجربی",
+      "production_doc_id": "doctorate-regulation-002",
+      "production_title": "شیوه نامه حمایت از پروژه‌های عملی و تجربی",
+      "confidence": "high",
+      "evidence": "source sha256 match (06372f62ff55…)"
+    },
+    {
+      "eval_doc": "7_text.md",
+      "eval_title": "دستورالعمل اجرایی پروژه کارشناسی",
+      "production_doc_id": "bachelor-regulation-003",
+      "production_title": "دستورالعمل اجرایی پروژه کارشناسی",
+      "confidence": "high",
+      "evidence": "source sha256 match (d8e04e0f06f4…)"
     }
   ],
   "unmapped": [
@@ -80,12 +176,30 @@
     }
   ],
   "project_only": [
-    "10_text", "11_text", "12_text", "13_text", "14_text", "15_text",
-    "2_text", "3_text", "4_OCR", "4_text", "5_OCR", "6_OCR", "7_OCR", "7_text"
+    "10_text",
+    "11_text",
+    "12_text",
+    "13_text",
+    "14_text",
+    "15_text",
+    "2_text",
+    "3_text",
+    "4_OCR",
+    "4_text",
+    "5_OCR",
+    "6_OCR",
+    "7_OCR",
+    "7_text"
   ],
   "notes": [
     "Project-only documents are evaluation-corpus additions and are not assumed to exist in the 183-doc production manifest.",
     "Mapping is by verified title/date evidence; no fuzzy guess is marked high confidence.",
     "B1 questions whose relevant doc is unmapped cannot be used for production-retrieval scoring until the doc is added or the question is excluded."
+  ],
+  "note": "2026-12-13: added content-verified mappings for table/curriculum and guide docs; 4_OCR.md and 6_OCR.md deliberately unmapped (content similarity 0.07/0.52 vs production).",
+  "unmapped_deliberate": [
+    "4_OCR.md",
+    "6_OCR.md",
+    "aeen_nameh_kahad.md"
   ]
 }
