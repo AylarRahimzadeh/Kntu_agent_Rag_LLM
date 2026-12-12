@@ -86,6 +86,15 @@ backend: 525 passed
 overlap@10 با این فایل مقایسه می‌شود؛ افت شدید یعنی `rerank=false` به کیفیت
 ضرر زده و باید `DUAL_RETRIEVAL_ENGINE_RERANK=1` شود.
 
+```powershell
+python testing/engine_quality_snapshot.py ^
+  --baseline testing/reports/d1d2_engine_20261212/baseline_sources.json
+```
+
+اعتبارسنجی خودِ ابزار: همین مقایسه روی نسخهٔ فعلی (بدون تغییر) اجرا شد و
+`overlap_at_10_mean = 1.0` داد؛ یعنی retrieval این build قطعی است و هر افت
+بعد از redeploy واقعاً از تغییرات D1 می‌آید، نه از نویز.
+
 ## زیپ آماده برای redeploy
 
 ```
