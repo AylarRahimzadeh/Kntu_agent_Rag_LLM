@@ -713,14 +713,22 @@ class EngineManager:
     def chunks_status(self, build_id: Optional[str] = None) -> Dict[str, Any]:
         """Report Chroma/BM25 counts and the active Phase-3 build id."""
         with self._lock:
+            # ChromaDB accepts only one top-level `where` key, so the build
+            # filter has to be an explicit `$and`.  Passing a 2-key dict raised
+            # ValueError, which the old `except: pass` turned into a silent
+            # `phase3_count=0` even for a healthy index.
             phase3_filter: Dict[str, Any] = {"corpus": "phase3"}
             if build_id:
-                phase3_filter["build_id"] = build_id
+                phase3_filter = {
+                    "$and": [{"corpus": "phase3"}, {"build_id": build_id}]
+                }
             phase3_count = 0
+            corpus_count = 0
             try:
                 phase3_count = self._store.count_filtered(phase3_filter)
-            except Exception:  # noqa: BLE001 — status must never crash health
-                pass
+                corpus_count = self._store.count_filtered({"corpus": "phase3"})
+            except Exception as exc:  # noqa: BLE001 — status must never crash health
+                logger.warning("chunks_status count failed: %s", exc)
             return {
                 "embedding_model": self._settings.get("embedding_model"),
                 "collection": self.collection_for(
@@ -728,6 +736,7 @@ class EngineManager:
                 ),
                 "chroma_count": self._store.count(),
                 "phase3_count": phase3_count,
+                "corpus_count": corpus_count,
                 "bm25_count": len(getattr(self._retriever, "_bm25_chunks", []) or []),
                 "build_id": build_id,
                 "boot_id": self._boot_id,

@@ -400,6 +400,22 @@ class ChromaDBStore(BaseVectorStore):
             vector_text=meta.get("vector_text") or None,
         )
 
+    @staticmethod
+    def normalize_where(filters: dict | None) -> dict | None:
+        """Return a ChromaDB-valid ``where`` clause.
+
+        ChromaDB only accepts **one** top-level key per ``where`` and rejects
+        ``{"corpus": "phase3", "build_id": "phase3-v1"}`` with
+        ``Expected where to have exactly one operator``.  Multi-key dicts are
+        therefore wrapped in ``$and``; a dict that already uses ``$and``/``$or``
+        (or has a single key) is returned unchanged.
+        """
+        if not filters:
+            return None
+        if len(filters) == 1 or any(str(key).startswith("$") for key in filters):
+            return filters
+        return {"$and": [{key: value} for key, value in filters.items()]}
+
     def search(
         self,
         query_embedding: np.ndarray,
@@ -427,8 +443,9 @@ class ChromaDBStore(BaseVectorStore):
             "n_results": n_results,
             "include": ["documents", "metadatas", "distances"],
         }
-        if filters:
-            kwargs["where"] = filters
+        where = self.normalize_where(filters)
+        if where:
+            kwargs["where"] = where
 
         results = self._collection.query(**kwargs)
 
@@ -452,8 +469,9 @@ class ChromaDBStore(BaseVectorStore):
         from a stale pickle.
         """
         kwargs: dict[str, Any] = {"include": ["documents", "metadatas"]}
-        if filters:
-            kwargs["where"] = filters
+        where = self.normalize_where(filters)
+        if where:
+            kwargs["where"] = where
         result = self._collection.get(**kwargs)
 
         ids = result.get("ids", []) or []
@@ -465,10 +483,17 @@ class ChromaDBStore(BaseVectorStore):
         ]
 
     def count_filtered(self, filters: dict | None = None) -> int:
-        """Count rows matching a metadata filter (``count()`` when None)."""
+        """Count rows matching a metadata filter (``count()`` when None).
+
+        Multi-key filters are wrapped in ``$and`` — ChromaDB rejects more than
+        one top-level ``where`` key, and the resulting ``ValueError`` used to be
+        swallowed by ``chunks_status`` so a correct Phase-3 index reported
+        ``phase3_count=0``.
+        """
         if not filters:
             return self._collection.count()
-        result = self._collection.get(where=filters, include=["metadatas"])
+        where = self.normalize_where(filters)
+        result = self._collection.get(where=where, include=["metadatas"])
         return len(result.get("ids", []) or [])
 
     def reset(self) -> None:

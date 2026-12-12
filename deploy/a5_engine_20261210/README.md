@@ -181,6 +181,52 @@ python testing\a5_smoke.py
 - `The '<' operator is reserved`: PowerShell دستور `<key>` را redirection می‌بیند؛
   از متغیر محیطی یا کلید واقعی استفاده کن.
 
+## باگ `phase3_count=0` (رفع شد — زیپ ۲۰۲۶-۱۲-۱۲)
+
+`/chunks/status?build_id=phase3-v1` همیشه `phase3_count=0` برمی‌گرداند، حتی با
+index سالم. علت:
+
+```python
+phase3_filter = {"corpus": "phase3", "build_id": "phase3-v1"}
+store.count_filtered(phase3_filter)   # → ValueError
+```
+
+ChromaDB فقط **یک** کلید سطح‌بالا در `where` قبول می‌کند و برای چند شرط باید
+`$and` داد:
+
+```
+Expected where to have exactly one operator, got {...}
+```
+
+`chunks_status` این `ValueError` را در `except: pass` می‌بلعید و صفر گزارش
+می‌کرد — پس FAIL دیده می‌شد در حالی که index ممکن بود درست باشد.
+
+رفع در دو لایه:
+
+- `ChromaDBStore.normalize_where()`: هر دیکشنری چندکلیدی را به `$and` تبدیل
+  می‌کند و در `search` / `all_chunks` / `count_filtered` استفاده می‌شود.
+- `chunks_status` خودش `$and` صریح می‌سازد، خطا را log می‌کند (نه بی‌صدا) و
+  فیلد جدید `corpus_count` را هم برمی‌گرداند.
+
+تشخیص سریع بعد از استقرار:
+
+| `phase3_count` | `corpus_count` | معنی |
+|---|---|---|
+| ۱۸۶۱ | ۱۸۶۱ | ✅ سالم |
+| ۰ | ۱۸۶۱ | index با کد جدید ساخته شده ولی `build_id` ندارد؛ یک‌بار rebuild |
+| ۰ | ۰ | index با کد **قدیمی** ساخته شده (بدون `corpus=phase3`)؛ overlay + rebuild |
+
+### به‌روزرسانی زیپ
+
+باگ در `Agentic-RAG-Edu-main` رفع و زیپ از نو ساخته شد (۱۸۴ فایل):
+
+```
+C:\Users\USER\Desktop\Agentic-RAG-Edu-engine-a5-20261210.zip
+```
+
+بعد از آپلود نسخهٔ جدید، **kernel را restart کن** (اپلیکیشن قبلی و ماژول‌های
+import‌شده در حافظه می‌مانند) و از سلول clone به بعد را دوباره اجرا کن.
+
 ## اگر boot_id عوض شد ولی smoke هنوز FAIL است
 
 `boot_id` عوض شدن یعنی kernel restart شده، ولی اگر `/chunks/status?build_id=phase3-v1`
