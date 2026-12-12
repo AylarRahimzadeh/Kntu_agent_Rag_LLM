@@ -84,6 +84,20 @@ D:\Thesis\kntu-rag-release\deploy\a5_engine_20261210\upload\Agentic-RAG-Edu-engi
 powershell -ExecutionPolicy Bypass -File deploy\a5_engine_20261210\build_engine_zip.ps1
 ```
 
+دو راه آپلود در Kaggle، هر دو پشتیبانی می‌شوند:
+
+1. **زیپ فایل** در `/kaggle/working/Agentic-RAG-Edu-engine-a5-20261210.zip`
+2. **دیتاست** — Kaggle زیپ را خودش استخراج می‌کند و مسیرش این‌طور می‌شود:
+
+```
+/kaggle/input/phase3-engine/Agentic-RAG-Edu-engine-a5-20261210/serving/...
+```
+
+> در حالت دیتاست، دنبال فایل `.zip` نگرد؛ مسیر `.../Agentic-RAG-Edu-engine-a5-20261210`
+> یک **پوشه** است. سلول overlay هر دو حالت را تشخیص می‌دهد (زیپ، پوشهٔ هم‌نام، یا
+> هر پوشه‌ای زیر `/kaggle/input` که `serving/phase3_indexer.py` با `amendment_date`
+> داشته باشد).
+
 روش جایگزینی در Kaggle:
 
 ```python
