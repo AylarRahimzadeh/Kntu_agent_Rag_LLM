@@ -47,6 +47,40 @@ sha256 = e648ffdc744a47640c097b48d798f555f286b5154363203bcae39a5a4d178fa1
 > - با `RAG_INDEX_SEED=0` restart کن و بعد از بالا آمدن دوباره
 >   `POST /chunks` را با chunks جدید بزن.
 
+### خطای `corpus hash is '480a565d4976'`
+
+این hash مربوط به نسخهٔ **قبل از A2c** است و دقیقاً با این فایل محلی برابر است:
+
+```
+dataset-audit/backups/p1_apply_20261209_193346/knowledge/chunks.jsonl
+sha256 = 480a565d497632e82b3b8aa94ae891f39b2757bb44b592f5b46b456d37b16c17
+```
+
+یعنی دیتاست Kaggle هنوز chunks قدیمی (۳.۰۵ MB) را دارد، نه فایل نهایی (۳.۱۰ MB).
+گارد عمداً جلوی rebuild را گرفته تا تاریخ‌ها به عقب برنگردند.
+
+نسخهٔ درست:
+
+```
+dataset-audit/knowledge/chunks.jsonl
+sha256 = e648ffdc744a47640c097b48d798f555f286b5154363203bcae39a5a4d178fa1
+size   = ~3.10 MB
+```
+
+دو راه:
+
+1. **دیتاست را به‌روز کن (توصیه‌شده):** در Kaggle → دیتاستی که سلول دیتاست
+   چاپ می‌کند (`chunks.jsonl: ...`) → Upload → New version با فایل
+   `dataset-audit/knowledge/chunks.jsonl` → Save. بعد سلول‌های ۲ به بعد را
+   دوباره اجرا کن.
+2. **آپلود سریع:** `chunks.jsonl` جدید را در `/kaggle/working/` بگذار و در
+   سلول دیتاست `CHUNKS_FILE = "/kaggle/working/chunks.jsonl"` را ست کن
+   (متغیر از قبل در نوتبوک وجود دارد). این راه فقط برای همان سشن است.
+
+> سلول دیتاست خط `chunks.jsonl: <path>` و `corpus hash:` را چاپ می‌کند؛
+> همان مسیر، دیتاستی است که باید عوض شود. اگر هم `phase3-engine` و هم
+> `kntu-phase3-chunks` فایل chunks داشته باشند، اولی انتخاب می‌شود.
+
 ## ساخت bundle آماده
 
 ```powershell
@@ -215,6 +249,18 @@ python testing/a5_smoke.py --base-url ... --api-key ... --clear-reindex --yes
 ```
 C:\Users\USER\Downloads\run-backend-v2-a5.ipynb
 ```
+
+ساخت مجدد از روی نوتبوک اصلی (پس از هر تغییر در `kaggle_patch_cell.py`):
+
+```powershell
+cd D:\Thesis\kntu-rag-release
+python deploy\a5_engine_20261210\patch_kaggle_notebook.py `
+  "$env:USERPROFILE\Downloads\run-backend-v2.ipynb" `
+  "$env:USERPROFILE\Downloads\run-backend-v2-a5.ipynb"
+```
+
+اسکریپت قبل از نوشتن، همهٔ سلول‌های کد را compile می‌کند و اگر بلوک مورد
+انتظار را پیدا نکند خطا می‌دهد.
 
 ### تغییر ۱ — سلول overlay بعد از Cell 1
 
