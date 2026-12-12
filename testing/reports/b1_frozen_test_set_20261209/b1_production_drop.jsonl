@@ -1,0 +1,88 @@
+{"id": "q006", "category": "numeric", "source": "human_verified", "question": "تعداد واحدهای دورهٔ کهاد حداقل و حداکثر چقدر است؟", "unmapped_docs": ["aeen_nameh_kahad.md"]}
+{"id": "q007", "category": "numeric", "source": "human_verified", "question": "برای ورود به دورهٔ کهاد چه معدلی لازم است؟", "unmapped_docs": ["aeen_nameh_kahad.md"]}
+{"id": "q008", "category": "conditional", "source": "human_verified", "question": "می‌توانم در دورهٔ کهاد ثبت‌نام کنم؟", "unmapped_docs": ["aeen_nameh_kahad.md"]}
+{"id": "q009", "category": "factual", "source": "human_verified", "question": "آیا نمره‌های درس‌های این دورهٔ جانبی روی معدل کل اثر می‌گذارد؟", "unmapped_docs": ["aeen_nameh_kahad.md"]}
+{"id": "q010", "category": "conditional", "source": "human_verified", "question": "چه زمانی از پرداخت شهریهٔ درس‌های دورهٔ کهاد معاف می‌شوم؟", "unmapped_docs": ["aeen_nameh_kahad.md"]}
+{"id": "q011", "category": "factual", "source": "human_verified", "question": "اگر از یک دورهٔ جانبی منصرف شوم، می‌توانم در دورهٔ دیگری ثبت‌نام کنم و آیا شهریه برمی‌گردد؟", "unmapped_docs": ["aeen_nameh_kahad.md"]}
+{"id": "q063", "category": "factual", "source": "human_verified", "question": "دانشجوی دورهٔ دکتری می‌تواند رشتهٔ خود را تغییر دهد یا به دانشگاه دیگری منتقل شود؟", "unmapped_docs": ["4_OCR.md"]}
+{"id": "q064", "category": "numeric", "source": "human_verified", "question": "در دورهٔ دکتری آموزشی-پژوهشی چند واحد درسی در مرحلهٔ آموزشی گذرانده می‌شود و این مرحله حداکثر چند نیمسال است؟", "unmapped_docs": ["4_OCR.md"]}
+{"id": "q065", "category": "numeric", "source": "human_verified", "question": "حداقل نمرهٔ قبولی هر درس و حداقل میانگین کل در مرحلهٔ آموزشی دکتری چقدر است؟", "unmapped_docs": ["4_OCR.md"]}
+{"id": "q066", "category": "numeric", "source": "human_verified", "question": "آزمون جامع دکتری در چه نیمسالی برگزار می‌شود و برای ورود به آن چه میانگینی لازم است؟", "unmapped_docs": ["4_OCR.md"]}
+{"id": "q067", "category": "numeric", "source": "human_verified", "question": "دفاع از طرح پیشنهادی رساله حداکثر تا چه زمانی باید انجام شود؟", "unmapped_docs": ["4_OCR.md"]}
+{"id": "q068", "category": "numeric", "source": "human_verified", "question": "برای اخذ مجوز دفاع از رساله چند مقاله لازم است و چه نمایه‌ای باید داشته باشد؟", "unmapped_docs": ["4_OCR.md"]}
+{"id": "q069", "category": "factual", "source": "human_verified", "question": "نتیجهٔ جلسهٔ دفاع از رساله می‌تواند چه مواردی باشد؟", "unmapped_docs": ["4_OCR.md"]}
+{"id": "q070", "category": "numeric", "source": "human_verified", "question": "مدت مجاز تحصیل در دورهٔ دکتری تخصصی حداقل و حداکثر چند نیمسال است؟", "unmapped_docs": ["4_OCR.md"]}
+{"id": "q071", "category": "factual", "source": "human_verified", "question": "در چه مواردی دانشجوی دکتری از ادامهٔ تحصیل محروم می‌شود؟", "unmapped_docs": ["4_OCR.md"]}
+{"id": "q072", "category": "numeric", "source": "human_verified", "question": "مدت مجاز تحصیل در دورهٔ کارشناسی ارشد چند نیمسال است؟", "unmapped_docs": ["6_OCR.md"]}
+{"id": "q073", "category": "numeric", "source": "human_verified", "question": "حداقل نمرهٔ قبولی هر درس و میانگین قابل قبول هر نیمسال در دورهٔ کارشناسی ارشد چقدر است؟", "unmapped_docs": ["6_OCR.md"]}
+{"id": "q074", "category": "numeric", "source": "human_verified", "question": "در دورهٔ کارشناسی ارشد هر نیمسال حداقل و حداکثر چند واحد می‌توان اخذ کرد؟", "unmapped_docs": ["6_OCR.md"]}
+{"id": "q075", "category": "conditional", "source": "human_verified", "question": "دانشجوی کارشناسی ارشد تا چه زمانی باید پیشنهاد (پروپوزال) خود را به تصویب دانشگاه برساند و در صورت تأخیر چه می‌شود؟", "unmapped_docs": ["6_OCR.md"]}
+{"id": "q076", "category": "numeric", "source": "human_verified", "question": "دانشجوی کارشناسی ارشد که در رشتهٔ غیرمرتبط پذیرفته شده، حداکثر چند واحد جبرانی باید بگذراند؟", "unmapped_docs": ["6_OCR.md"]}
+{"id": "q077", "category": "numeric", "source": "human_verified", "question": "ارزشیابی پایان‌نامهٔ کارشناسی ارشد چگونه است و حداقل نمرهٔ قبولی آن چقدر است؟", "unmapped_docs": ["6_OCR.md"]}
+{"id": "q078", "category": "factual", "source": "human_verified", "question": "آیا دانشجوی دکتری می‌تواند علاوه بر استاد راهنمای اصلی، استاد راهنمای دوم داشته باشد؟", "unmapped_docs": ["6_OCR.md"]}
+{"id": "q079", "category": "factual", "source": "human_verified", "question": "مسئولیت حسن اجرای شیوه‌نامه و تفسیر مفاد آن بر عهدهٔ چه کسانی است؟", "unmapped_docs": ["6_OCR.md"]}
+{"id": "q080", "category": "factual", "source": "human_verified", "question": "مرجع تشخیص نوع پروژه (الف یا ب) کیست؟", "unmapped_docs": ["7_OCR.md"]}
+{"id": "q081", "category": "numeric", "source": "human_verified", "question": "سقف تسهیلات پروژهٔ کارشناسی ارشد نوع الف و پروژهٔ دکتری نوع ب چقدر است؟", "unmapped_docs": ["7_OCR.md"]}
+{"id": "q082", "category": "factual", "source": "human_verified", "question": "تسهیلات پروژه‌های کارشناسی ارشد از چه منبعی پرداخت می‌شود؟", "unmapped_docs": ["7_OCR.md"]}
+{"id": "q083", "category": "conditional", "source": "human_verified", "question": "لیست دانشجویان متقاضی تسهیلات پروژه در چه زمانی جمع‌بندی و ارسال می‌شود؟", "unmapped_docs": ["7_OCR.md"]}
+{"id": "q084", "category": "conditional", "source": "human_verified", "question": "اگر هم‌پوشانی پایان‌نامه در همانندجویی بیشتر از ۲۰٪ باشد چه اقدامی لازم است؟", "unmapped_docs": ["5_OCR.md"]}
+{"id": "q085", "category": "factual", "source": "human_verified", "question": "صورت‌جلسهٔ دفاع را چه کسی تنظیم و به نمایندهٔ تحصیلات تکمیلی ارائه می‌کند؟", "unmapped_docs": ["5_OCR.md"]}
+{"id": "q086", "category": "factual", "source": "human_verified", "question": "ثبت نمره در سامانهٔ گلستان و بارگذاری گواهی تأیید ایرانداک برای دانش‌آموختگی توسط چه کسانی انجام می‌شود؟", "unmapped_docs": ["5_OCR.md"]}
+{"id": "q087", "category": "numeric", "source": "human_verified", "question": "دانشجوی کارشناسی برای انتخاب درس پروژه باید چند واحد از دروس دوره را گذرانده باشد؟", "unmapped_docs": ["7_text.md"]}
+{"id": "q088", "category": "numeric", "source": "human_verified", "question": "مدت انجام پروژهٔ کارشناسی چقدر است و آیا قابل تمدید است؟", "unmapped_docs": ["7_text.md"]}
+{"id": "q089", "category": "numeric", "source": "human_verified", "question": "حداکثر تعداد نفرات برای تعریف پروژهٔ ساخت به‌صورت اشتراکی چقدر است؟", "unmapped_docs": ["7_text.md"]}
+{"id": "q090", "category": "conditional", "source": "human_verified", "question": "اگر دانشجو واحد پروژه را در نیمسال اول انتخاب کند و برای نیمسال بعد تمدید نکند، آخرین مهلت دفاع چه زمانی است؟", "unmapped_docs": ["7_text.md"]}
+{"id": "q091", "category": "numeric", "source": "human_verified", "question": "سقف تعداد دانشجویان پروژهٔ کارشناسی برای هر عضو هیئت علمی چقدر است؟", "unmapped_docs": ["7_text.md"]}
+{"id": "q092", "category": "numeric", "source": "human_verified", "question": "ملاک ارزشیابی پروژهٔ کارشناسی از چه بازه‌ای است و نمرهٔ قبولی چند است؟", "unmapped_docs": ["7_text.md"]}
+{"id": "q093", "category": "numeric", "source": "human_verified", "question": "درس مدارهای الکتریکی ۱ چند واحد است و پیش‌نیاز آن چیست؟", "unmapped_docs": ["2_text.md"]}
+{"id": "q094", "category": "numeric", "source": "human_verified", "question": "درس مدارهای الکتریکی ۲ چند واحد است و پیش‌نیاز آن چیست؟", "unmapped_docs": ["2_text.md"]}
+{"id": "q095", "category": "numeric", "source": "human_verified", "question": "درس الکترومغناطیس چند واحد است و چه پیش‌نیازهایی دارد؟", "unmapped_docs": ["2_text.md"]}
+{"id": "q096", "category": "numeric", "source": "human_verified", "question": "درس احتمال مهندسی چند واحد است و پیش‌نیاز آن چیست؟", "unmapped_docs": ["2_text.md"]}
+{"id": "q097", "category": "numeric", "source": "human_verified", "question": "درس ریاضیات مهندسی چند واحد است و چه پیش‌نیازهایی دارد؟", "unmapped_docs": ["2_text.md"]}
+{"id": "q098", "category": "numeric", "source": "human_verified", "question": "تعداد ساعت درس مدارهای الکتریکی ۱ چقدر است؟", "unmapped_docs": ["2_text.md"]}
+{"id": "q099", "category": "numeric", "source": "human_verified", "question": "در گرایش الکترونیک، جمع واحدهای دروس پایه چقدر است؟", "unmapped_docs": ["10_text.md"]}
+{"id": "q100", "category": "numeric", "source": "human_verified", "question": "درس الکترونیک ۳ در گرایش الکترونیک چند واحد است؟", "unmapped_docs": ["10_text.md"]}
+{"id": "q101", "category": "numeric", "source": "human_verified", "question": "جمع واحدهای دروس تخصصی اختیاری در گرایش الکترونیک چقدر است؟", "unmapped_docs": ["10_text.md"]}
+{"id": "q102", "category": "numeric", "source": "human_verified", "question": "در گرایش سیستم‌های دیجیتال، جمع واحدهای دروس عمومی چقدر است؟", "unmapped_docs": ["11_text.md"]}
+{"id": "q103", "category": "numeric", "source": "human_verified", "question": "درس مدارهای الکتریکی ۱ در گرایش سیستم‌های دیجیتال چند واحد است؟", "unmapped_docs": ["11_text.md"]}
+{"id": "q104", "category": "numeric", "source": "human_verified", "question": "جمع واحدهای پروژه در گرایش سیستم‌های دیجیتال چقدر است؟", "unmapped_docs": ["11_text.md"]}
+{"id": "q105", "category": "numeric", "source": "human_verified", "question": "در گرایش قدرت، جمع واحدهای دروس پایه چقدر است؟", "unmapped_docs": ["12_text.md"]}
+{"id": "q106", "category": "numeric", "source": "human_verified", "question": "درس تاسیسات الکتریکی در گرایش قدرت چند واحد است؟", "unmapped_docs": ["12_text.md"]}
+{"id": "q107", "category": "numeric", "source": "human_verified", "question": "جمع واحدهای دروس تخصصی اختیاری در گرایش قدرت چقدر است؟", "unmapped_docs": ["12_text.md"]}
+{"id": "q108", "category": "numeric", "source": "human_verified", "question": "در گرایش کنترل، جمع واحدهای دروس تخصصی الزامی (مختص هر بسته) چقدر است؟", "unmapped_docs": ["13_text.md"]}
+{"id": "q109", "category": "numeric", "source": "human_verified", "question": "درس سیستم‌های کنترل مدرن در گرایش کنترل چند واحد است؟", "unmapped_docs": ["13_text.md"]}
+{"id": "q110", "category": "numeric", "source": "human_verified", "question": "جمع واحدهای دروس تخصصی اختیاری در گرایش کنترل چقدر است؟", "unmapped_docs": ["13_text.md"]}
+{"id": "q111", "category": "numeric", "source": "human_verified", "question": "در گرایش مخابرات، درس مخابرات دیجیتال چند واحد است؟", "unmapped_docs": ["14_text.md"]}
+{"id": "q112", "category": "numeric", "source": "human_verified", "question": "درس پردازش سیگنال‌های دیجیتال در گرایش مخابرات چند واحد است؟", "unmapped_docs": ["14_text.md"]}
+{"id": "q113", "category": "numeric", "source": "human_verified", "question": "جمع واحدهای دروس پایه در گرایش مخابرات چقدر است؟", "unmapped_docs": ["14_text.md"]}
+{"id": "q114", "category": "numeric", "source": "human_verified", "question": "در گرایش بیوالکتریک، درس مبانی بیوالکترونیک چند واحد است؟", "unmapped_docs": ["15_text.md"]}
+{"id": "q115", "category": "numeric", "source": "human_verified", "question": "درس فیزیولوژی ۱ در گرایش بیوالکتریک چند واحد است؟", "unmapped_docs": ["15_text.md"]}
+{"id": "q116", "category": "numeric", "source": "human_verified", "question": "جمع واحدهای دروس تخصصی الزامی (مختص هر بسته) در گرایش بیوالکتریک چقدر است؟", "unmapped_docs": ["15_text.md"]}
+{"id": "q117", "category": "conditional", "source": "human_verified", "question": "طبق برنامهٔ پیشنهادی، درس پروژه در چه نیمسالی و با گذراندن چند واحد قابل اخذ است؟", "unmapped_docs": ["3_text.md"]}
+{"id": "q118", "category": "factual", "source": "human_verified", "question": "پیش‌نیاز درس مدارهای الکتریکی ۱ چیست؟", "unmapped_docs": ["3_text.md"]}
+{"id": "q119", "category": "numeric", "source": "human_verified", "question": "جمع کل واحدهای لازم برای فارغ‌التحصیلی در برنامهٔ پیشنهادی چند واحد است؟", "unmapped_docs": ["3_text.md"]}
+{"id": "q120", "category": "numeric", "source": "human_verified", "question": "درس اندیشه اسلامی ۱ چند واحد است و کد آن چیست؟", "unmapped_docs": ["4_text.md"]}
+{"id": "q121", "category": "numeric", "source": "human_verified", "question": "جمع واحدهای دروس عمومی چقدر است؟", "unmapped_docs": ["4_text.md"]}
+{"id": "q122", "category": "numeric", "source": "human_verified", "question": "کد درس زبان فارسی چیست و چند واحد است؟", "unmapped_docs": ["4_text.md"]}
+{"id": "q123", "category": "multi_hop", "source": "human_verified", "question": "تفاوت حداقل نمرهٔ قبولی در دورهٔ کارشناسی و دورهٔ دکتری چقدر است؟", "unmapped_docs": ["4_OCR.md", "6_OCR.md"]}
+{"id": "q124", "category": "multi_hop", "source": "human_verified", "question": "حداقل میانگین قابل قبول در کارشناسی ارشد و دکتری چقدر است؟", "unmapped_docs": ["4_OCR.md", "6_OCR.md"]}
+{"id": "b1v2-table-001", "category": "numeric", "source": "ai_drafted_pending_human", "question": "درس «ریاضی ۱» در برنامه پیشنهادی دروس مشترک چند واحد است؟", "unmapped_docs": ["3_text.md"]}
+{"id": "b1v2-table-002", "category": "numeric", "source": "ai_drafted_pending_human", "question": "درس «مدارهای الکتریکی ۱» در چه نیم‌سالی پیشنهاد شده و چند واحد است؟", "unmapped_docs": ["3_text.md"]}
+{"id": "b1v2-table-003", "category": "numeric", "source": "ai_drafted_pending_human", "question": "پیش‌نیاز درس «معادلات دیفرانسیل» چیست؟", "unmapped_docs": ["3_text.md"]}
+{"id": "b1v2-table-004", "category": "numeric", "source": "ai_drafted_pending_human", "question": "هم‌نیاز درس «مدارهای الکتریکی ۱» چیست؟", "unmapped_docs": ["3_text.md"]}
+{"id": "b1v2-table-005", "category": "numeric", "source": "ai_drafted_pending_human", "question": "درس «تربیت بدنی ۱» چند واحد است؟", "unmapped_docs": ["3_text.md"]}
+{"id": "b1v2-table-006", "category": "numeric", "source": "ai_drafted_pending_human", "question": "درس «الکترونیک ۳» در گرایش الکترونیک چند واحد است؟", "unmapped_docs": ["10_text.md"]}
+{"id": "b1v2-table-007", "category": "numeric", "source": "ai_drafted_pending_human", "question": "درس «آز الکترونیک ۳» چند واحد است؟", "unmapped_docs": ["10_text.md"]}
+{"id": "b1v2-table-008", "category": "numeric", "source": "ai_drafted_pending_human", "question": "درس «مدارهای مجتمع CMOS» در گرایش الکترونیک چند واحد است؟", "unmapped_docs": ["10_text.md"]}
+{"id": "b1v2-table-009", "category": "numeric", "source": "ai_drafted_pending_human", "question": "درس «پروژه» در گرایش الکترونیک چند واحد است؟", "unmapped_docs": ["10_text.md"]}
+{"id": "b1v2-table-010", "category": "numeric", "source": "ai_drafted_pending_human", "question": "درس «کارآموزی» در گرایش الکترونیک چند واحد است؟", "unmapped_docs": ["10_text.md"]}
+{"id": "b1v2-table-011", "category": "numeric", "source": "ai_drafted_pending_human", "question": "جمع واحدهای دروس عمومی در برنامه گرایش سیستم‌های دیجیتال چند واحد است؟", "unmapped_docs": ["11_text.md"]}
+{"id": "b1v2-table-012", "category": "numeric", "source": "ai_drafted_pending_human", "question": "جمع واحدهای دروس تخصصی الزامی مشترک در این برنامه چند واحد است؟", "unmapped_docs": ["11_text.md"]}
+{"id": "b1v2-table-013", "category": "numeric", "source": "ai_drafted_pending_human", "question": "جمع واحدهای دروس تخصصی الزامی مختص هر بسته چند واحد است؟", "unmapped_docs": ["11_text.md"]}
+{"id": "b1v2-table-014", "category": "numeric", "source": "ai_drafted_pending_human", "question": "جمع واحدهای دروس تخصصی اختیاری چند واحد است؟", "unmapped_docs": ["11_text.md"]}
+{"id": "b1v2-table-015", "category": "numeric", "source": "ai_drafted_pending_human", "question": "درس «میدان‌ها و امواج» در گرایش مخابرات چند واحد است؟", "unmapped_docs": ["14_text.md"]}
+{"id": "b1v2-table-016", "category": "numeric", "source": "ai_drafted_pending_human", "question": "درس «مخابرات دیجیتال» چند واحد است؟", "unmapped_docs": ["14_text.md"]}
+{"id": "b1v2-table-017", "category": "numeric", "source": "ai_drafted_pending_human", "question": "درس «آز مخابرات دیجیتال» چند واحد است؟", "unmapped_docs": ["14_text.md"]}
+{"id": "b1v2-table-018", "category": "numeric", "source": "ai_drafted_pending_human", "question": "درس «فیزیولوژی ۱» در گرایش بیوالکتریک چند واحد است؟", "unmapped_docs": ["15_text.md"]}
+{"id": "b1v2-table-019", "category": "numeric", "source": "ai_drafted_pending_human", "question": "درس «مبانی بیوالکترونیک» چند واحد است؟", "unmapped_docs": ["15_text.md"]}
+{"id": "b1v2-table-020", "category": "numeric", "source": "ai_drafted_pending_human", "question": "درس «تجهیزات عمومی بیمارستانی» چند واحد است؟", "unmapped_docs": ["15_text.md"]}

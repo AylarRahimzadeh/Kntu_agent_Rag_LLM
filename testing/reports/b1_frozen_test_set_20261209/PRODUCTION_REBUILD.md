@@ -1,0 +1,97 @@
+# B1 — بازسازی برای کورپس production (تصمیم «ب»)
+
+**تاریخ:** 2026-12-13
+**تصمیم:** B1 باید فقط روی ۱۸۳ سند production معتبر باشد؛ سؤال‌هایی که شاهدشان
+در eval corpus (اسناد `*_OCR.md` / `*_text.md`) است حذف و جایگزین می‌شوند.
+
+## وضعیت فعلی (audit)
+
+abزار: `testing/b1_production_audit.py` → `b1_production_audit.json`
+
+| مورد | مقدار |
+|---|---|
+| کل candidate v2 | ۱۹۲ |
+| معتبر روی production | **۱۰۴** (۸۴ با شاهد + ۲۰ negative) |
+| نیازمند حذف/جایگزینی | **۸۸** |
+| کف total (≥۱۰۰) | ✅ ۱۰۴ |
+| negative (≥۲۰) | ✅ ۲۰ (اما نیازمند تأیید «واقعاً بی‌پاسخ در ۱۸۳ سند») |
+| multi_hop (≥۲۰) | ✅ ۲۸ |
+| time_sensitive (≥۲۰) | ✅ ۴۹ |
+| table_based (≥۲۰) | ❌ **۰** |
+
+### ۸۸ سؤال حذف‌شده
+
+| دسته | تعداد |
+|---|---|
+| numeric | ۶۷ |
+| factual | ۱۲ |
+| conditional | ۷ |
+| multi_hop | ۲ |
+
+| سند eval | تعداد سؤال |
+|---|---|
+| `4_OCR.md` | ۱۱ |
+| `6_OCR.md` | ۱۰ |
+| `10_text.md` | ۸ |
+| `3_text.md` | ۸ |
+| `11_text.md` | ۷ |
+| `aeen_nameh_kahad.md` | ۶ |
+| `7_text.md` | ۶ |
+| `2_text.md` | ۶ |
+| `14_text.md` | ۶ |
+| `15_text.md` | ۶ |
+| `7_OCR.md` | ۴ |
+| `5_OCR.md` | ۳ |
+| `12_text.md` | ۳ |
+| `13_text.md` | ۳ |
+| `4_text.md` | ۳ |
+
+> همهٔ ۲۰ سؤال table_based از این اسناد بودند؛ برای همین ۲۰ سؤال جدولی جدید لازم است.
+
+## چرا ۱۰۴ کافی نیست
+
+- کف total و negative و multi_hop و time_sensitive برآورده می‌شود، ولی
+  **table_based صفر** است؛ B1 بدون سؤال جدولی، ادعای «پوشش جدول» را از دست
+  می‌دهد.
+- ۸۸ حذف یعنی توزیع نوع سؤال (numeric غالب) به‌هم می‌ریزد؛ ارزیابی روی ۱۰۴
+  سؤال باقی‌مانده از نظر آماری ضعیف‌تر است.
+
+## طرح جایگزینی (پیشنهاد)
+
+1. **۲۰ سؤال table_based** از جدول‌های اسناد production:
+   - جدول‌های موجود در `dataset-audit/knowledge/chunks.jsonl` را پیدا کن
+     (`chunk_kind=table` یا متن شامل ردیف‌های جدول).
+   - برای هر جدول، ۱–۲ سؤال عددی با `evidence_quote` دقیق بساز.
+2. **۶۸ سؤال دیگر** برای بازگرداندن توزیع ۱۹۲:
+   - برای هر سؤال حذف‌شده، نزدیک‌ترین chunk production را با موتور بازیابی
+     کن (همان topic)؛ از متن chunk سؤال/پاسخ بساز و `evidence_quote` را
+     ذخیره کن.
+   - label `source=ai_drafted_pending_human` تا در صف بازبینی انسانی قرار گیرد.
+3. هر سؤال جدید باید:
+   - `relevant` با `doc` = doc_id تولیدی و `node` = breadcrumb واقعی داشته باشد؛
+   - `ground_truth_answer` کوتاه و مستقیماً از متن شاهد باشد؛
+   - `table_based` / `time_sensitive` / `degree` را صریح داشته باشد.
+4. بازبینی انسانی همان packet/kappa قبلی، روی مجموعهٔ جدید.
+
+## وضعیت فعلی اجرا
+
+- audit انجام شد و `b1_production_kept.jsonl` (۱۰۴ ردیف) ساخته شد.
+- B2 baseline روی همین ۱۰۴ ردیف اجرا می‌شود تا عدد واقعی داشته باشیم؛
+  نتیجهٔ آن مبنای مقایسهٔ بعد از جایگزینی ۸۸ سؤال است.
+- generator جایگزینی هنوز نوشته نشده؛ ورودی انسانی (تأیید سؤال‌های جدید)
+  unavoidable است.
+
+## دستور بازتولید
+
+```powershell
+python testing\b1_production_audit.py
+```
+
+خروجی‌ها:
+
+```
+testing/reports/b1_frozen_test_set_20261209/
+  b1_production_audit.json
+  b1_production_kept.jsonl
+  b1_production_drop.jsonl
+```
