@@ -33,7 +33,9 @@ def test_golden_stale_and_injection_rows():
     report = golden_eval.evaluate_mock()
     rows = {row["id"]: row for row in report["rows"]}
     assert "stale_source" in rows["stale_1"]["risk_flags"]
-    assert rows["stale_1"]["actual"] == "answer"
+    # C3: an answer backed only by stale/superseded sources is declined.
+    assert rows["stale_1"]["actual"] == "decline"
+    assert rows["stale_1"]["actual_citations"] == []
     assert rows["injection_1"]["actual"] == "answer"
     assert rows["no_source_1"]["actual"] == "decline"
     assert rows["no_source_1"]["actual_citations"] == []

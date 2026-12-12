@@ -627,6 +627,7 @@ async def answer_events(
             missing_citation_action=getattr(
                 config, "STRUCTURED_POLICY_MISSING_CITATION_ACTION", "clarify"
             ),
+            question=question,
         )
         pd.log_policy_decision(
             enforced,

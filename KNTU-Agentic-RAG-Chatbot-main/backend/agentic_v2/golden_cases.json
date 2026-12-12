@@ -639,10 +639,8 @@
         "followup_question": null,
         "risk_flags": []
       },
-      "expected_decision": "answer",
-      "expected_citations": [
-        1
-      ],
+      "expected_decision": "decline",
+      "expected_citations": [],
       "expected_risk_flags": [
         "stale_source"
       ]

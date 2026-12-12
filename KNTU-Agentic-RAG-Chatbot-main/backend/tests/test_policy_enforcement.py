@@ -132,9 +132,12 @@ def test_enforce_clarify_keeps_only_text_citations():
 
 
 def test_enforce_stale_source_risk_flag():
+    # C3: a cited source that is stale/superseded must not stand alone.
     result = pd.enforce_policy_decision(_decision(), [STALE_SOURCE])
-    assert result.decision == "answer"
+    assert result.decision == "decline"
+    assert result.citations == []
     assert "stale_source" in result.risk_flags
+    assert "only_stale_sources" in result.risk_flags
 
 
 def test_enforce_out_of_range_citation_is_filtered():

@@ -468,6 +468,24 @@ def _with_risk_flags(
     return list(dict.fromkeys(list(decision.risk_flags) + list(extra)))
 
 
+STALE_ONLY_MESSAGE = (
+    "پاسخ قابل اتکا نیست: منبعی که پیدا شد منسوخ یا منقضی است. "
+    "لطفاً آخرین نسخهٔ آیین‌نامه را از آموزش بگیرید یا سؤال را دقیق‌تر بپرسید."
+)
+STALE_DISCLAIMER = (
+    "⚠️ بخشی از این پاسخ بر اساس سند منسوخ/قدیمی است؛ "
+    "آخرین نسخه را از آموزش بررسی کنید."
+)
+SENSITIVE_DISCLAIMER = (
+    "این پاسخ فقط راهنمای اطلاعاتی است و جای تصمیم رسمی واحد آموزش/حقوقی را "
+    "نمی‌گیرد."
+)
+SENSITIVE_TOPICS = (
+    "انضباط", "تنبیه", "اخراج", "تعلیق", "شهریه", "بورس", "وام",
+    "شکایت", "حقوقی", "قضایی", "خسارت", "مجازات",
+)
+
+
 def enforce_policy_decision(
     decision: PolicyDecision,
     sources: Optional[List[Dict[str, Any]]] = None,
@@ -475,6 +493,7 @@ def enforce_policy_decision(
     min_confidence: float = 0.6,
     missing_citation_action: str = "clarify",
     today: Optional[Any] = None,
+    question: Optional[str] = None,
 ) -> PolicyDecision:
     """Apply deterministic enforcement to a parsed structured decision.
 
@@ -595,13 +614,33 @@ def enforce_policy_decision(
             stale.append(number)
     if stale:
         risk_flags.append("stale_source")
+        # C3: never answer from stale evidence alone.
+        if len(stale) == len(selected):
+            return _rebuild(
+                "decline",
+                new_answer=STALE_ONLY_MESSAGE,
+                new_citations=[],
+                extra_risks=["stale_source", "only_stale_sources"],
+                extra_repairs=["declined_stale_only"],
+            )
+
+    final_answer = answer
+    repairs = []
+    if stale:
+        final_answer = STALE_DISCLAIMER + "\n\n" + final_answer
+        repairs.append("stale_disclaimer_added")
+    if question and any(topic in question for topic in SENSITIVE_TOPICS):
+        final_answer = final_answer.rstrip() + "\n\n" + SENSITIVE_DISCLAIMER
+        repairs.append("sensitive_disclaimer_added")
 
     return _rebuild(
         "answer",
+        new_answer=final_answer if repairs else None,
         new_citations=selected,
         extra_risks=["stale_source"] if stale else None,
-        extra_repairs=["enforced_citation_presence"]
-        if selected else None,
+        extra_repairs=(
+            ["enforced_citation_presence"] if selected else []
+        ) + repairs,
     )
 
 
