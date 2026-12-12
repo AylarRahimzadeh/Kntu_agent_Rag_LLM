@@ -1,0 +1,81 @@
+{
+  "task": "A5 smoke",
+  "base_url": "https://unsnap-reapply-confetti.ngrok-free.dev",
+  "build_id": "phase3-v1",
+  "expected_chunks": 1861,
+  "checks": {
+    "health": {
+      "ok": true,
+      "checks": {
+        "status_ok": true,
+        "phase3_count": true,
+        "indexed_count": true,
+        "bm25_count": true,
+        "phase3_path_set": true
+      },
+      "observed": {
+        "phase3_chunks": 1861,
+        "indexed_chunks": 1861,
+        "bm25_chunks": 1861,
+        "phase3_chunks_path": "/kaggle/input/datasets/aylarrahimzadeh/kntu-phase3-chunks/chunks.jsonl",
+        "embedding_model": "BAAI/bge-m3"
+      }
+    },
+    "chunks_status": {
+      "ok": true,
+      "checks": {
+        "phase3_count": true,
+        "bm25_count": true,
+        "chroma_count": true,
+        "build_id": true
+      },
+      "observed": {
+        "phase3_count": 1861,
+        "bm25_count": 1861,
+        "chroma_count": 1861,
+        "build_id": "phase3-v1",
+        "collection": "persian_rag__baai_bge_m3"
+      }
+    },
+    "searches": [
+      {
+        "ok": true,
+        "missing_doc": false,
+        "checks": {
+          "approval_date": true,
+          "status": true,
+          "calendar": true
+        },
+        "observed": {
+          "approval_date": "1402/07/01",
+          "status": "current",
+          "calendar": "jalali"
+        },
+        "doc_id": "all-regulation-001",
+        "source_count": 12
+      },
+      {
+        "ok": true,
+        "missing_doc": false,
+        "checks": {
+          "amendment_date": true,
+          "effective_date": true
+        },
+        "observed": {
+          "amendment_date": "1394/02/01",
+          "effective_date": "1394/02/01"
+        },
+        "doc_id": "doctorate-regulation_amendment-001",
+        "source_count": 12
+      }
+    ],
+    "forbidden": {
+      "ok": true,
+      "found": 0,
+      "doc_id": "bachelor-regulation_amendment-001"
+    }
+  },
+  "passed": true,
+  "status": "PASS",
+  "reindex_pending_cleared": false
+}
