@@ -24,6 +24,7 @@ from routers import (
     chat,
     dataset,
     documents,
+    forms,
     ingestion,
     notifications,
 )
@@ -141,6 +142,7 @@ app.include_router(documents.router, prefix="/api")
 app.include_router(ingestion.router, prefix="/api")
 app.include_router(admin.router, prefix="/api")
 app.include_router(dataset.router, prefix="/api")
+app.include_router(forms.router, prefix="/api")
 app.include_router(calendar.router, prefix="/api")
 app.include_router(calendar.public_router, prefix="/api")
 app.include_router(notifications.router, prefix="/api")

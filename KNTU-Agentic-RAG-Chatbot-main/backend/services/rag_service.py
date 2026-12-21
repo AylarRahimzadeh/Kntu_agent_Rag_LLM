@@ -28,7 +28,7 @@ import time
 from typing import Any, Dict, List, Optional
 
 import config
-from services import generation_service, observability, query_router, rag_remote, settings_service, system_events, token_budget
+from services import forms_service, generation_service, observability, query_router, rag_remote, settings_service, system_events, token_budget
 from agentic_v2 import citation_verifier as cv
 
 logger = logging.getLogger(__name__)
@@ -730,7 +730,7 @@ def _agentic_v2_enabled(settings: Optional[dict] = None) -> bool:
         return True
 
 
-async def answer_events(
+async def _raw_answer_events(
     question: str,
     session_id: int,
     agent_mode: str = "rag",
@@ -846,6 +846,271 @@ async def answer_events(
     yield ("final", {"answer": mock["answer"], "mock": True})
 
 
+async def _form_aware_events(
+    events,
+    question: str,
+    student_facts: Optional[dict] = None,
+):
+    """Enrich the final event with deterministic form attachments/offers.
+
+    Runs after both pipelines (agentic-v2 and the stable path), so citation
+    filtering and answer text are already final. For an indirect question about
+    a form, the offer sentence is appended to the answer and emitted as a final
+    token before the ``final`` event so streaming and history match.
+    """
+    sources: List[Dict[str, Any]] = []
+    async for kind, payload in events:
+        if kind == "meta":
+            sources = payload.get("sources") or []
+            yield kind, payload
+            continue
+        if kind != "final":
+            yield kind, payload
+            continue
+
+        cited_only = payload.get("sources") is not None
+        final_sources = payload.get("sources") if cited_only else sources
+        try:
+            enriched = forms_service.build_turn_forms(
+                question,
+                answer=payload.get("answer") or "",
+                sources=final_sources,
+                cited_sources_only=bool(cited_only),
+                student_facts=student_facts,
+            )
+        except Exception:  # noqa: BLE001 — forms must never break a chat turn
+            logger.exception("form attachment enrichment failed; answer unchanged")
+            enriched = {"attachments": [], "form_offers": [], "offer_text": ""}
+
+        new_payload = dict(payload)
+        offer_text = (enriched.get("offer_text") or "").strip()
+        if offer_text:
+            answer = (new_payload.get("answer") or "").rstrip()
+            new_payload["answer"] = (
+                (answer + "\n\n" + offer_text) if answer else offer_text
+            )
+            yield ("token", ("\n\n" if answer else "") + offer_text)
+        if cited_only:
+            new_payload["sources"] = final_sources
+        new_payload["attachments"] = enriched.get("attachments") or []
+        new_payload["form_offers"] = enriched.get("form_offers") or []
+        yield ("final", new_payload)
+
+
+_FORM_PROMPT_META = {"id": "forms.direct", "version": "forms-v1"}
+
+
+def _format_direct_form_answer(attachments: List[Dict[str, Any]]) -> str:
+    if len(attachments) == 1:
+        form = attachments[0]
+        ext = (form.get("file_ext") or "").replace(".", "").upper()
+        raw_label = str(form.get("version_label") or "").strip()
+        label = f" ({raw_label})" if raw_label and raw_label not in str(form.get("title") or "") else ""
+        lines = [
+            "فایل فرم «{title}»{label} برایتان ارسال شد. (فرمت {ext})".format(
+                title=form.get("title") or "",
+                label=label,
+                ext=ext or "فایل",
+            )
+        ]
+        others = form.get("other_versions") or []
+        if others:
+            labels = "، ".join(
+                str(item.get("version_label") or item.get("title") or "")
+                for item in others
+            )
+            lines.append(
+                "نسخهٔ دیگری از این فرم نیز موجود است ({labels})؛ "
+                "در صورت تمایل می‌توانید از کارت پیوست دریافت کنید.".format(
+                    labels=labels
+                )
+            )
+        return "\n\n".join(lines)
+    lines = ["فایل فرم‌های زیر برایتان ارسال شد:"]
+    for form in attachments:
+        ext = (form.get("file_ext") or "").replace(".", "").upper()
+        lines.append(
+            "- «{title}» (فرمت {ext})".format(
+                title=form.get("title") or "", ext=ext or "فایل"
+            )
+        )
+    for form in attachments:
+        others = form.get("other_versions") or []
+        if others:
+            labels = "، ".join(
+                str(item.get("version_label") or item.get("title") or "")
+                for item in others
+            )
+            lines.append(
+                "نسخهٔ دیگری از «{title}» نیز موجود است ({labels}).".format(
+                    title=form.get("title") or "", labels=labels
+                )
+            )
+    return "\n".join(lines)
+
+
+async def _events_for_attachments(attachments: List[Dict[str, Any]], question: str):
+    """Deterministic streaming events for already-resolved form attachments."""
+    answer = _format_direct_form_answer(attachments)
+    meta = {
+        "sources": [],
+        "agent_steps": None,
+        "mock": False,
+        "retrieval": {"router": "direct_form"},
+        "prompt": _FORM_PROMPT_META,
+    }
+    policy = {
+        "decision": "answer",
+        "confidence": 1.0,
+        "policy_version": "forms.v1",
+        "mode": "deterministic",
+        "degraded": False,
+        "risk_flags": ["direct_form_request"],
+    }
+    usage = {
+        "prompt_tokens": token_budget.estimate_tokens(question),
+        "completion_tokens": token_budget.estimate_tokens(answer),
+        "model": "deterministic-forms",
+        "estimated": True,
+    }
+
+    async def _events():
+        yield ("meta", meta)
+        yield ("token", answer)
+        yield (
+            "final",
+            {
+                "answer": answer,
+                "sources": [],
+                "mock": False,
+                "prompt": _FORM_PROMPT_META,
+                "policy": policy,
+                "truncated": False,
+                "finish_reason": None,
+                "usage": usage,
+                "attachments": attachments,
+                "form_offers": [],
+            },
+        )
+
+    return _events()
+
+
+_AFFIRMATIVE_TOKENS = {
+    "بله",
+    "اره",
+    "آره",
+    "بلی",
+    "باشه",
+    "حتما",
+    "حتماً",
+    "لطفا",
+    "لطفاً",
+    "میخوام",
+    "می",
+    "خوام",
+    "میخواهم",
+    "می",
+    "خواهم",
+    "بفرست",
+    "بفرستید",
+    "بده",
+    "بدهید",
+    "ارسال",
+    "کن",
+    "کنید",
+    "فایل",
+    "فایلش",
+    "رو",
+    "را",
+    "دریافت",
+}
+
+
+def _is_affirmative_form_reply(question: Any) -> bool:
+    tokens = forms_service.normalize_text(question).split()
+    if not tokens or len(tokens) > 5:
+        return False
+    if not all(token in _AFFIRMATIVE_TOKENS for token in tokens):
+        return False
+    return any(
+        token
+        in {"بله", "اره", "آره", "بلی", "باشه", "حتما", "بفرست", "بفرستید", "بده", "بدهید", "دریافت"}
+        or token.startswith("بفرست")
+        for token in tokens
+    )
+
+
+def _pending_form_offers(history: Optional[list]) -> List[Dict[str, Any]]:
+    if not history:
+        return []
+    last = history[-1]
+    if not isinstance(last, dict) or last.get("role") != "assistant":
+        return []
+    offers = last.get("form_offers") or []
+    return [dict(item) for item in offers if isinstance(item, dict)]
+
+
+async def _direct_form_events(question: str, student_facts: Optional[dict] = None):
+    """Deterministic streaming events for an explicit form request.
+
+    Returns an async generator, or ``None`` when the request is not an explicit
+    form request that maps to a registry form.  Bypassing retrieval/LLM here
+    guarantees the file is sent and the answer never says "download it from
+    the website" or abstains.
+    """
+    try:
+        result = forms_service.build_turn_forms(
+            question, sources=[], student_facts=student_facts
+        )
+    except Exception:  # noqa: BLE001 — forms must never break a chat turn
+        logger.exception("direct form detection failed")
+        return None
+    attachments = result.get("attachments") or []
+    if not attachments:
+        return None
+    return await _events_for_attachments(attachments, question)
+
+
+async def answer_events(
+    question: str,
+    session_id: int,
+    agent_mode: str = "rag",
+    student_facts: Optional[dict] = None,
+    *,
+    stream: bool = True,
+    history: Optional[list] = None,
+    settings: Optional[dict] = None,
+):
+    """Public event stream: raw pipeline + deterministic form enrichment."""
+    direct_events = await _direct_form_events(question, student_facts=student_facts)
+    if direct_events is not None:
+        async for event in direct_events:
+            yield event
+        return
+    if _is_affirmative_form_reply(question):
+        pending = _pending_form_offers(history)
+        if pending:
+            accepted_events = await _events_for_attachments(pending, question)
+            async for event in accepted_events:
+                yield event
+            return
+    async for event in _form_aware_events(
+        _raw_answer_events(
+            question,
+            session_id,
+            agent_mode,
+            student_facts=student_facts,
+            stream=stream,
+            history=history,
+            settings=settings,
+        ),
+        question,
+        student_facts=student_facts,
+    ):
+        yield event
+
+
 async def get_answer(
     question: str,
     session_id: int,
@@ -870,6 +1135,8 @@ async def get_answer(
     truncated = False
     finish_reason = None
     citation_verification = None
+    attachments: List[Dict[str, Any]] = []
+    form_offers: List[Dict[str, Any]] = []
     async for kind, payload in answer_events(
         question, session_id, agent_mode, student_facts=student_facts,
         stream=False, history=history, settings=settings,
@@ -902,7 +1169,12 @@ async def get_answer(
                 finish_reason = payload.get("finish_reason")
             if payload.get("citation_verification") is not None:
                 citation_verification = payload["citation_verification"]
+            if payload.get("attachments") is not None:
+                attachments = payload["attachments"]
+            if payload.get("form_offers") is not None:
+                form_offers = payload["form_offers"]
     return {"answer": answer, "sources": sources, "agent_steps": agent_steps,
             "mock": mock, "usage": usage, "prompt": prompt, "policy": policy,
             "truncated": truncated, "finish_reason": finish_reason,
-            "citation_verification": citation_verification}
+            "citation_verification": citation_verification,
+            "attachments": attachments, "form_offers": form_offers}

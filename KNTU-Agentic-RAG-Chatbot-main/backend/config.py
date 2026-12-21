@@ -47,6 +47,12 @@ DATASET_MANIFEST = DATASET_DIR / "manifest.csv"
 DATASET_ARTICLES = DATASET_DIR / "knowledge" / "articles.jsonl"
 DATASET_OUTLINE = DATASET_DIR / "knowledge" / "outline.jsonl"
 DATASET_CHUNKS = DATASET_DIR / "knowledge" / "chunks.jsonl"
+DATASET_FORMS_REGISTRY = Path(
+    os.environ.get(
+        "KNTU_FORMS_REGISTRY",
+        str(DATASET_DIR / "knowledge" / "forms_registry.json"),
+    )
+).expanduser()
 DATASET_OVERRIDES = Path(
     os.environ.get(
         "KNTU_DATASET_OVERRIDES",

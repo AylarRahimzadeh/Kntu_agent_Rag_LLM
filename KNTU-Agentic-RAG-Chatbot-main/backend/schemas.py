@@ -175,6 +175,38 @@ class Source(BaseModel):
     valid_until: Optional[str] = None
     parent_doc_id: Optional[str] = None
     superseded_by: Optional[str] = None
+    # Phase 3 metadata preserved for the form-attachment layer.
+    doc_type: Optional[str] = None
+    chunk_kind: Optional[str] = None
+
+
+class FormVersionRef(BaseModel):
+    """Another downloadable version of the same form (older/newer edition)."""
+
+    doc_id: str
+    title: str
+    degree: Optional[str] = None
+    available_degrees: List[str] = []
+    file_ext: Optional[str] = None
+    mime_type: Optional[str] = None
+    filename: str
+    download_url: str
+    version_label: Optional[str] = None
+
+
+class FormAttachment(BaseModel):
+    """A form file attached to (or offered with) an assistant answer."""
+
+    doc_id: str
+    title: str
+    degree: Optional[str] = None
+    available_degrees: List[str] = []
+    file_ext: Optional[str] = None
+    mime_type: Optional[str] = None
+    filename: str
+    download_url: str
+    version_label: Optional[str] = None
+    other_versions: List[FormVersionRef] = []
 
 
 class AgentStep(BaseModel):
@@ -213,6 +245,9 @@ class ChatQueryResponse(BaseModel):
     truncated: bool = False
     finish_reason: Optional[str] = None
     citation_verification: Optional[dict] = None
+    # Forms sent/offered by the deterministic form-attachment layer.
+    attachments: List[FormAttachment] = []
+    form_offers: List[FormAttachment] = []
 
 
 class ChatMessageOut(BaseModel):
@@ -236,6 +271,8 @@ class ChatMessageOut(BaseModel):
     # PE-T24 truncation telemetry, joined from ChatTurn for history reload.
     truncated: Optional[bool] = None
     finish_reason: Optional[str] = None
+    attachments: Optional[List[FormAttachment]] = None
+    form_offers: Optional[List[FormAttachment]] = None
 
     model_config = {"from_attributes": True}
 

@@ -87,7 +87,13 @@ def _load_history(db: Session, session_id: int, *, before_id: Optional[int] = No
         .all()
     )
     return tuple(
-        {"role": row.role, "content": row.content or ""}
+        {
+            "role": row.role,
+            "content": row.content or "",
+            # Extra metadata for the deterministic form layer (ignored by the
+            # policy prompt's format_history which only reads role/content).
+            "form_offers": list(row.form_offers or []),
+        }
         for row in reversed(rows)
     )
 
@@ -242,6 +248,8 @@ def save_assistant_message(
     usage: Optional[Dict[str, Any]] = None,
     prompt_id: Optional[str] = None,
     prompt_version: Optional[str] = None,
+    attachments: Any = None,
+    form_offers: Any = None,
 ) -> int:
     """Insert the assistant row in its own short transaction."""
     db = SessionLocal()
@@ -256,6 +264,8 @@ def save_assistant_message(
             prompt_id=(str(prompt_id)[:64] if prompt_id else None),
             prompt_version=(str(prompt_version)[:32] if prompt_version else None),
             turn_id=turn_id,
+            attachments=attachments if attachments is not None else [],
+            form_offers=form_offers if form_offers is not None else [],
         )
         _apply_usage(message, usage)
         db.add(message)
@@ -277,6 +287,8 @@ def update_assistant_message(
     usage: Optional[Dict[str, Any]] = None,
     prompt_id: Optional[str] = None,
     prompt_version: Optional[str] = None,
+    attachments: Any = None,
+    form_offers: Any = None,
 ) -> bool:
     """Update the assistant row in its own short transaction.
 
@@ -294,6 +306,10 @@ def update_assistant_message(
             message.content = content
         if sources is not None:
             message.sources = sources
+        if attachments is not None:
+            message.attachments = attachments
+        if form_offers is not None:
+            message.form_offers = form_offers
         if mock is not None:
             message.mock = bool(mock)
         if prompt_id is not None:

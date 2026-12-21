@@ -161,6 +161,7 @@ dataset-audit/
     chunks.jsonl               1,861 Phase-3 retrieval chunks
     cross_refs.jsonl           cross-reference graph
     gold_questions.jsonl       gold questions used by the audit
+    forms_registry.json        sidecar form metadata (aliases, degrees, versions)
     stats.json                 corpus counts
   *.md                         audit, conversion, and phase reports
 final_database/                source PDFs, by degree/track
@@ -171,6 +172,19 @@ The admin document browser reads `manifest.csv`, `articles.jsonl`, `outline.json
 `final_database/`, and `final_database_md/`. The engine reads `chunks.jsonl` via
 `RAG_PHASE3_CHUNKS`. Metadata edits from the admin UI are written to the ignored sidecar
 `dataset-audit/knowledge/metadata_overrides.json`; the frozen files are never mutated.
+
+### Forms in chat
+
+The 27 forms in the corpus (`doc_type=form`) are first-class chat attachments. `backend/services/
+forms_service.py` reads `dataset-audit/knowledge/forms_registry.json` and applies two deterministic
+rules after evidence retrieval: a direct form request sends the file immediately (short-circuiting
+generation), while an informational question related to a form appends an offer card the student
+can accept with one click. When two versions of the same form exist, the newer one is sent first and
+the older edition is exposed as an additional download link. Files are streamed by the authenticated
+`GET /api/forms/{doc_id}/file` endpoint. Form metadata was built and validated separately
+(`python dataset-audit/build_forms_registry.py`, `python dataset-audit/verify_forms_retrieval.py`:
+27/27 forms retrieved top-5 on the live engine) and then promoted into `manifest.csv` /
+`chunks.jsonl` with `dataset-audit/promote_forms_metadata.py`.
 
 ### Verify or rebuild the dataset
 

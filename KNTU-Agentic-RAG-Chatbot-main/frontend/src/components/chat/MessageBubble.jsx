@@ -20,6 +20,7 @@ import {
 } from '@heroicons/react/24/solid'
 import Markdown from '../ui/Markdown'
 import SourceCard from './SourceCard'
+import FormAttachments from './FormAttachments'
 import AgentSteps from './AgentSteps'
 import GenerationStepper from './GenerationStepper'
 import DropdownMenu from '../ui/DropdownMenu'
@@ -337,6 +338,14 @@ export default function MessageBubble({ message, isLast, question, onCitation })
             <Markdown content={message.content} className="text-chat" onCitation={handleCitation} />
           )}
 
+          {/* 2.5) Deterministic form attachments / offers for this answer. */}
+          {!isStreaming && (
+            <FormAttachments
+              attachments={message.attachments || []}
+              offers={message.form_offers || []}
+            />
+          )}
+
           {/* 3) Guaranteed regulation basis — a compact one-line bar. */}
           {!isStreaming && basis.length > 0 && (
             <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 rounded-lg bg-surfaceSubtle px-2.5 py-1.5 text-meta text-muted">
@@ -357,7 +366,7 @@ export default function MessageBubble({ message, isLast, question, onCitation })
           )}
 
           {/* 4) No-source state: an explicit answer, not a silent empty card. */}
-          {!isStreaming && noSources && (
+          {!isStreaming && noSources && !(message.attachments?.length > 0) && (
             <div className="mt-3 flex gap-2 rounded-lg border border-dashed border-border bg-surfaceSubtle px-3 py-2 text-meta leading-relaxed text-muted">
               <InformationCircleIcon className="mt-0.5 h-4 w-4 flex-shrink-0" aria-hidden="true" />
               <p>

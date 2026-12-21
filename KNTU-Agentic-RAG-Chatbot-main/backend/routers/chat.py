@@ -221,6 +221,8 @@ async def query(
                 usage=usage,
                 prompt_id=prompt_meta.get("id"),
                 prompt_version=prompt_meta.get("version"),
+                attachments=result.get("attachments") or [],
+                form_offers=result.get("form_offers") or [],
             )
             chat_turn_service.set_turn_status(
                 context.turn_id,
@@ -282,6 +284,8 @@ async def query(
         truncated=bool(result.get("truncated", False)),
         finish_reason=result.get("finish_reason"),
         citation_verification=result.get("citation_verification"),
+        attachments=result.get("attachments") or [],
+        form_offers=result.get("form_offers") or [],
     )
 
 
@@ -346,6 +350,8 @@ async def query_stream(
         prompt_meta = {}
         policy_meta = {}
         mock = False  # Phase 7.4: True once any event flags the mock fallback
+        final_attachments: List[dict] = []
+        final_form_offers: List[dict] = []
         try:
             async for kind, payload in rag_service.answer_events(
                 context.question,
@@ -392,6 +398,8 @@ async def query_stream(
                     # `final` (they're unknown until the answer completes);
                     # the stable pipeline omits the key → None → no change.
                     final_sources = payload.get("sources")
+                    final_attachments = payload.get("attachments") or []
+                    final_form_offers = payload.get("form_offers") or []
                     if payload.get("mock") is not None:
                         mock = bool(payload.get("mock"))
                     usage = token_budget.usage_from_result(
@@ -414,6 +422,8 @@ async def query_stream(
                             usage=usage,
                             prompt_id=prompt_meta.get("id"),
                             prompt_version=prompt_meta.get("version"),
+                            attachments=final_attachments,
+                            form_offers=final_form_offers,
                         )
                     chat_turn_service.set_turn_status(
                         context.turn_id,
@@ -441,6 +451,8 @@ async def query_stream(
                         "truncated": bool(payload.get("truncated", False)),
                         "finish_reason": payload.get("finish_reason"),
                         "citation_verification": payload.get("citation_verification"),
+                        "attachments": final_attachments,
+                        "form_offers": final_form_offers,
                         # Final canonical answer text: the agentic pipeline may
                         # renumber in-text citations to match the filtered
                         # source cards, so the client replaces the streamed

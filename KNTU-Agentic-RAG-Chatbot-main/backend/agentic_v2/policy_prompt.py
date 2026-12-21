@@ -116,6 +116,11 @@ def _format_source(source: Dict[str, Any]) -> str:
         identity.append("تاریخ تصویب: {}".format(source["approval_date"]))
     if source.get("issued_by"):
         identity.append("مرجع تصویب: {}".format(source["issued_by"]))
+    if (
+        str(source.get("doc_type") or "").strip().lower() == "form"
+        or str(source.get("chunk_kind") or "").strip().lower() == "form"
+    ):
+        identity.append("نوع سند: فرم")
     identity.extend(source_metadata.validity_fields(source))
 
     prefix = ""

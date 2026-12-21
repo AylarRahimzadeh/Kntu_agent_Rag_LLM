@@ -192,6 +192,10 @@ class ChatMessage(Base):
     # Phase 3: the generation turn this assistant message belongs to. NULL for
     # legacy rows until the backfill runs (and harmless afterwards).
     turn_id: Mapped[Optional[int]] = mapped_column(Integer, nullable=True, index=True)
+    # Deterministic form-attachment layer: JSON lists persisted alongside the
+    # message so reloaded history keeps the same download/offer cards.
+    attachments: Mapped[Optional[list]] = mapped_column(JSON, nullable=True)
+    form_offers: Mapped[Optional[list]] = mapped_column(JSON, nullable=True)
 
     session: Mapped["ChatSession"] = relationship("ChatSession", back_populates="messages")
 
