@@ -9,15 +9,20 @@ import pytest
 from prompts import registry
 from services import token_budget
 
+import config
 
-def test_registry_has_the_four_prompt_specs():
+
+def test_registry_has_the_seven_prompt_specs():
     assert set(registry.REGISTRY.ids()) == {
         "citation.live",
+        "citation.verify",
         "condense.live",
+        "evidence.sufficiency",
+        "pdf.markdown",
         "policy.live",
         "policy.structured",
     }
-    assert len(registry.REGISTRY) == 4
+    assert len(registry.REGISTRY) == 7
 
 
 def test_every_spec_has_the_required_fields():
@@ -28,6 +33,9 @@ def test_every_spec_has_the_required_fields():
             registry.LEGACY_VERSION,
             registry.CURRENT_VERSION,
             registry.STRUCTURED_POLICY_VERSION,
+            registry.EVIDENCE_SUFFICIENCY_VERSION,
+            registry.CITATION_VERIFY_VERSION,
+            registry.MARKDOWN_VERSION,
         )
         assert isinstance(spec.template, str) and spec.template
         assert isinstance(spec.max_context_tokens, int)
@@ -55,8 +63,10 @@ def test_memory_sanitization_bumped_the_live_prompt_version():
 def test_legacy_template_is_retained_as_fallback():
     for _, spec in registry.REGISTRY.items():
         assert spec.legacy_template
-        assert spec.render_legacy(context="ctx", question="q", student_facts="f",
-                                  summary="s", history="h", q="q")
+        assert spec.render_legacy(
+            context="ctx", question="q", student_facts="f",
+            summary="s", history="h", q="q", evidence="e", claim="c",
+        )
     assert registry.CITATION_SPEC.legacy_template == registry.CITATION_TEMPLATE_V3
     assert registry.POLICY_SPEC.legacy_template == registry.POLICY_TEMPLATE_V3
     assert registry.CONDENSE_SPEC.legacy_template == registry.CONDENSE_SPEC.template
@@ -125,7 +135,11 @@ def test_token_counters_preserve_their_legacy_formulas():
     assert floor_counter("") == 0
     # The live counter is the project's conservative estimator at the default
     # chars-per-token setting.
-    assert ceil_counter(sample) == token_budget.estimate_tokens(sample)
+    live_counter = registry.TokenCounter(
+        "ceil", config.TOKEN_ESTIMATE_CHARS_PER_TOKEN
+    )
+    assert live_counter(sample) == token_budget.estimate_tokens(sample)
+    assert registry.CITATION_SPEC.token_counter(sample) == token_budget.estimate_tokens(sample)
 
 
 def test_registry_text_is_byte_identical_to_the_live_modules():
@@ -151,3 +165,45 @@ def test_consumers_alias_the_registry_instead_of_copying_text():
     assert policy_prompt._TABLE_DIRECTIVE is registry.TABLE_DIRECTIVE
     assert generation_service.ABSTENTION_PHRASE is registry.ABSTENTION_PHRASE
     assert policy_prompt.EXACT_ABSTENTION is registry.ABSTENTION_PHRASE
+
+
+def test_c1_c2_and_markdown_specs_are_byte_identical_to_the_live_modules():
+    from agentic_v2 import citation_verifier, evidence
+    from prompts import markdown_prompt
+
+    assert evidence.PROMPT is registry.EVIDENCE_SUFFICIENCY_SPEC.template
+    assert citation_verifier.LlmVerifier.PROMPT is registry.CITATION_VERIFY_SPEC.template
+    assert markdown_prompt.MARKDOWN_PROMPT is registry.MARKDOWN_SPEC.template
+
+    for module, spec in (
+        (evidence, registry.EVIDENCE_SUFFICIENCY_SPEC),
+        (citation_verifier, registry.CITATION_VERIFY_SPEC),
+        (markdown_prompt, registry.MARKDOWN_SPEC),
+    ):
+        assert module.PROMPT_ID == spec.id
+        assert module.PROMPT_VERSION == spec.version
+        assert module.PROMPT_SHA256 == spec.template_sha256
+        assert module.prompt_metadata() == spec.metadata()
+
+
+def test_c2_verification_result_binds_prompt_identity():
+    import asyncio
+
+    from agentic_v2 import citation_verifier
+
+    source = {"doc_name": "x", "excerpt": "متن ماده یک."}
+    result = asyncio.run(
+        citation_verifier.verify_answer(
+            "پاسخ [1].",
+            [source],
+            verifier=citation_verifier.FakeVerifier(default_status="supported"),
+        )
+    )
+    assert result["prompt"] == {
+        "id": registry.CITATION_VERIFY_SPEC.id,
+        "version": registry.CITATION_VERIFY_SPEC.version,
+        "sha256": registry.CITATION_VERIFY_SPEC.template_sha256,
+    }
+    message = citation_verifier.summary_message(result)
+    assert "prompt_id=citation.verify" in message
+    assert "prompt_version=citation-verify-v1" in message

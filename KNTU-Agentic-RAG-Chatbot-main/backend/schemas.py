@@ -314,6 +314,7 @@ class RagSettings(BaseModel):
     temperature: float
     max_tokens: int = 1024
     agentic_v2_enabled: bool = True
+    evidence_sufficiency_enabled: bool = False
 
 
 class AgenticModeIn(BaseModel):

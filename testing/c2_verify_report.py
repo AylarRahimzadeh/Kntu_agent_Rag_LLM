@@ -64,6 +64,10 @@ async def verify_items(items: List[dict], verifier) -> Dict[str, Any]:
     unsupported = statuses.get("unsupported", 0)
     decided = supported + unsupported
     return {
+        "prompt": {
+            **cv.prompt_metadata(),
+            "sha256": cv.PROMPT_SHA256,
+        },
         "items": len(per_item),
         "claims": sum(entry["claim_count"] for entry in per_item),
         "pairs": sum(entry["pair_count"] for entry in per_item),

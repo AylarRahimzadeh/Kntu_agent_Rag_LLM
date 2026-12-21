@@ -1018,6 +1018,20 @@ export default function SettingsPage() {
                   hint="سقف تعداد توکن‌های پاسخ مدل محلی (LM Studio)."
                   error={errors.max_tokens}
                 />
+                <Toggle
+                  checked={!!draft.evidence_sufficiency_enabled}
+                  onChange={(enabled) =>
+                    update({ evidence_sufficiency_enabled: enabled })
+                  }
+                  label="کنترل کفایت شواهد (C1)"
+                  description="روشن: اگر شواهد کافی نباشد پاسخ به رد یا شفاف‌سازی تبدیل می‌شود · خاموش (پیش‌فرض): رفتار فعلی"
+                />
+                <p className="text-xs leading-relaxed text-kntu-gray-600 dark:text-night-muted">
+                  این گزینه فقط توسط مدیر کل سامانه قابل تغییر است. پیش از
+                  فعال‌سازی برای کاربران، آستانهٔ آن باید کالیبره و روی مجموعهٔ
+                  آزمون سنجیده شود؛ روشن‌کردن زودهنگام ممکن است نرخ شفاف‌سازی را
+                  بالا ببرد.
+                </p>
                 <p className="text-xs leading-relaxed text-kntu-gray-600 dark:text-night-muted">
                   اثر: دمای پایین‌تر پاسخ‌های قطعی‌تر و قابل‌تکرارتر می‌دهد؛
                   افزایش طول پاسخ هزینه و زمان تولید را بیشتر می‌کند.

@@ -746,12 +746,13 @@ async def _raw_answer_events(
     Session and releases it before this coroutine runs. No database handle is
     accepted here, so RAG/LLM cannot accidentally touch the app DB.
 
-    With ``AGENTIC_V2=1`` the turn is handled by the evidence-first agentic
-    pipeline (``agentic_v2/pipeline.py``); otherwise (default) the stable
-    linear pipeline below runs: tries the remote engine (real retrieval) +
-    the generation endpoint, and on any remote failure or when no remote is
-    configured falls back to the built-in keyword mock so the app never
-    breaks during a demo.
+    With the v2 gate ON (default in this release via the admin setting
+    ``agentic_v2_enabled``; the ``AGENTIC_V2`` env override wins when set) the
+    turn is handled by the evidence-first agentic pipeline
+    (``agentic_v2/pipeline.py``); otherwise the stable linear pipeline below
+    runs: tries the remote engine (real retrieval) + the generation endpoint,
+    and on any remote failure or when no remote is configured falls back to
+    the built-in keyword mock so the app never breaks during a demo.
     """
     v2_enabled = (
         _agentic_v2_enabled(settings)
@@ -762,12 +763,12 @@ async def _raw_answer_events(
         try:
             from agentic_v2 import pipeline as _v2
         except ImportError:
-            logger.warning("AGENTIC_V2=1 but the agentic_v2 package is missing — "
+            logger.warning("v2 gate is enabled but the agentic_v2 package is missing — "
                            "falling back to the stable pipeline.")
         else:
             async for event in _v2.answer_events(
                 question, session_id, agent_mode, student_facts=student_facts,
-                stream=stream, history=history,
+                stream=stream, history=history, settings=settings,
             ):
                 yield event
             return

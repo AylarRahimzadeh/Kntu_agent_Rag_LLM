@@ -13,7 +13,7 @@ from fastapi.testclient import TestClient
 import config
 from agentic_v2 import pipeline as v2
 from services import generation_service as gs
-from services import rag_service
+from services import llm_client, rag_service
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
@@ -93,7 +93,7 @@ def _stream_lines(finish_reason):
 
 def _install_client(monkeypatch, *, lines=None, data=None):
     monkeypatch.setattr(
-        gs.httpx,
+        llm_client.httpx,
         "AsyncClient",
         lambda *args, **kwargs: _FakeClient(lines=lines, data=data),
     )

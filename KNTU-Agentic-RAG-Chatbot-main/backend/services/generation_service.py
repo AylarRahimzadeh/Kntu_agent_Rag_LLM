@@ -14,29 +14,30 @@ Design notes:
     * Numbered citations — sources are numbered ``[1] … [K]`` in the SAME order
       the frontend shows the source cards, so a ``[i]`` in the answer maps
       directly to source card ``i`` (sources[i-1]).
-    * Transport — uses httpx (already a dependency) with streaming; no `openai`
-      SDK is added. A dead LM Studio surfaces as `GenerationUnavailable` on the
-      first token so the caller can fall back cleanly (sources still shown).
+    * Transport — goes through the shared ``services.llm_client`` (httpx,
+      streaming); no `openai` SDK is added. A dead LM Studio surfaces as
+      `GenerationUnavailable` on the first token so the caller can fall back
+      cleanly (sources still shown).
+    * Role — this is the stable rollback / benchmark-parity path. Its prompt
+      text and rendering are frozen by byte-level snapshot tests; new
+      functionality belongs in ``agentic_v2/`` first (see
+      ``backend/docs/DUAL_PATH_ARCHITECTURE.md``).
 """
 
 from __future__ import annotations
 
-import json
 import logging
-import re
 from typing import Any, AsyncIterator, Dict, List, Optional, Tuple
-
-import httpx
 
 import config
 from prompts import registry as prompt_registry
-from services import prompt_safety, source_metadata
+from services import llm_client, prompt_safety, source_format, token_budget
 
 logger = logging.getLogger(__name__)
 
-
-class GenerationUnavailable(RuntimeError):
-    """Raised when LM Studio cannot be reached or the stream breaks."""
+# Kept as a module-level name because callers/tests catch
+# ``generation_service.GenerationUnavailable``.
+GenerationUnavailable = llm_client.LLMUnavailable
 
 
 # The exact abstention phrase the prompt instructs the model to emit when the
@@ -55,16 +56,11 @@ def prompt_metadata() -> Dict[str, str]:
     return _CITATION_SPEC.metadata()
 
 
-#: Questions that naturally expect a tabular answer.  Keep this narrow: the
-#: directive is only an extra nudge, not a forced format for every answer.
-_TABLE_INTENT_RE = re.compile(
-    r"جدول|مقایسه|فهرست|چند\s*درس|چه\s*درس|دروس\s+(?:تخصصی|عمومی|اختیاری|انتخابی)|واحدها|مهلت"
-)
+#: Questions that naturally expect a tabular answer.  Shared by both live
+#: paths via the prompt registry; kept as aliases for existing call sites/tests.
+_TABLE_INTENT_RE = prompt_registry.TABLE_INTENT_RE
 _TABLE_DIRECTIVE = prompt_registry.TABLE_DIRECTIVE
-
-
-def _wants_table(question: str) -> bool:
-    return bool(_TABLE_INTENT_RE.search(question or ""))
+_wants_table = prompt_registry.wants_table
 
 
 #: Persian RAG template with strict, grounded ``[i]`` citations. Placeholders:
@@ -85,50 +81,32 @@ def _estimate_tokens(text: str) -> int:
     return _TOKEN_COUNTER(text)
 
 
-def _to_fa(value: Any) -> str:
-    return str(value).translate(str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹"))
-
-
 def _format_source(source: Dict[str, Any]) -> str:
     """Render one source body with its hierarchy breadcrumb as a context anchor.
 
     Uses ``excerpt`` (the remote sends the full chunk body, not a snippet) and
     prepends the regulation identity (title / approval year / date) plus
     ``[منبع: node_path]`` so the model can ground both the rule and the edition
-    it came from.
+    it came from.  Shared identity/validity/warning data comes from
+    ``services.source_format``; only the stable-path layout lives here.
     """
-    body = (source.get("excerpt") or "").strip()
-    node_path = (source.get("node_path") or "").strip()
-    identity: List[str] = []
-    if source.get("regulation_title"):
-        identity.append("آیین‌نامه: {}".format(source["regulation_title"]))
-    if source.get("regulation_year"):
-        identity.append("سال تصویب: {}".format(_to_fa(source["regulation_year"])))
-    if source.get("approval_date"):
-        identity.append("تاریخ تصویب: {}".format(_to_fa(source["approval_date"])))
-    if source.get("issued_by"):
-        identity.append("مرجع تصویب: {}".format(source["issued_by"]))
-    if (
-        str(source.get("doc_type") or "").strip().lower() == "form"
-        or str(source.get("chunk_kind") or "").strip().lower() == "form"
-    ):
-        identity.append("نوع سند: فرم")
-    identity.extend(
-        source_metadata.validity_fields(source, to_persian_digits=True)
-    )
+    presentation = source_format.prepare_source(source, persian_digits=True)
 
     header = ""
-    if node_path:
-        header = "[منبع: {}]".format(node_path)
-    if identity:
-        header = (header + "\n" if header else "") + "[" + " | ".join(identity) + "]"
-    warning = source_metadata.warning_note(source)
-    if warning:
+    if presentation.node_path:
+        header = "[منبع: {}]".format(presentation.node_path)
+    if presentation.identity:
+        header = (header + "\n" if header else "") + "[" + " | ".join(presentation.identity) + "]"
+    if presentation.warning:
         header = (
             (header + "\n" if header else "")
-            + "[هشدار اعتبار منبع: {}]".format(warning)
+            + "[هشدار اعتبار منبع: {}]".format(presentation.warning)
         )
-    rendered = (header + "\n" + body) if header else body
+    rendered = (
+        (header + "\n" + presentation.body)
+        if header
+        else presentation.body
+    )
     return prompt_safety.sanitize_source_text(rendered)
 
 
@@ -191,7 +169,13 @@ def _truncate_question_to_fit(question: str, cap: int) -> Tuple[str, str]:
     prompt = _render_prompt(trimmed, [], None)
     while trimmed and _estimate_tokens(prompt) > cap:
         cut = max(1, min(100, max(1, len(trimmed) // 10)))
-        trimmed = trimmed[:-cut]
+        candidate = trimmed[:-cut]
+        ws = max(
+            candidate.rfind(" "), candidate.rfind("\n"), candidate.rfind("\t")
+        )
+        if ws >= max(0, len(candidate) - 40):
+            candidate = candidate[:ws]
+        trimmed = candidate.rstrip()
         prompt = _render_prompt(trimmed, [], None)
     return trimmed, prompt
 
@@ -200,12 +184,11 @@ def _hard_cap_text(prompt: str, cap: int) -> str:
     """Absolute safety net: never return more than ``cap`` estimated tokens."""
     if _estimate_tokens(prompt) <= cap:
         return prompt
-    ratio = float(getattr(_TOKEN_COUNTER, "chars_per_token", 2.0))
-    max_chars = max(1, int(cap * max(0.5, ratio)) - 1)
+    trimmed = token_budget.trim_text_to_budget(prompt, cap, _estimate_tokens)
     logger.warning(
-        "prompt.hard_cap_char_trim cap=%d chars=%d", cap, max_chars
+        "prompt.hard_cap_char_trim cap=%d chars=%d", cap, len(trimmed)
     )
-    return prompt[:max_chars]
+    return trimmed
 
 
 def build_prompt(
@@ -284,27 +267,18 @@ def build_prompt(
 
 
 def _payload(prompt: str, *, temperature: float, max_tokens: int, stream: bool) -> Dict[str, Any]:
-    return {
-        "model": config.LMSTUDIO_MODEL,
-        "messages": [{"role": "user", "content": prompt}],
-        "temperature": temperature,
-        "max_tokens": max_tokens,
-        "stream": stream,
-    }
+    """Backward-compatible payload helper; delegates to the shared client."""
+    return llm_client.build_payload(
+        [{"role": "user", "content": prompt}],
+        temperature=temperature,
+        max_tokens=max_tokens,
+        stream=stream,
+    )
 
 
 def _headers() -> Dict[str, str]:
-    """Request headers for the generation endpoint.
-
-    The ``ngrok-skip-browser-warning`` header is harmless for a local LM Studio
-    but essential when the endpoint is a free-ngrok tunnel (otherwise ngrok
-    injects an HTML interstitial that breaks the SSE/JSON parse). A bearer token
-    is added when the remote generation server is started with ``--api_key``.
-    """
-    headers = {"ngrok-skip-browser-warning": "true"}
-    if config.LMSTUDIO_API_KEY:
-        headers["Authorization"] = "Bearer {}".format(config.LMSTUDIO_API_KEY)
-    return headers
+    """Request headers; shared implementation lives in ``llm_client.headers``."""
+    return llm_client.headers()
 
 
 async def stream_generate(
@@ -327,42 +301,23 @@ async def stream_generate(
     token-yield contract.
     """
     prompt, _ = build_prompt(question, sources, student_facts=student_facts)
-    payload = _payload(prompt, temperature=temperature, max_tokens=max_tokens, stream=True)
-    url = config.LMSTUDIO_BASE_URL + "/chat/completions"
+    messages = [{"role": "user", "content": prompt}]
     try:
-        async with httpx.AsyncClient(timeout=config.LMSTUDIO_TIMEOUT) as client:
-            async with client.stream("POST", url, json=payload, headers=_headers()) as resp:
-                if resp.status_code != 200:
-                    await resp.aread()
-                    raise GenerationUnavailable(
-                        "LM Studio returned HTTP {}".format(resp.status_code)
-                    )
-                async for line in resp.aiter_lines():
-                    line = line.strip()
-                    if not line or not line.startswith("data:"):
-                        continue
-                    data = line[len("data:"):].strip()
-                    if data == "[DONE]":
-                        return
-                    try:
-                        obj = json.loads(data)
-                    except ValueError:
-                        continue
-                    choices = obj.get("choices") or []
-                    if not choices:
-                        continue
-                    choice = choices[0]
-                    finish_reason = choice.get("finish_reason")
-                    if finish_reason and finish_state is not None:
-                        finish_state["finish_reason"] = finish_reason
-                    # Only take visible content; ignore any reasoning_content a
-                    # thinking model might emit (the chosen model is thinking-off).
-                    token = (choice.get("delta") or {}).get("content")
-                    if token:
-                        yield token
-    except httpx.HTTPError as exc:
-        logger.warning("LM Studio stream failed. url=%s error=%s", url, exc)
-        raise GenerationUnavailable("LM Studio unreachable: {}".format(exc)) from exc
+        async for token in llm_client.stream_chat(
+            messages,
+            temperature=temperature,
+            max_tokens=max_tokens,
+            timeout=config.LMSTUDIO_TIMEOUT,
+            finish_state=finish_state,
+        ):
+            yield token
+    except GenerationUnavailable as exc:
+        logger.warning(
+            "LM Studio stream failed. url=%s error=%s",
+            llm_client.chat_url(),
+            exc,
+        )
+        raise
 
 
 async def generate_nonstream(
@@ -382,31 +337,23 @@ async def generate_nonstream(
     stream ends without a single token.
     """
     prompt, _ = build_prompt(question, sources, student_facts=student_facts)
-    payload = _payload(
-        prompt, temperature=temperature, max_tokens=max_tokens, stream=False
-    )
-    url = config.LMSTUDIO_BASE_URL + "/chat/completions"
+    messages = [{"role": "user", "content": prompt}]
     try:
-        async with httpx.AsyncClient(timeout=config.LMSTUDIO_TIMEOUT) as client:
-            response = await client.post(url, json=payload, headers=_headers())
-            if response.status_code != 200:
-                await response.aread()
-                raise GenerationUnavailable(
-                    "LM Studio returned HTTP {}".format(response.status_code)
-                )
-            data = response.json()
-    except (httpx.HTTPError, ValueError) as exc:
-        logger.warning("LM Studio non-stream failed. url=%s error=%s", url, exc)
-        raise GenerationUnavailable("LM Studio unreachable: {}".format(exc)) from exc
-
-    choices = data.get("choices") or []
-    if not choices:
-        return ""
-    choice = choices[0]
-    if finish_state is not None:
-        finish_state["finish_reason"] = choice.get("finish_reason")
-    message = choice.get("message") or {}
-    return (message.get("content") or "").strip()
+        return await llm_client.chat(
+            messages,
+            temperature=temperature,
+            max_tokens=max_tokens,
+            timeout=config.LMSTUDIO_TIMEOUT,
+            finish_state=finish_state,
+            strip=True,
+        )
+    except GenerationUnavailable as exc:
+        logger.warning(
+            "LM Studio non-stream failed. url=%s error=%s",
+            llm_client.chat_url(),
+            exc,
+        )
+        raise
 
 
 async def generate(

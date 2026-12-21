@@ -5,18 +5,19 @@ The prompt is deliberately simple, explicit and deterministic: its purpose is
 to reproduce the structure of the document, not to summarize it or answer
 questions about it. Do not reword it — output quality is evaluated against it.
 """
+from __future__ import annotations
 
-MARKDOWN_PROMPT = """Convert the provided Persian PDF into structured Markdown.
+from typing import Dict
 
-Requirements:
-1. Preserve the original content.
-2. Do not summarize the document.
-3. Do not add information.
-4. Preserve the original order.
-5. Convert headings into Markdown headings.
-6. Convert lists into Markdown lists.
-7. Convert tables into Markdown tables when possible.
-8. Preserve mathematical expressions when possible.
-9. Return only Markdown.
-10. Do not add explanations outside the Markdown output.
-"""
+from prompts import registry as prompt_registry
+
+_MARKDOWN_SPEC = prompt_registry.get_prompt_spec("pdf.markdown")
+PROMPT_ID = _MARKDOWN_SPEC.id
+PROMPT_VERSION = _MARKDOWN_SPEC.version
+PROMPT_SHA256 = _MARKDOWN_SPEC.template_sha256
+MARKDOWN_PROMPT = _MARKDOWN_SPEC.template
+
+
+def prompt_metadata() -> Dict[str, str]:
+    """Stable identity of the PDF-to-Markdown conversion prompt."""
+    return _MARKDOWN_SPEC.metadata()

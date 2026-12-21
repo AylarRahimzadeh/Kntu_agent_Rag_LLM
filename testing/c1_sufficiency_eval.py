@@ -74,6 +74,10 @@ async def main(argv: Optional[List[str]] = None) -> int:
     partial_pos = [row for row in positives if row["level"] == "partial"]
 
     summary = {
+        "prompt": {
+            **evidence.prompt_metadata(),
+            "sha256": evidence.PROMPT_SHA256,
+        },
         "items": len(rows),
         "level_counts": dict(Counter(row["level"] for row in rows)),
         "positives": len(positives),

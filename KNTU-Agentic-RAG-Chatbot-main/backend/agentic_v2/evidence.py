@@ -18,29 +18,26 @@ import logging
 from dataclasses import dataclass
 from typing import Any, Dict, List, Optional, Sequence
 
-import httpx
-
 import config
+from prompts import registry as prompt_registry
+from services import llm_client
 
 logger = logging.getLogger(__name__)
 
 ALLOWED_LEVELS = ("sufficient", "partial", "none")
 
-PROMPT = """تو یک ارزیاب شواهد هستی. فقط با توجه به «شواهد» تصمیم بگیر آیا برای
-پاسخ دادن به «سؤال» اطلاعات کافی وجود دارد. از دانش بیرونی استفاده نکن.
-خروجی فقط یک JSON:
-{{"level": "sufficient|partial|none", "confidence": 0.0-1.0, "reason": "کوتاه"}}
+# Prompt identity for C1.  The frozen text lives in the prompt registry so
+# evaluation reports bind to a versioned id instead of an unversioned constant.
+_EVIDENCE_SPEC = prompt_registry.get_prompt_spec("evidence.sufficiency")
+PROMPT_ID = _EVIDENCE_SPEC.id
+PROMPT_VERSION = _EVIDENCE_SPEC.version
+PROMPT_SHA256 = _EVIDENCE_SPEC.template_sha256
+PROMPT = _EVIDENCE_SPEC.template
 
-- sufficient: شواهد مستقیماً و کامل به سؤال پاسخ می‌دهد.
-- partial: بخشی از پاسخ در شواهد هست ولی برای پاسخ کامل کافی نیست.
-- none: شواهد به سؤال ربطی ندارد یا پاسخ در آن نیست.
 
-سؤال:
-{question}
-
-شواهد:
-{evidence}
-"""
+def prompt_metadata() -> Dict[str, str]:
+    """Stable identity of the C1 evidence-sufficiency prompt."""
+    return _EVIDENCE_SPEC.metadata()
 
 
 @dataclass(frozen=True)
@@ -99,42 +96,22 @@ async def assess(
     prompt = PROMPT.format(
         question=question[:1500], evidence=_evidence_block(sources)
     )
-    headers = {"Content-Type": "application/json"}
-    api_key = getattr(config, "LMSTUDIO_API_KEY", "") or ""
-    if api_key:
-        headers["Authorization"] = f"Bearer {api_key}"
-    payload = {
-        "model": model,
-        "temperature": 0,
-        "max_tokens": 200,
-        "messages": [{"role": "user", "content": prompt}],
-    }
-    text = None
-    last_exc: Exception = RuntimeError("not attempted")
-    for attempt in range(2):
-        try:
-            async with httpx.AsyncClient(timeout=timeout) as client:
-                response = await client.post(
-                    f"{base}/chat/completions", json=payload, headers=headers
-                )
-                response.raise_for_status()
-                text = response.json()["choices"][0]["message"]["content"]
-            break
-        except httpx.HTTPStatusError as exc:
-            last_exc = exc
-            if attempt == 0:
-                import asyncio
-
-                await asyncio.sleep(1.0)
-                continue
-            break
-        except Exception as exc:  # noqa: BLE001 — never break a turn
-            last_exc = exc
-            break
-    if text is None:
-        logger.debug("evidence assessor failed: %s", last_exc)
+    try:
+        text = await llm_client.chat(
+            [{"role": "user", "content": prompt}],
+            temperature=0,
+            max_tokens=200,
+            model=model,
+            base_url=base,
+            api_key=getattr(config, "LMSTUDIO_API_KEY", "") or "",
+            timeout=timeout,
+            retries=1,
+            retry_backoff=1.0,
+        )
+    except Exception as exc:  # noqa: BLE001 — never break a turn
+        logger.debug("evidence assessor failed: %s", exc)
         return EvidenceAssessment(
-            "unknown", 0.0, f"assessor unavailable: {type(last_exc).__name__}"
+            "unknown", 0.0, f"assessor unavailable: {type(exc).__name__}"
         )
     parsed = _parse(text)
     if parsed is None:
@@ -180,4 +157,14 @@ def apply_sufficiency(decision, assessment: EvidenceAssessment, *, min_confidenc
     return decision
 
 
-__all__ = ["ALLOWED_LEVELS", "EvidenceAssessment", "apply_sufficiency", "assess"]
+__all__ = [
+    "ALLOWED_LEVELS",
+    "EvidenceAssessment",
+    "PROMPT",
+    "PROMPT_ID",
+    "PROMPT_SHA256",
+    "PROMPT_VERSION",
+    "apply_sufficiency",
+    "assess",
+    "prompt_metadata",
+]

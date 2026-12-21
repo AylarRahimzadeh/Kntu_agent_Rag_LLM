@@ -235,6 +235,10 @@ DEFAULT_RAG_SETTINGS = {
     # --- Agentic V2 (evidence-first pipeline) — laptop-side flag; toggled live
     # from the settings page for the defense-day A/B demo. ---
     "agentic_v2_enabled": True,
+    # --- C1 evidence sufficiency gate. Supervisor-only toggle; default OFF.
+    # When enabled, insufficient evidence becomes decline/clarify. Calibrate
+    # before turning it on for users.
+    "evidence_sufficiency_enabled": False,
 }
 
 # ---------------------------------------------------------------------------
@@ -280,14 +284,14 @@ DUAL_RETRIEVAL_ENGINE_RERANK = os.environ.get(
 ).strip().lower() in ("1", "true", "yes", "on")
 
 # C1 — evidence sufficiency (LLM classifier over the retrieved sources).
-#   off     → no extra call
-#   shadow  → assess + record evidence_level/confidence, answer unchanged
-#   enforce → none => decline, partial => clarify (only for `answer` decisions)
-EVIDENCE_SUFFICIENCY_MODE = os.environ.get(
-    "EVIDENCE_SUFFICIENCY_MODE", "off"
-).strip().lower()
-if EVIDENCE_SUFFICIENCY_MODE not in ("off", "shadow", "enforce"):
-    EVIDENCE_SUFFICIENCY_MODE = "off"
+# The on/off gate is the supervisor setting `evidence_sufficiency_enabled`
+# (DEFAULT_RAG_SETTINGS below, persisted in rag_settings.json, editable from
+# the settings page; default OFF), not an environment variable.  The removed
+# `EVIDENCE_SUFFICIENCY_MODE` env flag was dead code; see
+# docs/FEATURE_FLAGS.md ("Feature Flag Register").  Only the confidence
+# threshold remains env-tunable:
+#   none ⇒ decline, partial ⇒ clarify (only when confidence >= threshold;
+#   unknown/low-confidence assessments fail open and leave the answer alone).
 EVIDENCE_SUFFICIENCY_MIN_CONFIDENCE = float(
     os.environ.get("EVIDENCE_SUFFICIENCY_MIN_CONFIDENCE", "0.6")
 )
@@ -317,10 +321,13 @@ TOKEN_ESTIMATE_CHARS_PER_TOKEN = float(os.environ.get("TOKEN_ESTIMATE_CHARS_PER_
 CHAT_MAX_INPUT_TOKENS = int(os.environ.get("CHAT_MAX_INPUT_TOKENS", "10000"))
 CHAT_MAX_OUTPUT_TOKENS = int(os.environ.get("CHAT_MAX_OUTPUT_TOKENS", "1024"))
 CHAT_MAX_QUESTION_CHARS = int(os.environ.get("CHAT_MAX_QUESTION_CHARS", "2000"))
-# PE-T20 structured policy telemetry:
-#   off     → no structured decision work
-#   shadow  → derive + log decision/confidence/version, never change the answer
-#   enforce → reserved for future enforcement; this release still logs only
+# PE-T20 structured policy:
+#   off     → no structured decision work; free-text generation path only
+#   shadow  → derive + log decision/confidence/version; answer unchanged
+#             (except the C1 evidence toggle, when enabled, may downgrade)
+#   enforce → JSON-only structured policy prompt + one repair retry + the
+#             deterministic policy/citation enforcement (see
+#             agentic_v2/policy_decision.py); answer comes from validated JSON
 STRUCTURED_POLICY_MODE = os.environ.get("STRUCTURED_POLICY_MODE", "shadow").strip().lower()
 if STRUCTURED_POLICY_MODE not in ("off", "shadow", "enforce"):
     STRUCTURED_POLICY_MODE = "shadow"

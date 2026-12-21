@@ -2,9 +2,13 @@
 """
 Agentic v2 — production pipeline (step 2: flagged wiring).
 
-Runs INSIDE ``rag_service.answer_events`` when the env flag ``AGENTIC_V2=1`` is
-set; with the flag off the stable linear pipeline runs untouched. Rollback =
-unset the flag (or delete this folder — the gate degrades gracefully).
+Runs INSIDE ``rag_service.answer_events`` whenever the v2 gate is ON. Gate
+precedence: the ``AGENTIC_V2`` env var when set (operational override), else
+the admin setting ``agentic_v2_enabled`` (persisted in rag_settings.json,
+default ON in this release, editable live from the settings page). With the
+gate OFF the stable linear pipeline runs untouched. Rollback = set
+``AGENTIC_V2=0``/disable the panel toggle (or delete this folder — the gate
+degrades gracefully).
 
 Per turn (the acceptance-tested v2.4 design, 17/18 deterministic):
     1. short-term memory  — recent buffer (last 6 messages) from the app DB
@@ -29,17 +33,14 @@ the generic error message when nothing was retrieved.
 from __future__ import annotations
 
 import asyncio
-import json
 import logging
 import time
 from typing import Any, AsyncIterator, Dict, List, Optional, Tuple
 
-import httpx
-
 import config
 from database import SessionLocal
 from models import ChatMessage
-from services import observability, query_router, rag_remote, settings_service, system_events, token_budget
+from services import llm_client, observability, query_router, rag_remote, settings_service, system_events, token_budget
 from agentic_v2 import citation_verifier as cv
 from agentic_v2 import evidence
 from agentic_v2 import fusion
@@ -62,8 +63,24 @@ _CONDENSE_TEMPERATURE = 0.0
 _CONDENSE_MAX_TOKENS = 128
 
 
-class GenerationUnavailable(RuntimeError):
-    """The local/remote LLM endpoint could not produce a completion."""
+# Kept as a module-level name because callers/tests catch
+# ``pipeline.GenerationUnavailable``.
+GenerationUnavailable = llm_client.LLMUnavailable
+
+
+def _evidence_sufficiency_enabled(settings: Optional[dict] = None) -> bool:
+    """C1 gate switch: persisted supervisor setting, default OFF.
+
+    ``settings`` is passed by rag_service; direct callers fall back to the
+    persisted settings file. The env var is intentionally not used here so the
+    admin switch is the single operational source of truth.
+    """
+    if settings is not None and "evidence_sufficiency_enabled" in settings:
+        return bool(settings.get("evidence_sufficiency_enabled"))
+    try:
+        return bool(settings_service.load_settings().get("evidence_sufficiency_enabled", False))
+    except Exception:
+        return False
 
 
 # ---------------------------------------------------------------------------
@@ -107,49 +124,35 @@ def _load_history(
 
 
 # ---------------------------------------------------------------------------
-# LLM transport (self-contained; same endpoint/headers as generation_service)
+# LLM transport — thin call-site adapters over the shared services.llm_client
 # ---------------------------------------------------------------------------
 def _headers() -> Dict[str, str]:
-    headers = {"ngrok-skip-browser-warning": "true"}
-    if config.LMSTUDIO_API_KEY:
-        headers["Authorization"] = "Bearer {}".format(config.LMSTUDIO_API_KEY)
-    return headers
+    return llm_client.headers()
 
 
 def _payload(messages: List[Dict[str, str]], *, temperature: float,
              max_tokens: int, stream: bool) -> Dict[str, Any]:
-    return {
-        "model": config.LMSTUDIO_MODEL,
-        "messages": messages,
-        "temperature": temperature,
-        "max_tokens": max_tokens,
-        "stream": stream,
-    }
+    return llm_client.build_payload(
+        messages,
+        temperature=temperature,
+        max_tokens=max_tokens,
+        stream=stream,
+    )
 
 
 async def _chat(messages: List[Dict[str, str]], *, temperature: float,
                 max_tokens: int,
                 finish_state: Optional[Dict[str, Any]] = None) -> str:
     """Non-streaming chat completion (used by condensation/enforce)."""
-    url = config.LMSTUDIO_BASE_URL + "/chat/completions"
-    try:
-        async with httpx.AsyncClient(timeout=config.LMSTUDIO_TIMEOUT) as client:
-            resp = await client.post(
-                url, json=_payload(messages, temperature=temperature,
-                                   max_tokens=max_tokens, stream=False),
-                headers=_headers(),
-            )
-            if resp.status_code != 200:
-                raise GenerationUnavailable("LLM returned HTTP {}".format(resp.status_code))
-            choices = resp.json().get("choices") or []
-            if not choices:
-                raise GenerationUnavailable("LLM returned no choices")
-            choice = choices[0]
-            if finish_state is not None:
-                finish_state["finish_reason"] = choice.get("finish_reason")
-            return ((choice.get("message") or {}).get("content") or "").strip()
-    except httpx.HTTPError as exc:
-        raise GenerationUnavailable("LLM unreachable: {}".format(exc)) from exc
+    return await llm_client.chat(
+        messages,
+        temperature=temperature,
+        max_tokens=max_tokens,
+        timeout=config.LMSTUDIO_TIMEOUT,
+        finish_state=finish_state,
+        strip=True,
+        require_choices=True,
+    )
 
 
 async def _stream_chat(messages: List[Dict[str, str]], *, temperature: float,
@@ -160,44 +163,22 @@ async def _stream_chat(messages: List[Dict[str, str]], *, temperature: float,
     Raises :class:`GenerationUnavailable` on connection failure (attempted
     before the first token, so the caller can fall back cleanly).
     """
-    url = config.LMSTUDIO_BASE_URL + "/chat/completions"
     try:
-        async with httpx.AsyncClient(timeout=config.LMSTUDIO_TIMEOUT) as client:
-            async with client.stream(
-                "POST", url,
-                json=_payload(messages, temperature=temperature,
-                              max_tokens=max_tokens, stream=True),
-                headers=_headers(),
-            ) as resp:
-                if resp.status_code != 200:
-                    await resp.aread()
-                    raise GenerationUnavailable(
-                        "LLM returned HTTP {}".format(resp.status_code)
-                    )
-                async for line in resp.aiter_lines():
-                    line = line.strip()
-                    if not line or not line.startswith("data:"):
-                        continue
-                    data = line[len("data:"):].strip()
-                    if data == "[DONE]":
-                        return
-                    try:
-                        obj = json.loads(data)
-                    except ValueError:
-                        continue
-                    choices = obj.get("choices") or []
-                    if not choices:
-                        continue
-                    choice = choices[0]
-                    finish_reason = choice.get("finish_reason")
-                    if finish_reason and finish_state is not None:
-                        finish_state["finish_reason"] = finish_reason
-                    token = (choice.get("delta") or {}).get("content")
-                    if token:
-                        yield token
-    except httpx.HTTPError as exc:
-        logger.warning("v2 LLM stream failed. url=%s error=%s", url, exc)
-        raise GenerationUnavailable("LLM unreachable: {}".format(exc)) from exc
+        async for token in llm_client.stream_chat(
+            messages,
+            temperature=temperature,
+            max_tokens=max_tokens,
+            timeout=config.LMSTUDIO_TIMEOUT,
+            finish_state=finish_state,
+        ):
+            yield token
+    except GenerationUnavailable as exc:
+        logger.warning(
+            "v2 LLM stream failed. url=%s error=%s",
+            llm_client.chat_url(),
+            exc,
+        )
+        raise
 
 
 # ---------------------------------------------------------------------------
@@ -461,6 +442,7 @@ async def answer_events(
     *,
     stream: bool = True,
     history: Optional[List[Dict[str, str]]] = None,
+    settings: Optional[dict] = None,
 ) -> AsyncIterator[Event]:
     """The v2 evidence-first turn. Same event contract as the stable pipeline.
 
@@ -620,10 +602,10 @@ async def answer_events(
             decision = pd.safe_decline("structured_policy_empty")
 
         evidence_assessment = None
-        evidence_mode = str(
-            getattr(config, "EVIDENCE_SUFFICIENCY_MODE", "off")
-        ).lower()
-        if evidence_mode in ("shadow", "enforce"):
+        evidence_mode = (
+            "enforce" if _evidence_sufficiency_enabled(settings) else "off"
+        )
+        if evidence_mode == "enforce":
             evidence_assessment = await evidence.assess(question, sources)
         enforced = pd.enforce_policy_decision(
             decision,
@@ -665,6 +647,7 @@ async def answer_events(
                     "evidence_level": evidence_assessment.level,
                     "evidence_confidence": evidence_assessment.confidence,
                     "evidence_reason": evidence_assessment.reason,
+                    "evidence_prompt": evidence.prompt_metadata(),
                 }
             )
         finish_reason = finish_state.get("finish_reason")
@@ -803,17 +786,34 @@ async def answer_events(
                 policy_version=pp.PROMPT_VERSION,
                 mode="shadow",
             )
-            if str(getattr(config, "EVIDENCE_SUFFICIENCY_MODE", "off")).lower() in (
-                "shadow", "enforce"
-            ):
+            if _evidence_sufficiency_enabled(settings):
                 assessment = await evidence.assess(question, kept)
-                policy_meta.update(
-                    {
-                        "evidence_level": assessment.level,
-                        "evidence_confidence": assessment.confidence,
-                        "evidence_reason": assessment.reason,
-                    }
+                evidence_meta = {
+                    "evidence_level": assessment.level,
+                    "evidence_confidence": assessment.confidence,
+                    "evidence_reason": assessment.reason,
+                    "evidence_prompt": evidence.prompt_metadata(),
+                }
+                policy_meta.update(evidence_meta)
+                enforced = evidence.apply_sufficiency(
+                    decision,
+                    assessment,
+                    min_confidence=float(
+                        getattr(config, "EVIDENCE_SUFFICIENCY_MIN_CONFIDENCE", 0.6)
+                    ),
                 )
+                if (
+                    enforced.decision != decision.decision
+                    or enforced.answer_markdown != answer
+                ):
+                    answer = enforced.answer_markdown
+                    cited = list(enforced.citations)
+                    policy_meta = pd.policy_metadata(
+                        enforced,
+                        policy_version=pp.PROMPT_VERSION,
+                        mode="shadow",
+                    )
+                    policy_meta.update(evidence_meta)
         except Exception:  # noqa: BLE001 — telemetry must never break the live turn
             logger.exception("structured policy telemetry failed; answer unchanged")
 

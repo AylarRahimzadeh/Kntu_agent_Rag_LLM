@@ -15,16 +15,28 @@ import re
 from dataclasses import dataclass
 from typing import Any, Dict, List, Optional, Protocol, Sequence
 
-import httpx
-
 import config
 from agentic_v2 import citations
+from prompts import registry as prompt_registry
+from services import llm_client
 
 logger = logging.getLogger(__name__)
 
 ALLOWED_STATUSES = ("supported", "unsupported", "unknown")
 MAX_CLAIMS = 20
 MAX_PAIRS = 40
+
+# Prompt identity for C2.  The frozen text lives in the prompt registry so the
+# C2 verification report binds to a versioned id instead of a class attribute.
+_CITATION_VERIFY_SPEC = prompt_registry.get_prompt_spec("citation.verify")
+PROMPT_ID = _CITATION_VERIFY_SPEC.id
+PROMPT_VERSION = _CITATION_VERIFY_SPEC.version
+PROMPT_SHA256 = _CITATION_VERIFY_SPEC.template_sha256
+
+
+def prompt_metadata() -> Dict[str, str]:
+    """Stable identity of the C2 citation-verification prompt."""
+    return _CITATION_VERIFY_SPEC.metadata()
 _SENTENCE_RE = re.compile(r"[^.!?؟\n]+[.!?؟]?", re.UNICODE)
 
 
@@ -128,16 +140,7 @@ class LlmVerifier:
 
     name = "llm-lmstudio"
 
-    PROMPT = (
-        "تو یک ارزیاب سند هستی. فقط با توجه به «شاهد» تصمیم بگیر آیا «ادعا» "
-        "در آن پشتیبانی می‌شود.\n"
-        "خروجی فقط یک JSON: {{\"status\": \"supported|unsupported|unknown\", "
-        "\"reason\": \"کوتاه\"}}\n"
-        "- supported: شاهد مستقیماً همان معنا/عدد را می‌گوید.\n"
-        "- unsupported: شاهد خلاف آن یا چیز دیگری می‌گوید.\n"
-        "- unknown: شاهد برای تصمیم کافی نیست.\n\n"
-        "ادعا:\n{claim}\n\nشاهد:\n{evidence}"
-    )
+    PROMPT = _CITATION_VERIFY_SPEC.template
 
     def __init__(
         self,
@@ -153,36 +156,18 @@ class LlmVerifier:
         self.timeout = timeout
 
     async def _complete(self, prompt: str) -> str:
-        headers = {"Content-Type": "application/json"}
-        if self.api_key:
-            headers["Authorization"] = f"Bearer {self.api_key}"
-        payload = {
-            "model": self.model,
-            "temperature": 0,
-            "max_tokens": 160,
-            "messages": [{"role": "user", "content": prompt}],
-        }
-        last_exc: Exception = RuntimeError("not attempted")
-        for attempt in range(2):
-            try:
-                async with httpx.AsyncClient(timeout=self.timeout) as client:
-                    response = await client.post(
-                        f"{self.base_url}/chat/completions",
-                        json=payload,
-                        headers=headers,
-                    )
-                    response.raise_for_status()
-                    return response.json()["choices"][0]["message"]["content"]
-            except httpx.HTTPStatusError as exc:
-                last_exc = exc
-                # 429/5xx from the local server: one short retry is enough.
-                if attempt == 0:
-                    import asyncio
-
-                    await asyncio.sleep(1.0)
-                    continue
-                raise
-        raise last_exc
+        return await llm_client.chat(
+            [{"role": "user", "content": prompt}],
+            temperature=0,
+            max_tokens=160,
+            model=self.model,
+            base_url=self.base_url,
+            api_key=self.api_key,
+            timeout=self.timeout,
+            retries=1,
+            retry_backoff=1.0,
+            require_choices=True,
+        )
 
     async def verify(
         self, claim: str, source: Dict[str, Any]
@@ -280,6 +265,11 @@ async def verify_answer(
     return {
         "mode": "log",
         "verifier": verifier.name,
+        "prompt": {
+            "id": PROMPT_ID,
+            "version": PROMPT_VERSION,
+            "sha256": PROMPT_SHA256,
+        },
         "claim_count": len(units),
         "pair_count": pairs,
         "status_counts": status_counts,
@@ -289,9 +279,10 @@ async def verify_answer(
 
 def summary_message(verification: Dict[str, Any]) -> str:
     counts = verification.get("status_counts") or {}
+    prompt = verification.get("prompt") or {}
     return (
         "citation verifier (log-only) name={} claims={} pairs={} "
-        "supported={} unsupported={} unknown={}"
+        "supported={} unsupported={} unknown={} prompt_id={} prompt_version={}"
     ).format(
         verification.get("verifier"),
         verification.get("claim_count", 0),
@@ -299,6 +290,8 @@ def summary_message(verification: Dict[str, Any]) -> str:
         counts.get("supported", 0),
         counts.get("unsupported", 0),
         counts.get("unknown", 0),
+        prompt.get("id", PROMPT_ID),
+        prompt.get("version", PROMPT_VERSION),
     )
 
 
@@ -311,9 +304,13 @@ __all__ = [
     "MAX_CLAIMS",
     "MAX_PAIRS",
     "NullVerifier",
+    "PROMPT_ID",
+    "PROMPT_SHA256",
+    "PROMPT_VERSION",
     "VerificationResult",
     "extract_claim_units",
     "get_verifier",
+    "prompt_metadata",
     "summary_message",
     "verify_answer",
 ]

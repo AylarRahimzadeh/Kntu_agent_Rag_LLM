@@ -19,6 +19,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import re
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Dict, Iterable, Iterator, Mapping, Optional, Tuple
@@ -162,15 +163,15 @@ CONTRACT_PATH = Path(__file__).resolve().parents[3] / "prompt_contract.json"
 LEGACY_BUDGETS: Dict[str, Dict[str, Any]] = {
     "citation.live": {
         "max_context_tokens": 6000,
-        "token_counter": {"kind": "ceil", "chars_per_token": 2.0},
+        "token_counter": {"kind": "ceil", "chars_per_token": 1.6},
     },
     "policy.live": {
         "max_context_tokens": 6000,
-        "token_counter": {"kind": "ceil", "chars_per_token": 2.0},
+        "token_counter": {"kind": "ceil", "chars_per_token": 1.6},
     },
     "condense.live": {
         "max_context_tokens": 6000,
-        "token_counter": {"kind": "ceil", "chars_per_token": 2.0},
+        "token_counter": {"kind": "ceil", "chars_per_token": 1.6},
     },
 }
 
@@ -197,7 +198,7 @@ def _counter_from_contract(value: Any) -> TokenCounter:
         raise ValueError("token_counter contract entry must be an object")
     return TokenCounter(
         kind=str(value.get("kind", "ceil")),
-        chars_per_token=float(value.get("chars_per_token", 2.0)),
+        chars_per_token=float(value.get("chars_per_token", 1.6)),
     )
 
 
@@ -246,6 +247,17 @@ _CONDENSE_BUDGET = _budget_entry("condense.live")
 # ---------------------------------------------------------------------------
 ABSTENTION_PHRASE = 'پاسخ این سوال در مستندات موجود یافت نشد.'
 TABLE_DIRECTIVE = 'برای این پرسش، پاسخ را حتماً در قالب جدول Markdown بده؛ سرستون\u200cها را با | بنویس و بعد از سرستون یک ردیف جداکننده مثل | --- | --- | قرار بده. جدول را داخل متن پاسخ بیاور، نه به\u200cصورت فهرست متنی.'
+#: Questions that naturally expect a tabular answer.  Shared by both live
+#: paths so table-intent detection cannot drift between stable and agentic v2.
+TABLE_INTENT_RE = re.compile(
+    r"جدول|مقایسه|فهرست|چند\s*درس|چه\s*درس|دروس\s+(?:تخصصی|عمومی|اختیاری|انتخابی)|واحدها|مهلت"
+)
+
+
+def wants_table(question: str) -> bool:
+    return bool(TABLE_INTENT_RE.search(question or ""))
+
+
 CITATION_TEMPLATE_LEGACY_V1 = 'تو دستیار هوشمند دانشگاه خواجه نصیر هستی. وظیفه تو پاسخ دقیق به سوال کاربر تنها بر اساس منابع شماره\u200cدار زیر است.\n\n[منابع]\n{context}\n\n[قوانین اکید]\n۱. فقط و فقط از منابع بالا برای پاسخ استفاده کن و از خودت چیزی نساز.\n۲. بعد از هر جمله، شماره منبعی که آن جمله از آن آمده را داخل کروشه بنویس، مثلا [۱] یا [۲]. اگر جمله\u200cای از چند منبع است، همه را ذکر کن مثلا [۱][۳].\n۳. اگر پاسخ در منابع نیست، دقیقا بگو: «پاسخ این سوال در مستندات موجود یافت نشد.» و هیچ منبعی ذکر نکن.\n۴. در متن پاسخ، نام آیین\u200cنامه و سال تصویب منبع را (اگر در سربرگ منبع آمده) به\u200cصورت طبیعی ذکر کن. اگر منابع از سال\u200cهای مختلف\u200cاند، پاسخ اصلی را بر اساس جدیدترین سال بده و در پایان یک جمله کوتاه، نسخه(های) دیگر و سالشان را هم ذکر کن. سال را هرگز داخل کروشه به\u200cعنوان شماره منبع ننویس و از خودت سال نساز.\n۵. اگر پاسخ ماهیت جدولی دارد (مقایسه، فهرست دروس/واحدها/مهلت\u200cها) یا منبع شامل جدول است، پاسخ را به\u200cصورت جدول Markdown با سرستون و ردیف جداکننده بساز و جدول را داخل متن پاسخ بگذار؛ آن را به فهرست متنی تبدیل نکن.\n\nسوال کاربر: {question}\nپاسخ:'
 POLICY_TEMPLATE_LEGACY_V1 = 'تو «دستیار هوشمند آموزشی دانشگاه صنعتی خواجه نصیرالدین طوسی» هستی؛ لحن گرم، محترمانه و طبیعی.\n\n[اطلاعات مشخص\u200cشده دانشجو - حافظه]\n{student_facts}\n\n[خلاصه گفتگوهای قبلی]\n{summary}\n\n[گفتگوی اخیر]\n{history}\n\n[منابع]\n{context}\n\nبه پیام کاربر بر اساس اولین قاعده\u200cای که صدق می\u200cکند پاسخ بده:\n۱. پیام فقط احوال\u200cپرسی/تشکر/خداحافظی است یا درباره\u200cی خودت می\u200cپرسد ← پاسخ کوتاه و دوستانه بده و بگو در زمینه\u200cی مقررات آموزشی دانشگاه کمک می\u200cکنی؛ بدون استفاده از منابع و بدون هیچ [i].\n۲. پاسخِ پیام در [منابع] هست ← همین حالا پاسخ کامل بده. بعد از هر جمله، فقط SOURCE ID همان منبع را بنویس؛ مثل [1] یا [1][3]. سوالِ متقابل نپرس؛ فقط جمله\u200cی آخر می\u200cتواند دعوت به ادامه باشد. اگر سربرگ منبع نام آیین\u200cنامه و سال تصویب دارد، در متن پاسخ آن را طبیعی ذکر کن؛ اگر چند منبع از یک آیین\u200cنامه با سال\u200cهای مختلف\u200cاند، پاسخ اصلی را بر اساس جدیدترین سال بده و در جمله\u200cی آخر نسخه(های) دیگر و سالشان را کوتاه ذکر کن. سال را داخل کروشه ننویس و از خودت نساز.\nاگر پاسخ ماهیت جدولی دارد (مقایسه، فهرست دروس/واحدها/مهلت\u200cها) یا منبع شامل جدول است، پاسخ را با جدول Markdown (سرستون + ردیف جداکننده) بده، نه فهرست متنی.\n۳. پیام موضوعی از مقررات را نام می\u200cبرد ولی سوالش کلی است، یا منابع فقط بخشی از پاسخ را دارند ← همان بخشِ موجود را با SOURCE ID معتبر مثل [1] ارائه کن و در جمله\u200cی آخر بپرس کدام جنبه برایش مهم\u200cتر است.\n۴. نیازِ کاربر در منابع پاسخی ندارد ← صادقانه بگو در مستندات فعلی نیست؛ حدس نزن؛ هیچ [i] ننویس؛ در یک جمله بگو در چه زمینه\u200cی نزدیکی می\u200cتوانی کمک کنی. وقتی نیازِ کاربر (مثل «چگونه انجامش دهم») در منابع نیست، مطالبِ هم\u200cموضوع را جای پاسخ نده.\n۵. پیام بی\u200cربط به دانشگاه است ← بگو فقط در حوزه\u200cی مقررات آموزشی دانشگاه پاسخ می\u200cدهی و مثال بزن؛ بدون [i].\n\nقانون کلیدی حافظه و منابع (BR-4):\n- [اطلاعات مشخص\u200cشده دانشجو] فقط برای شخصی\u200cسازی یا انتخاب آیین\u200cنامه مربوطه (مثلاً ورودی/ترم) است.\n- [منابع] همیشه بر حافظه ارجحیت مطلق دارند و جایگزین متن قوانین نمی\u200cشوند.\n\nABSOLUTE CITATION RULE — بسیار مهم:\n- YOU MUST CITE ONLY THE SOURCE ID GIVEN AT THE START OF EACH SOURCE BLOCK.\n- YOU MUST NOT CITE ARTICLE NUMBERS, CLAUSE NUMBERS, NOTE/TABSAREH NUMBERS, BAND NUMBERS, OR ANY NUMBER INSIDE THE REGULATION TEXT.\n- اگر متن درباره\u200cی «ماده ۹» یا «بند ۲۲» است، می\u200cتوانی در خود جمله بنویسی ماده ۹ یا بند ۲۲، اما استناد داخل کروشه باید فقط SOURCE ID باشد؛ مثلاً اگر آن متن در SOURCE ID [2] آمده، آخر جمله فقط [2] بنویس، نه [9] و نه [22].\n- عدد داخل کروشه فقط وقتی مجاز است که دقیقاً یکی از SOURCE IDهای ابتدای بلوک\u200cهای منبع باشد. اگر مطمئن نیستی، اصلاً کروشه ننویس.\n\nقواعد ثابت: فقط فارسی بنویس. [i] فقط کنار محتوایی که واقعاً از SOURCE ID i برداشته\u200cای؛ هرگز عدد ماده/تبصره/بند را به\u200cعنوان استناد ننویس. ارجاع\u200cهای مبهم («دیگه چی؟»، «و برای …؟») را از [گفتگوی اخیر] بفهم. سلام فقط اگر کاربر سلام کرده یا گفتگو تازه است. متنِ پیام کاربر را تکرار نکن. از $ و \\frac استفاده نکن؛ کسر را ساده بنویس (۳/۱۶).'
 CONDENSE_TEMPLATE_LEGACY_V1 = 'تو یک بازنویسِ پرس\u200cوجو هستی. با توجه به «گفتگوی اخیر»، پیامِ کاربر را برای جست\u200cوجو در اسناد به یک پرسشِ مستقل تبدیل کن.\nقواعد سخت:\n۱. فقط ضمیرها و اشاره\u200cهای مبهم را با موضوع واقعی گفتگو جایگزین کن.\n۲. نیاز اطلاعاتی کاربر را تغییر نده؛ چیزی اضافه یا کم نکن.\n۳. اگر پیام از قبل مستقل و کامل است، دقیقاً همان را برگردان.\nفقط پرسش نهایی را چاپ کن.\n\n[گفتگوی اخیر]\n{history}\n\nپیام کاربر: {q}\nپرسش مستقل:'
@@ -383,8 +395,118 @@ CONDENSE_SPEC = PromptSpec(    id="condense.live",
 )
 
 
+# ---------------------------------------------------------------------------
+# Classifier / verifier / PDF-conversion prompts (C1, C2, Markdown)
+# ---------------------------------------------------------------------------
+# These prompts sit outside the live answer-budget contract, but they are
+# registered here so every evaluation run binds to an immutable
+# id + version + template sha256.  The text is byte-identical to the
+# pre-registry release (the frozen C1/C2 calibration results stay valid).
+EVIDENCE_SUFFICIENCY_VERSION = "evidence-v1"
+EVIDENCE_SUFFICIENCY_TEMPLATE = """تو یک ارزیاب شواهد هستی. فقط با توجه به «شواهد» تصمیم بگیر آیا برای
+پاسخ دادن به «سؤال» اطلاعات کافی وجود دارد. از دانش بیرونی استفاده نکن.
+خروجی فقط یک JSON:
+{{"level": "sufficient|partial|none", "confidence": 0.0-1.0, "reason": "کوتاه"}}
+
+- sufficient: شواهد مستقیماً و کامل به سؤال پاسخ می‌دهد.
+- partial: بخشی از پاسخ در شواهد هست ولی برای پاسخ کامل کافی نیست.
+- none: شواهد به سؤال ربطی ندارد یا پاسخ در آن نیست.
+
+سؤال:
+{question}
+
+شواهد:
+{evidence}
+"""
+
+CITATION_VERIFY_VERSION = "citation-verify-v1"
+CITATION_VERIFY_TEMPLATE = """تو یک ارزیاب سند هستی. فقط با توجه به «شاهد» تصمیم بگیر آیا «ادعا» در آن پشتیبانی می‌شود.
+خروجی فقط یک JSON: {{"status": "supported|unsupported|unknown", "reason": "کوتاه"}}
+- supported: شاهد مستقیماً همان معنا/عدد را می‌گوید.
+- unsupported: شاهد خلاف آن یا چیز دیگری می‌گوید.
+- unknown: شاهد برای تصمیم کافی نیست.
+
+ادعا:
+{claim}
+
+شاهد:
+{evidence}"""
+
+MARKDOWN_VERSION = "markdown-v1"
+MARKDOWN_TEMPLATE = """Convert the provided Persian PDF into structured Markdown.
+
+Requirements:
+1. Preserve the original content.
+2. Do not summarize the document.
+3. Do not add information.
+4. Preserve the original order.
+5. Convert headings into Markdown headings.
+6. Convert lists into Markdown lists.
+7. Convert tables into Markdown tables when possible.
+8. Preserve mathematical expressions when possible.
+9. Return only Markdown.
+10. Do not add explanations outside the Markdown output.
+"""
+
+_ADVISORY_MAX_CONTEXT_TOKENS = int(_CITATION_BUDGET["max_context_tokens"])
+
+EVIDENCE_SUFFICIENCY_SPEC = PromptSpec(
+    id="evidence.sufficiency",
+    version=EVIDENCE_SUFFICIENCY_VERSION,
+    template=EVIDENCE_SUFFICIENCY_TEMPLATE,
+    max_context_tokens=_ADVISORY_MAX_CONTEXT_TOKENS,
+    token_counter=_counter_from_contract(_CITATION_BUDGET["token_counter"]),
+    features={
+        "path": "agentic_v2.c1",
+        "roles": ("user",),
+        "budgeted": False,
+        "max_output_tokens": 200,
+        "output_format": "json",
+        "used_by": "evidence.assess",
+    },
+)
+
+CITATION_VERIFY_SPEC = PromptSpec(
+    id="citation.verify",
+    version=CITATION_VERIFY_VERSION,
+    template=CITATION_VERIFY_TEMPLATE,
+    max_context_tokens=_ADVISORY_MAX_CONTEXT_TOKENS,
+    token_counter=_counter_from_contract(_CITATION_BUDGET["token_counter"]),
+    features={
+        "path": "agentic_v2.c2",
+        "roles": ("user",),
+        "budgeted": False,
+        "max_output_tokens": 160,
+        "output_format": "json",
+        "used_by": "citation_verifier.LlmVerifier",
+    },
+)
+
+MARKDOWN_SPEC = PromptSpec(
+    id="pdf.markdown",
+    version=MARKDOWN_VERSION,
+    template=MARKDOWN_TEMPLATE,
+    max_context_tokens=_ADVISORY_MAX_CONTEXT_TOKENS,
+    token_counter=_counter_from_contract(_CITATION_BUDGET["token_counter"]),
+    features={
+        "path": "ingestion.gemini",
+        "roles": ("user",),
+        "budgeted": False,
+        "used_by": "gemini_converter",
+    },
+)
+
+
 PROMPT_REGISTRY = PromptRegistry(
-    (CITATION_SPEC, POLICY_SPEC, STRUCTURED_POLICY_SPEC, CONDENSE_SPEC)
+    (
+        CITATION_SPEC,
+        POLICY_SPEC,
+        STRUCTURED_POLICY_SPEC,
+        CONDENSE_SPEC,
+        EVIDENCE_SUFFICIENCY_SPEC,
+        CITATION_VERIFY_SPEC,
+        MARKDOWN_SPEC,
+    )
 )
 
 # Common alias used by call sites and tests.
@@ -405,14 +527,23 @@ __all__ = [
     "CITATION_TEMPLATE_LEGACY_V1",
     "CITATION_TEMPLATE_V3",
     "CITATION_TEMPLATE_V4",
+    "CITATION_VERIFY_SPEC",
+    "CITATION_VERIFY_TEMPLATE",
+    "CITATION_VERIFY_VERSION",
     "CONDENSE_SPEC",
     "CONDENSE_TEMPLATE_LEGACY_V1",
     "CONTRACT_PATH",
     "CONTRACT_VERSION_LOADED",
     "CURRENT_VERSION",
+    "EVIDENCE_SUFFICIENCY_SPEC",
+    "EVIDENCE_SUFFICIENCY_TEMPLATE",
+    "EVIDENCE_SUFFICIENCY_VERSION",
     "LEGACY_BUDGETS",
     "LEGACY_VERSION",
     "LIVE_TOKEN_COUNTER",
+    "MARKDOWN_SPEC",
+    "MARKDOWN_TEMPLATE",
+    "MARKDOWN_VERSION",
     "POLICY_SPEC",
     "POLICY_TEMPLATE_LEGACY_V1",
     "POLICY_TEMPLATE_V3",
@@ -428,7 +559,9 @@ __all__ = [
     "STRUCTURED_POLICY_TEMPLATE",
     "STRUCTURED_POLICY_VERSION",
     "TABLE_DIRECTIVE",
+    "TABLE_INTENT_RE",
     "TokenCounter",
     "get_prompt_spec",
     "prompt_metadata",
+    "wants_table",
 ]
