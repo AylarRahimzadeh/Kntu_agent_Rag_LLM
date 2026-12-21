@@ -1,0 +1,17 @@
+{
+  "engine": "https://unsnap-reapply-confetti.ngrok-free.dev",
+  "dataset": "testing\\reports\\b1_frozen_test_set_20261209\\b1_table_20.jsonl",
+  "n_total": 20,
+  "n_ok": 20,
+  "errors": 0,
+  "retrieval_doc_hit": 0.2,
+  "retrieval_node_hit": 0.0,
+  "latency_p50_s": 1.49,
+  "by_category": {
+    "numeric": {
+      "n": 20,
+      "doc_hit": 0.2,
+      "node_hit": 0.0
+    }
+  }
+}

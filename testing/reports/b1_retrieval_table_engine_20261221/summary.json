@@ -1,0 +1,37 @@
+{
+  "engine": "https://unsnap-reapply-confetti.ngrok-free.dev",
+  "dataset": "testing\\reports\\b1_frozen_test_set_20261209\\b1_production_167_reviewed.jsonl",
+  "n_total": 167,
+  "n_ok": 167,
+  "errors": 0,
+  "retrieval_doc_hit": 0.6886,
+  "retrieval_node_hit": 0.2177,
+  "latency_p50_s": 1.49,
+  "by_category": {
+    "conditional": {
+      "n": 10,
+      "doc_hit": 0.8,
+      "node_hit": 0.3
+    },
+    "factual": {
+      "n": 29,
+      "doc_hit": 0.8966,
+      "node_hit": 0.3103
+    },
+    "multi_hop": {
+      "n": 20,
+      "doc_hit": 1.0,
+      "node_hit": 0.35
+    },
+    "negative": {
+      "n": 20,
+      "doc_hit": 0.0,
+      "node_hit": null
+    },
+    "numeric": {
+      "n": 88,
+      "doc_hit": 0.6932,
+      "node_hit": 0.1477
+    }
+  }
+}
