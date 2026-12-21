@@ -352,113 +352,159 @@ async def query_stream(
         mock = False  # Phase 7.4: True once any event flags the mock fallback
         final_attachments: List[dict] = []
         final_form_offers: List[dict] = []
+        _deadline = float(TURN_DEADLINE_SECONDS or 0)
+        _remaining = (
+            max(0.001, _deadline - (time.perf_counter() - started))
+            if _deadline > 0
+            else 0.0
+        )
+        deadline_ctx = (
+            asyncio.timeout(_remaining) if _deadline > 0 else nullcontext()
+        )
         try:
-            async for kind, payload in rag_service.answer_events(
-                context.question,
-                context.session_id,
-                context.agent_mode,
-                student_facts=context.student_facts,
-                history=list(context.history),
-                settings=context.settings_snapshot,
-            ):
-                if kind == "meta":
-                    mock = bool(payload.get("mock", False))
-                    prompt_meta = payload.get("prompt") or prompt_meta
-                    assistant_id = chat_turn_service.save_assistant_message(
-                        session_id=context.session_id,
-                        turn_id=context.turn_id,
-                        content="",
-                        sources=payload["sources"],
-                        agent_mode=context.agent_mode,
-                        mock=mock,
-                        prompt_id=prompt_meta.get("id"),
-                        prompt_version=prompt_meta.get("version"),
-                    )
-                    chat_turn_service.set_turn_status(context.turn_id, "streaming")
-                    yield _sse({
-                        "type": "meta",
-                        "session_id": context.session_id,
-                        "message_id": assistant_id,
-                        "turn_id": context.turn_id,
-                        "status": "streaming",
-                        "sources": payload["sources"],
-                        "agent_steps": payload.get("agent_steps"),
-                        "mock": mock,
-                        "prompt_id": prompt_meta.get("id"),
-                        "prompt_version": prompt_meta.get("version"),
-                    })
-                elif kind == "token":
-                    full += payload
-                    yield _sse({"type": "token", "text": payload})
-                elif kind == "final":
-                    full = payload["answer"]
-                    prompt_meta = payload.get("prompt") or prompt_meta
-                    policy_meta = payload.get("policy") or policy_meta
-                    # The agentic pipeline reveals the cited-only sources on
-                    # `final` (they're unknown until the answer completes);
-                    # the stable pipeline omits the key → None → no change.
-                    final_sources = payload.get("sources")
-                    final_attachments = payload.get("attachments") or []
-                    final_form_offers = payload.get("form_offers") or []
-                    if payload.get("mock") is not None:
-                        mock = bool(payload.get("mock"))
-                    usage = token_budget.usage_from_result(
-                        payload.get("usage"), context.question, full
-                    )
-                    actual_tokens = usage["total_tokens"]
-                    observability.record_tokens(
-                        usage["prompt_tokens"], usage["completion_tokens"]
-                    )
-                    if mock:
-                        observability.incr("chat_mock")
-                    elif "تولید پاسخ" in full and "در دسترس نیست" in full:
-                        observability.incr("chat_offline")
-                    if assistant_id is not None:
-                        chat_turn_service.update_assistant_message(
-                            assistant_id,
-                            content=full,
-                            sources=final_sources,
+            async with deadline_ctx:
+                async for kind, payload in rag_service.answer_events(
+                    context.question,
+                    context.session_id,
+                    context.agent_mode,
+                    student_facts=context.student_facts,
+                    history=list(context.history),
+                    settings=context.settings_snapshot,
+                ):
+                    if kind == "meta":
+                        mock = bool(payload.get("mock", False))
+                        prompt_meta = payload.get("prompt") or prompt_meta
+                        assistant_id = chat_turn_service.save_assistant_message(
+                            session_id=context.session_id,
+                            turn_id=context.turn_id,
+                            content="",
+                            sources=payload["sources"],
+                            agent_mode=context.agent_mode,
                             mock=mock,
-                            usage=usage,
                             prompt_id=prompt_meta.get("id"),
                             prompt_version=prompt_meta.get("version"),
-                            attachments=final_attachments,
-                            form_offers=final_form_offers,
                         )
-                    chat_turn_service.set_turn_status(
-                        context.turn_id,
-                        "complete",
-                        usage=usage,
-                        policy_decision=policy_meta.get("decision"),
-                        policy_confidence=policy_meta.get("confidence"),
-                        policy_version=policy_meta.get("policy_version"),
-                        truncated=bool(payload.get("truncated", False)),
-                        finish_reason=payload.get("finish_reason"),
-                    )
-                    observability.incr("chat_success")
-                    yield _sse({
-                        "type": "done",
-                        "message_id": assistant_id,
-                        "turn_id": context.turn_id,
-                        "status": "complete",
-                        "sources": final_sources,
-                        "mock": mock,
-                        "prompt_id": prompt_meta.get("id"),
-                        "prompt_version": prompt_meta.get("version"),
-                        "policy_decision": policy_meta.get("decision"),
-                        "policy_confidence": policy_meta.get("confidence"),
-                        "policy_version": policy_meta.get("policy_version"),
-                        "truncated": bool(payload.get("truncated", False)),
-                        "finish_reason": payload.get("finish_reason"),
-                        "citation_verification": payload.get("citation_verification"),
-                        "attachments": final_attachments,
-                        "form_offers": final_form_offers,
-                        # Final canonical answer text: the agentic pipeline may
-                        # renumber in-text citations to match the filtered
-                        # source cards, so the client replaces the streamed
-                        # text with this on done.
-                        "answer": full,
-                    })
+                        chat_turn_service.set_turn_status(context.turn_id, "streaming")
+                        yield _sse({
+                            "type": "meta",
+                            "session_id": context.session_id,
+                            "message_id": assistant_id,
+                            "turn_id": context.turn_id,
+                            "status": "streaming",
+                            "sources": payload["sources"],
+                            "agent_steps": payload.get("agent_steps"),
+                            "mock": mock,
+                            "prompt_id": prompt_meta.get("id"),
+                            "prompt_version": prompt_meta.get("version"),
+                        })
+                    elif kind == "token":
+                        full += payload
+                        yield _sse({"type": "token", "text": payload})
+                    elif kind == "final":
+                        full = payload["answer"]
+                        prompt_meta = payload.get("prompt") or prompt_meta
+                        policy_meta = payload.get("policy") or policy_meta
+                        # The agentic pipeline reveals the cited-only sources on
+                        # `final` (they're unknown until the answer completes);
+                        # the stable pipeline omits the key → None → no change.
+                        final_sources = payload.get("sources")
+                        final_attachments = payload.get("attachments") or []
+                        final_form_offers = payload.get("form_offers") or []
+                        if payload.get("mock") is not None:
+                            mock = bool(payload.get("mock"))
+                        usage = token_budget.usage_from_result(
+                            payload.get("usage"), context.question, full
+                        )
+                        actual_tokens = usage["total_tokens"]
+                        observability.record_tokens(
+                            usage["prompt_tokens"], usage["completion_tokens"]
+                        )
+                        if mock:
+                            observability.incr("chat_mock")
+                        elif "تولید پاسخ" in full and "در دسترس نیست" in full:
+                            observability.incr("chat_offline")
+                        if assistant_id is not None:
+                            chat_turn_service.update_assistant_message(
+                                assistant_id,
+                                content=full,
+                                sources=final_sources,
+                                mock=mock,
+                                usage=usage,
+                                prompt_id=prompt_meta.get("id"),
+                                prompt_version=prompt_meta.get("version"),
+                                attachments=final_attachments,
+                                form_offers=final_form_offers,
+                            )
+                        chat_turn_service.set_turn_status(
+                            context.turn_id,
+                            "complete",
+                            usage=usage,
+                            policy_decision=policy_meta.get("decision"),
+                            policy_confidence=policy_meta.get("confidence"),
+                            policy_version=policy_meta.get("policy_version"),
+                            truncated=bool(payload.get("truncated", False)),
+                            finish_reason=payload.get("finish_reason"),
+                        )
+                        observability.incr("chat_success")
+                        yield _sse({
+                            "type": "done",
+                            "message_id": assistant_id,
+                            "turn_id": context.turn_id,
+                            "status": "complete",
+                            "sources": final_sources,
+                            "mock": mock,
+                            "prompt_id": prompt_meta.get("id"),
+                            "prompt_version": prompt_meta.get("version"),
+                            "policy_decision": policy_meta.get("decision"),
+                            "policy_confidence": policy_meta.get("confidence"),
+                            "policy_version": policy_meta.get("policy_version"),
+                            "truncated": bool(payload.get("truncated", False)),
+                            "finish_reason": payload.get("finish_reason"),
+                            "citation_verification": payload.get("citation_verification"),
+                            "attachments": final_attachments,
+                            "form_offers": final_form_offers,
+                            # Final canonical answer text: the agentic pipeline may
+                            # renumber in-text citations to match the filtered
+                            # source cards, so the client replaces the streamed
+                            # text with this on done.
+                            "answer": full,
+                        })
+        except TimeoutError:
+            # #6: whole-turn deadline on the SSE path too. The stream headers
+            # are already sent, so surface a terminal error frame and persist
+            # the turn as partial/failed with error_code=turn_deadline.
+            observability.incr("chat_deadline")
+            observability.incr("chat_deadline_stream")
+            logger.warning(
+                "Chat stream deadline exceeded turn=%s", context.turn_id
+            )
+            status = "partial" if full.strip() else "failed"
+            if assistant_id is not None:
+                try:
+                    if full.strip():
+                        chat_turn_service.update_assistant_message(
+                            assistant_id, content=full
+                        )
+                    else:
+                        chat_turn_service.delete_assistant_message(assistant_id)
+                except Exception:  # noqa: BLE001 — cleanup must not mask timeout
+                    observability.incr("chat_persist_error")
+                    logger.exception("chat stream deadline persistence failed")
+            try:
+                chat_turn_service.set_turn_status(
+                    context.turn_id, status, error_code="turn_deadline"
+                )
+            except Exception:  # noqa: BLE001
+                logger.exception(
+                    "could not mark turn %s deadline", context.turn_id
+                )
+            yield _sse({
+                "type": "error",
+                "detail": "پاسخ‌دهی بیش از حد طول کشید؛ لطفاً دوباره تلاش کنید.",
+                "turn_id": context.turn_id,
+                "status": status,
+                "error_code": "turn_deadline",
+            })
         except (asyncio.CancelledError, GeneratorExit):
             # Client disconnect / user "stop". Finish the turn as cancelled:
             # keep partial text, never leave an empty assistant bubble.

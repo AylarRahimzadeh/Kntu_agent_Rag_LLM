@@ -642,7 +642,9 @@ async def _generate_events(
                 got_any = True
                 accumulated.append(tok)
                 yield ("token", tok)
-        except generation_service.GenerationUnavailable:
+        except generation_service.GenerationUnavailable as exc:
+            if getattr(exc, "reason", None) == "first_token_timeout":
+                observability.incr("stream_first_token_timeout")
             if got_any:
                 # The stream broke partway; keep the partial answer and flag it.
                 note = "\n\n> ⚠️ ارتباط با مدل تولید پاسخ وسط پاسخ‌دهی قطع شد."
@@ -650,8 +652,9 @@ async def _generate_events(
                 yield ("token", note)
 
         if not got_any:
-            # Empty stream (HTTP 200 + zero tokens): fall back to non-streaming
-            # instead of returning a blank answer to the student.
+            # Empty stream (HTTP 200 + zero tokens) or pre-token timeout: fall
+            # back to non-streaming instead of returning a blank answer.
+            observability.incr("stream_empty_fallback")
             logger.warning("Stream produced no tokens — retrying non-streaming.")
             try:
                 text = await generation_service.generate_nonstream(

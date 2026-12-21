@@ -32,9 +32,16 @@ DEFAULT_RETRY_BACKOFF = 1.0
 class LLMUnavailable(RuntimeError):
     """The local/remote chat-completions endpoint could not answer."""
 
-    def __init__(self, message: str, *, status_code: Optional[int] = None) -> None:
+    def __init__(
+        self,
+        message: str,
+        *,
+        status_code: Optional[int] = None,
+        reason: Optional[str] = None,
+    ) -> None:
         super().__init__(message)
         self.status_code = status_code
+        self.reason = reason
 
 
 def _base_url(base_url: Optional[str] = None) -> str:
@@ -182,7 +189,7 @@ async def chat(
     return text.strip() if strip else text
 
 
-async def stream_chat(
+async def _stream_chat_raw(
     messages: List[Dict[str, str]],
     *,
     temperature: float,
@@ -193,11 +200,6 @@ async def stream_chat(
     timeout: Optional[float] = None,
     finish_state: Optional[Dict[str, Any]] = None,
 ) -> AsyncIterator[str]:
-    """Stream content fragments from the chat-completions endpoint.
-
-    Raises :class:`LLMUnavailable` on connection failure or a non-200 status
-    (attempted before the first token so callers can fall back cleanly).
-    """
     url = chat_url(base_url)
     request_headers = headers(api_key=api_key)
     payload = build_payload(
@@ -249,6 +251,68 @@ async def stream_chat(
                         yield token
     except httpx.HTTPError as exc:
         raise LLMUnavailable("LM Studio unreachable: {}".format(exc)) from exc
+
+
+async def stream_chat(
+    messages: List[Dict[str, str]],
+    *,
+    temperature: float,
+    max_tokens: int,
+    model: Optional[str] = None,
+    base_url: Optional[str] = None,
+    api_key: Optional[str] = None,
+    timeout: Optional[float] = None,
+    finish_state: Optional[Dict[str, Any]] = None,
+    first_token_timeout: Optional[float] = None,
+) -> AsyncIterator[str]:
+    """Stream content fragments from the chat-completions endpoint.
+
+    Raises :class:`LLMUnavailable` on connection failure or a non-200 status
+    (attempted before the first token so callers can fall back cleanly).
+    ``first_token_timeout`` bounds the wait for the FIRST visible token
+    (including connect + response headers) separately from the overall read
+    timeout, so a hung stream cannot sit for ``LMSTUDIO_TIMEOUT`` seconds.
+    ``None`` reads ``config.LLM_FIRST_TOKEN_TIMEOUT_SECONDS``; 0 disables it.
+    """
+    resolved_first = (
+        float(getattr(config, "LLM_FIRST_TOKEN_TIMEOUT_SECONDS", 0.0))
+        if first_token_timeout is None
+        else float(first_token_timeout)
+    )
+    inner = _stream_chat_raw(
+        messages,
+        temperature=temperature,
+        max_tokens=max_tokens,
+        model=model,
+        base_url=base_url,
+        api_key=api_key,
+        timeout=timeout,
+        finish_state=finish_state,
+    )
+    try:
+        if resolved_first <= 0:
+            async for token in inner:
+                yield token
+            return
+        try:
+            first = await asyncio.wait_for(
+                inner.__anext__(), timeout=resolved_first
+            )
+        except StopAsyncIteration:
+            return
+        except asyncio.TimeoutError as exc:
+            raise LLMUnavailable(
+                "LLM first token timed out after {:.1f}s".format(resolved_first),
+                reason="first_token_timeout",
+            ) from exc
+        yield first
+        async for token in inner:
+            yield token
+    finally:
+        try:
+            await inner.aclose()
+        except Exception:  # noqa: BLE001 — best-effort generator cleanup
+            pass
 
 
 __all__ = [

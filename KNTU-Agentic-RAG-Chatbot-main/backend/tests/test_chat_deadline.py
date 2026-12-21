@@ -8,6 +8,7 @@ row forever. ``TURN_DEADLINE_SECONDS`` now bounds the turn: the client gets a
 from __future__ import annotations
 
 import asyncio
+import json
 import sys
 from pathlib import Path
 
@@ -111,3 +112,51 @@ def test_deadline_disabled_allows_a_slow_turn(monkeypatch):
     data = response.json()
     assert data["answer"] == "پاسخ کامل"
     _cleanup(data["session_id"])
+
+
+def test_stream_deadline_marks_turn_and_emits_error(monkeypatch):
+    async def slow_events(*args, **kwargs):
+        yield (
+            "meta",
+            {
+                "sources": [],
+                "agent_steps": None,
+                "mock": False,
+                "prompt": {"id": "policy.live", "version": "legacy-v4"},
+            },
+        )
+        await asyncio.sleep(0.5)
+        yield ("token", "دیر رسید")
+
+    monkeypatch.setattr(rag_service, "answer_events", slow_events)
+    monkeypatch.setattr(chat_router, "TURN_DEADLINE_SECONDS", 0.05)
+
+    with client.stream(
+        "POST",
+        "/api/chat/stream",
+        json={"question": "سوال تست deadline stream"},
+        headers=HEADER,
+    ) as response:
+        assert response.status_code == 200
+        body = "".join(response.iter_text())
+
+    frames = [
+        json.loads(line[len("data:"):].strip())
+        for line in body.splitlines()
+        if line.startswith("data:")
+    ]
+    meta = next(frame for frame in frames if frame.get("type") == "meta")
+    error = next(frame for frame in frames if frame.get("type") == "error")
+    assert error["error_code"] == "turn_deadline"
+    assert error["status"] == "failed"
+
+    db = SessionLocal()
+    try:
+        turn = db.get(ChatTurn, meta["turn_id"])
+        assert turn.status == "failed"
+        assert turn.error_code == "turn_deadline"
+        session_id = meta["session_id"]
+    finally:
+        db.close()
+
+    _cleanup(session_id)

@@ -186,6 +186,8 @@ async def _stream_chat(messages: List[Dict[str, str]], *, temperature: float,
         ):
             yield token
     except GenerationUnavailable as exc:
+        if getattr(exc, "reason", None) == "first_token_timeout":
+            observability.incr("stream_first_token_timeout")
         logger.warning(
             "v2 LLM stream failed. url=%s error=%s",
             llm_client.chat_url(),
@@ -790,6 +792,7 @@ async def answer_events(
             # Concurrent SSE can end with HTTP 200 and zero tokens on some
             # LM Studio/ngrok setups; retry through the non-streaming endpoint
             # instead of showing the student a blank answer.
+            observability.incr("stream_empty_fallback")
             logger.warning("v2 stream produced no tokens — retrying non-streaming.")
             text = await _nonstream_or_fallback()
             accumulated = [text]

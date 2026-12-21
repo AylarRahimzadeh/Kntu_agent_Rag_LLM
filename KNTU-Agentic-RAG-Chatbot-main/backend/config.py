@@ -427,6 +427,13 @@ def remote_enabled() -> bool:
 LMSTUDIO_BASE_URL = os.environ.get("LMSTUDIO_BASE_URL", "http://localhost:1234/v1").rstrip("/")
 LMSTUDIO_MODEL = os.environ.get("LMSTUDIO_MODEL", "gemma-4-e4b")
 LMSTUDIO_TIMEOUT = float(os.environ.get("LMSTUDIO_TIMEOUT", "120"))
+# #6: bound the wait for the FIRST streamed token separately from the overall
+# read timeout. If no content token arrives within this window, the stream is
+# aborted with reason="first_token_timeout" so the turn falls back/fails fast
+# instead of waiting LMSTUDIO_TIMEOUT (120s). 0 disables the watchdog.
+LLM_FIRST_TOKEN_TIMEOUT_SECONDS = float(
+    os.environ.get("LLM_FIRST_TOKEN_TIMEOUT_SECONDS", "30")
+)
 # Optional bearer token — empty for local LM Studio, set it when the generation
 # server is the remote Kaggle (llama-cpp-python) tunnel started with --api_key.
 LMSTUDIO_API_KEY = os.environ.get("LMSTUDIO_API_KEY", "")
