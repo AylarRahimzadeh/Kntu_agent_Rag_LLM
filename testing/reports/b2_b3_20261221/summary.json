@@ -1,0 +1,61 @@
+{
+  "total": 167,
+  "ok": 167,
+  "errors": 0,
+  "mock_turns": 0,
+  "decision_accuracy": 0.0,
+  "decision_n": 167,
+  "retrieval_doc_hit": 0.0,
+  "retrieval_node_hit": 0.0,
+  "citation_compliance": null,
+  "citation_n": 0,
+  "with_citations": 0,
+  "judge_faithfulness": null,
+  "judge_completeness": null,
+  "judge_support": null,
+  "judge_n": 0,
+  "latency_p50_s": 1.487,
+  "latency_p95_s": 1.882,
+  "latency_p99_s": 2.399,
+  "confusion_expected_vs_actual": {
+    "answer": {
+      "clarify": 147
+    },
+    "decline": {
+      "clarify": 20
+    }
+  },
+  "by_category": {
+    "factual": {
+      "n": 29,
+      "doc_hit": 0,
+      "correct": 0
+    },
+    "numeric": {
+      "n": 88,
+      "doc_hit": 0,
+      "correct": 0
+    },
+    "multi_hop": {
+      "n": 20,
+      "doc_hit": 0,
+      "correct": 0
+    },
+    "negative": {
+      "n": 20,
+      "doc_hit": 0,
+      "correct": 0
+    },
+    "conditional": {
+      "n": 10,
+      "doc_hit": 0,
+      "correct": 0
+    }
+  },
+  "dataset": "D:\\Thesis\\kntu-rag-release\\testing\\reports\\b1_frozen_test_set_20261209\\b1_production_167_reviewed.jsonl",
+  "backend": "http://127.0.0.1:8000",
+  "judge_model": "gemma-4-e4b",
+  "judge_enabled": true,
+  "sample": 0,
+  "finished_at": "2026-12-21T19:53:44"
+}

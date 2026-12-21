@@ -1,0 +1,975 @@
+{
+  "items": 96,
+  "claims": 174,
+  "pairs": 198,
+  "status_counts": {
+    "supported": 185,
+    "unsupported": 10,
+    "unknown": 3
+  },
+  "citation_precision": 0.9487,
+  "verifier": "llm-lmstudio",
+  "per_item": [
+    {
+      "id": "q003",
+      "claim_count": 1,
+      "pair_count": 1,
+      "status_counts": {
+        "supported": 1,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "q004",
+      "claim_count": 2,
+      "pair_count": 2,
+      "status_counts": {
+        "supported": 2,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "q013",
+      "claim_count": 4,
+      "pair_count": 6,
+      "status_counts": {
+        "supported": 3,
+        "unsupported": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "q014",
+      "claim_count": 1,
+      "pair_count": 1,
+      "status_counts": {
+        "supported": 1,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "q015",
+      "claim_count": 1,
+      "pair_count": 1,
+      "status_counts": {
+        "supported": 1,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "q016",
+      "claim_count": 1,
+      "pair_count": 1,
+      "status_counts": {
+        "supported": 1,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "q017",
+      "claim_count": 1,
+      "pair_count": 1,
+      "status_counts": {
+        "supported": 1,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "q018",
+      "claim_count": 4,
+      "pair_count": 4,
+      "status_counts": {
+        "supported": 4,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "q019",
+      "claim_count": 2,
+      "pair_count": 3,
+      "status_counts": {
+        "supported": 3,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "q021",
+      "claim_count": 1,
+      "pair_count": 1,
+      "status_counts": {
+        "supported": 1,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "q022",
+      "claim_count": 1,
+      "pair_count": 1,
+      "status_counts": {
+        "supported": 1,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "q023",
+      "claim_count": 1,
+      "pair_count": 1,
+      "status_counts": {
+        "supported": 1,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "q024",
+      "claim_count": 1,
+      "pair_count": 1,
+      "status_counts": {
+        "supported": 1,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "q026",
+      "claim_count": 2,
+      "pair_count": 2,
+      "status_counts": {
+        "supported": 2,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "q027",
+      "claim_count": 2,
+      "pair_count": 2,
+      "status_counts": {
+        "supported": 2,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "q028",
+      "claim_count": 1,
+      "pair_count": 1,
+      "status_counts": {
+        "supported": 1,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "q029",
+      "claim_count": 1,
+      "pair_count": 1,
+      "status_counts": {
+        "supported": 1,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "q030",
+      "claim_count": 3,
+      "pair_count": 3,
+      "status_counts": {
+        "supported": 3,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "q032",
+      "claim_count": 2,
+      "pair_count": 2,
+      "status_counts": {
+        "supported": 2,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "q033",
+      "claim_count": 2,
+      "pair_count": 2,
+      "status_counts": {
+        "supported": 2,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "q034",
+      "claim_count": 4,
+      "pair_count": 5,
+      "status_counts": {
+        "supported": 5,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "q035",
+      "claim_count": 1,
+      "pair_count": 1,
+      "status_counts": {
+        "supported": 1,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "q036",
+      "claim_count": 4,
+      "pair_count": 6,
+      "status_counts": {
+        "supported": 5,
+        "unsupported": 1,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "q037",
+      "claim_count": 5,
+      "pair_count": 5,
+      "status_counts": {
+        "supported": 5,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "q038",
+      "claim_count": 1,
+      "pair_count": 2,
+      "status_counts": {
+        "supported": 2,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "q039",
+      "claim_count": 2,
+      "pair_count": 2,
+      "status_counts": {
+        "supported": 2,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "q040",
+      "claim_count": 1,
+      "pair_count": 1,
+      "status_counts": {
+        "supported": 1,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "q041",
+      "claim_count": 1,
+      "pair_count": 1,
+      "status_counts": {
+        "supported": 1,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "q043",
+      "claim_count": 2,
+      "pair_count": 2,
+      "status_counts": {
+        "supported": 1,
+        "unsupported": 1,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "q046",
+      "claim_count": 1,
+      "pair_count": 1,
+      "status_counts": {
+        "supported": 1,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "q047",
+      "claim_count": 1,
+      "pair_count": 1,
+      "status_counts": {
+        "supported": 1,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "q048",
+      "claim_count": 1,
+      "pair_count": 1,
+      "status_counts": {
+        "supported": 1,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "q049",
+      "claim_count": 1,
+      "pair_count": 1,
+      "status_counts": {
+        "supported": 1,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "q050",
+      "claim_count": 1,
+      "pair_count": 1,
+      "status_counts": {
+        "supported": 1,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "q051",
+      "claim_count": 2,
+      "pair_count": 2,
+      "status_counts": {
+        "supported": 2,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "q052",
+      "claim_count": 2,
+      "pair_count": 2,
+      "status_counts": {
+        "supported": 2,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "q053",
+      "claim_count": 4,
+      "pair_count": 4,
+      "status_counts": {
+        "supported": 4,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "q054",
+      "claim_count": 3,
+      "pair_count": 3,
+      "status_counts": {
+        "supported": 2,
+        "unsupported": 1,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "q055",
+      "claim_count": 1,
+      "pair_count": 1,
+      "status_counts": {
+        "supported": 1,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "q056",
+      "claim_count": 2,
+      "pair_count": 2,
+      "status_counts": {
+        "supported": 2,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "q057",
+      "claim_count": 1,
+      "pair_count": 1,
+      "status_counts": {
+        "supported": 1,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "q058",
+      "claim_count": 8,
+      "pair_count": 8,
+      "status_counts": {
+        "supported": 6,
+        "unsupported": 1,
+        "unknown": 1
+      }
+    },
+    {
+      "id": "q059",
+      "claim_count": 7,
+      "pair_count": 7,
+      "status_counts": {
+        "supported": 7,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "q060",
+      "claim_count": 2,
+      "pair_count": 2,
+      "status_counts": {
+        "supported": 2,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "q080",
+      "claim_count": 2,
+      "pair_count": 2,
+      "status_counts": {
+        "supported": 2,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "q081",
+      "claim_count": 1,
+      "pair_count": 1,
+      "status_counts": {
+        "supported": 1,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "q082",
+      "claim_count": 1,
+      "pair_count": 1,
+      "status_counts": {
+        "supported": 1,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "q083",
+      "claim_count": 1,
+      "pair_count": 1,
+      "status_counts": {
+        "supported": 1,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "q084",
+      "claim_count": 2,
+      "pair_count": 2,
+      "status_counts": {
+        "supported": 2,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "q085",
+      "claim_count": 1,
+      "pair_count": 1,
+      "status_counts": {
+        "supported": 1,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "q086",
+      "claim_count": 1,
+      "pair_count": 1,
+      "status_counts": {
+        "supported": 1,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "q087",
+      "claim_count": 1,
+      "pair_count": 1,
+      "status_counts": {
+        "supported": 1,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "q088",
+      "claim_count": 2,
+      "pair_count": 3,
+      "status_counts": {
+        "supported": 3,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "q089",
+      "claim_count": 2,
+      "pair_count": 4,
+      "status_counts": {
+        "supported": 4,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "q090",
+      "claim_count": 2,
+      "pair_count": 4,
+      "status_counts": {
+        "supported": 4,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "q091",
+      "claim_count": 3,
+      "pair_count": 6,
+      "status_counts": {
+        "supported": 6,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "q092",
+      "claim_count": 2,
+      "pair_count": 3,
+      "status_counts": {
+        "supported": 3,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "q094",
+      "claim_count": 2,
+      "pair_count": 2,
+      "status_counts": {
+        "supported": 2,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "q096",
+      "claim_count": 2,
+      "pair_count": 2,
+      "status_counts": {
+        "supported": 2,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "q097",
+      "claim_count": 1,
+      "pair_count": 1,
+      "status_counts": {
+        "supported": 1,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "q098",
+      "claim_count": 1,
+      "pair_count": 1,
+      "status_counts": {
+        "supported": 1,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "q099",
+      "claim_count": 1,
+      "pair_count": 2,
+      "status_counts": {
+        "supported": 2,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "q100",
+      "claim_count": 1,
+      "pair_count": 1,
+      "status_counts": {
+        "supported": 1,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "q101",
+      "claim_count": 2,
+      "pair_count": 2,
+      "status_counts": {
+        "supported": 2,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "q102",
+      "claim_count": 1,
+      "pair_count": 1,
+      "status_counts": {
+        "supported": 1,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "q104",
+      "claim_count": 2,
+      "pair_count": 2,
+      "status_counts": {
+        "supported": 2,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "q105",
+      "claim_count": 1,
+      "pair_count": 1,
+      "status_counts": {
+        "supported": 1,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "q106",
+      "claim_count": 1,
+      "pair_count": 1,
+      "status_counts": {
+        "supported": 1,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "q107",
+      "claim_count": 1,
+      "pair_count": 1,
+      "status_counts": {
+        "supported": 1,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "q108",
+      "claim_count": 1,
+      "pair_count": 1,
+      "status_counts": {
+        "supported": 1,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "q109",
+      "claim_count": 1,
+      "pair_count": 1,
+      "status_counts": {
+        "supported": 1,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "q111",
+      "claim_count": 1,
+      "pair_count": 2,
+      "status_counts": {
+        "supported": 2,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "q112",
+      "claim_count": 0,
+      "pair_count": 0,
+      "status_counts": {
+        "supported": 0,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "q113",
+      "claim_count": 1,
+      "pair_count": 1,
+      "status_counts": {
+        "supported": 0,
+        "unsupported": 1,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "q115",
+      "claim_count": 1,
+      "pair_count": 2,
+      "status_counts": {
+        "supported": 2,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "q116",
+      "claim_count": 2,
+      "pair_count": 2,
+      "status_counts": {
+        "supported": 2,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "q117",
+      "claim_count": 3,
+      "pair_count": 3,
+      "status_counts": {
+        "supported": 3,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "q119",
+      "claim_count": 3,
+      "pair_count": 3,
+      "status_counts": {
+        "supported": 2,
+        "unsupported": 1,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "q120",
+      "claim_count": 1,
+      "pair_count": 1,
+      "status_counts": {
+        "supported": 1,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "q121",
+      "claim_count": 2,
+      "pair_count": 3,
+      "status_counts": {
+        "supported": 3,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "q122",
+      "claim_count": 1,
+      "pair_count": 2,
+      "status_counts": {
+        "supported": 2,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "b1v2-neg-002",
+      "claim_count": 1,
+      "pair_count": 2,
+      "status_counts": {
+        "supported": 2,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "b1v2-neg-003",
+      "claim_count": 1,
+      "pair_count": 1,
+      "status_counts": {
+        "supported": 1,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "b1v2-neg-005",
+      "claim_count": 1,
+      "pair_count": 1,
+      "status_counts": {
+        "supported": 1,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "b1v2-neg-006",
+      "claim_count": 1,
+      "pair_count": 1,
+      "status_counts": {
+        "supported": 0,
+        "unsupported": 0,
+        "unknown": 1
+      }
+    },
+    {
+      "id": "b1v2-neg-007",
+      "claim_count": 1,
+      "pair_count": 1,
+      "status_counts": {
+        "supported": 1,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "b1v2-neg-009",
+      "claim_count": 1,
+      "pair_count": 2,
+      "status_counts": {
+        "supported": 1,
+        "unsupported": 1,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "b1v2-neg-010",
+      "claim_count": 1,
+      "pair_count": 1,
+      "status_counts": {
+        "supported": 0,
+        "unsupported": 0,
+        "unknown": 1
+      }
+    },
+    {
+      "id": "b1v2-neg-011",
+      "claim_count": 1,
+      "pair_count": 2,
+      "status_counts": {
+        "supported": 2,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "b1v2-neg-012",
+      "claim_count": 1,
+      "pair_count": 1,
+      "status_counts": {
+        "supported": 1,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "b1v2-multi-001",
+      "claim_count": 4,
+      "pair_count": 4,
+      "status_counts": {
+        "supported": 4,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "b1v2-multi-002",
+      "claim_count": 3,
+      "pair_count": 3,
+      "status_counts": {
+        "supported": 3,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "b1v2-multi-003",
+      "claim_count": 4,
+      "pair_count": 4,
+      "status_counts": {
+        "supported": 4,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "b1v2-multi-004",
+      "claim_count": 2,
+      "pair_count": 2,
+      "status_counts": {
+        "supported": 2,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "b1v2-multi-005",
+      "claim_count": 3,
+      "pair_count": 3,
+      "status_counts": {
+        "supported": 3,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "b1v2-multi-006",
+      "claim_count": 3,
+      "pair_count": 3,
+      "status_counts": {
+        "supported": 3,
+        "unsupported": 0,
+        "unknown": 0
+      }
+    }
+  ],
+  "run": "testing\\reports\\b2_b3_20261221_valid"
+}

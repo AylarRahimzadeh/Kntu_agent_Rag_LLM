@@ -1,0 +1,42 @@
+{
+  "input": "testing\\reports\\b1_frozen_test_set_20261209\\b1_production_167_reviewed.jsonl",
+  "sha256": "3758fb184fcac72003be07e010da56ae0f824b1281eb856ba41e9733344cd8c7",
+  "calendar": "jalali",
+  "targets": {
+    "total_min": 100,
+    "negative_min": 20,
+    "multi_hop_min": 20,
+    "time_sensitive_min": 20,
+    "table_based_min": 20
+  },
+  "counts": {
+    "total": 167,
+    "negative": 20,
+    "multi_hop": 20,
+    "time_sensitive": 56,
+    "table_based": 20
+  },
+  "categories": {
+    "factual": 29,
+    "numeric": 88,
+    "multi_hop": 20,
+    "negative": 20,
+    "conditional": 10
+  },
+  "degrees": {
+    "bachelor": 54,
+    "all": 77,
+    "doctorate": 34,
+    "master": 2
+  },
+  "gaps": {
+    "total": 0,
+    "negative": 0,
+    "multi_hop": 0,
+    "time_sensitive": 0,
+    "table_based": 0
+  },
+  "missing_labels": 0,
+  "missing_label_ids": [],
+  "accepted": true
+}

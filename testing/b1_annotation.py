@@ -69,15 +69,34 @@ def _degree_from_question(question: str) -> Optional[str]:
         return None
 
 
-def suggest_labels(question: str) -> Dict[str, Any]:
-    """Advisory labels for the annotation worklist (never final)."""
+def _degree_text(value: Any) -> str:
+    if isinstance(value, list):
+        return "|".join(str(item) for item in value if str(item).strip())
+    return str(value or "").strip()
+
+
+def suggest_labels(question: str, row: Optional[dict] = None) -> Dict[str, Any]:
+    """Advisory labels for the annotation worklist (never final).
+
+    If the gold record already carries a normalized label (``degree``,
+    ``time_sensitive``, ``multi_part``, ``table_based``), use it as the
+    suggestion so the human sees the existing value instead of a blank cell.
+    """
     text = str(question or "")
     qmarks = text.count("؟") + text.count("?")
+    row = row or {}
+    degree = _degree_text(row.get("degree"))
     return {
-        "degree_suggested": _degree_from_question(text) or "",
-        "time_sensitive_suggested": int(any(word in text for word in TIME_WORDS)),
-        "multi_part_suggested": int(qmarks >= 2 or (" و " in text and len(text) > 80)),
-        "table_based_suggested": "",
+        "degree_suggested": degree or (_degree_from_question(text) or ""),
+        "time_sensitive_suggested": int(_as_bool(row["time_sensitive"]))
+        if "time_sensitive" in row
+        else int(any(word in text for word in TIME_WORDS)),
+        "multi_part_suggested": int(_as_bool(row["multi_part"]))
+        if "multi_part" in row
+        else int(qmarks >= 2 or (" و " in text and len(text) > 80)),
+        "table_based_suggested": int(_as_bool(row["table_based"]))
+        if "table_based" in row
+        else "",
     }
 
 
@@ -97,7 +116,7 @@ def prepare(input_path: Path, out_path: Path) -> Dict[str, Any]:
         for row in rows:
             relevant = (row.get("relevant") or [{}])
             first = relevant[0] if relevant else {}
-            suggestion = suggest_labels(row.get("question", ""))
+            suggestion = suggest_labels(row.get("question", ""), row)
             writer.writerow({
                 "id": row.get("id", ""),
                 "question": row.get("question", ""),

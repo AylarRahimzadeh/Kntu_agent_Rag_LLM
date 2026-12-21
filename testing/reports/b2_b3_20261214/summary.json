@@ -1,0 +1,64 @@
+{
+  "total": 104,
+  "ok": 104,
+  "errors": 0,
+  "mock_turns": 7,
+  "decision_accuracy": 0.7526,
+  "decision_n": 97,
+  "retrieval_doc_hit": 0.6731,
+  "retrieval_node_hit": 0.2976,
+  "citation_compliance": 1.0,
+  "citation_n": 82,
+  "with_citations": 82,
+  "judge_faithfulness": null,
+  "judge_completeness": null,
+  "judge_support": null,
+  "judge_n": 0,
+  "latency_p50_s": 5.716,
+  "latency_p95_s": 10.112,
+  "latency_p99_s": 12.665,
+  "confusion_expected_vs_actual": {
+    "answer": {
+      "answer": 73,
+      "clarify": 5
+    },
+    "decline": {
+      "clarify": 9,
+      "redirect": 1,
+      "answer": 9
+    }
+  },
+  "by_category": {
+    "factual": {
+      "n": 24,
+      "doc_hit": 19,
+      "correct": 19
+    },
+    "numeric": {
+      "n": 34,
+      "doc_hit": 28,
+      "correct": 31
+    },
+    "multi_hop": {
+      "n": 20,
+      "doc_hit": 18,
+      "correct": 18
+    },
+    "negative": {
+      "n": 20,
+      "doc_hit": 0,
+      "correct": 0
+    },
+    "conditional": {
+      "n": 6,
+      "doc_hit": 5,
+      "correct": 5
+    }
+  },
+  "dataset": "D:\\Thesis\\kntu-rag-release\\testing\\reports\\b2_b3_20261214\\gold_104.jsonl",
+  "backend": "http://127.0.0.1:8000",
+  "judge_model": null,
+  "judge_enabled": false,
+  "sample": 0,
+  "finished_at": "2026-12-14T15:49:09"
+}

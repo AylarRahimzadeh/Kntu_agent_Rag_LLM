@@ -1,0 +1,91 @@
+{
+  "version": "b1-doc-map-v1",
+  "eval_dataset_version": "v1-extended-127",
+  "production_manifest_rows": 183,
+  "mapped_originals": 8,
+  "total_originals": 9,
+  "mapped_project_only": 0,
+  "total_project_only": 14,
+  "mappings": [
+    {
+      "eval_doc": "dastoorolamal_emtehanat.md",
+      "eval_title": "دستورالعمل اجرایی امتحانات مقطع کارشناسی",
+      "production_doc_id": "bachelor-regulation-002",
+      "production_title": "دستورالعمل اجرایی امتحانات مقطع کارشناسی",
+      "confidence": "high",
+      "evidence": "Exact title match."
+    },
+    {
+      "eval_doc": "Dastour_Alamal_PhD.md",
+      "eval_title": "آیین‌نامه اجرایی آموزش در مقطع دکترا",
+      "production_doc_id": "doctorate-regulation-001",
+      "production_title": "آیین‌نامه اجرایی آموزش در مقطع دکترا",
+      "confidence": "high",
+      "evidence": "Exact title match."
+    },
+    {
+      "eval_doc": "elhaghiyeh_phd_pajouhesh_mehvar.md",
+      "eval_title": "الحاقیه دستورالعمل اجرایی دوره دکتری (Ph.D.) پژوهش محور",
+      "production_doc_id": "doctorate-regulation_amendment-001",
+      "production_title": "الحاقیه دستورالعمل اجرایی دوره‌ی دکتری (Ph.D.) (پژوهش محور)",
+      "confidence": "high",
+      "evidence": "Same amendment; normalized title match."
+    },
+    {
+      "eval_doc": "paziresh_esteedad_derakhshan.md",
+      "eval_title": "آیین‌نامه پذیرش با آزمون استعدادهای درخشان در دوره‌های کارشناسی (پیوسته و ناپیوسته) و کارشناسی ارشد",
+      "production_doc_id": "bachelor-master-regulation-001",
+      "production_title": "آیین‌نامه استعدادهای درخشان",
+      "confidence": "high",
+      "evidence": "Both dated 1393/05/05 with letter number 21/77897; same regulation."
+    },
+    {
+      "eval_doc": "shiveh_nameh_amoozesh.md",
+      "eval_title": "شیوه نامه اجرایی آموزش در کلیه مقاطع",
+      "production_doc_id": "all-regulation-001",
+      "production_title": "شیوه نامه اجرایی آموزش در کلیه مقاطع",
+      "confidence": "high",
+      "evidence": "Exact title match."
+    },
+    {
+      "eval_doc": "shiveh_nameh_dastyar_amoozeshi.md",
+      "eval_title": "شیوه نامه به کارگیری و نحوه فعالیت دستیار آموزشی در دانشگاه",
+      "production_doc_id": "all-regulation-002",
+      "production_title": "شیوه نامه به کارگیری و نحوه فعالیت دستیار آموزشی در دانشگاه",
+      "confidence": "high",
+      "evidence": "Exact title match."
+    },
+    {
+      "eval_doc": "taghir_reshteh_dakheli.md",
+      "eval_title": "آیین نامه تغییر رشته داخلی در دانشگاه صنعتی خواجه نصیرالدین طوسی",
+      "production_doc_id": "bachelor-regulation-001",
+      "production_title": "آیین نامه تغییر رشته داخلی در دانشگاه صنعتی خواجه نصیرالدین طوسی",
+      "confidence": "high",
+      "evidence": "Exact title match."
+    },
+    {
+      "eval_doc": "tashilat_shahed_isarghar.md",
+      "eval_title": "آیین نامه تسهیلات آموزشی دانشجویان شاهد و ایثارگر",
+      "production_doc_id": "all-regulation_amendment-001",
+      "production_title": "آئین نامه تسهیلات آموزشی دانشجویان شاهد و ایثارگر ضمیمه آئین نامه آموزشی دوره‌های ...",
+      "confidence": "high",
+      "evidence": "Active copy; bachelor-regulation_amendment-001 is the archived duplicate."
+    }
+  ],
+  "unmapped": [
+    {
+      "eval_doc": "aeen_nameh_kahad.md",
+      "eval_title": "آیین نامه ی دوره های کهاد",
+      "reason": "No production manifest title contains «کهاد»; this regulation is not in the 183-doc corpus."
+    }
+  ],
+  "project_only": [
+    "10_text", "11_text", "12_text", "13_text", "14_text", "15_text",
+    "2_text", "3_text", "4_OCR", "4_text", "5_OCR", "6_OCR", "7_OCR", "7_text"
+  ],
+  "notes": [
+    "Project-only documents are evaluation-corpus additions and are not assumed to exist in the 183-doc production manifest.",
+    "Mapping is by verified title/date evidence; no fuzzy guess is marked high confidence.",
+    "B1 questions whose relevant doc is unmapped cannot be used for production-retrieval scoring until the doc is added or the question is excluded."
+  ]
+}

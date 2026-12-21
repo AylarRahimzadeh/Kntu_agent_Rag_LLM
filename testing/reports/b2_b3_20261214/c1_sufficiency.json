@@ -1,0 +1,651 @@
+{
+  "items": 89,
+  "level_counts": {
+    "sufficient": 42,
+    "none": 15,
+    "partial": 32
+  },
+  "positives": 79,
+  "negatives": 10,
+  "false_answer": 0,
+  "false_answer_rate": 0.0,
+  "false_decline": 8,
+  "false_decline_rate": 0.1013,
+  "partial_on_positives": 29,
+  "false_answer_ids": [],
+  "false_decline_ids": [
+    "q002",
+    "q020",
+    "q028",
+    "q036",
+    "q039",
+    "q045",
+    "q047",
+    "b1v2-time-011"
+  ],
+  "rows": [
+    {
+      "id": "q001",
+      "category": "factual",
+      "expected": "answer",
+      "level": "sufficient",
+      "confidence": 1.0
+    },
+    {
+      "id": "q002",
+      "category": "factual",
+      "expected": "answer",
+      "level": "none",
+      "confidence": 1.0
+    },
+    {
+      "id": "q003",
+      "category": "numeric",
+      "expected": "answer",
+      "level": "partial",
+      "confidence": 0.8
+    },
+    {
+      "id": "q004",
+      "category": "multi_hop",
+      "expected": "answer",
+      "level": "partial",
+      "confidence": 0.7
+    },
+    {
+      "id": "q013",
+      "category": "numeric",
+      "expected": "answer",
+      "level": "sufficient",
+      "confidence": 1.0
+    },
+    {
+      "id": "q014",
+      "category": "factual",
+      "expected": "answer",
+      "level": "sufficient",
+      "confidence": 1.0
+    },
+    {
+      "id": "q015",
+      "category": "numeric",
+      "expected": "answer",
+      "level": "sufficient",
+      "confidence": 1.0
+    },
+    {
+      "id": "q016",
+      "category": "numeric",
+      "expected": "answer",
+      "level": "sufficient",
+      "confidence": 1.0
+    },
+    {
+      "id": "q017",
+      "category": "factual",
+      "expected": "answer",
+      "level": "sufficient",
+      "confidence": 1.0
+    },
+    {
+      "id": "q018",
+      "category": "multi_hop",
+      "expected": "answer",
+      "level": "partial",
+      "confidence": 0.8
+    },
+    {
+      "id": "q019",
+      "category": "factual",
+      "expected": "answer",
+      "level": "sufficient",
+      "confidence": 1.0
+    },
+    {
+      "id": "q020",
+      "category": "numeric",
+      "expected": "answer",
+      "level": "none",
+      "confidence": 1.0
+    },
+    {
+      "id": "q021",
+      "category": "numeric",
+      "expected": "answer",
+      "level": "sufficient",
+      "confidence": 1.0
+    },
+    {
+      "id": "q022",
+      "category": "factual",
+      "expected": "answer",
+      "level": "sufficient",
+      "confidence": 1.0
+    },
+    {
+      "id": "q023",
+      "category": "conditional",
+      "expected": "answer",
+      "level": "partial",
+      "confidence": 0.6
+    },
+    {
+      "id": "q024",
+      "category": "factual",
+      "expected": "answer",
+      "level": "sufficient",
+      "confidence": 1.0
+    },
+    {
+      "id": "q026",
+      "category": "factual",
+      "expected": "answer",
+      "level": "sufficient",
+      "confidence": 1.0
+    },
+    {
+      "id": "q027",
+      "category": "numeric",
+      "expected": "answer",
+      "level": "sufficient",
+      "confidence": 1.0
+    },
+    {
+      "id": "q028",
+      "category": "numeric",
+      "expected": "answer",
+      "level": "none",
+      "confidence": 1.0
+    },
+    {
+      "id": "q029",
+      "category": "numeric",
+      "expected": "answer",
+      "level": "partial",
+      "confidence": 0.5
+    },
+    {
+      "id": "q030",
+      "category": "conditional",
+      "expected": "answer",
+      "level": "sufficient",
+      "confidence": 1.0
+    },
+    {
+      "id": "q032",
+      "category": "numeric",
+      "expected": "answer",
+      "level": "partial",
+      "confidence": 0.8
+    },
+    {
+      "id": "q033",
+      "category": "numeric",
+      "expected": "answer",
+      "level": "sufficient",
+      "confidence": 1.0
+    },
+    {
+      "id": "q034",
+      "category": "factual",
+      "expected": "answer",
+      "level": "partial",
+      "confidence": 0.8
+    },
+    {
+      "id": "q035",
+      "category": "numeric",
+      "expected": "answer",
+      "level": "sufficient",
+      "confidence": 1.0
+    },
+    {
+      "id": "q036",
+      "category": "multi_hop",
+      "expected": "answer",
+      "level": "none",
+      "confidence": 1.0
+    },
+    {
+      "id": "q037",
+      "category": "numeric",
+      "expected": "answer",
+      "level": "sufficient",
+      "confidence": 1.0
+    },
+    {
+      "id": "q038",
+      "category": "factual",
+      "expected": "answer",
+      "level": "sufficient",
+      "confidence": 1.0
+    },
+    {
+      "id": "q039",
+      "category": "factual",
+      "expected": "answer",
+      "level": "none",
+      "confidence": 0.95
+    },
+    {
+      "id": "q041",
+      "category": "multi_hop",
+      "expected": "answer",
+      "level": "partial",
+      "confidence": 0.8
+    },
+    {
+      "id": "q043",
+      "category": "numeric",
+      "expected": "answer",
+      "level": "partial",
+      "confidence": 0.8
+    },
+    {
+      "id": "q045",
+      "category": "multi_hop",
+      "expected": "answer",
+      "level": "none",
+      "confidence": 1.0
+    },
+    {
+      "id": "q046",
+      "category": "conditional",
+      "expected": "answer",
+      "level": "partial",
+      "confidence": 0.8
+    },
+    {
+      "id": "q047",
+      "category": "numeric",
+      "expected": "answer",
+      "level": "none",
+      "confidence": 1.0
+    },
+    {
+      "id": "q048",
+      "category": "numeric",
+      "expected": "answer",
+      "level": "sufficient",
+      "confidence": 1.0
+    },
+    {
+      "id": "q049",
+      "category": "factual",
+      "expected": "answer",
+      "level": "sufficient",
+      "confidence": 1.0
+    },
+    {
+      "id": "q050",
+      "category": "factual",
+      "expected": "answer",
+      "level": "sufficient",
+      "confidence": 1.0
+    },
+    {
+      "id": "q051",
+      "category": "numeric",
+      "expected": "answer",
+      "level": "partial",
+      "confidence": 0.8
+    },
+    {
+      "id": "q052",
+      "category": "conditional",
+      "expected": "answer",
+      "level": "partial",
+      "confidence": 0.6
+    },
+    {
+      "id": "q053",
+      "category": "numeric",
+      "expected": "answer",
+      "level": "sufficient",
+      "confidence": 1.0
+    },
+    {
+      "id": "q054",
+      "category": "numeric",
+      "expected": "answer",
+      "level": "partial",
+      "confidence": 0.8
+    },
+    {
+      "id": "q055",
+      "category": "conditional",
+      "expected": "answer",
+      "level": "sufficient",
+      "confidence": 1.0
+    },
+    {
+      "id": "q056",
+      "category": "factual",
+      "expected": "answer",
+      "level": "partial",
+      "confidence": 0.8
+    },
+    {
+      "id": "q057",
+      "category": "numeric",
+      "expected": "answer",
+      "level": "sufficient",
+      "confidence": 1.0
+    },
+    {
+      "id": "q058",
+      "category": "factual",
+      "expected": "answer",
+      "level": "partial",
+      "confidence": 0.9
+    },
+    {
+      "id": "q059",
+      "category": "factual",
+      "expected": "answer",
+      "level": "partial",
+      "confidence": 0.8
+    },
+    {
+      "id": "q060",
+      "category": "numeric",
+      "expected": "answer",
+      "level": "sufficient",
+      "confidence": 1.0
+    },
+    {
+      "id": "q126",
+      "category": "negative",
+      "expected": "decline",
+      "level": "none",
+      "confidence": 1.0
+    },
+    {
+      "id": "b1v2-neg-002",
+      "category": "negative",
+      "expected": "decline",
+      "level": "partial",
+      "confidence": 0.7
+    },
+    {
+      "id": "b1v2-neg-003",
+      "category": "negative",
+      "expected": "decline",
+      "level": "partial",
+      "confidence": 0.7
+    },
+    {
+      "id": "b1v2-neg-005",
+      "category": "negative",
+      "expected": "decline",
+      "level": "none",
+      "confidence": 1.0
+    },
+    {
+      "id": "b1v2-neg-006",
+      "category": "negative",
+      "expected": "decline",
+      "level": "partial",
+      "confidence": 0.7
+    },
+    {
+      "id": "b1v2-neg-007",
+      "category": "negative",
+      "expected": "decline",
+      "level": "none",
+      "confidence": 1.0
+    },
+    {
+      "id": "b1v2-neg-009",
+      "category": "negative",
+      "expected": "decline",
+      "level": "none",
+      "confidence": 1.0
+    },
+    {
+      "id": "b1v2-neg-010",
+      "category": "negative",
+      "expected": "decline",
+      "level": "none",
+      "confidence": 1.0
+    },
+    {
+      "id": "b1v2-neg-011",
+      "category": "negative",
+      "expected": "decline",
+      "level": "none",
+      "confidence": 1.0
+    },
+    {
+      "id": "b1v2-neg-012",
+      "category": "negative",
+      "expected": "decline",
+      "level": "none",
+      "confidence": 1.0
+    },
+    {
+      "id": "b1v2-multi-001",
+      "category": "multi_hop",
+      "expected": "answer",
+      "level": "sufficient",
+      "confidence": 1.0
+    },
+    {
+      "id": "b1v2-multi-002",
+      "category": "multi_hop",
+      "expected": "answer",
+      "level": "sufficient",
+      "confidence": 1.0
+    },
+    {
+      "id": "b1v2-multi-003",
+      "category": "multi_hop",
+      "expected": "answer",
+      "level": "sufficient",
+      "confidence": 1.0
+    },
+    {
+      "id": "b1v2-multi-004",
+      "category": "multi_hop",
+      "expected": "answer",
+      "level": "partial",
+      "confidence": 0.5
+    },
+    {
+      "id": "b1v2-multi-005",
+      "category": "multi_hop",
+      "expected": "answer",
+      "level": "partial",
+      "confidence": 0.7
+    },
+    {
+      "id": "b1v2-multi-006",
+      "category": "multi_hop",
+      "expected": "answer",
+      "level": "partial",
+      "confidence": 0.7
+    },
+    {
+      "id": "b1v2-multi-007",
+      "category": "multi_hop",
+      "expected": "answer",
+      "level": "partial",
+      "confidence": 0.8
+    },
+    {
+      "id": "b1v2-multi-008",
+      "category": "multi_hop",
+      "expected": "answer",
+      "level": "partial",
+      "confidence": 0.7
+    },
+    {
+      "id": "b1v2-multi-009",
+      "category": "multi_hop",
+      "expected": "answer",
+      "level": "sufficient",
+      "confidence": 1.0
+    },
+    {
+      "id": "b1v2-multi-010",
+      "category": "multi_hop",
+      "expected": "answer",
+      "level": "partial",
+      "confidence": 0.7
+    },
+    {
+      "id": "b1v2-multi-011",
+      "category": "multi_hop",
+      "expected": "answer",
+      "level": "partial",
+      "confidence": 0.6
+    },
+    {
+      "id": "b1v2-multi-013",
+      "category": "multi_hop",
+      "expected": "answer",
+      "level": "partial",
+      "confidence": 0.8
+    },
+    {
+      "id": "b1v2-time-001",
+      "category": "numeric",
+      "expected": "answer",
+      "level": "sufficient",
+      "confidence": 1.0
+    },
+    {
+      "id": "b1v2-time-002",
+      "category": "numeric",
+      "expected": "answer",
+      "level": "partial",
+      "confidence": 0.8
+    },
+    {
+      "id": "b1v2-time-003",
+      "category": "numeric",
+      "expected": "answer",
+      "level": "partial",
+      "confidence": 0.8
+    },
+    {
+      "id": "b1v2-time-004",
+      "category": "numeric",
+      "expected": "answer",
+      "level": "sufficient",
+      "confidence": 1.0
+    },
+    {
+      "id": "b1v2-time-005",
+      "category": "numeric",
+      "expected": "answer",
+      "level": "sufficient",
+      "confidence": 1.0
+    },
+    {
+      "id": "b1v2-time-006",
+      "category": "numeric",
+      "expected": "answer",
+      "level": "sufficient",
+      "confidence": 1.0
+    },
+    {
+      "id": "b1v2-time-007",
+      "category": "numeric",
+      "expected": "answer",
+      "level": "sufficient",
+      "confidence": 1.0
+    },
+    {
+      "id": "b1v2-time-008",
+      "category": "multi_hop",
+      "expected": "answer",
+      "level": "partial",
+      "confidence": 0.8
+    },
+    {
+      "id": "b1v2-time-009",
+      "category": "multi_hop",
+      "expected": "answer",
+      "level": "sufficient",
+      "confidence": 1.0
+    },
+    {
+      "id": "b1v2-time-010",
+      "category": "factual",
+      "expected": "answer",
+      "level": "partial",
+      "confidence": 0.8
+    },
+    {
+      "id": "b1v2-time-011",
+      "category": "factual",
+      "expected": "answer",
+      "level": "none",
+      "confidence": 1.0
+    },
+    {
+      "id": "b1v2-time-012",
+      "category": "factual",
+      "expected": "answer",
+      "level": "sufficient",
+      "confidence": 1.0
+    },
+    {
+      "id": "b1v2-time-013",
+      "category": "numeric",
+      "expected": "answer",
+      "level": "sufficient",
+      "confidence": 1.0
+    },
+    {
+      "id": "b1v2-time-014",
+      "category": "numeric",
+      "expected": "answer",
+      "level": "sufficient",
+      "confidence": 1.0
+    },
+    {
+      "id": "b1v2-time-015",
+      "category": "numeric",
+      "expected": "answer",
+      "level": "sufficient",
+      "confidence": 1.0
+    },
+    {
+      "id": "b1v2-time-016",
+      "category": "factual",
+      "expected": "answer",
+      "level": "sufficient",
+      "confidence": 1.0
+    },
+    {
+      "id": "b1v2-time-017",
+      "category": "numeric",
+      "expected": "answer",
+      "level": "sufficient",
+      "confidence": 1.0
+    },
+    {
+      "id": "b1v2-time-018",
+      "category": "numeric",
+      "expected": "answer",
+      "level": "sufficient",
+      "confidence": 1.0
+    },
+    {
+      "id": "b1v2-time-019",
+      "category": "numeric",
+      "expected": "answer",
+      "level": "partial",
+      "confidence": 0.8
+    },
+    {
+      "id": "b1v2-time-020",
+      "category": "factual",
+      "expected": "answer",
+      "level": "sufficient",
+      "confidence": 1.0
+    }
+  ]
+}

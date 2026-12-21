@@ -1,0 +1,101 @@
+{
+  "run": "testing\\reports\\b2_b3_20261221_valid",
+  "base": {
+    "items": 96,
+    "level_counts": {
+      "partial": 36,
+      "sufficient": 53,
+      "none": 7
+    },
+    "positives": 87,
+    "negatives": 9,
+    "false_answer": 0.0,
+    "false_decline": 0.034482758620689655,
+    "partial_on_positives": 0.3563218390804598,
+    "binary_ece": 0.2469,
+    "binary_brier": 0.2016,
+    "binary_reliability": [
+      {
+        "bin": 0,
+        "n": 8,
+        "mean_score": 0.025,
+        "accuracy": 0.5
+      },
+      {
+        "bin": 1,
+        "n": 17,
+        "mean_score": 0.2,
+        "accuracy": 0.8824
+      },
+      {
+        "bin": 3,
+        "n": 11,
+        "mean_score": 0.3,
+        "accuracy": 0.7273
+      },
+      {
+        "bin": 4,
+        "n": 1,
+        "mean_score": 0.4,
+        "accuracy": 1.0
+      },
+      {
+        "bin": 5,
+        "n": 6,
+        "mean_score": 0.5,
+        "accuracy": 1.0
+      },
+      {
+        "bin": 9,
+        "n": 53,
+        "mean_score": 1.0,
+        "accuracy": 1.0
+      }
+    ]
+  },
+  "threshold_sweep": [
+    {
+      "min_confidence": 0.5,
+      "decision_accuracy": 0.5938,
+      "false_answer_rate": 0.0,
+      "false_decline_rate": 0.0345,
+      "clarify_rate_on_positives": 0.3563
+    },
+    {
+      "min_confidence": 0.6,
+      "decision_accuracy": 0.6562,
+      "false_answer_rate": 0.0,
+      "false_decline_rate": 0.0345,
+      "clarify_rate_on_positives": 0.2874
+    },
+    {
+      "min_confidence": 0.7,
+      "decision_accuracy": 0.6667,
+      "false_answer_rate": 0.0,
+      "false_decline_rate": 0.0345,
+      "clarify_rate_on_positives": 0.2759
+    },
+    {
+      "min_confidence": 0.8,
+      "decision_accuracy": 0.75,
+      "false_answer_rate": 0.3333,
+      "false_decline_rate": 0.0345,
+      "clarify_rate_on_positives": 0.1839
+    },
+    {
+      "min_confidence": 0.9,
+      "decision_accuracy": 0.9062,
+      "false_answer_rate": 0.5556,
+      "false_decline_rate": 0.0345,
+      "clarify_rate_on_positives": 0.0115
+    },
+    {
+      "min_confidence": 1.0,
+      "decision_accuracy": 0.9271,
+      "false_answer_rate": 0.5556,
+      "false_decline_rate": 0.023,
+      "clarify_rate_on_positives": 0.0
+    }
+  ],
+  "note": "Binary label is expected answer vs decline; p_answer=confidence for sufficient, 1-confidence for partial/none. Proxy label, not human evidence sufficiency."
+}

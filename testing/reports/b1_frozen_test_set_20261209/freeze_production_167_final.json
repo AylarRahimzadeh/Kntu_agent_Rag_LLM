@@ -1,0 +1,45 @@
+{
+  "dataset_version": "v2-b1-167-final",
+  "frozen_at": "2026-12-21",
+  "calendar": "jalali",
+  "sha256": "3758fb184fcac72003be07e010da56ae0f824b1281eb856ba41e9733344cd8c7",
+  "counts": {
+    "total": 167,
+    "negative": 20,
+    "multi_hop": 20,
+    "time_sensitive": 56,
+    "table_based": 20
+  },
+  "categories": {
+    "factual": 29,
+    "numeric": 88,
+    "multi_hop": 20,
+    "negative": 20,
+    "conditional": 10
+  },
+  "degrees": {
+    "bachelor": 54,
+    "all": 77,
+    "doctorate": 34,
+    "master": 2
+  },
+  "gaps": {
+    "total": 0,
+    "negative": 0,
+    "multi_hop": 0,
+    "time_sensitive": 0,
+    "table_based": 0
+  },
+  "missing_labels": 0,
+  "accepted": true,
+  "source": "testing\\reports\\b1_frozen_test_set_20261209\\b1_production_167_reviewed.jsonl",
+  "human_reviewed": true,
+  "reviewers": [
+    "A"
+  ],
+  "independent_double_annotation": false,
+  "kappa": null,
+  "kappa_policy": "not_claimed_single_reviewer",
+  "status": "final_single_reviewer",
+  "note": "B1 production 167 final under the project decision to use reviewer A's labels. Inter-annotator kappa is not claimed."
+}

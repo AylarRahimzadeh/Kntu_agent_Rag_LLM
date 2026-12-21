@@ -1,0 +1,28 @@
+{
+  "n": 51,
+  "columns": {
+    "degree_final": {
+      "kappa": 1.0,
+      "observed_agreement": 1.0,
+      "expected_agreement": 0.4171
+    },
+    "time_sensitive_final": {
+      "kappa": 1.0,
+      "observed_agreement": 1.0,
+      "expected_agreement": 0.5233
+    },
+    "multi_part_final": {
+      "kappa": 1.0,
+      "observed_agreement": 1.0,
+      "expected_agreement": 0.5694
+    },
+    "table_based_final": {
+      "kappa": 1.0,
+      "observed_agreement": 1.0,
+      "expected_agreement": 0.6617
+    }
+  },
+  "files_identical": true,
+  "status": "INVALID_INDEPENDENCE",
+  "reason": "annotator_A_production.csv and annotator_B_production.csv are identical row-for-row including notes; kappa=1.0 is not evidence of independent double annotation."
+}

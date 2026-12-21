@@ -1,0 +1,295 @@
+{
+  "dataset": "testing\\reports\\b2_b3_20261214\\items.jsonl",
+  "n_total": 104,
+  "n_non_mock": 97,
+  "generated_at": "2026-12-21",
+  "label": "decision_correct",
+  "positive": 73,
+  "signals": {
+    "policy_confidence": {
+      "ece": 0.2392,
+      "reliability": [
+        {
+          "bin": 4,
+          "n": 14,
+          "mean_score": 0.45,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 6,
+          "n": 42,
+          "mean_score": 0.6,
+          "accuracy": 0.8333
+        },
+        {
+          "bin": 7,
+          "n": 26,
+          "mean_score": 0.7,
+          "accuracy": 0.8846
+        },
+        {
+          "bin": 8,
+          "n": 8,
+          "mean_score": 0.8,
+          "accuracy": 1.0
+        },
+        {
+          "bin": 9,
+          "n": 7,
+          "mean_score": 0.9,
+          "accuracy": 1.0
+        }
+      ],
+      "risk_coverage": {
+        "0.3": {
+          "coverage": 0.3,
+          "n": 29,
+          "accuracy": 0.8966,
+          "risk": 0.1034
+        },
+        "0.5": {
+          "coverage": 0.5,
+          "n": 48,
+          "accuracy": 0.9375,
+          "risk": 0.0625
+        },
+        "0.7": {
+          "coverage": 0.7,
+          "n": 68,
+          "accuracy": 0.9118,
+          "risk": 0.0882
+        },
+        "0.8": {
+          "coverage": 0.8,
+          "n": 78,
+          "accuracy": 0.8718,
+          "risk": 0.1282
+        },
+        "0.9": {
+          "coverage": 0.9,
+          "n": 87,
+          "accuracy": 0.8391,
+          "risk": 0.1609
+        },
+        "1.0": {
+          "coverage": 1.0,
+          "n": 97,
+          "accuracy": 0.7526,
+          "risk": 0.2474
+        }
+      },
+      "aurc": 0.0787,
+      "brier": 0.1535,
+      "coverage_0_8_accuracy_ci95": [
+        0.7949,
+        0.9487
+      ]
+    },
+    "top1_rerank_score": {
+      "ece": 0.0943,
+      "reliability": [
+        {
+          "bin": 0,
+          "n": 15,
+          "mean_score": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 2,
+          "n": 1,
+          "mean_score": 0.263,
+          "accuracy": 1.0
+        },
+        {
+          "bin": 4,
+          "n": 2,
+          "mean_score": 0.4565,
+          "accuracy": 1.0
+        },
+        {
+          "bin": 5,
+          "n": 2,
+          "mean_score": 0.5315,
+          "accuracy": 0.5
+        },
+        {
+          "bin": 6,
+          "n": 20,
+          "mean_score": 0.6577,
+          "accuracy": 0.65
+        },
+        {
+          "bin": 7,
+          "n": 21,
+          "mean_score": 0.7551,
+          "accuracy": 1.0
+        },
+        {
+          "bin": 8,
+          "n": 9,
+          "mean_score": 0.8466,
+          "accuracy": 1.0
+        },
+        {
+          "bin": 9,
+          "n": 27,
+          "mean_score": 0.9846,
+          "accuracy": 0.963
+        }
+      ],
+      "risk_coverage": {
+        "0.3": {
+          "coverage": 0.3,
+          "n": 29,
+          "accuracy": 0.9655,
+          "risk": 0.0345
+        },
+        "0.5": {
+          "coverage": 0.5,
+          "n": 48,
+          "accuracy": 0.9792,
+          "risk": 0.0208
+        },
+        "0.7": {
+          "coverage": 0.7,
+          "n": 68,
+          "accuracy": 0.9559,
+          "risk": 0.0441
+        },
+        "0.8": {
+          "coverage": 0.8,
+          "n": 78,
+          "accuracy": 0.8974,
+          "risk": 0.1026
+        },
+        "0.9": {
+          "coverage": 0.9,
+          "n": 87,
+          "accuracy": 0.8391,
+          "risk": 0.1609
+        },
+        "1.0": {
+          "coverage": 1.0,
+          "n": 97,
+          "accuracy": 0.7526,
+          "risk": 0.2474
+        }
+      },
+      "aurc": 0.0526,
+      "brier": 0.0852,
+      "coverage_0_8_accuracy_ci95": [
+        0.8205,
+        0.9615
+      ]
+    },
+    "score_margin_top1_top2": {
+      "ece": 0.4139,
+      "reliability": [
+        {
+          "bin": 0,
+          "n": 48,
+          "mean_score": 0.017,
+          "accuracy": 0.625
+        },
+        {
+          "bin": 1,
+          "n": 6,
+          "mean_score": 0.1453,
+          "accuracy": 1.0
+        },
+        {
+          "bin": 2,
+          "n": 2,
+          "mean_score": 0.224,
+          "accuracy": 1.0
+        },
+        {
+          "bin": 4,
+          "n": 1,
+          "mean_score": 0.494,
+          "accuracy": 1.0
+        },
+        {
+          "bin": 5,
+          "n": 1,
+          "mean_score": 0.509,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 6,
+          "n": 13,
+          "mean_score": 0.6594,
+          "accuracy": 0.6154
+        },
+        {
+          "bin": 7,
+          "n": 8,
+          "mean_score": 0.7715,
+          "accuracy": 1.0
+        },
+        {
+          "bin": 8,
+          "n": 5,
+          "mean_score": 0.8444,
+          "accuracy": 1.0
+        },
+        {
+          "bin": 9,
+          "n": 13,
+          "mean_score": 0.9928,
+          "accuracy": 1.0
+        }
+      ],
+      "risk_coverage": {
+        "0.3": {
+          "coverage": 0.3,
+          "n": 29,
+          "accuracy": 1.0,
+          "risk": 0.0
+        },
+        "0.5": {
+          "coverage": 0.5,
+          "n": 48,
+          "accuracy": 0.875,
+          "risk": 0.125
+        },
+        "0.7": {
+          "coverage": 0.7,
+          "n": 68,
+          "accuracy": 0.8824,
+          "risk": 0.1176
+        },
+        "0.8": {
+          "coverage": 0.8,
+          "n": 78,
+          "accuracy": 0.8718,
+          "risk": 0.1282
+        },
+        "0.9": {
+          "coverage": 0.9,
+          "n": 87,
+          "accuracy": 0.8046,
+          "risk": 0.1954
+        },
+        "1.0": {
+          "coverage": 1.0,
+          "n": 97,
+          "accuracy": 0.7526,
+          "risk": 0.2474
+        }
+      },
+      "aurc": 0.0932,
+      "brier": null,
+      "coverage_0_8_accuracy_ci95": [
+        0.7692,
+        0.9359
+      ]
+    }
+  },
+  "caveats": [
+    "7 mock turns excluded; n=97 non-mock.",
+    "Label is decision correctness (answer/clarify/redirect vs expected answer/decline), not answer content correctness.",
+    "policy_confidence is the heuristic postprocess value, not a learned probability.",
+    "No human correctness labels were used."
+  ]
+}
