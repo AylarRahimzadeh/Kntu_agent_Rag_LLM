@@ -41,6 +41,7 @@ import config
 from database import SessionLocal
 from models import ChatMessage
 from services import llm_client, observability, query_router, rag_remote, settings_service, system_events, token_budget
+from services.cache import MISS, TTLCache
 from agentic_v2 import citation_verifier as cv
 from agentic_v2 import evidence
 from agentic_v2 import fusion
@@ -61,6 +62,18 @@ BUFFER_MESSAGES = 6
 # temperature setting per turn (recommended 0 — see the settings-page hint).
 _CONDENSE_TEMPERATURE = 0.0
 _CONDENSE_MAX_TOKENS = 128
+_CONDENSE_CACHE = TTLCache(ttl_seconds=300.0, max_entries=128)
+
+
+def clear_condense_cache() -> None:
+    """Drop cached condensation rewrites (tests / config changes)."""
+    _CONDENSE_CACHE.clear()
+
+
+def _condense_cache_enabled() -> bool:
+    return bool(getattr(config, "CONDENSE_CACHE_ENABLED", True)) and float(
+        getattr(config, "CONDENSE_CACHE_TTL_SECONDS", 300.0)
+    ) > 0
 
 
 # Kept as a module-level name because callers/tests catch
@@ -186,20 +199,41 @@ async def _stream_chat(messages: List[Dict[str, str]], *, temperature: float,
 # ---------------------------------------------------------------------------
 async def _condense(question: str, history: List[Dict[str, str]]) -> Optional[str]:
     """Conservative standalone-query rewrite; None when unavailable/unchanged."""
+    prompt = pp.build_condense_prompt(question, history)
+    use_cache = _condense_cache_enabled()
+    cache_key = None
+    ttl = float(getattr(config, "CONDENSE_CACHE_TTL_SECONDS", 300.0))
+    if use_cache:
+        cache_key = (
+            getattr(config, "LMSTUDIO_BASE_URL", ""),
+            getattr(config, "LMSTUDIO_MODEL", ""),
+            prompt,
+        )
+        cached = _CONDENSE_CACHE.get(cache_key, ttl_seconds=ttl)
+        if cached is not MISS:
+            observability.incr("condense_cache_hit")
+            return cached
+        observability.incr("condense_cache_miss")
     started = time.perf_counter()
     try:
         out = await _chat(
-            [{"role": "user", "content": pp.build_condense_prompt(question, history)}],
+            [{"role": "user", "content": prompt}],
             temperature=_CONDENSE_TEMPERATURE, max_tokens=_CONDENSE_MAX_TOKENS,
         )
     except GenerationUnavailable:
-        return None  # graceful: retrieval proceeds on the raw question
+        return None  # graceful: retrieval proceeds on the raw question (never cached)
     finally:
         observability.log_stage("condense", time.perf_counter() - started)
     out = (out or "").strip()
-    if out and out != question.strip():
-        return out
-    return None
+    result = out if out and out != question.strip() else None
+    if use_cache:
+        _CONDENSE_CACHE.set(
+            cache_key,
+            result,
+            ttl_seconds=ttl,
+            max_entries=int(getattr(config, "CONDENSE_CACHE_MAX_ENTRIES", 128)),
+        )
+    return result
 
 
 async def _mock_events(
@@ -676,12 +710,12 @@ async def answer_events(
             "policy": policy_meta,
             "truncated": truncated,
             "finish_reason": finish_reason,
-            "usage": {
-                "prompt_tokens": prompt_tokens,
-                "completion_tokens": token_budget.estimate_tokens(answer),
-                "model": config.LMSTUDIO_MODEL,
-                "estimated": True,
-            },
+            "usage": token_budget.usage_payload(
+                finish_state,
+                prompt_estimate=prompt_tokens,
+                answer=answer,
+                model=config.LMSTUDIO_MODEL,
+            ),
         }
         if verification is not None:
             final_payload["citation_verification"] = verification

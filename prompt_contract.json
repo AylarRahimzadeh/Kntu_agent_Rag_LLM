@@ -7,7 +7,7 @@
       "max_context_tokens": 6000,
       "token_counter": {
         "kind": "ceil",
-        "chars_per_token": 2.0
+        "chars_per_token": 1.6
       }
     },
     "policy.live": {
@@ -15,7 +15,7 @@
       "max_context_tokens": 6000,
       "token_counter": {
         "kind": "ceil",
-        "chars_per_token": 2.0
+        "chars_per_token": 1.6
       }
     },
     "condense.live": {
@@ -23,7 +23,7 @@
       "max_context_tokens": 6000,
       "token_counter": {
         "kind": "ceil",
-        "chars_per_token": 2.0
+        "chars_per_token": 1.6
       }
     },
     "citation.benchmark": {

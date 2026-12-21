@@ -2,9 +2,11 @@
 
 The AI provider does not always return a usage block (notably on concurrent SSE
 streams), so the admission layer uses a **conservative** character-based
-estimator for Persian (default 2 chars/token). A turn reserves
+estimator for Persian (default 1.6 chars/token, matching prompt_contract.json
+for the live prompts). A turn reserves
 ``CHAT_MAX_INPUT_TOKENS + CHAT_MAX_OUTPUT_TOKENS`` before the LLM call and is
-settled to the actual/estimated prompt+completion usage afterwards.
+settled to the provider-reported usage when available, otherwise to the
+conservative estimate.
 
 This is separate from ``gemini_rate_limiter``: that limiter reserves the shared
 Gemini key's RPM/TPM for PDF conversion only, not for chat.
@@ -41,6 +43,113 @@ def estimate_tokens(text: Any) -> int:
         return 0
     ratio = max(0.5, float(config.TOKEN_ESTIMATE_CHARS_PER_TOKEN))
     return max(1, math.ceil(len(value) / ratio))
+
+
+def usage_payload(
+    finish_state: Optional[Dict[str, Any]],
+    *,
+    prompt_estimate: int,
+    answer: str,
+    model: str,
+) -> Dict[str, Any]:
+    """Build the final usage block, preferring provider-reported counts.
+
+    ``llm_client`` stores the endpoint's ``usage`` object in ``finish_state``
+    when it is present (non-streaming responses, and streaming servers that
+    emit a usage chunk). Any missing half falls back to the conservative
+    estimator and the block is marked ``estimated``.
+    """
+    provider = {}
+    if isinstance(finish_state, dict):
+        raw = finish_state.get("usage")
+        if isinstance(raw, dict):
+            provider = raw
+    try:
+        prompt_tokens = int(provider.get("prompt_tokens") or 0)
+    except (TypeError, ValueError):
+        prompt_tokens = 0
+    try:
+        completion_tokens = int(provider.get("completion_tokens") or 0)
+    except (TypeError, ValueError):
+        completion_tokens = 0
+    estimated = prompt_tokens <= 0 or completion_tokens <= 0
+    if prompt_tokens <= 0:
+        prompt_tokens = int(prompt_estimate or 0)
+    if completion_tokens <= 0:
+        completion_tokens = estimate_tokens(answer)
+    return {
+        "prompt_tokens": prompt_tokens,
+        "completion_tokens": completion_tokens,
+        "model": model,
+        "estimated": estimated,
+    }
+
+
+_BOUNDARIES = (
+    "\n\n",
+    "\n",
+    ". ",
+    "؟ ",
+    "? ",
+    "! ",
+    "؛ ",
+    "; ",
+    "، ",
+    ", ",
+    " ",
+)
+
+
+def trim_text_to_budget(
+    text: Any,
+    max_tokens: int,
+    counter,
+    *,
+    boundaries=_BOUNDARIES,
+) -> str:
+    """Longest prefix of ``text`` that fits ``max_tokens`` per ``counter``.
+
+    Unlike a raw ``text[:max_chars]`` slice, the cut prefers the last safe
+    boundary (paragraph, newline, sentence punctuation, then whitespace) so a
+    hard-cap fallback does not split a word or sentence mid-way. Falls back to
+    the binary-searched character cut only when no boundary exists.
+    """
+    value = str(text or "")
+    cap = int(max_tokens)
+    if not value or cap <= 0:
+        return ""
+    if counter(value) <= cap:
+        return value
+    lo, hi = 0, len(value)
+    while lo < hi:
+        mid = (lo + hi + 1) // 2
+        if counter(value[:mid]) <= cap:
+            lo = mid
+        else:
+            hi = mid - 1
+    cut = lo
+    if cut <= 0:
+        return ""
+    prefix = value[:cut]
+    if cut >= len(value):
+        return prefix
+    min_keep = max(1, int(cut * 0.6))
+    boundary_cut = None
+    for separator in boundaries:
+        idx = prefix.rfind(separator)
+        if idx >= min_keep:
+            boundary_cut = idx + len(separator)
+            break
+    if boundary_cut is None:
+        # Even a weak boundary is better than cutting inside a word.
+        idx = prefix.rfind(" ")
+        if idx > 0:
+            boundary_cut = idx
+    if boundary_cut is not None:
+        candidate = prefix[:boundary_cut].rstrip()
+        if candidate and counter(candidate) <= cap:
+            return candidate
+    return prefix
 
 
 def _today() -> str:

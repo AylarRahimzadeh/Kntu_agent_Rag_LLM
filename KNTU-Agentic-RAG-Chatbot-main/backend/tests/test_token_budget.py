@@ -20,28 +20,40 @@ def _reset() -> None:
 
 
 async def test_estimate_and_reservation() -> None:
+    original_ratio = config.TOKEN_ESTIMATE_CHARS_PER_TOKEN
+    original_quota = config.CHAT_DAILY_TOKEN_QUOTA
     config.TOKEN_ESTIMATE_CHARS_PER_TOKEN = 2.0
     config.CHAT_DAILY_TOKEN_QUOTA = 150
     _reset()
-    assert token_budget.estimate_tokens("abcd") == 2
-    assert token_budget.estimate_tokens("") == 0
-
-    # Phase 1: reserve takes preloaded committed usage, not a DB handle.
-    first = await token_budget.reserve("test-user", 100, 0)
     try:
-        await token_budget.reserve("test-user", 60, 0)
-        raise AssertionError("quota should have blocked the second reservation")
-    except HTTPException as exc:
-        assert exc.status_code == 429, exc.status_code
+        assert token_budget.estimate_tokens("abcd") == 2
+        assert token_budget.estimate_tokens("") == 0
 
-    await token_budget.settle("test-user", first, 10)
-    # 10 used + 60 reserved = 70 <= 150
-    second = await token_budget.reserve("test-user", 60, 0)
-    await token_budget.settle("test-user", second, 20)
+        # Phase 1: reserve takes preloaded committed usage, not a DB handle.
+        first = await token_budget.reserve("test-user", 100, 0)
+        try:
+            await token_budget.reserve("test-user", 60, 0)
+            raise AssertionError("quota should have blocked the second reservation")
+        except HTTPException as exc:
+            assert exc.status_code == 429, exc.status_code
+
+        await token_budget.settle("test-user", first, 10)
+        # 10 used + 60 reserved = 70 <= 150
+        second = await token_budget.reserve("test-user", 60, 0)
+        await token_budget.settle("test-user", second, 20)
+    finally:
+        config.TOKEN_ESTIMATE_CHARS_PER_TOKEN = original_ratio
+        config.CHAT_DAILY_TOKEN_QUOTA = original_quota
+        _reset()
 
 
 def test_usage_fallback() -> None:
-    usage = token_budget.usage_from_result(None, "abcd", "abcdefgh")
+    original = config.TOKEN_ESTIMATE_CHARS_PER_TOKEN
+    config.TOKEN_ESTIMATE_CHARS_PER_TOKEN = 2.0
+    try:
+        usage = token_budget.usage_from_result(None, "abcd", "abcdefgh")
+    finally:
+        config.TOKEN_ESTIMATE_CHARS_PER_TOKEN = original
     assert usage["prompt_tokens"] == 2
     assert usage["completion_tokens"] == 4
     assert usage["total_tokens"] == 6

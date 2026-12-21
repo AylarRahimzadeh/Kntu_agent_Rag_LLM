@@ -695,12 +695,12 @@ async def _generate_events(
         "prompt": generation_service.prompt_metadata(),
         "truncated": truncated,
         "finish_reason": finish_reason,
-        "usage": {
-            "prompt_tokens": prompt_estimate,
-            "completion_tokens": token_budget.estimate_tokens(text),
-            "model": config.LMSTUDIO_MODEL,
-            "estimated": True,
-        },
+        "usage": token_budget.usage_payload(
+            finish_state,
+            prompt_estimate=prompt_estimate,
+            answer=text,
+            model=config.LMSTUDIO_MODEL,
+        ),
     }
     if verification is not None:
         final_payload["citation_verification"] = verification

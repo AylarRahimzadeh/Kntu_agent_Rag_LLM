@@ -272,6 +272,32 @@ RAG_REMOTE_RETRY_MAX_DELAY = float(os.environ.get("RAG_REMOTE_RETRY_MAX_DELAY", 
 RAG_REMOTE_BREAKER_THRESHOLD = int(os.environ.get("RAG_REMOTE_BREAKER_THRESHOLD", "5"))
 RAG_REMOTE_BREAKER_COOLDOWN = float(os.environ.get("RAG_REMOTE_BREAKER_COOLDOWN", "30"))
 
+# Short-lived in-process cache for /search responses (repeated questions,
+# retries and identical condensed queries). Invalidation is automatic on any
+# settings/document mutation through rag_remote; TTL bounds engine-side changes.
+RAG_SEARCH_CACHE_ENABLED = os.environ.get(
+    "RAG_SEARCH_CACHE_ENABLED", "1"
+).strip().lower() in ("1", "true", "yes", "on")
+RAG_SEARCH_CACHE_TTL_SECONDS = float(
+    os.environ.get("RAG_SEARCH_CACHE_TTL_SECONDS", "60")
+)
+RAG_SEARCH_CACHE_MAX_ENTRIES = int(
+    os.environ.get("RAG_SEARCH_CACHE_MAX_ENTRIES", "256")
+)
+
+# Short-lived cache for the deterministic (temperature 0) condensation rewrite.
+# The key is the exact rendered condense prompt, so different histories never
+# collide; failures are never cached.
+CONDENSE_CACHE_ENABLED = os.environ.get(
+    "CONDENSE_CACHE_ENABLED", "1"
+).strip().lower() in ("1", "true", "yes", "on")
+CONDENSE_CACHE_TTL_SECONDS = float(
+    os.environ.get("CONDENSE_CACHE_TTL_SECONDS", "300")
+)
+CONDENSE_CACHE_MAX_ENTRIES = int(
+    os.environ.get("CONDENSE_CACHE_MAX_ENTRIES", "128")
+)
+
 # D3 — whole-turn deadline. 0 disables it. Sum of retrieval + generation on the
 # GPU host can legitimately take a while, hence the generous default.
 TURN_DEADLINE_SECONDS = float(os.environ.get("TURN_DEADLINE_SECONDS", "180"))
@@ -316,8 +342,10 @@ CHAT_RATE_LIMIT_PER_MINUTE = int(os.environ.get("CHAT_RATE_LIMIT_PER_MINUTE", "1
 # Chat token budget / quota
 # ---------------------------------------------------------------------------
 # A conservative chars-per-token ratio for Persian: len//4 underestimates the
-# real tokenizer, so 2.0 chars/token is used for admission and accounting.
-TOKEN_ESTIMATE_CHARS_PER_TOKEN = float(os.environ.get("TOKEN_ESTIMATE_CHARS_PER_TOKEN", "2.0"))
+# real tokenizer, so 1.6 chars/token (~25% safety margin over 2.0) is used for
+# admission/accounting and matches prompt_contract.json for the live prompts.
+# Provider usage is used when the endpoint reports it (estimated=false).
+TOKEN_ESTIMATE_CHARS_PER_TOKEN = float(os.environ.get("TOKEN_ESTIMATE_CHARS_PER_TOKEN", "1.6"))
 CHAT_MAX_INPUT_TOKENS = int(os.environ.get("CHAT_MAX_INPUT_TOKENS", "10000"))
 CHAT_MAX_OUTPUT_TOKENS = int(os.environ.get("CHAT_MAX_OUTPUT_TOKENS", "1024"))
 CHAT_MAX_QUESTION_CHARS = int(os.environ.get("CHAT_MAX_QUESTION_CHARS", "2000"))

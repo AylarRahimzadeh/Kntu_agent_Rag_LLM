@@ -47,6 +47,9 @@ callers can fall back to the mock without catching httpx internals.
 from __future__ import annotations
 
 import asyncio
+import copy
+import hashlib
+import json
 import logging
 import random
 import ssl
@@ -58,6 +61,8 @@ from typing import Any, Dict, Optional
 import httpx
 
 import config
+from services import observability
+from services.cache import MISS, TTLCache
 
 logger = logging.getLogger(__name__)
 
@@ -273,6 +278,39 @@ def _wrap_errors(path: str, exc: Exception) -> "RemoteUnavailable":
 
 
 # ---------------------------------------------------------------------------
+# Search response cache (#1): short-lived TTL + LRU, in-process only
+# ---------------------------------------------------------------------------
+_SEARCH_CACHE = TTLCache(ttl_seconds=60.0, max_entries=256)
+
+
+def _search_cache_enabled() -> bool:
+    return bool(getattr(config, "RAG_SEARCH_CACHE_ENABLED", True)) and float(
+        getattr(config, "RAG_SEARCH_CACHE_TTL_SECONDS", 60.0)
+    ) > 0
+
+
+def _cache_key(payload: Dict[str, Any]) -> str:
+    canonical = json.dumps(
+        payload, sort_keys=True, ensure_ascii=False, separators=(",", ":")
+    )
+    digest = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+    # The URL is part of the key so switching to a new tunnel/engine never
+    # serves a response cached from the previous process.
+    return "{}|{}".format(getattr(config, "RAG_REMOTE_URL", ""), digest)
+
+
+def clear_search_cache() -> None:
+    """Drop every cached /search response (settings/document mutations, tests)."""
+    _SEARCH_CACHE.clear()
+
+
+def search_cache_stats() -> Dict[str, Any]:
+    stats = _SEARCH_CACHE.stats()
+    stats["enabled"] = _search_cache_enabled()
+    return stats
+
+
+# ---------------------------------------------------------------------------
 # Async — used on the chat hot path
 # ---------------------------------------------------------------------------
 
@@ -319,14 +357,36 @@ async def search(
     contract here generic means the engine remains the only place that knows
     Chroma's filter syntax.
     """
-    payload: Dict[str, Any] = {"question": question, "agent_mode": agent_mode}
+    payload: Dict[str, Any] = {
+        "question": (question or "").strip(),
+        "agent_mode": agent_mode,
+    }
     if top_k is not None:
         payload["top_k"] = top_k
     if filters:
         payload["filters"] = filters
     if rerank is not None:
         payload["rerank"] = bool(rerank)
-    return await _post_json("/search", payload)
+    use_cache = _search_cache_enabled()
+    cache_key = _cache_key(payload) if use_cache else None
+    ttl = float(getattr(config, "RAG_SEARCH_CACHE_TTL_SECONDS", 60.0))
+    if use_cache:
+        cached = _SEARCH_CACHE.get(cache_key, ttl_seconds=ttl)
+        if cached is not MISS:
+            observability.incr("search_cache_hit")
+            return copy.deepcopy(cached)
+        observability.incr("search_cache_miss")
+    data = await _post_json("/search", payload)
+    if use_cache:
+        _SEARCH_CACHE.set(
+            cache_key,
+            copy.deepcopy(data),
+            ttl_seconds=ttl,
+            max_entries=int(
+                getattr(config, "RAG_SEARCH_CACHE_MAX_ENTRIES", 256)
+            ),
+        )
+    return data
 
 
 async def rerank(queries: list, passages: list) -> Dict[str, Any]:
@@ -425,11 +485,15 @@ def get_settings() -> Dict[str, Any]:
 
 
 def put_settings(settings: Dict[str, Any]) -> Dict[str, Any]:
-    return _send("PUT", "/settings", settings)
+    data = _send("PUT", "/settings", settings)
+    clear_search_cache()
+    return data
 
 
 def reset_settings() -> Dict[str, Any]:
-    return _send("POST", "/settings/reset")
+    data = _send("POST", "/settings/reset")
+    clear_search_cache()
+    return data
 
 
 def get_models() -> Dict[str, Any]:
@@ -448,15 +512,23 @@ def index_document(name: str, content: str) -> Dict[str, Any]:
     Returns ``{doc_id, name, indexed_chunks}``. The ``doc_id`` (engine content
     hash) must be stored so the document can later be deleted/re-indexed.
     """
-    return _send("POST", "/documents", {"name": name, "content": content},
-                 timeout=_DOC_TIMEOUT)
+    data = _send(
+        "POST", "/documents", {"name": name, "content": content},
+        timeout=_DOC_TIMEOUT,
+    )
+    clear_search_cache()
+    return data
 
 
 def delete_document(doc_id: str) -> Dict[str, Any]:
     """Remove one document's chunks from the active collection."""
-    return _send("DELETE", f"/documents/{doc_id}", timeout=_DOC_TIMEOUT)
+    data = _send("DELETE", f"/documents/{doc_id}", timeout=_DOC_TIMEOUT)
+    clear_search_cache()
+    return data
 
 
 def reindex() -> Dict[str, Any]:
     """Rebuild the whole active collection from the engine's seed corpus (POST /index)."""
-    return _send("POST", "/index", timeout=600.0)
+    data = _send("POST", "/index", timeout=600.0)
+    clear_search_cache()
+    return data
