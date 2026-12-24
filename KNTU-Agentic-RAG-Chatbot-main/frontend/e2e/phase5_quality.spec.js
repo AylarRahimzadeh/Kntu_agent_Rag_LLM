@@ -14,6 +14,7 @@ const WIDTHS = [360, 768, 1024, 1280, 1440]
 const STUDENT_ROUTES = ['/dashboard', '/chat', '/profile']
 const ADMIN_ROUTES = [
   '/admin',
+  '/admin/chat',
   '/admin/calendar',
   '/admin/documents',
   '/admin/prompts',
@@ -64,6 +65,10 @@ test.describe('Phase 5 — three-role access', () => {
     await page.goto('/admin/documents')
     await expect(page).toHaveURL(/\/chat/)
     await expect(page.locator('h1')).toHaveCount(1)
+
+    await page.goto('/admin/chat')
+    await expect(page).toHaveURL(/\/chat/)
+    await expect(page.locator('h1')).toHaveCount(1)
   })
 
   test('faculty admin login lands on dashboard; super-only settings is blocked', async ({ page }) => {
@@ -88,6 +93,11 @@ test.describe('Phase 5 — three-role access', () => {
 
     await page.goto('/chat')
     await expect(page).toHaveURL(/\/admin$/)
+
+    // The supervisor gets an equivalent chat workspace inside the admin panel.
+    await page.goto('/admin/chat')
+    await expect(page).toHaveURL(/\/admin\/chat$/)
+    await expect(page.getByTestId('admin-chat-notice')).toBeVisible()
   })
 })
 
@@ -95,6 +105,18 @@ test.describe('Phase 5 — smoke: chat, upload, wizard', () => {
   test('student signs in and completes one chat turn', async ({ page }) => {
     await installMocks(page, { user: null })
     await loginAs(page, 'student')
+    await page.getByLabel('متن پرسش').fill('شرایط انتقال به رشتهٔ دیگر چیست؟')
+    await page.getByRole('button', { name: 'ارسال پرسش' }).click()
+    await expect(page.getByText('پاسخ آزمایشی از آیین‌نامهٔ آموزشی.').first()).toBeVisible({ timeout: 10000 })
+    await expect(page.getByLabel('متن پرسش')).toBeVisible()
+  })
+
+  test('education officer signs in and completes one admin chat turn', async ({ page }) => {
+    await installMocks(page, { user: null })
+    await loginAs(page, 'admin')
+    await page.goto('/admin/chat')
+    await expect(page).toHaveURL(/\/admin\/chat$/)
+    await expect(page.getByTestId('admin-chat-notice')).toBeVisible()
     await page.getByLabel('متن پرسش').fill('شرایط انتقال به رشتهٔ دیگر چیست؟')
     await page.getByRole('button', { name: 'ارسال پرسش' }).click()
     await expect(page.getByText('پاسخ آزمایشی از آیین‌نامهٔ آموزشی.').first()).toBeVisible({ timeout: 10000 })

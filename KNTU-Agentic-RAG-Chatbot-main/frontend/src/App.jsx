@@ -98,6 +98,19 @@ function AppRoutes() {
         <Route path="/admin" element={
           <ProtectedRoute requiredRole="admin"><AdminDashboardPage /></ProtectedRoute>
         } />
+        {/* Admin test chat (both education officers and the supervisor): same
+            workspace as the student chat, kept inside /admin so the student
+            /chat route stays role-restricted. */}
+        <Route path="/admin/chat" element={
+          <ProtectedRoute requiredRole="admin">
+            <ChatPage basePath="/admin/chat" adminMode />
+          </ProtectedRoute>
+        } />
+        <Route path="/admin/chat/:sessionId" element={
+          <ProtectedRoute requiredRole="admin">
+            <ChatPage basePath="/admin/chat" adminMode />
+          </ProtectedRoute>
+        } />
         <Route path="/admin/calendar" element={
           <ProtectedRoute requiredRole="admin"><CalendarPage /></ProtectedRoute>
         } />

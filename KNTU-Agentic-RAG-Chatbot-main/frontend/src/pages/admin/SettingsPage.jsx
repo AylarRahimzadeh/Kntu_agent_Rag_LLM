@@ -4,6 +4,7 @@ import {
   AdjustmentsVerticalIcon,
   ArrowPathIcon,
   BellAlertIcon,
+  ChatBubbleLeftRightIcon,
   CheckCircleIcon,
   CpuChipIcon,
   ExclamationTriangleIcon,
@@ -540,6 +541,13 @@ export default function SettingsPage() {
       title="تنظیمات سامانه"
       breadcrumb="پیکربندی موتور پاسخ‌دهی (RAG)"
       description="پارامترهای بازیابی و تولید پاسخ؛ تغییر مدل بُرداری‌سازی یا تکه‌بندی نیاز به بازسازی ایندکس دارد."
+      actions={[
+        {
+          label: 'آزمایش در چت',
+          icon: ChatBubbleLeftRightIcon,
+          to: '/admin/chat',
+        },
+      ]}
     />
   );
 

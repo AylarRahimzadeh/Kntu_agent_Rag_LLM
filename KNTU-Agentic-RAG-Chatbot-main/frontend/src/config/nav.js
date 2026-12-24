@@ -10,6 +10,9 @@ export const STUDENT_NAV = [
 
 export const ADMIN_NAV = [
   { to: '/admin', label: 'داشبورد و آمار', icon: 'home', end: true },
+  // Admin-side chat workspace: officers and the supervisor can test the same
+  // answering pipeline students use and see the effect of their changes.
+  { to: '/admin/chat', label: 'گفتگوی آزمایشی', icon: 'chat' },
   { to: '/admin/calendar', label: 'تقویم آموزشی', icon: 'calendar' },
   { to: '/admin/documents', label: 'مدیریت اسناد', icon: 'doc' },
   { to: '/admin/dataset', label: 'پایگاه دانش', icon: 'book' },
@@ -33,7 +36,10 @@ export const STUDENT_NAV_GROUPS = [
 ]
 
 export const ADMIN_NAV_GROUPS = [
-  { label: 'خانه', items: [byRoute(ADMIN_NAV, '/admin')] },
+  {
+    label: 'خانه',
+    items: [byRoute(ADMIN_NAV, '/admin'), byRoute(ADMIN_NAV, '/admin/chat')],
+  },
   {
     label: 'دانش',
     items: [

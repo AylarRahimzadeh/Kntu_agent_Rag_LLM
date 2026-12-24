@@ -38,7 +38,7 @@ from schemas import (
     FrequentPromptOut,
     SessionRename,
 )
-from services import auth_service, chat_guard, chat_turn_service, fact_extractor, memory_service, observability, prompt_service, rag_service, token_budget
+from services import auth_service, chat_guard, chat_turn_service, fact_extractor, memory_service, observability, prompt_service, rag_service, site_guide_service, token_budget
 
 logger = logging.getLogger(__name__)
 
@@ -165,32 +165,39 @@ async def query(
         turn_id = context.turn_id
         observability.bind_session(context.session_id)
 
-        # D3: bound the whole turn. A stalled engine or LLM used to hold the
-        # admission slot (and a DB-free turn row) forever.
-        _deadline = float(TURN_DEADLINE_SECONDS or 0)
-        try:
-            async with (asyncio.timeout(_deadline) if _deadline > 0 else nullcontext()):
-                result = await rag_service.get_answer(
-                    context.question,
-                    context.session_id,
-                    context.agent_mode,
-                    student_facts=context.student_facts,
-                    history=list(context.history),
-                    settings=context.settings_snapshot,
-                )
-        except TimeoutError:
-            observability.incr("chat_deadline")
-            if turn_id is not None:
-                try:
-                    chat_turn_service.set_turn_status(
-                        turn_id, "failed", error_code="turn_deadline"
+        # Product/site questions ("how do I upload a document?", "what can I do
+        # in this panel?") are answered deterministically for the caller's role
+        # instead of going through regulation retrieval/LLM.
+        guide_result = site_guide_service.build_answer(context.question, user)
+        if guide_result is not None:
+            result = guide_result
+        else:
+            # D3: bound the whole turn. A stalled engine or LLM used to hold the
+            # admission slot (and a DB-free turn row) forever.
+            _deadline = float(TURN_DEADLINE_SECONDS or 0)
+            try:
+                async with (asyncio.timeout(_deadline) if _deadline > 0 else nullcontext()):
+                    result = await rag_service.get_answer(
+                        context.question,
+                        context.session_id,
+                        context.agent_mode,
+                        student_facts=context.student_facts,
+                        history=list(context.history),
+                        settings=context.settings_snapshot,
                     )
-                except Exception:
-                    logger.exception("could not mark turn %s deadline", turn_id)
-            raise HTTPException(
-                status_code=504,
-                detail="پاسخ‌دهی بیش از حد طول کشید؛ لطفاً دوباره تلاش کنید.",
-            ) from None
+            except TimeoutError:
+                observability.incr("chat_deadline")
+                if turn_id is not None:
+                    try:
+                        chat_turn_service.set_turn_status(
+                            turn_id, "failed", error_code="turn_deadline"
+                        )
+                    except Exception:
+                        logger.exception("could not mark turn %s deadline", turn_id)
+                raise HTTPException(
+                    status_code=504,
+                    detail="پاسخ‌دهی بیش از حد طول کشید؛ لطفاً دوباره تلاش کنید.",
+                ) from None
         answer_text = result.get("answer") or ""
         prompt_meta = result.get("prompt") or {}
         policy_meta = result.get("policy") or {}
@@ -361,16 +368,23 @@ async def query_stream(
         deadline_ctx = (
             asyncio.timeout(_remaining) if _deadline > 0 else nullcontext()
         )
+        guide_result = site_guide_service.build_answer(context.question, user)
         try:
             async with deadline_ctx:
-                async for kind, payload in rag_service.answer_events(
-                    context.question,
-                    context.session_id,
-                    context.agent_mode,
-                    student_facts=context.student_facts,
-                    history=list(context.history),
-                    settings=context.settings_snapshot,
-                ):
+                if guide_result is not None:
+                    source_events = site_guide_service.answer_events(
+                        context.question, user
+                    )
+                else:
+                    source_events = rag_service.answer_events(
+                        context.question,
+                        context.session_id,
+                        context.agent_mode,
+                        student_facts=context.student_facts,
+                        history=list(context.history),
+                        settings=context.settings_snapshot,
+                    )
+                async for kind, payload in source_events:
                     if kind == "meta":
                         mock = bool(payload.get("mock", False))
                         prompt_meta = payload.get("prompt") or prompt_meta

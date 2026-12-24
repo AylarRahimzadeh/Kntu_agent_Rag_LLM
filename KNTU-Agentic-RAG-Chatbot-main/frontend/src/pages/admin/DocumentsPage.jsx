@@ -4,6 +4,7 @@ import {
   ArrowDownTrayIcon,
   ArrowPathIcon,
   ArrowUpTrayIcon,
+  ChatBubbleLeftRightIcon,
   CheckCircleIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
@@ -431,6 +432,11 @@ export default function DocumentsPage({ embedded = false }) {
               icon: ArrowUpTrayIcon,
               variant: 'primary',
               onClick: () => openUpload(false),
+            },
+            {
+              label: 'آزمایش در چت',
+              icon: ChatBubbleLeftRightIcon,
+              to: '/admin/chat',
             },
             {
               label: exporting ? 'در حال آماده‌سازی…' : 'خروجی CSV',

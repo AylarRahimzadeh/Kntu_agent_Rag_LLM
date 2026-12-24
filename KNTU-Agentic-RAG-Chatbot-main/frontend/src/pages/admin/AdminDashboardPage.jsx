@@ -934,6 +934,7 @@ function HealthCard({ resource, canSeeSettings }) {
           </div>
 
           <div className="mt-3 flex flex-wrap items-center gap-1">
+            <TextLink to="/admin/chat">آزمایش در چت</TextLink>
             <TextLink to="/admin/documents">اسناد</TextLink>
             <TextLink to="/officer/ingest">بارگذاری</TextLink>
             {canSeeSettings && <TextLink to="/admin/settings">تنظیمات</TextLink>}
@@ -1254,6 +1255,11 @@ export default function AdminDashboardPage() {
           breadcrumb="پنل مدیریت سامانه"
           description="کارهای امروز، سلامت سامانه و روند استفاده در یک نگاه."
           actions={[
+            {
+              label: 'گفتگوی آزمایشی',
+              icon: ChatBubbleLeftRightIcon,
+              to: '/admin/chat',
+            },
             {
               label: 'گزارش',
               icon: PrinterIcon,

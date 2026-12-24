@@ -203,6 +203,8 @@ test.describe('command palette', () => {
     await gotoPage(page, '/admin/documents')
 
     await openWithShortcut(page)
+    await expect(page.getByTestId('command-item-nav-admin-chat')).toBeVisible()
+    await expect(page.getByTestId('command-item-action-admin-new-chat')).toBeVisible()
     await expect(page.getByTestId('command-item-nav-admin-users')).toBeVisible()
     await expect(page.getByTestId('command-item-action-quick-upload')).toBeVisible()
     await expect(page.getByTestId('command-item-action-ingest-wizard')).toBeVisible()
@@ -216,6 +218,7 @@ test.describe('command palette', () => {
 
     await openWithShortcut(page)
     await expect(page.getByTestId('command-item-nav-admin-settings')).toBeVisible()
+    await expect(page.getByTestId('command-item-nav-admin-chat')).toBeVisible()
   })
 
   test('theme action closes the palette and toggles the dark class', async ({ page }) => {

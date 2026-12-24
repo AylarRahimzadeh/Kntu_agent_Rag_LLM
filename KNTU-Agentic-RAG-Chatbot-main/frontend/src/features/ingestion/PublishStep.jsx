@@ -191,7 +191,7 @@ export default function PublishStep({
             variant="primary"
             size="md"
             icon={ChatBubbleLeftRightIcon}
-            onClick={() => navigate('/chat')}
+            onClick={() => navigate('/admin/chat')}
           >
             آزمایش در چت
           </Button>

@@ -72,6 +72,17 @@ function actionCommands({ user, navigate, startNewSession, toggleTheme, logout, 
   if (user?.role === 'admin') {
     return [
       {
+        id: 'action-admin-new-chat',
+        group: COMMAND_GROUP_ACTIONS,
+        label: 'گفتگوی آزمایشی جدید',
+        keywords: ['چت', 'گفتگو', 'آزمایش', 'تست', 'دستیار'],
+        icon: ChatBubbleLeftRightIcon,
+        run: () => {
+          startNewSession?.()
+          navigate('/admin/chat')
+        },
+      },
+      {
         id: 'action-ingest-wizard',
         group: COMMAND_GROUP_ACTIONS,
         label: 'شروع بارگذاری آیین‌نامه',

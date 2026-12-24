@@ -3,6 +3,7 @@ import {
   ArrowDownTrayIcon,
   ArrowPathIcon,
   BookOpenIcon,
+  ChatBubbleLeftRightIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
   DocumentMagnifyingGlassIcon,
@@ -300,6 +301,13 @@ export default function DatasetPage() {
       <PageHeader
         title="پایگاه دانش"
         description="مرور ۱۸۳ سند رسمی، درخت ماده/تبصره، متن کامل و فایل اصلی"
+        actions={[
+          {
+            label: 'آزمایش در چت',
+            icon: ChatBubbleLeftRightIcon,
+            to: '/admin/chat',
+          },
+        ]}
       />
       <ContentContainer>
         <div className="mb-4 grid gap-3 rounded-xl border border-borderSubtle bg-surface p-3 md:grid-cols-[1fr_150px_170px_130px_auto]">

@@ -5,6 +5,7 @@ import {
   ArrowPathIcon,
   ArrowUpIcon,
   Bars3Icon,
+  ChatBubbleLeftRightIcon,
   CheckCircleIcon,
   ExclamationTriangleIcon,
   InboxIcon,
@@ -342,6 +343,11 @@ export default function PromptsManagementPage() {
         breadcrumb="پایگاه دانش"
         description="پرسش‌های پیشنهادی صفحهٔ دانشجو و چت را مدیریت کنید؛ ترتیب، دسته و وضعیت نمایش همین‌جا تعیین می‌شود."
         actions={[
+          {
+            label: 'آزمایش در چت',
+            icon: ChatBubbleLeftRightIcon,
+            to: '/admin/chat',
+          },
           {
             label: 'پرسش جدید',
             icon: PlusIcon,

@@ -259,6 +259,16 @@ temperature) that mirrors the engine's `config/settings.yaml`, and user manageme
 
 **Global:** dark mode, responsive layout (mobile/desktop), toasts, loading skeletons.
 
+### User guides and site self-help
+
+Role-specific Persian guides live under [`docs/guides/`](docs/guides/):
+
+- [`student.md`](docs/guides/student.md) — student dashboard, chat, profile, memory and saved answers
+- [`education-officer.md`](docs/guides/education-officer.md) — testing chat, document upload/approval, FAQs, announcements, calendar, users and audit log
+- [`supervisor.md`](docs/guides/supervisor.md) — everything above plus technical RAG settings, dataset metadata editing and full user management
+
+The chat pipeline also answers questions about the product itself (e.g. «راهنمای سایت»، «چطور سند آپلود کنم؟»، «تنظیمات فنی سامانه چیست؟») with role-aware deterministic answers from `backend/services/site_guide_service.py`, without consuming RAG retrieval or LLM calls.
+
 ---
 
 ## Dataset

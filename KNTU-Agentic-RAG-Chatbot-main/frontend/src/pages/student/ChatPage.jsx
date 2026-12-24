@@ -12,6 +12,7 @@ import {
   ArrowDownTrayIcon,
   PrinterIcon,
   ClipboardDocumentIcon,
+  InformationCircleIcon,
 } from '@heroicons/react/24/outline'
 import { useChat } from '../../context/ChatContext'
 import { useToast } from '../../context/ToastContext'
@@ -97,7 +98,7 @@ function groupSessions(sessions, pinned, query) {
   ].filter((group) => group.items.length)
 }
 
-export default function ChatPage() {
+export default function ChatPage({ basePath = '/chat', adminMode = false }) {
   const { sessionId } = useParams()
   const navigate = useNavigate()
   const location = useLocation()
@@ -124,10 +125,11 @@ export default function ChatPage() {
   const [showSources, setShowSources] = useState(true)    // inline rail at xl
   const [sourcesMessageId, setSourcesMessageId] = useState(null)
   const [sourcesHighlight, setSourcesHighlight] = useState(null)
-  // After sending from a brand-new chat, the route is updated to /chat/:id
-  // while the in-memory turn is already live (or was just stopped). Reloading
-  // the session at that moment would replace the streamed/stopped turn with
-  // the server's older history, so skip exactly one load for that id.
+  // After sending from a brand-new chat, the route is updated to
+  // `${basePath}/:id` while the in-memory turn is already live (or was just
+  // stopped). Reloading the session at that moment would replace the
+  // streamed/stopped turn with the server's older history, so skip exactly one
+  // load for that id.
   const skipLoadRef = useRef(null)
   // A dashboard suggestion can open /chat with `state.prefill`. Send it once,
   // then clear the router state so a refresh or back-navigation never submits
@@ -199,7 +201,7 @@ export default function ChatPage() {
         !routeSessionRef.current
       ) {
         skipLoadRef.current = Number(newId)
-        navigate(`/chat/${newId}`, { replace: true })
+        navigate(`${basePath}/${newId}`, { replace: true })
       }
     } catch {
       toast.error('ارسال پرسش ناموفق بود. دوباره تلاش کنید.')
@@ -210,7 +212,7 @@ export default function ChatPage() {
     chatEpochRef.current += 1
     startNewSession()
     setPanelOpen(false)
-    navigate('/chat', { replace: true })
+    navigate(basePath, { replace: true })
   }
 
   // Dashboard → chat hand-off (roadmap 1.2): a suggested question arrives in
@@ -223,7 +225,7 @@ export default function ChatPage() {
       typeof location.state?.prefill === 'string' ? location.state.prefill.trim() : ''
     if (!question || prefillSentRef.current) return
     prefillSentRef.current = true
-    navigate('/chat', { replace: true, state: null })
+    navigate(basePath, { replace: true, state: null })
     // No cleanup on purpose: StrictMode's simulated unmount must not cancel
     // the hand-off, and a real unmount within one tick is not a scenario worth
     // keeping a pending question for.
@@ -270,7 +272,7 @@ export default function ChatPage() {
       toast.success('گفتگو حذف شد')
       if (String(deleteId) === String(activeId)) {
         chatEpochRef.current += 1
-        navigate('/chat', { replace: true })
+        navigate(basePath, { replace: true })
       }
     } catch {
       toast.error('حذف ناموفق بود')
@@ -416,7 +418,7 @@ export default function ChatPage() {
                       type="button"
                       onClick={() => {
                         chatEpochRef.current += 1
-                        navigate(`/chat/${session.id}`)
+                        navigate(`${basePath}/${session.id}`)
                         setPanelOpen(false)
                       }}
                       className={`flex min-h-[44px] min-w-0 flex-1 flex-col items-start justify-center rounded-lg px-3 py-1.5 text-start ${
@@ -472,7 +474,9 @@ export default function ChatPage() {
 
   return (
     <div className="flex h-[calc(100vh-4rem)] flex-col print:h-auto">
-      <h1 className="sr-only">گفتگوی هوشمند با دستیار آموزشی</h1>
+      <h1 className="sr-only">
+        {adminMode ? 'گفتگوی آزمایشی با دستیار آموزشی' : 'گفتگوی هوشمند با دستیار آموزشی'}
+      </h1>
 
       <div className="flex min-h-0 flex-1 overflow-hidden print:hidden">
         {/* Session rail — desktop lg+ */}
@@ -536,6 +540,22 @@ export default function ChatPage() {
             </div>
             <DropdownMenu items={moreMenu} label="گزینه‌های بیشتر گفتگو" />
           </header>
+
+          {adminMode && (
+            <div
+              data-testid="admin-chat-notice"
+              className="flex items-start gap-2 border-b border-borderSubtle bg-surfaceSubtle px-3 py-2 text-meta leading-relaxed text-muted sm:px-4"
+            >
+              <InformationCircleIcon
+                className="mt-0.5 h-4 w-4 flex-shrink-0 text-info"
+                aria-hidden="true"
+              />
+              <span>
+                این گفتگو با همان موتور پاسخ‌دهی دانشجویان اجرا می‌شود؛ تغییراتی که در اسناد،
+                تنظیمات یا پرسش‌های متداول می‌دهید، اینجا قابل آزمایش و مشاهده است.
+              </span>
+            </div>
+          )}
 
           {latestAssistant?.mock === true && <MockBanner />}
 
