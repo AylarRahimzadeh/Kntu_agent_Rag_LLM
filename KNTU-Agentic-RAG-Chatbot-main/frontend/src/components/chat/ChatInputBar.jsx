@@ -1,24 +1,19 @@
 import { useRef, useState } from 'react'
 import { PaperAirplaneIcon, StopIcon } from '@heroicons/react/24/solid'
-import { CpuChipIcon, Squares2X2Icon } from '@heroicons/react/24/outline'
-import { useChat } from '../../context/ChatContext'
 
 /**
  * Composer for the chat workspace (roadmap 1.1).
  *
  * - `streaming` swaps the send button for a real "stop generating" control
  *   (the AbortController lives in ChatContext).
- * - The answering-core badge is fed by `chatMode` from the same context as the
- *   conversation header, so both always agree.
+ * - The answering-core status lives in the conversation header, so the
+ *   composer stays compact and focused on typing.
  * - The textarea stays editable while an answer streams; only sending is
  *   blocked, so the student can draft the next question.
  */
 export default function ChatInputBar({ onSend, disabled, streaming = false, onStop }) {
-  const { chatMode } = useChat()
   const [text, setText] = useState('')
   const textareaRef = useRef(null)
-
-  const agenticOn = chatMode == null ? null : !!chatMode.agentic_v2_enabled
 
   const handleSend = () => {
     const question = text.trim()
@@ -47,29 +42,6 @@ export default function ChatInputBar({ onSend, disabled, streaming = false, onSt
   return (
     <div className="border-t border-borderSubtle bg-surface p-3 sm:p-4">
       <div className="mx-auto max-w-3xl">
-        <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-          {agenticOn == null ? <span /> : (
-            <span
-              className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-meta font-medium ${
-                agenticOn
-                  ? 'border-success/30 bg-success/10 text-success'
-                  : 'border-border bg-surfaceMuted text-muted'
-              }`}
-              title={agenticOn
-                ? 'بازیابی دوگانه + بازرتبه‌بندی متقاطع + پرامپت سیاست‌گذار'
-                : 'خطِ لوله‌ی کلاسیک: بازیابی → تولید'}
-            >
-              {agenticOn
-                ? <CpuChipIcon className="h-3.5 w-3.5" aria-hidden="true" />
-                : <Squares2X2Icon className="h-3.5 w-3.5" aria-hidden="true" />}
-              {agenticOn ? 'هسته: عامل‌محور (V2)' : 'هسته: خطی (کلاسیک)'}
-            </span>
-          )}
-          <span className="hidden text-meta text-muted sm:block">
-            {streaming ? 'در حال تولید پاسخ — برای توقف دکمهٔ قرمز را بزنید' : 'Enter برای ارسال · Shift+Enter خط جدید'}
-          </span>
-        </div>
-
         <div className="flex items-end gap-2 sm:gap-3">
           <textarea
             ref={textareaRef}

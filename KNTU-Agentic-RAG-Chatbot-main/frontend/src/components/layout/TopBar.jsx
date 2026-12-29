@@ -243,22 +243,24 @@ export default function TopBar({ title, breadcrumb, drawerOpen, onToggleDrawer, 
         )}
       </div>
 
-      <div className="flex items-center gap-1 sm:gap-2">
-        {/* Roadmap 4.1: compact search affordance on desktop, 44px target on phones. */}
+      <div className="hidden min-w-0 flex-1 md:flex">
         <button
           type="button"
           onClick={onOpenCommandPalette}
           aria-label="پالت دستورها"
           aria-keyshortcuts="Control+K Meta+K"
           data-testid="command-palette-trigger"
-          className="hidden md:inline-flex h-11 items-center gap-2 rounded-lg border border-kntu-gray-200 dark:border-night-border bg-surface px-3 text-xs text-kntu-gray-600 dark:text-night-muted ui-hover-surface ui-press"
+          className="inline-flex h-11 w-full min-w-0 items-center gap-2 rounded-lg border border-kntu-gray-200 dark:border-night-border bg-surface px-3 text-xs text-kntu-gray-600 dark:text-night-muted ui-hover-surface ui-press"
         >
-          <MagnifyingGlassIcon className="h-[18px] w-[18px]" aria-hidden="true" />
-          <span>جستجو یا پرش…</span>
-          <kbd className="rounded border border-border bg-surfaceMuted px-1.5 py-0.5 font-sans text-xs text-muted">
+          <MagnifyingGlassIcon className="h-[18px] w-[18px] flex-shrink-0" aria-hidden="true" />
+          <span className="truncate">جستجو یا پرش…</span>
+          <kbd className="ms-auto flex-shrink-0 rounded border border-border bg-surfaceMuted px-1.5 py-0.5 font-sans text-xs text-muted">
             Ctrl K
           </kbd>
         </button>
+      </div>
+
+      <div className="flex shrink-0 items-center gap-1 sm:gap-2">
         <IconButton
           icon={MagnifyingGlassIcon}
           label="پالت دستورها"

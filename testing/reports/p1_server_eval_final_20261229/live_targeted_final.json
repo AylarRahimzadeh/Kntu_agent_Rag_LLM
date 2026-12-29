@@ -1,0 +1,799 @@
+[
+  {
+    "label": "kahad_min_gpa",
+    "q": "معدل ورود به دورهٔ کهاد چقدره؟",
+    "elapsed": 20.1,
+    "session_id": 839,
+    "message_id": 1730,
+    "turn_id": 865,
+    "mock": false,
+    "prompt_id": "policy.live",
+    "prompt_version": "legacy-v6",
+    "policy_version": "legacy-v6",
+    "policy_decision": "answer",
+    "truncated": false,
+    "answer": "معدل کل دانشجوی متقاضی ورود به دوره کهاد باید بالاتر از ۱۴ باشد [1].\n\nاگر معدل کل دانشجو در رشته اصلی کمتر از ۱۴ شود یا سنوات مجاز تحصیل وی در رشته اصلی به پایان برسد، گواهی دوره کهاد صادر نمی‌شود [2].\n\nدر آیین‌نامه دوره کهاد مصوب سال ۱۳۹۵، این مقررات ذکر شده است. برای اطلاعات بیشتر می‌توانید به سایر مواد آن مراجعه کنید.",
+    "citation_verification": {
+      "mode": "log",
+      "verifier": "llm-lmstudio",
+      "prompt": {
+        "id": "citation.verify",
+        "version": "citation-verify-v1",
+        "sha256": "21952eb37428ba1078454545ad5d264c265ca7ece31da1c05980456434f8a82c"
+      },
+      "claim_count": 2,
+      "pair_count": 2,
+      "status_counts": {
+        "supported": 2,
+        "unsupported": 0,
+        "unknown": 0
+      },
+      "results": [
+        {
+          "claim": "معدل کل دانشجوی متقاضی ورود به دوره کهاد باید بالاتر از ۱۴ باشد [1].",
+          "source_index": 1,
+          "source_doc": "آیین نامه دوره کهاد",
+          "status": "supported",
+          "reason": "شاهد مستقیماً ادعا را تایید می‌کند.",
+          "verifier_name": "llm-lmstudio"
+        },
+        {
+          "claim": "اگر معدل کل دانشجو در رشته اصلی کمتر از ۱۴ شود یا سنوات مجاز تحصیل وی در رشته اصلی به پایان برسد، گواهی دوره کهاد صادر نمی‌شود [2].",
+          "source_index": 2,
+          "source_doc": "آیین نامه دوره کهاد",
+          "status": "supported",
+          "reason": "شاهد مستقیماً ادعا را تکرار می‌کند.",
+          "verifier_name": "llm-lmstudio"
+        }
+      ]
+    },
+    "sources": [
+      {
+        "doc_id": "bachelor-regulation-004",
+        "chunk_id": "bachelor-regulation-004:a4",
+        "chunk_kind": "article",
+        "retriever": "rerank+node",
+        "score": 0.945,
+        "node_path": "آیین نامه دوره کهاد > ماده ۴",
+        "excerpt": "معدل کل دانشجوی متقاضی ورود به دوره ی کهاد باید بالاتر از ۱۴ باشد. حداکثر سنوات مجاز مطابق با آئین نامه ی مصوب دوره ی کارشناسی دانشگاه است."
+      },
+      {
+        "doc_id": "bachelor-regulation-004",
+        "chunk_id": "bachelor-regulation-004:a5",
+        "chunk_kind": "article",
+        "retriever": "rerank+node",
+        "score": 0.73,
+        "node_path": "آیین نامه دوره کهاد > ماده ۵",
+        "excerpt": "چنانچه معدل کل دانشجو در رشته ی اصلی کمتر از ۱۴ شود یا سنوات مجاز تحصیل وی در رشته ی اصلی به پایان برسد گواهی دوره ی کهاد صادر نمی شود."
+      }
+    ],
+    "turn": {
+      "status": "complete",
+      "policy_decision": "answer",
+      "policy_confidence": 0.7,
+      "policy_version": "legacy-v6",
+      "retrieval_meta": {
+        "degree": null,
+        "filters_applied": {
+          "status": "current"
+        },
+        "filter_fallback": false,
+        "filtered_count": 32,
+        "query_expanded": false,
+        "node_aware": true,
+        "node_aware_pool_k": 32,
+        "node_aware_candidates": 32,
+        "node_aware_rerank": "rerank"
+      },
+      "error_code": null
+    },
+    "db_message": {
+      "prompt_id": "policy.live",
+      "prompt_version": "legacy-v6",
+      "mock": false,
+      "content_len": 322,
+      "created_at": "2026-12-29 11:26:24.194001"
+    }
+  },
+  {
+    "label": "brilliant_students",
+    "q": "چگونه می‌توانم واجد شرایط استعداد درخشان شوم؟",
+    "elapsed": 10.3,
+    "session_id": 840,
+    "message_id": 1732,
+    "turn_id": 866,
+    "mock": false,
+    "prompt_id": "policy.live",
+    "prompt_version": "legacy-v6",
+    "policy_version": "legacy-v6",
+    "policy_decision": "decline",
+    "truncated": false,
+    "answer": "در مستندات فعلی، اطلاعات دقیقی در مورد مراحل کسب شرایط برای استعداد درخشان ارائه نشده است. اما می‌توانم در زمینه‌ی آیین‌نامه‌های آموزشی دانشگاه و نحوه پذیرش دانشجویان در مقاطع مختلف کمک کنم.",
+    "citation_verification": {
+      "mode": "log",
+      "verifier": "llm-lmstudio",
+      "prompt": {
+        "id": "citation.verify",
+        "version": "citation-verify-v1",
+        "sha256": "21952eb37428ba1078454545ad5d264c265ca7ece31da1c05980456434f8a82c"
+      },
+      "claim_count": 0,
+      "pair_count": 0,
+      "status_counts": {
+        "supported": 0,
+        "unsupported": 0,
+        "unknown": 0
+      },
+      "results": []
+    },
+    "sources": [],
+    "turn": {
+      "status": "complete",
+      "policy_decision": "decline",
+      "policy_confidence": 0.8,
+      "policy_version": "legacy-v6",
+      "retrieval_meta": {
+        "degree": null,
+        "filters_applied": {
+          "status": "current"
+        },
+        "filter_fallback": false,
+        "filtered_count": 32,
+        "query_expanded": true,
+        "node_aware": true,
+        "node_aware_pool_k": 32,
+        "node_aware_candidates": 32,
+        "node_aware_rerank": "rerank"
+      },
+      "error_code": null
+    },
+    "db_message": {
+      "prompt_id": "policy.live",
+      "prompt_version": "legacy-v6",
+      "mock": false,
+      "content_len": 190,
+      "created_at": "2026-12-29 11:26:34.509664"
+    }
+  },
+  {
+    "label": "shahed_isaar",
+    "q": "راجب تسهیلات دانشجویان شاهد و ایثارگر سوال داشتم",
+    "elapsed": 8.7,
+    "session_id": 841,
+    "message_id": 1734,
+    "turn_id": 867,
+    "mock": false,
+    "prompt_id": "policy.live",
+    "prompt_version": "legacy-v6",
+    "policy_version": "legacy-v6",
+    "policy_decision": "clarify",
+    "truncated": false,
+    "answer": "در آیین‌نامه تسهیلات آموزشی دانشجویان شاهد و ایثارگر، موارد مختلفی برای این عزیزان در نظر گرفته شده است. اگر سوال خاصی در مورد شرایط یا مزایای تحصیلی دارید، خوشحال می‌شوم راهنمایی کنم.",
+    "citation_verification": {
+      "mode": "log",
+      "verifier": "llm-lmstudio",
+      "prompt": {
+        "id": "citation.verify",
+        "version": "citation-verify-v1",
+        "sha256": "21952eb37428ba1078454545ad5d264c265ca7ece31da1c05980456434f8a82c"
+      },
+      "claim_count": 0,
+      "pair_count": 0,
+      "status_counts": {
+        "supported": 0,
+        "unsupported": 0,
+        "unknown": 0
+      },
+      "results": []
+    },
+    "sources": [],
+    "turn": {
+      "status": "complete",
+      "policy_decision": "clarify",
+      "policy_confidence": 0.45,
+      "policy_version": "legacy-v6",
+      "retrieval_meta": {
+        "degree": null,
+        "filters_applied": {
+          "status": "current"
+        },
+        "filter_fallback": false,
+        "filtered_count": 32,
+        "query_expanded": false,
+        "node_aware": true,
+        "node_aware_pool_k": 32,
+        "node_aware_candidates": 32,
+        "node_aware_rerank": "rerank"
+      },
+      "error_code": null
+    },
+    "db_message": {
+      "prompt_id": "policy.live",
+      "prompt_version": "legacy-v6",
+      "mock": false,
+      "content_len": 184,
+      "created_at": "2026-12-29 11:26:43.211101"
+    }
+  },
+  {
+    "label": "normal_course_fee",
+    "q": "هزینهٔ هر واحد درسی معمولی (غیر از کهاد) در کارشناسی چقدره؟",
+    "elapsed": 8.9,
+    "session_id": 842,
+    "message_id": 1736,
+    "turn_id": 868,
+    "mock": false,
+    "prompt_id": "policy.live",
+    "prompt_version": "legacy-v6",
+    "policy_version": "legacy-v6",
+    "policy_decision": "decline",
+    "truncated": false,
+    "answer": "در مستندات فعلی، اطلاعات دقیقی در مورد هزینه هر واحد درسی معمولی (غیر از کهاد) برای مقطع کارشناسی وجود ندارد.\n\nمن می‌توانم در زمینه‌ی مقررات آموزشی دانشگاه کمک کنم؛ مثلاً در مورد شرایط دانش‌آموختگی یا ضوابط تحصیلی شما راهنمایی کنم.",
+    "citation_verification": {
+      "mode": "log",
+      "verifier": "llm-lmstudio",
+      "prompt": {
+        "id": "citation.verify",
+        "version": "citation-verify-v1",
+        "sha256": "21952eb37428ba1078454545ad5d264c265ca7ece31da1c05980456434f8a82c"
+      },
+      "claim_count": 0,
+      "pair_count": 0,
+      "status_counts": {
+        "supported": 0,
+        "unsupported": 0,
+        "unknown": 0
+      },
+      "results": []
+    },
+    "sources": [],
+    "turn": {
+      "status": "complete",
+      "policy_decision": "decline",
+      "policy_confidence": 0.8,
+      "policy_version": "legacy-v6",
+      "retrieval_meta": {
+        "degree": "bachelor",
+        "filters_applied": {
+          "$and": [
+            {
+              "status": "current"
+            },
+            {
+              "$or": [
+                {
+                  "degree_primary": {
+                    "$in": [
+                      "bachelor"
+                    ]
+                  }
+                },
+                {
+                  "degree_all": true
+                },
+                {
+                  "degree_bachelor": true
+                }
+              ]
+            }
+          ]
+        },
+        "filter_fallback": false,
+        "filtered_count": 32,
+        "query_expanded": false,
+        "node_aware": true,
+        "node_aware_pool_k": 32,
+        "node_aware_candidates": 32,
+        "node_aware_rerank": "rerank"
+      },
+      "error_code": null
+    },
+    "db_message": {
+      "prompt_id": "policy.live",
+      "prompt_version": "legacy-v6",
+      "mock": false,
+      "content_len": 231,
+      "created_at": "2026-12-29 11:26:52.157316"
+    }
+  },
+  {
+    "label": "summer_all_courses",
+    "q": "دانشگاه کلاس‌های تابستانی رو برای همه دروس برگزار میکنه؟",
+    "elapsed": 12.3,
+    "session_id": 843,
+    "message_id": 1738,
+    "turn_id": 869,
+    "mock": false,
+    "prompt_id": "policy.live",
+    "prompt_version": "legacy-v6",
+    "policy_version": "legacy-v6",
+    "policy_decision": "answer",
+    "truncated": false,
+    "answer": "در مستندات موجود، اطلاعات دقیقی در مورد اینکه دانشگاه برای همه دروس کلاس تابستانی برگزار می‌کند یا خیر، وجود ندارد. اما طبق شیوه نامه اجرایی آموزش در کلیه مقاطع، بازه تابستانی شامل ۶ هفته آموزش و ۱ هفته امتحانات است [۱].\n\nاگر سوال دیگری در زمینه مقررات آموزشی دارید، خوشحال می‌شوم کمک کنم.",
+    "citation_verification": {
+      "mode": "log",
+      "verifier": "llm-lmstudio",
+      "prompt": {
+        "id": "citation.verify",
+        "version": "citation-verify-v1",
+        "sha256": "21952eb37428ba1078454545ad5d264c265ca7ece31da1c05980456434f8a82c"
+      },
+      "claim_count": 1,
+      "pair_count": 1,
+      "status_counts": {
+        "supported": 1,
+        "unsupported": 0,
+        "unknown": 0
+      },
+      "results": [
+        {
+          "claim": "اما طبق شیوه نامه اجرایی آموزش در کلیه مقاطع، بازه تابستانی شامل ۶ هفته آموزش و ۱ هفته امتحانات است [۱].",
+          "source_index": 1,
+          "source_doc": "شیوه نامه اجرایی آموزش در کلیه مقاطع",
+          "status": "supported",
+          "reason": "شاهد به صراحت بیان می‌کند که بازه تابستانی شامل ۶ هفته آموزش و ۱ هفته امتحانات است (بند ۱۳).",
+          "verifier_name": "llm-lmstudio"
+        }
+      ]
+    },
+    "sources": [
+      {
+        "doc_id": "all-regulation-001",
+        "chunk_id": "all-regulation-001:a52:p2",
+        "chunk_kind": "article",
+        "retriever": "rerank+node",
+        "score": 0.461,
+        "node_path": "شیوه نامه اجرایی آموزش در کلیه مقاطع > ماده ۵۲ > ۱۳-۷ > ۱-۵۲",
+        "excerpt": "موفقیت به پایان رسانده و برابر ضوابط معین، گواهی یا مدرک تحصیلی مربوطه را دریافت کرده است. ۸. حضوری: شیوه‌ای از پذیرش است که دانشجو به صورت تمام‌وقت در فعالیت‌های تحصیلی دانشگاه شرکت می‌کند. * آموزش مهارتی: آموزشی که برای ارتقای سطح دانش فنی، مهارت‌ها، کارایی و توانایی دانشجو در رشته مربوط برگزار می‌شود. ۹. غیرحضوری: شیوه‌ای از پذیرش است که دانشجو بدون حضور در دانشگاه، فعالیت‌های تحصیلی دارد. ۱۰. نیمه‌حضوری: شیوه‌ای از پذیرش است که بخشی از آموزش آن حضوری و بخش دیگر غیرحضوری به انجام می‌رسد. ۱۱. شهریه‌پرداز: منظور آموزش دانشجو در یک دوره تحصیلی، به ازای پرداخت هزینه‌ها است. * دوره مشترک بین‌الم"
+      }
+    ],
+    "turn": {
+      "status": "complete",
+      "policy_decision": "answer",
+      "policy_confidence": 0.6,
+      "policy_version": "legacy-v6",
+      "retrieval_meta": {
+        "degree": null,
+        "filters_applied": {
+          "status": "current"
+        },
+        "filter_fallback": false,
+        "filtered_count": 32,
+        "query_expanded": false,
+        "node_aware": true,
+        "node_aware_pool_k": 32,
+        "node_aware_candidates": 32,
+        "node_aware_rerank": "rerank",
+        "curriculum_expand": {
+          "doc_id": "master-curriculum-001",
+          "groups": [
+            "تخصصی اختیاری",
+            "دروس تخصصی کارشناسی یا تحصیلات تکمیلی سایر رشته ها و گرایش ها"
+          ],
+          "mode": "all",
+          "drops": 0
+        }
+      },
+      "error_code": null
+    },
+    "db_message": {
+      "prompt_id": "policy.live",
+      "prompt_version": "legacy-v6",
+      "mock": false,
+      "content_len": 289,
+      "created_at": "2026-12-29 11:27:04.460239"
+    }
+  },
+  {
+    "label": "Q33_form_version",
+    "q": "کدام نسخه فرم درخواست برگزاری سمینار دکتری جدیدتر است و چه تفاوتی با نسخه قبلی دارد؟",
+    "elapsed": 9.7,
+    "session_id": 844,
+    "message_id": 1740,
+    "turn_id": 870,
+    "mock": false,
+    "prompt_id": "policy.live",
+    "prompt_version": "legacy-v6",
+    "policy_version": "legacy-v6",
+    "policy_decision": "answer",
+    "truncated": false,
+    "answer": "در مستندات موجود، تنها نسخه‌ای که برای فرم درخواست برگزاری سمینار دکتری ذکر شده، نسخه ۱۳۹۳ است [1]. اطلاعات دقیقی در مورد نسخه‌های جدیدتر یا تفاوت‌های بین نسخه‌ها ارائه نشده است.\n\nاگر سوال دیگری در زمینه مقررات آموزشی دانشگاه دارید، خوشحال می‌شوم کمک کنم.\n\nآیا مایلید فایل «فرم درخواست برگزاری سمینار دکتری (نسخه ۱۳۹۳)» برایتان ارسال شود؟",
+    "citation_verification": {
+      "mode": "log",
+      "verifier": "llm-lmstudio",
+      "prompt": {
+        "id": "citation.verify",
+        "version": "citation-verify-v1",
+        "sha256": "21952eb37428ba1078454545ad5d264c265ca7ece31da1c05980456434f8a82c"
+      },
+      "claim_count": 1,
+      "pair_count": 1,
+      "status_counts": {
+        "supported": 1,
+        "unsupported": 0,
+        "unknown": 0
+      },
+      "results": [
+        {
+          "claim": "در مستندات موجود، تنها نسخه‌ای که برای فرم درخواست برگزاری سمینار دکتری ذکر شده، نسخه ۱۳۹۳ است [1].",
+          "source_index": 1,
+          "source_doc": "فرم درخواست برگزاری سمینار دکتری (نسخه ۱۳۹۳)",
+          "status": "supported",
+          "reason": "شاهد مستقیماً به وجود فرم درخواست سمینار دکتری با نسخه ۱۳۹۳ اشاره می‌کند.",
+          "verifier_name": "llm-lmstudio"
+        }
+      ]
+    },
+    "sources": [
+      {
+        "doc_id": "doctorate-form-003",
+        "chunk_id": "doctorate-form-003:s001",
+        "chunk_kind": "form",
+        "retriever": "rerank+node",
+        "score": 0.629,
+        "node_path": "فرم درخواست برگزاری سمینار دکتری (نسخه ۱۳۹۳) > فرم: درخواست برگزاری سمینار دکتری - نسخه ۱۳۹۳ — کاربرد: خواهشمند است ترتیبی اتخا",
+        "excerpt": "فرم: درخواست برگزاری سمینار دکتری - نسخه ۱۳۹۳ — کاربرد: خواهشمند است ترتیبی اتخاذ فرمائید موضوع سمینار دانشجو آقای / خانم ................................... به شرح فوق الذکر در جلسه گروه طرح گردد. ضمناً داوران داخلی پروپزال به شرح زیر می باشد: — فیلدها: نام و نام خانوادگی، رشته تحصیلی، شماره دانشجویی، دوره، تعداد واحد های گذرانده، تعدادواحدهای باقیمانده، عنوان سمینار، آدرس، تلفن، تلفن همراه — این سند یک فرم است؛ برای تکمیل باید فایل اصلی دریافت شود."
+      }
+    ],
+    "turn": {
+      "status": "complete",
+      "policy_decision": "answer",
+      "policy_confidence": 0.6,
+      "policy_version": "legacy-v6",
+      "retrieval_meta": {
+        "degree": "doctorate",
+        "filters_applied": {
+          "$and": [
+            {
+              "status": "current"
+            },
+            {
+              "$or": [
+                {
+                  "degree_primary": {
+                    "$in": [
+                      "doctorate"
+                    ]
+                  }
+                },
+                {
+                  "degree_all": true
+                },
+                {
+                  "degree_doctorate": true
+                }
+              ]
+            }
+          ]
+        },
+        "filter_fallback": false,
+        "filtered_count": 32,
+        "query_expanded": false,
+        "node_aware": true,
+        "node_aware_pool_k": 32,
+        "node_aware_candidates": 32,
+        "node_aware_rerank": "rerank"
+      },
+      "error_code": null
+    },
+    "db_message": {
+      "prompt_id": "policy.live",
+      "prompt_version": "legacy-v6",
+      "mock": false,
+      "content_len": 338,
+      "created_at": "2026-12-29 11:27:14.165231"
+    }
+  },
+  {
+    "label": "Q37_electronics_digital",
+    "q": "دروس تخصصی گرایش الکترونیک دیجیتال چیست",
+    "elapsed": 8.7,
+    "session_id": 845,
+    "message_id": 1742,
+    "turn_id": 871,
+    "mock": false,
+    "prompt_id": "policy.live",
+    "prompt_version": "legacy-v6",
+    "policy_version": "legacy-v6",
+    "policy_decision": "clarify",
+    "truncated": false,
+    "answer": "در مجموعه دروس گرایش سیستم هایالكترونیک دیجیتال 1404، ۶ درس تخصصی الزامی وجود دارد که شامل موارد زیر است:\n\n| نام درس | واحد |\n| :--- | :--- |\n| سمینار | ۲ |\n| الکترونیک دیجیتال پیشرفته | ۳ |\n| ریز پردازنده پیشرفته | ۳ |\n| مدارهای ASIC/FPGA | ۳ |\n| شبکه های انتقال داده | ۳ |\n| معماری پیشرفته کامپیوتر | ۳ |\n\nاین اطلاعات بر اساس آیین‌نامه مجموعه دروس گرایش سیستم هایالكترونیک دیجیتال 1404 ارائه شده است. اگر در مورد سایر موارد آموزشی یا مقررات دانشگاه سوالی دارید، خوشحال می‌شوم کمک کنم.",
+    "citation_verification": {
+      "mode": "log",
+      "verifier": "llm-lmstudio",
+      "prompt": {
+        "id": "citation.verify",
+        "version": "citation-verify-v1",
+        "sha256": "21952eb37428ba1078454545ad5d264c265ca7ece31da1c05980456434f8a82c"
+      },
+      "claim_count": 0,
+      "pair_count": 0,
+      "status_counts": {
+        "supported": 0,
+        "unsupported": 0,
+        "unknown": 0
+      },
+      "results": []
+    },
+    "sources": [],
+    "turn": {
+      "status": "complete",
+      "policy_decision": "clarify",
+      "policy_confidence": 0.45,
+      "policy_version": "legacy-v6",
+      "retrieval_meta": {
+        "degree": null,
+        "filters_applied": {
+          "status": "current"
+        },
+        "filter_fallback": false,
+        "filtered_count": 32,
+        "query_expanded": false,
+        "node_aware": true,
+        "node_aware_pool_k": 32,
+        "node_aware_candidates": 32,
+        "node_aware_rerank": "rerank",
+        "curriculum_expand": {
+          "doc_id": "master-curriculum-007",
+          "groups": [
+            "تخصصی الزامی"
+          ],
+          "mode": "groups",
+          "drops": 4
+        }
+      },
+      "error_code": null
+    },
+    "db_message": {
+      "prompt_id": "policy.live",
+      "prompt_version": "legacy-v6",
+      "mock": false,
+      "content_len": 486,
+      "created_at": "2026-12-29 11:27:22.841833"
+    }
+  },
+  {
+    "label": "Q39_electronics_bachelor",
+    "q": "دروس تخصصی الزامی گرایش الکترونیک کارشناسی چیست",
+    "elapsed": 34.6,
+    "session_id": 846,
+    "message_id": 1744,
+    "turn_id": 872,
+    "mock": false,
+    "prompt_id": "policy.live",
+    "prompt_version": "legacy-v6",
+    "policy_version": "legacy-v6",
+    "policy_decision": "clarify",
+    "truncated": true,
+    "answer": "در آیین‌نامه فهرست دروس کارشناسی مهندسی برق - گرایش الکترونیک (ورودی ۱۴۰۰ و مابعد)، دروس تخصصی الزامی به دو گروه تقسیم می‌شوند: دروس مشترک بین همه بسته‌های تخصصی و دروس مختص هر بسته تخصصی.\n\n| نوع درس | عنوان درس | واحد |\n| :--- | :--- | :--- |\n| **دروس تخصصی الزامی (مشترک)** | زبان تخصصی برق | ۲ |\n| **دروس تخصصی الزامی (مشترک)** | نقشه کشی مهندسی | ۱ |\n| **دروس تخصصی الزامی (مشترک)** | کارگاه برق | ۱ |\n| **دروس تخصصی الزامی (مشترک)** | ریاضیات مهندسی | ۳ |\n| **دروس تخصصی الزامی (مشترک)** | آشنایی با مهندسی برق | ۱ |\n| **دروس تخصصی الزامی (مشترک)** | مدارهای الکتریکی (۱) | ۳ |\n| **دروس تخصصی الزامی (مشترک)** | مدارهای الکتریکی (۲) | ۲ |\n| **دروس تخصصی الزامی (مشترک)** | الکترومغناطیس | ۳ |\n| **دروس تخصصی الزامی (مشترک)** | سیگنال ها و سیستم ها | ۳ |\n| **دروس تخصصی الزامی (مشترک)** | سیستم‌های کنترل خطی | ۳ |\n| **دروس تخصصی الزامی (مشترک)** | الکترونیک (۱) | ۳ |\n| **دروس تخصصی الزامی (مشترک)** | الکترونیک (۲) | ۳ |\n| **دروس تخصصی الزامی (مشترک)** | ماشینهای الکتریکی (۱) | ۳ |\n| **دروس تخصصی الزامی (مشترک)** | ماشینهای الکتریکی (۲) | ۳ |\n| **دروس تخصصی الزامی (مشترک)** | اصول سیستم های مخابراتی | ۳ |\n| **دروس تخصصی الزامی (مشترک)** | تحلیل سیستم های انرژی الکتریکی (۱) | ۳ |\n| **دروس تخصصی الزامی (مشترک)** | سیستم های دیجیتال (۱) | ۳ |\n| **دروس تخصصی الزامی (مشترک)** | سیستم های دیجیتال (۲) | ۳ |\n| **دروس تخصصی الزامی (مشترک)** | آز مدارهای الکتریکی و اندازه گیری | ۱ |\n| **دروس تخصصی الزامی (مشترک)** | آز ماشین های الکتریکی (۱) | ۱ |\n| **دروس تخصصی الزامی (مشترک)** | آز الکترونیک ۱ و ۲ | ۱ |\n| **دروس تخصصی الزامی (مشترک)** | آز سیستم های کنترل خطی (۱) | ۱ |\n| **دروس تخصصی الزامی (مشترک)** | آز سیستم­های دیجیتال (۱) | ۱ |\n| **دروس تخصصی الزامی (مشترک)** | اقتصاد مهندسی | ۳ |\n| **دروس تخصصی الزامی (مختص هر بسته تخصصی)** | الکترونیک ۳ | ۳ |\n| **دروس تخصصی الزامی (مختص هر بسته تخصصی)** | سیستم های ریزپردازنده ای | ۳ |\n| **دروس تخصصی الزامی (مختص هر بسته تخصصی)** | مدارهای پالس و دیجیتال | ۳ |\n| **دروس تخصصی الزامی (مختص هر بسته تخصصی)** | فیزیک الکترونیک | ۳ |\n| **دروس تخصصی الزامی (مختص هر بسته تخصصی)** | آز الکترونیک ۳ | ۱ |\n| **دروس تخصصی الزامی (مختص هر بسته تخصصی)** | آز مدارهای پالس و دیجیتال | ۱ |\n| **دروس تخصصی الزامی (مختص هر بسته تخصصی)** | آز مدارهای مخابراتی | ۱ |\n| **دروس تخصصی الزامی (مختص هر بسته تخصصی)** | آز الکترونیک صنعتی | ۱ |\n| **دروس تخصصی الزامی (مختص هر بسته تخصصی)** | درایوهای الکتریکی | ۳ |\n| **دروس تخصصی الزامی (مختص هر بسته تخصصی)** | آز درایوهای الکتریکی | ۱ |\n| **دروس تخصصی الزامی (مختص هر بسته تخصصی)** | طرح خطوط هوایی انتقال انرژی الکتریکی و پروژه | ۳ |\n| **دروس تخصصی الزامی (مختص هر بسته تخصصی)** | طرح پستهای فشار قوی و پروژه | ۳ |\n| **دروس تخصصی الزامی (",
+    "citation_verification": {
+      "mode": "log",
+      "verifier": "llm-lmstudio",
+      "prompt": {
+        "id": "citation.verify",
+        "version": "citation-verify-v1",
+        "sha256": "21952eb37428ba1078454545ad5d264c265ca7ece31da1c05980456434f8a82c"
+      },
+      "claim_count": 0,
+      "pair_count": 0,
+      "status_counts": {
+        "supported": 0,
+        "unsupported": 0,
+        "unknown": 0
+      },
+      "results": []
+    },
+    "sources": [],
+    "turn": {
+      "status": "complete",
+      "policy_decision": "clarify",
+      "policy_confidence": 0.45,
+      "policy_version": "legacy-v6",
+      "retrieval_meta": {
+        "degree": "bachelor",
+        "filters_applied": {
+          "$and": [
+            {
+              "status": "current"
+            },
+            {
+              "$or": [
+                {
+                  "degree_primary": {
+                    "$in": [
+                      "bachelor"
+                    ]
+                  }
+                },
+                {
+                  "degree_all": true
+                },
+                {
+                  "degree_bachelor": true
+                }
+              ]
+            }
+          ]
+        },
+        "filter_fallback": false,
+        "filtered_count": 32,
+        "query_expanded": false,
+        "node_aware": true,
+        "node_aware_pool_k": 32,
+        "node_aware_candidates": 32,
+        "node_aware_rerank": "rerank",
+        "curriculum_expand": {
+          "doc_id": "bachelor-curriculum-004",
+          "groups": [
+            "تخصصی الزامی — مشترک",
+            "تخصصی الزامی — مختص بسته"
+          ],
+          "mode": "groups",
+          "drops": 4
+        }
+      },
+      "error_code": null
+    },
+    "db_message": {
+      "prompt_id": "policy.live",
+      "prompt_version": "legacy-v6",
+      "mock": false,
+      "content_len": 2626,
+      "created_at": "2026-12-29 11:27:57.457962"
+    }
+  },
+  {
+    "label": "clarify_turn1",
+    "q": "جدول دروس کارشناسی چیست",
+    "elapsed": 6.2,
+    "session_id": 847,
+    "message_id": 1746,
+    "turn_id": 873,
+    "mock": false,
+    "prompt_id": "policy.live",
+    "prompt_version": "legacy-v6",
+    "policy_version": "legacy-v6",
+    "policy_decision": "clarify",
+    "truncated": false,
+    "answer": "لطفاً مشخص کنید که در مورد کدام گرایش مهندسی برق سوال دارید تا بتوانم جدول دروس مربوطه را برای شما ارائه دهم. من در زمینه مقررات آموزشی دانشگاه کمک می‌کنم.",
+    "citation_verification": {
+      "mode": "log",
+      "verifier": "llm-lmstudio",
+      "prompt": {
+        "id": "citation.verify",
+        "version": "citation-verify-v1",
+        "sha256": "21952eb37428ba1078454545ad5d264c265ca7ece31da1c05980456434f8a82c"
+      },
+      "claim_count": 0,
+      "pair_count": 0,
+      "status_counts": {
+        "supported": 0,
+        "unsupported": 0,
+        "unknown": 0
+      },
+      "results": []
+    },
+    "sources": [],
+    "turn": {
+      "status": "complete",
+      "policy_decision": "clarify",
+      "policy_confidence": 0.45,
+      "policy_version": "legacy-v6",
+      "retrieval_meta": {
+        "degree": "bachelor",
+        "filters_applied": {
+          "$and": [
+            {
+              "status": "current"
+            },
+            {
+              "$or": [
+                {
+                  "degree_primary": {
+                    "$in": [
+                      "bachelor"
+                    ]
+                  }
+                },
+                {
+                  "degree_all": true
+                },
+                {
+                  "degree_bachelor": true
+                }
+              ]
+            }
+          ]
+        },
+        "filter_fallback": false,
+        "filtered_count": 32,
+        "query_expanded": false,
+        "node_aware": true,
+        "node_aware_pool_k": 32,
+        "node_aware_candidates": 32,
+        "node_aware_rerank": "rerank"
+      },
+      "error_code": null
+    },
+    "db_message": {
+      "prompt_id": "policy.live",
+      "prompt_version": "legacy-v6",
+      "mock": false,
+      "content_len": 155,
+      "created_at": "2026-12-29 11:28:03.688103"
+    }
+  },
+  {
+    "label": "clarify_turn2",
+    "q": "گرایش کنترل",
+    "elapsed": 10.1,
+    "session_id": 847,
+    "message_id": 1748,
+    "turn_id": 874,
+    "mock": false,
+    "prompt_id": "policy.live",
+    "prompt_version": "legacy-v6",
+    "policy_version": "legacy-v6",
+    "policy_decision": "clarify",
+    "truncated": false,
+    "answer": "لطفاً مشخص کنید که در مورد کدام گرایش مهندسی برق سوال دارید تا بتوانم جدول دروس مربوطه را برای شما ارائه دهم. من در زمینه مقررات آموزشی دانشگاه کمک می‌کنم.",
+    "citation_verification": {
+      "mode": "log",
+      "verifier": "llm-lmstudio",
+      "prompt": {
+        "id": "citation.verify",
+        "version": "citation-verify-v1",
+        "sha256": "21952eb37428ba1078454545ad5d264c265ca7ece31da1c05980456434f8a82c"
+      },
+      "claim_count": 0,
+      "pair_count": 0,
+      "status_counts": {
+        "supported": 0,
+        "unsupported": 0,
+        "unknown": 0
+      },
+      "results": []
+    },
+    "sources": [],
+    "turn": {
+      "status": "complete",
+      "policy_decision": "clarify",
+      "policy_confidence": 0.45,
+      "policy_version": "legacy-v6",
+      "retrieval_meta": {
+        "degree": null,
+        "filters_applied": {
+          "status": "current"
+        },
+        "filter_fallback": false,
+        "filtered_count": 32,
+        "query_expanded": false,
+        "node_aware": true,
+        "node_aware_pool_k": 32,
+        "node_aware_rerank": "rerank",
+        "curriculum_expand": {
+          "doc_id": "bachelor-curriculum-009",
+          "groups": [
+            "دروس عمومی",
+            "دروس پایه",
+            "تخصصی الزامی — مشترک",
+            "تخصصی الزامی — مختص بسته",
+            "تخصصی اختیاری",
+            "دروس مهارتی-اشتغال‌پذیری",
+            "پروژه"
+          ],
+          "mode": "all",
+          "drops": 4
+        }
+      },
+      "error_code": null
+    },
+    "db_message": {
+      "prompt_id": "policy.live",
+      "prompt_version": "legacy-v6",
+      "mock": false,
+      "content_len": 155,
+      "created_at": "2026-12-29 11:28:13.838760"
+    }
+  }
+]

@@ -48,8 +48,9 @@ logger = logging.getLogger("rag_service")
 
 
 # Locked best-known retrieval architecture (Phase-1 result): Adaptive +
-# Hybrid 0.5/0.5 + BGE-M3 + BGE-reranker-v2-m3. The web app overrides these on
-# every settings save, so this is just a sensible standalone default.
+# Hybrid 0.5/0.5 + ParsBERT (bert-fa-base) + SaforA reranker. The web app
+# overrides these on every settings save, so this is just a sensible standalone
+# default (and avoids downloading unused BGE models on CPU-only servers).
 DEFAULT_SETTINGS: Dict[str, Any] = {
     "chunking_strategy": "adaptive",
     "chunking_mode": "auto",
@@ -61,8 +62,8 @@ DEFAULT_SETTINGS: Dict[str, Any] = {
     "rerank_top_k": 4,
     "dense_weight": 0.5,
     "sparse_weight": 0.5,
-    "reranker_model": "BAAI/bge-reranker-v2-m3",
-    "embedding_model": "BAAI/bge-m3",
+    "reranker_model": "safora/reranker-xlm-roberta-large",
+    "embedding_model": "HooshvareLab/bert-fa-base-uncased",
     "agent_mode_default": "rag",
     "temperature": 0.2,
 }

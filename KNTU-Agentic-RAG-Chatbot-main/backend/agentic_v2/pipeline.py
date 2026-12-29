@@ -34,13 +34,14 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import re
 import time
 from typing import Any, AsyncIterator, Dict, List, Optional, Tuple
 
 import config
 from database import SessionLocal
 from models import ChatMessage
-from services import llm_client, node_rerank, observability, query_router, rag_remote, settings_service, system_events, token_budget
+from services import curriculum_service, llm_client, node_rerank, observability, query_expansion, query_router, rag_remote, settings_service, system_events, token_budget
 from services.cache import MISS, TTLCache
 from agentic_v2 import citation_verifier as cv
 from agentic_v2 import evidence
@@ -63,6 +64,37 @@ BUFFER_MESSAGES = 6
 _CONDENSE_TEMPERATURE = 0.0
 _CONDENSE_MAX_TOKENS = 128
 _CONDENSE_CACHE = TTLCache(ttl_seconds=300.0, max_entries=128)
+
+# A new, self-contained question must not inherit the previous assistant answer
+# in the policy prompt (the small policy model otherwise copies it even when
+# the new evidence contradicts it).  History is kept only for short fragments
+# and messages with explicit references to the previous turn.
+_REFERENTIAL_HISTORY_RE = re.compile(
+    r"(?<![\w])(?:این|آن|همان|همین|مگه|مگر|چرا|میگی|می‌گی|گفتی|گفتید|"
+    r"جواب|پاسخ|همچنین|ادامه|دیگه|دیگر|همون|"
+    r"این‌طور|آن‌طور)(?![\w])"
+)
+_CONTINUATION_START_RE = re.compile(r"^\s*(?:و|یا|پس|اما|ولی|در\s*ضمن)\s+")
+
+
+def policy_history(
+    question: str, history: Optional[List[Dict[str, str]]]
+) -> List[Dict[str, str]]:
+    """Return the prior turns that should accompany this question in the policy prompt."""
+    items = list(history or [])
+    if not items:
+        return []
+    text = " ".join(str(question or "").split())
+    if not text:
+        return []
+    words = text.split()
+    if len(words) <= 3 or len(text) <= 24:
+        return items
+    if _CONTINUATION_START_RE.match(text):
+        return items
+    if _REFERENTIAL_HISTORY_RE.search(text):
+        return items
+    return []
 
 
 def clear_condense_cache() -> None:
@@ -337,7 +369,8 @@ async def _node_rerank_candidates(
         for source in sources
     ]
     try:
-        data = await rag_remote.rerank([question], passages)
+        rerank_question = query_expansion.expand_search_query(question)
+        data = await rag_remote.rerank([rerank_question], passages)
         matrix = data.get("scores") or []
         if not matrix or len(matrix[0]) != len(sources):
             raise rag_remote.RemoteUnavailable("malformed /rerank response")
@@ -431,6 +464,18 @@ async def collect_evidence(
         _node_aware_settings()
     )
 
+    def _expand_curriculum(
+        selected: List[Dict[str, Any]],
+        retrieval_meta: Optional[Dict[str, Any]],
+    ) -> Tuple[List[Dict[str, Any]], Optional[Dict[str, Any]]]:
+        expanded, meta = curriculum_service.expand_sources(
+            question, selected, history=history
+        )
+        if meta:
+            retrieval_meta = dict(retrieval_meta or {})
+            retrieval_meta["curriculum_expand"] = meta
+        return expanded, retrieval_meta
+
     if condensed is None:
         if node_aware:
             selected, retrieval_meta = await _node_aware_single_evidence(
@@ -439,12 +484,15 @@ async def collect_evidence(
                 rerank_k=rerank_k,
                 student_facts=student_facts,
             )
+            selected, retrieval_meta = _expand_curriculum(selected, retrieval_meta)
             return {
                 "sources": selected,
                 "condensed": None,
                 "fusion": "single",
                 "pool_size": int(
-                    retrieval_meta.get("node_aware_candidates", len(selected))
+                    (retrieval_meta or {}).get(
+                        "node_aware_candidates", len(selected)
+                    )
                 ),
                 "retrieval": retrieval_meta,
             }
@@ -454,8 +502,11 @@ async def collect_evidence(
             question, "rag", top_k=per_search_budget, student_facts=student_facts
         )
         qualified = [s for s in primary if float(s.get("score") or 0.0) >= fusion.TAU]
+        selected, retrieval_meta = _expand_curriculum(
+            qualified[:rerank_k], retrieval_meta
+        )
         return {
-            "sources": qualified[:rerank_k],
+            "sources": selected,
             "condensed": None,
             "fusion": "single",
             "pool_size": len(primary),
@@ -518,7 +569,13 @@ async def collect_evidence(
                 ]
             else:
                 passages = [s.get("excerpt") or "" for s in pool]
-            data = await rag_remote.rerank([question, condensed], passages)
+            data = await rag_remote.rerank(
+                [
+                    query_expansion.expand_search_query(question),
+                    query_expansion.expand_search_query(condensed),
+                ],
+                passages,
+            )
             observability.log_stage(
                 "rerank", time.perf_counter() - rerank_started, pool=len(pool)
             )
@@ -544,6 +601,11 @@ async def collect_evidence(
                 boosts=boosts,
                 dedup_mode=dedup_mode,
             )
+            rerank_label = (
+                "rerank+node" if node_aware and node_boost_alpha else "rerank"
+            )
+            for item in selected:
+                item["retriever"] = rerank_label
             mode = "anchored"
         except rag_remote.RemoteUnavailable as exc:
             system_events.record(
@@ -575,6 +637,15 @@ async def collect_evidence(
             ][:rerank_k]
         mode = "single"
 
+    if node_aware and isinstance(retrieval_meta, dict):
+        retrieval_meta = dict(retrieval_meta)
+        retrieval_meta.setdefault("node_aware", True)
+        retrieval_meta.setdefault("node_aware_pool_k", search_k)
+        if mode == "anchored":
+            retrieval_meta.setdefault("node_aware_rerank", "rerank")
+        elif mode == "rrf":
+            retrieval_meta.setdefault("node_aware_rerank", "fallback_rrf")
+    selected, retrieval_meta = _expand_curriculum(selected, retrieval_meta)
     return {
         "sources": selected,
         "condensed": condensed,
@@ -639,6 +710,9 @@ async def answer_events(
 
     # 0) short-term memory supplied by the turn context (no DB here)
     history = list(history or [])
+    # Self-contained questions do not carry prior turns into retrieval
+    # condensation or the policy prompt; short/referential follow-ups do.
+    history = policy_history(question, history)
     structured_mode = str(getattr(config, "STRUCTURED_POLICY_MODE", "shadow")).lower()
     if structured_mode not in ("off", "shadow", "enforce"):
         structured_mode = "shadow"

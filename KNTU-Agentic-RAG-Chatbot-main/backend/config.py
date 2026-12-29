@@ -47,6 +47,12 @@ DATASET_MANIFEST = DATASET_DIR / "manifest.csv"
 DATASET_ARTICLES = DATASET_DIR / "knowledge" / "articles.jsonl"
 DATASET_OUTLINE = DATASET_DIR / "knowledge" / "outline.jsonl"
 DATASET_CHUNKS = DATASET_DIR / "knowledge" / "chunks.jsonl"
+DATASET_TABLE_CHUNKS = Path(
+    os.environ.get(
+        "KNTU_TABLE_CHUNKS",
+        str(DATASET_DIR / "knowledge_table_v2" / "chunks_table.jsonl"),
+    )
+).expanduser()
 DATASET_FORMS_REGISTRY = Path(
     os.environ.get(
         "KNTU_FORMS_REGISTRY",
@@ -442,6 +448,9 @@ def remote_enabled() -> bool:
 LMSTUDIO_BASE_URL = os.environ.get("LMSTUDIO_BASE_URL", "http://localhost:1234/v1").rstrip("/")
 LMSTUDIO_MODEL = os.environ.get("LMSTUDIO_MODEL", "gemma-4-e4b")
 LMSTUDIO_TIMEOUT = float(os.environ.get("LMSTUDIO_TIMEOUT", "120"))
+# Optional OpenAI-compatible reasoning control (e.g. "none" for Gemma on
+# AvalAI so reasoning tokens do not consume max_tokens/latency). Empty = omit.
+LLM_REASONING_EFFORT = os.environ.get("LLM_REASONING_EFFORT", "").strip()
 # #6: bound the wait for the FIRST streamed token separately from the overall
 # read timeout. If no content token arrives within this window, the stream is
 # aborted with reason="first_token_timeout" so the turn falls back/fails fast

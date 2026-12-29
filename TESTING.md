@@ -115,10 +115,10 @@ python dataset-audit\verify_dataset.py
 
 Expected invariants:
 
-- 183 manifest rows and 183 unique `doc_id` values;
+- 184 manifest rows and 184 unique `doc_id` values;
 - every `md_path` and `source_path` resolves;
-- 1,861 chunks, none with an empty `chunk_id` or `text`;
-- 123 articles / 197 notes;
+- 1,879 chunks, none with an empty `chunk_id` or `text`;
+- 139 articles / 197 notes;
 - one duplicate document is flagged, not silently removed.
 
 Optional indexing/export checks:

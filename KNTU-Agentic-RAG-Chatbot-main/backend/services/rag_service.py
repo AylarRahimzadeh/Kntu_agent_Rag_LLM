@@ -28,7 +28,7 @@ import time
 from typing import Any, Dict, List, Optional
 
 import config
-from services import forms_service, generation_service, observability, query_router, rag_remote, settings_service, system_events, token_budget
+from services import forms_service, generation_service, observability, query_expansion, query_router, rag_remote, settings_service, system_events, token_budget
 from agentic_v2 import citation_verifier as cv
 
 logger = logging.getLogger(__name__)
@@ -492,6 +492,7 @@ async def _search_real(
     """
     degree = _resolve_degree(question, student_facts)
     filters = _degree_filter(degree) if degree else {"status": "current"}
+    search_question = query_expansion.expand_search_query(question)
 
     async def _call_search(filters_: dict) -> Dict[str, Any]:
         # `rerank` is forwarded only when the caller decides; omitting it keeps
@@ -500,7 +501,7 @@ async def _search_real(
         if rerank is not None:
             kwargs["rerank"] = rerank
         return await rag_remote.search(
-            question, top_k=top_k, agent_mode=agent_mode, **kwargs
+            search_question, top_k=top_k, agent_mode=agent_mode, **kwargs
         )
 
     _search_started = time.perf_counter()
@@ -519,6 +520,7 @@ async def _search_real(
         "filters_applied": filters,
         "filter_fallback": False,
         "filtered_count": len(sources),
+        "query_expanded": search_question != question,
     }
 
     if degree and not sources:
@@ -1136,6 +1138,7 @@ async def get_answer(
     usage = None
     prompt = None
     policy = None
+    retrieval = None
     truncated = False
     finish_reason = None
     citation_verification = None
@@ -1153,6 +1156,8 @@ async def get_answer(
                 prompt = payload["prompt"]
             if payload.get("policy") is not None:
                 policy = payload["policy"]
+            if payload.get("retrieval") is not None:
+                retrieval = payload["retrieval"]
         elif kind == "final":
             answer = payload["answer"]
             # v2 reveals the cited-only sources on `final`; the stable pipeline
@@ -1177,8 +1182,11 @@ async def get_answer(
                 attachments = payload["attachments"]
             if payload.get("form_offers") is not None:
                 form_offers = payload["form_offers"]
+            if payload.get("retrieval") is not None:
+                retrieval = payload["retrieval"]
     return {"answer": answer, "sources": sources, "agent_steps": agent_steps,
             "mock": mock, "usage": usage, "prompt": prompt, "policy": policy,
+            "retrieval": retrieval,
             "truncated": truncated, "finish_reason": finish_reason,
             "citation_verification": citation_verification,
             "attachments": attachments, "form_offers": form_offers}

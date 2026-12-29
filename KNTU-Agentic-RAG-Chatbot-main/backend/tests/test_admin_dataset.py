@@ -18,11 +18,11 @@ def _client() -> TestClient:
     return TestClient(main.app)
 
 
-def test_dataset_list_has_183_documents():
+def test_dataset_list_has_184_documents():
     response = _client().get("/api/admin/dataset?page_size=10", headers=HEADERS)
     assert response.status_code == 200
     data = response.json()
-    assert data["facets"]["total"] == 183
+    assert data["facets"]["total"] == 184
     assert len(data["items"]) == 10
 
 

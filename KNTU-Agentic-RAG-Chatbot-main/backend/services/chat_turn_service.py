@@ -16,6 +16,7 @@ the same contract can be reused by future workers/tests.
 
 from __future__ import annotations
 
+import json
 import logging
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
@@ -347,6 +348,7 @@ def set_turn_status(
     policy_version: Optional[str] = None,
     truncated: Optional[bool] = None,
     finish_reason: Optional[str] = None,
+    retrieval_meta: Optional[Dict[str, Any]] = None,
 ) -> bool:
     """Move a turn to a new status in its own short transaction."""
     db = SessionLocal()
@@ -371,6 +373,13 @@ def set_turn_status(
             turn.truncated = bool(truncated)
         if finish_reason is not None:
             turn.finish_reason = str(finish_reason)[:32]
+        if retrieval_meta is not None:
+            try:
+                turn.retrieval_meta = json.dumps(
+                    retrieval_meta, ensure_ascii=False, default=str
+                )[:20000]
+            except (TypeError, ValueError):
+                logger.warning("could not serialize retrieval metadata", exc_info=True)
         if usage:
             turn.prompt_tokens = usage.get("prompt_tokens")
             turn.completion_tokens = usage.get("completion_tokens")
@@ -408,6 +417,12 @@ def get_turn(turn_id: int) -> Optional[Dict[str, Any]]:
         turn = db.get(ChatTurn, turn_id)
         if turn is None:
             return None
+        retrieval = None
+        if turn.retrieval_meta:
+            try:
+                retrieval = json.loads(turn.retrieval_meta)
+            except ValueError:
+                retrieval = None
         return {
             "id": turn.id,
             "session_id": turn.session_id,
@@ -421,6 +436,7 @@ def get_turn(turn_id: int) -> Optional[Dict[str, Any]]:
             "policy_version": turn.policy_version,
             "truncated": turn.truncated,
             "finish_reason": turn.finish_reason,
+            "retrieval_meta": retrieval,
         }
     finally:
         db.rollback()

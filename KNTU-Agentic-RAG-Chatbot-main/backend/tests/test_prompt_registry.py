@@ -32,6 +32,7 @@ def test_every_spec_has_the_required_fields():
         assert spec.version in (
             registry.LEGACY_VERSION,
             registry.CURRENT_VERSION,
+            registry.POLICY_VERSION,
             registry.STRUCTURED_POLICY_VERSION,
             registry.EVIDENCE_SUFFICIENCY_VERSION,
             registry.CITATION_VERIFY_VERSION,
@@ -48,9 +49,10 @@ def test_every_spec_has_the_required_fields():
 
 def test_memory_sanitization_bumped_the_live_prompt_version():
     assert registry.CURRENT_VERSION == "legacy-v4"
+    assert registry.POLICY_VERSION == "legacy-v6"
     assert registry.LEGACY_VERSION == "legacy-v1"
     assert registry.CITATION_SPEC.version == registry.CURRENT_VERSION
-    assert registry.POLICY_SPEC.version == registry.CURRENT_VERSION
+    assert registry.POLICY_SPEC.version == registry.POLICY_VERSION
     assert registry.CONDENSE_SPEC.version == registry.LEGACY_VERSION
     assert registry.CITATION_SPEC.features["memory_sanitized"] is True
     assert registry.POLICY_SPEC.features["memory_sanitized"] is True
@@ -58,6 +60,8 @@ def test_memory_sanitization_bumped_the_live_prompt_version():
     assert registry.POLICY_SPEC.features["source_validity"] is True
     assert registry.CITATION_SPEC.features["source_data_rule"] is True
     assert registry.POLICY_SPEC.features["source_data_rule"] is True
+    assert registry.POLICY_SPEC.features["list_completeness"] is True
+    assert registry.POLICY_SPEC.features["previous_answer_rule"] is True
 
 
 def test_legacy_template_is_retained_as_fallback():
@@ -68,18 +72,52 @@ def test_legacy_template_is_retained_as_fallback():
             summary="s", history="h", q="q", evidence="e", claim="c",
         )
     assert registry.CITATION_SPEC.legacy_template == registry.CITATION_TEMPLATE_V3
-    assert registry.POLICY_SPEC.legacy_template == registry.POLICY_TEMPLATE_V3
+    assert registry.POLICY_SPEC.legacy_template == registry.POLICY_TEMPLATE_V5
     assert registry.CONDENSE_SPEC.legacy_template == registry.CONDENSE_SPEC.template
 
 
 def test_structured_policy_spec_is_json_only_and_retains_free_text_legacy():
     spec = registry.get_prompt_spec("policy.structured")
-    assert spec.version == "policy-structured-v1"
+    assert spec.version == "policy-structured-v3"
     assert spec.features["structured_output"] is True
     assert "answer_markdown" in spec.template
     assert "decision" in spec.template
-    assert spec.legacy_template == registry.POLICY_TEMPLATE_V4
-    assert registry.POLICY_SPEC.template == registry.POLICY_TEMPLATE_V4
+    assert spec.legacy_template == registry.STRUCTURED_POLICY_TEMPLATE_V2
+    assert registry.POLICY_SPEC.template == registry.POLICY_TEMPLATE_V6
+    assert registry.STRUCTURED_POLICY_TEMPLATE_V1 == (
+        registry.POLICY_TEMPLATE_V4 + registry.STRUCTURED_OUTPUT_CONTRACT
+    )
+    assert registry.STRUCTURED_POLICY_TEMPLATE_V2 == (
+        registry.POLICY_TEMPLATE_V5 + registry.STRUCTURED_OUTPUT_CONTRACT
+    )
+    assert spec.template == (
+        registry.POLICY_TEMPLATE_V6 + registry.STRUCTURED_OUTPUT_CONTRACT
+    )
+
+
+def test_policy_v5_rules_cover_lists_numbers_and_previous_answers():
+    for template in (
+        registry.POLICY_SPEC.template,
+        registry.STRUCTURED_POLICY_SPEC.template,
+    ):
+        assert registry.POLICY_V5_LIST_RULE in template
+        assert registry.POLICY_V5_PREVIOUS_ANSWER_RULE in template
+        assert "پرسشِ متقابلِ صرف" in template
+        assert "صفر تا ۲۰" in template
+    assert registry.POLICY_V5_PREVIOUS_ANSWER_RULE not in registry.POLICY_TEMPLATE_V4
+
+
+def test_policy_v6_rules_cover_evidence_before_clarify_and_no_citation_refusals():
+    for template in (
+        registry.POLICY_SPEC.template,
+        registry.STRUCTURED_POLICY_SPEC.template,
+    ):
+        assert registry.POLICY_V6_CLARIFY_RULE in template
+        assert registry.POLICY_V6_NO_CITATION_RULE in template
+        assert "پیش از پرسش شفاف\u200cساز" in template
+        assert "هیچ [i] نده و استناد نکن" in template
+    assert registry.POLICY_V6_CLARIFY_RULE not in registry.POLICY_TEMPLATE_V5
+    assert registry.POLICY_V6_NO_CITATION_RULE not in registry.POLICY_TEMPLATE_V5
 
 
 def test_status_and_source_data_rules_are_in_both_live_templates():

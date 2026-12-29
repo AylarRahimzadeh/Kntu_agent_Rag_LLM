@@ -1,9 +1,9 @@
 {
- "documents": 183,
- "with_markdown": 183,
+ "documents": 184,
+ "with_markdown": 184,
  "by_degree": {
   "all": 7,
-  "bachelor": 17,
+  "bachelor": 18,
   "doctorate": 28,
   "master": 129,
   "bachelor|master": 1,
@@ -11,7 +11,7 @@
  },
  "by_type": {
   "regulation_amendment": 3,
-  "regulation": 8,
+  "regulation": 9,
   "guide": 29,
   "curriculum": 22,
   "form": 27,

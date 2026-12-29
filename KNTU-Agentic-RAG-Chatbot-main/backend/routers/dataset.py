@@ -31,7 +31,7 @@ def list_dataset(
     page_size: int = Query(default=25, ge=1, le=100),
     _: dict = Depends(_require_officer),
 ):
-    """Filtered document list (183 rows from manifest.csv)."""
+    """Filtered document list (184 rows from manifest.csv)."""
     try:
         return dataset_service.list_documents(
             degree=degree,

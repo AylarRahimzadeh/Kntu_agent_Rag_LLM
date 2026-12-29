@@ -1,13 +1,13 @@
 {
-  "article_docs": 8,
+  "article_docs": 9,
   "outline_docs": 174,
-  "articles": 123,
+  "articles": 139,
   "notes": 197,
-  "chunks": 1861,
+  "chunks": 1879,
   "skipped": 1,
   "by_policy": {
     "guide": 29,
-    "regulation": 8,
+    "regulation": 9,
     "regulation_amendment": 2,
     "curriculum": 22,
     "form": 27,
@@ -15,7 +15,7 @@
     "calendar": 1,
     "syllabus": 91
   },
-  "unique_chunk_ids": 1861,
+  "unique_chunk_ids": 1879,
   "phase3_fixes": {
     "duplicate_chunk_ids": 2,
     "page_fixes": 4,

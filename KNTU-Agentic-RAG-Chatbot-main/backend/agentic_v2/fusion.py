@@ -132,15 +132,14 @@ def anchored_select(
     """
     scored = []
     for i, src in enumerate(pool):
-        s = alpha * float(sigma_raw[i]) + (1.0 - alpha) * float(sigma_condensed[i])
-        if boosts is not None and i < len(boosts):
-            s += float(boosts[i])
-        scored.append((s, i, src))
+        base = alpha * float(sigma_raw[i]) + (1.0 - alpha) * float(sigma_condensed[i])
+        boost = float(boosts[i]) if boosts is not None and i < len(boosts) else 0.0
+        scored.append((base + boost, base, boost, i, src))
 
     # Consensus tie-break inside near-equal score windows: provenance count,
     # then the better (lower) first-stage rank in list A.
     def sort_key(item):
-        s, i, _src = item
+        s, _base, _boost, i, _src = item
         return (
             -round(s / EPSILON),  # score bucket (descending)
             -ann[i]["provenance"],  # both-lists first
@@ -151,7 +150,7 @@ def anchored_select(
     selected = []
     limit = max(1, int(rerank_k))
     seen = set()
-    for s, _i, src in scored:
+    for s, base, boost, i, src in scored:
         if dedup_mode and dedup_mode != "none":
             from services import node_rerank
             keys = []
@@ -165,6 +164,9 @@ def anchored_select(
                 seen.add(key)
         out = dict(src)
         out["score"] = round(min(1.0, max(0.0, s)), 3)
+        out["rerank_score"] = round(min(1.0, max(0.0, base)), 4)
+        if boosts is not None and i < len(boosts):
+            out["node_boost"] = round(boost, 4)
         selected.append(out)
         if len(selected) >= limit:
             break

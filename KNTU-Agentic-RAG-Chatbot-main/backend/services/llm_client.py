@@ -109,13 +109,17 @@ def build_payload(
     stream: bool,
 ) -> Dict[str, Any]:
     resolved_model = getattr(config, "LMSTUDIO_MODEL", "") if model is None else model
-    return {
+    payload = {
         "model": resolved_model,
         "messages": messages,
         "temperature": temperature,
         "max_tokens": max_tokens,
         "stream": stream,
     }
+    reasoning_effort = str(getattr(config, "LLM_REASONING_EFFORT", "") or "").strip()
+    if reasoning_effort:
+        payload["reasoning_effort"] = reasoning_effort
+    return payload
 
 
 async def chat(

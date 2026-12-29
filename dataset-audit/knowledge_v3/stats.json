@@ -1,18 +1,18 @@
 {
-  "base_chunks_input": 1861,
-  "base_chunks_output": 1871,
+  "base_chunks_input": 1879,
+  "base_chunks_output": 1889,
   "added_definitions_chunks": 10,
-  "hierarchy_path_present": 1871,
+  "hierarchy_path_present": 1889,
   "hierarchy_source_counts": {
     "amendment_missing_source_item": 6,
-    "article_metadata_title_clause": 341,
+    "article_metadata_title_clause": 358,
     "base_chunk_entity_match": 30,
     "base_chunk_table_header": 89,
     "curriculum_mini_table_header": 253,
     "curriculum_row_table_entity": 604,
     "definitions_section_extracted": 4,
     "derived_chunk_label": 469,
-    "markdown_heading": 39,
+    "markdown_heading": 40,
     "regulation_amendment_body_labels": 2,
     "source_line_numbered_label": 34
   },
@@ -25,7 +25,7 @@
     "grid_simple": 363,
     "row_table": 660
   },
-  "combined_chunks": 4022,
+  "combined_chunks": 4040,
   "output": "D:\\Thesis\\kntu-rag-release\\dataset-audit\\knowledge_v3\\chunks.jsonl",
-  "sha256": "fe5ee230fc3bbcacc35a5627c13213227463b9f6b02352b08ae7bcb89ccd1533"
+  "sha256": "2197647a0f5bb98720cf17f76a4808fdc64ef9a738c01fdee427bc0341f7260b"
 }

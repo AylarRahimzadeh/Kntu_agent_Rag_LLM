@@ -179,7 +179,7 @@ def test_structured_prompt_contains_json_contract():
     assert "citations" in system
     assert "JSON" in system
     assert pp.STRUCTURED_PROMPT_ID == "policy.structured"
-    assert pp.STRUCTURED_PROMPT_VERSION == "policy-structured-v1"
+    assert pp.STRUCTURED_PROMPT_VERSION == "policy-structured-v3"
 
 
 def _run_enforce(monkeypatch, responses):

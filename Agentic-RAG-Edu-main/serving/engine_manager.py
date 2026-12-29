@@ -107,6 +107,9 @@ class EngineManager:
         # (the live-demo flow). docs_dir is still used for doc-name mapping and
         # the explicit POST /index rebuild.
         self._seed_index = seed_index
+        # Build id for the frozen Phase-3 corpus (env-configurable for the v3
+        # table build; defaults to the historical phase3-v1).
+        self._build_id = os.environ.get("RAG_BUILD_ID", "phase3-v1")
         self._phase3_chunks_path = Path(phase3_chunks_path) if phase3_chunks_path else None
         self._docs_dir = Path(docs_dir) if docs_dir else None
         self._work_dir = Path(work_dir)
@@ -338,7 +341,7 @@ class EngineManager:
                 )
                 records = indexer.load_records(self._phase3_chunks_path)
                 result = indexer.index_records(
-                    records, build_id="phase3-v1", replace_all=False,
+                    records, build_id=self._build_id, replace_all=False,
                 )
                 logger.info(
                     "Phase-3 seed complete: %s chunks=%s bm25=%s",
@@ -635,7 +638,7 @@ class EngineManager:
                 )
                 records = indexer.load_records(self._phase3_chunks_path)
                 result = indexer.index_records(
-                    records, build_id="phase3-v1", replace_all=False,
+                    records, build_id=self._build_id, replace_all=False,
                 )
                 return {
                     "indexed_chunks": result["indexed_chunks"],

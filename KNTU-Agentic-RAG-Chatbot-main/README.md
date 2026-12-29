@@ -276,10 +276,10 @@ The chat pipeline also answers questions about the product itself (e.g. «راه
 The frozen KNTU corpus is included in this repository so the app runs end-to-end without a network
 download:
 
-- `../dataset-audit/manifest.csv` - 183 document records (one duplicate flagged);
-- `../dataset-audit/knowledge/` - `articles.jsonl` (123 articles / 197 notes), `outline.jsonl`,
-  `chunks.jsonl` (1,861 chunks), cross-references, and gold questions;
-- `../final_database/` - 183 source PDFs;
+- `../dataset-audit/manifest.csv` - 184 document records (one duplicate flagged);
+- `../dataset-audit/knowledge/` - `articles.jsonl` (139 articles / 197 notes), `outline.jsonl`,
+  `chunks.jsonl` (1,879 chunks), cross-references, and gold questions;
+- `../final_database/` - 184 source PDFs;
 - `../final_database_md/` - the corresponding Markdown and extracted assets.
 
 The dataset is read-only at runtime. See the repository root `README.md` and `dataset-audit/README.md`

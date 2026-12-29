@@ -38,6 +38,7 @@ import {
 } from '../../utils/chatExport'
 
 const PIN_KEY = 'kntu_pinned_sessions'
+const HISTORY_COLLAPSED_KEY = 'kntu_chat_history_collapsed'
 
 function readPinned() {
   try {
@@ -45,6 +46,14 @@ function readPinned() {
     return new Set(Array.isArray(raw) ? raw.map(String) : [])
   } catch {
     return new Set()
+  }
+}
+
+function readHistoryCollapsed() {
+  try {
+    return localStorage.getItem(HISTORY_COLLAPSED_KEY) === '1'
+  } catch {
+    return false
   }
 }
 
@@ -114,6 +123,7 @@ export default function ChatPage({ basePath = '/chat', adminMode = false }) {
   const isSm = useMediaQuery('(min-width: 640px)')
 
   const [panelOpen, setPanelOpen] = useState(false)
+  const [historyCollapsed, setHistoryCollapsed] = useState(readHistoryCollapsed)
   const [search, setSearch] = useState('')
   const [pinned, setPinned] = useState(readPinned)
   const [renameTarget, setRenameTarget] = useState(null)
@@ -213,6 +223,14 @@ export default function ChatPage({ basePath = '/chat', adminMode = false }) {
     startNewSession()
     setPanelOpen(false)
     navigate(basePath, { replace: true })
+  }
+
+  const toggleHistory = () => {
+    setHistoryCollapsed((previous) => {
+      const next = !previous
+      try { localStorage.setItem(HISTORY_COLLAPSED_KEY, next ? '1' : '0') } catch { /* ignore */ }
+      return next
+    })
   }
 
   // Dashboard → chat hand-off (roadmap 1.2): a suggested question arrives in
@@ -480,18 +498,30 @@ export default function ChatPage({ basePath = '/chat', adminMode = false }) {
 
       <div className="flex min-h-0 flex-1 overflow-hidden print:hidden">
         {/* Session rail — desktop lg+ */}
-        <aside className="hidden w-60 flex-shrink-0 flex-col border-e border-borderSubtle bg-surface lg:flex">
-          {sessionList}
-        </aside>
+        {!historyCollapsed && (
+          <aside className="hidden w-60 flex-shrink-0 flex-col border-e border-borderSubtle bg-surface lg:flex">
+            {sessionList}
+          </aside>
+        )}
 
         {/* Conversation column */}
         <div className="flex min-w-0 flex-1 flex-col overflow-hidden bg-page">
           <header className="flex min-h-[56px] items-center gap-2 border-b border-borderSubtle bg-surface px-2 sm:px-3">
             <button
               type="button"
-              onClick={() => setPanelOpen(true)}
-              aria-label="گفتگوهای پیشین"
-              className="inline-flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-lg text-muted ui-hover-icon ui-press lg:hidden"
+              onClick={() => (isLg ? toggleHistory() : setPanelOpen(true))}
+              aria-label={
+                isLg
+                  ? historyCollapsed ? 'بازکردن تاریخچهٔ گفتگوها' : 'جمع‌کردن تاریخچهٔ گفتگوها'
+                  : 'گفتگوهای پیشین'
+              }
+              aria-expanded={isLg ? !historyCollapsed : undefined}
+              title={
+                isLg
+                  ? historyCollapsed ? 'بازکردن تاریخچهٔ گفتگوها' : 'جمع‌کردن تاریخچهٔ گفتگوها'
+                  : 'گفتگوهای پیشین'
+              }
+              className="inline-flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-lg text-muted ui-hover-icon ui-press"
             >
               <ChatBubbleLeftRightIcon className="h-5 w-5" aria-hidden="true" />
             </button>

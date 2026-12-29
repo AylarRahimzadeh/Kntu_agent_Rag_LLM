@@ -173,6 +173,44 @@ def test_source_based_offer_works_for_two_related_forms():
     ]
 
 
+def test_newer_version_question_keeps_newest_even_when_old_source_cited():
+    result = forms_service.build_turn_forms(
+        "کدام نسخه فرم درخواست برگزاری سمینار دکتری جدیدتر است و چه تفاوتی با نسخه قبلی دارد؟",
+        sources=[SEMINAR_OLD],
+        cited_sources_only=True,
+    )
+    assert result["attachments"] == []
+    assert [o["doc_id"] for o in result["form_offers"]] == ["doctorate-form-003"]
+    assert result["form_offers"][0]["version_label"] == "نسخه ۱۳۹۳"
+    assert [v["doc_id"] for v in result["form_offers"][0]["other_versions"]] == [
+        "doctorate-form-004"
+    ]
+
+
+def test_generic_request_with_old_cited_source_still_attaches_newest():
+    result = forms_service.build_turn_forms(
+        "فرم سمینار دکتری رو بفرست",
+        sources=[SEMINAR_OLD],
+        cited_sources_only=True,
+    )
+    assert [a["doc_id"] for a in result["attachments"]] == ["doctorate-form-003"]
+    assert [v["doc_id"] for v in result["attachments"][0]["other_versions"]] == [
+        "doctorate-form-004"
+    ]
+
+
+def test_comparison_with_previous_edition_does_not_flip_offer():
+    result = forms_service.build_turn_forms(
+        "چه تفاوتی بین فرم سمینار دکتری نسخه جدید و نسخه قبلی وجود دارد؟",
+        sources=[SEMINAR_NEW, SEMINAR_OLD],
+        cited_sources_only=True,
+    )
+    assert [o["doc_id"] for o in result["form_offers"]] == ["doctorate-form-003"]
+    assert [v["doc_id"] for v in result["form_offers"][0]["other_versions"]] == [
+        "doctorate-form-004"
+    ]
+
+
 def test_stable_path_ignores_unrelated_form_in_retrieved_sources():
     result = forms_service.build_turn_forms(
         "شرایط مرخصی تحصیلی چیست؟",

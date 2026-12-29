@@ -1,0 +1,23 @@
+{
+  "mode": "deterministic-no-judge",
+  "prompt_version": "legacy-v5",
+  "n_total": 70,
+  "counts": {
+    "PASS": 62,
+    "FAIL": 6,
+    "ERROR": 2
+  },
+  "guard": {
+    "rag_remote_url": "https://unsnap-reapply-confetti.ngrok-free.dev",
+    "engine_collection": "persian_rag__hooshvarelab_bert_fa_base_uncased",
+    "engine_indexed_chunks": 4022,
+    "engine_embedding": "HooshvareLab/bert-fa-base-uncased",
+    "engine_reranker": "safora/reranker-xlm-roberta-large",
+    "canary_sources": 1,
+    "generator_url": "https://unsnap-reapply-confetti.ngrok-free.dev/gen/v1",
+    "generator_models": [
+      "gemma-4-e4b"
+    ]
+  },
+  "generated_at": "2026-12-29 13:32:18"
+}

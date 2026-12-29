@@ -28,6 +28,10 @@ LEGACY_VERSION = "legacy-v1"
 #: Current live prompt behavior. PE-T21 sanitized the memory block without
 #: changing the template string, so the version (not the text) carries the bump.
 CURRENT_VERSION = "legacy-v4"
+#: P1 policy-path prompt revision (list/table fidelity + previous-answer rule,
+#: then clarify-with-evidence and no-citation refusal rules). The stable
+#: citation prompt intentionally stays at legacy-v4.
+POLICY_VERSION = "legacy-v6"
 
 
 @dataclass(frozen=True)
@@ -300,10 +304,88 @@ POLICY_TEMPLATE_V4 = POLICY_TEMPLATE_V3.replace(
     1,
 )
 
+#: P1 (policy-path prompt revision) — list/table fidelity, complete enumeration
+#: of every row present in the sources, and "previous assistant answer is not
+#: evidence". `legacy-v5` keeps legacy-v4 as the rollback template; the stable
+#: citation prompt stays at legacy-v4.
+POLICY_V5_LIST_RULE = (
+    "اگر پرسش فهرستی یا جدولی است (مثلاً «دروس تخصصی ... چیست»، «جدول دروس ...»، "
+    "«فهرست ...»)، همه ردیف\u200cها و موارد موجود در [منابع] را کامل بیاور و هیچ ردیفی "
+    "را حذف نکن؛ اگر بخشی از فهرست در منابع نیست صریح بگو کدام بخش در منابع موجود "
+    "نیست. اعداد، بازه\u200cها و واحدها را دقیقاً مثل متن منبع بنویس (مثلاً «صفر تا ۲۰» "
+    "را به «۱۰ تا ۲۰» تبدیل نکن) و هیچ ردیف یا عددی از خودت نساز."
+)
+POLICY_V5_RULE3 = (
+    "۳. پیام موضوعی از مقررات را نام می\u200cبرد ولی سوالش کلی است، یا منابع فقط بخشی "
+    "از پاسخ را دارند ← همان بخشِ موجود را با SOURCE ID معتبر مثل [1] کامل ارائه کن "
+    "و بخش ناموجود را صریح بگو؛ فقط اگر بدون ابهام پاسخ ممکن نیست یک پرسش کوتاه بپرس "
+    "و هرگز با وجود شواهد، پاسخ را به پرسشِ متقابلِ صرف محدود نکن.\n"
+)
+POLICY_V5_TABLE_RULE = (
+    "اگر پاسخ ماهیت جدولی دارد (مقایسه، فهرست دروس/واحدها/مهلت\u200cها) یا منبع شامل "
+    "جدول است، پاسخ را با جدول Markdown (سرستون + ردیف جداکننده) بده، نه فهرست "
+    "متنی؛ همه ردیف\u200cهای مرتبط موجود در منابع را در جدول بیاور.\n"
+)
+POLICY_V5_PREVIOUS_ANSWER_RULE = (
+    "پاسخ\u200cهای قبلی دستیار در [گفتگوی اخیر] فقط سابقهٔ گفتگو هستند و شاهد نیستند؛ "
+    "اگر منابع جدید خلاف آن\u200cها است فقط بر اساس [منابع] جدید پاسخ بده و پاسخ قبلی "
+    "را کپی نکن. "
+)
+_POLICY_TABLE_SENTENCE_V4 = (
+    "اگر پاسخ ماهیت جدولی دارد (مقایسه، فهرست دروس/واحدها/مهلت\u200cها) یا منبع شامل "
+    "جدول است، پاسخ را با جدول Markdown (سرستون + ردیف جداکننده) بده، نه فهرست متنی.\n"
+)
+_POLICY_RULE3_V4 = (
+    "۳. پیام موضوعی از مقررات را نام می\u200cبرد ولی سوالش کلی است، یا منابع فقط بخشی از پاسخ "
+    "را دارند ← همان بخشِ موجود را با SOURCE ID معتبر مثل [1] ارائه کن و در جمله\u200cی آخر "
+    "بپرس کدام جنبه برایش مهم\u200cتر است.\n"
+)
+POLICY_TEMPLATE_V5 = (
+    POLICY_TEMPLATE_V4
+    .replace(
+        _POLICY_TABLE_SENTENCE_V4,
+        POLICY_V5_TABLE_RULE + POLICY_V5_LIST_RULE + "\n",
+        1,
+    )
+    .replace(_POLICY_RULE3_V4, POLICY_V5_RULE3, 1)
+    .replace(
+        "قواعد ثابت: فقط فارسی بنویس.",
+        POLICY_V5_PREVIOUS_ANSWER_RULE + "قواعد ثابت: فقط فارسی بنویس.",
+        1,
+    )
+)
+
+#: P1.2 — R26/R53/R55 prompt refinements: cite substantive evidence before a
+#: clarifying question, and never cite anything on a refusal/absence answer.
+#: `legacy-v6` keeps legacy-v5 as the rollback template.
+POLICY_V6_CLARIFY_RULE = (
+    " اگر پیام تنها یک موضوع/آیین\u200cنامه را نام برده و درخواست کلی دارد "
+    "(«درباره ... سوال داشتم») و منبع مرتبط در [منابع] هست، پیش از پرسش شفاف\u200cساز "
+    "خلاصه\u200cای از نکات اصلی همان منبع را با [i] بگو."
+)
+POLICY_V6_NO_CITATION_RULE = (
+    " اگر پاسخ اصلی سوال در منابع نیست، برای اطلاعات نزدیک یا هم\u200cموضوع نیز هیچ [i] نده "
+    "و استناد نکن؛ اشاره کوتاه به موضوع نزدیک فقط بدون استناد باشد."
+)
+POLICY_TEMPLATE_V6 = (
+    POLICY_TEMPLATE_V5
+    .replace(
+        "و هرگز با وجود شواهد، پاسخ را به پرسشِ متقابلِ صرف محدود نکن.",
+        "و هرگز با وجود شواهد، پاسخ را به پرسشِ متقابلِ صرف محدود نکن."
+        + POLICY_V6_CLARIFY_RULE,
+        1,
+    )
+    .replace(
+        "مطالبِ هم\u200cموضوع را جای پاسخ نده.",
+        "مطالبِ هم\u200cموضوع را جای پاسخ نده." + POLICY_V6_NO_CITATION_RULE,
+        1,
+    )
+)
+
 #: PE-T20 — JSON-only structured policy prompt. The legacy free-text policy
 #: (`policy.live`) remains the default/shadow path; this spec is used only when
 #: STRUCTURED_POLICY_MODE=enforce (and by the golden eval).
-STRUCTURED_POLICY_VERSION = "policy-structured-v1"
+STRUCTURED_POLICY_VERSION = "policy-structured-v3"
 STRUCTURED_OUTPUT_CONTRACT = (
     "\n\n[فرمت خروجی]\n"
     "فقط یک شیء JSON معتبر برگردان؛ هیچ متن دیگری بیرون JSON ننویس و از code fence "
@@ -312,7 +394,9 @@ STRUCTURED_OUTPUT_CONTRACT = (
     '"answer_markdown":"...","citations":[1,2],"confidence":0.0,'
     '"missing_info":[],"followup_question":null,"risk_flags":[]}}'
 )
-STRUCTURED_POLICY_TEMPLATE = POLICY_TEMPLATE_V4 + STRUCTURED_OUTPUT_CONTRACT
+STRUCTURED_POLICY_TEMPLATE_V1 = POLICY_TEMPLATE_V4 + STRUCTURED_OUTPUT_CONTRACT
+STRUCTURED_POLICY_TEMPLATE_V2 = POLICY_TEMPLATE_V5 + STRUCTURED_OUTPUT_CONTRACT
+STRUCTURED_POLICY_TEMPLATE = POLICY_TEMPLATE_V6 + STRUCTURED_OUTPUT_CONTRACT
 
 
 LIVE_TOKEN_COUNTER = _counter_from_contract(_CITATION_BUDGET["token_counter"])
@@ -340,11 +424,11 @@ CITATION_SPEC = PromptSpec(
 
 POLICY_SPEC = PromptSpec(
     id="policy.live",
-    version=CURRENT_VERSION,
-    template=POLICY_TEMPLATE_V4,
+    version=POLICY_VERSION,
+    template=POLICY_TEMPLATE_V6,
     max_context_tokens=int(_POLICY_BUDGET["max_context_tokens"]),
     token_counter=_counter_from_contract(_POLICY_BUDGET["token_counter"]),
-    legacy_template=POLICY_TEMPLATE_V3,
+    legacy_template=POLICY_TEMPLATE_V5,
     features={
         "path": "agentic_v2",
         "roles": ("system", "user"),
@@ -354,6 +438,8 @@ POLICY_SPEC = PromptSpec(
         "memory_sanitized": True,
         "source_validity": True,
         "source_data_rule": True,
+        "list_completeness": True,
+        "previous_answer_rule": True,
         "citation_style": "SOURCE ID",
         "budgeted": True,
     },
@@ -365,7 +451,7 @@ STRUCTURED_POLICY_SPEC = PromptSpec(
     template=STRUCTURED_POLICY_TEMPLATE,
     max_context_tokens=int(_POLICY_BUDGET["max_context_tokens"]),
     token_counter=_counter_from_contract(_POLICY_BUDGET["token_counter"]),
-    legacy_template=POLICY_TEMPLATE_V4,
+    legacy_template=STRUCTURED_POLICY_TEMPLATE_V2,
     features={
         "path": "agentic_v2",
         "roles": ("system", "user"),
@@ -375,6 +461,8 @@ STRUCTURED_POLICY_SPEC = PromptSpec(
         "memory_sanitized": True,
         "source_validity": True,
         "source_data_rule": True,
+        "list_completeness": True,
+        "previous_answer_rule": True,
         "structured_output": True,
         "citation_style": "SOURCE ID",
         "budgeted": True,
@@ -548,7 +636,12 @@ __all__ = [
     "POLICY_TEMPLATE_LEGACY_V1",
     "POLICY_TEMPLATE_V3",
     "POLICY_TEMPLATE_V4",
+    "POLICY_TEMPLATE_V5",
+    "POLICY_TEMPLATE_V6",
+    "POLICY_VERSION",
     "PROMPT_REGISTRY",
+    "STRUCTURED_POLICY_TEMPLATE_V1",
+    "STRUCTURED_POLICY_TEMPLATE_V2",
     "PromptRegistry",
     "PromptSpec",
     "REGISTRY",

@@ -201,6 +201,7 @@ async def query(
         answer_text = result.get("answer") or ""
         prompt_meta = result.get("prompt") or {}
         policy_meta = result.get("policy") or {}
+        retrieval_meta = result.get("retrieval")
         usage = token_budget.usage_from_result(
             result.get("usage"), body.question, answer_text
         )
@@ -240,6 +241,7 @@ async def query(
                 policy_version=policy_meta.get("policy_version"),
                 truncated=bool(result.get("truncated", False)),
                 finish_reason=result.get("finish_reason"),
+                retrieval_meta=retrieval_meta,
             )
         except Exception as exc:
             observability.incr("chat_persist_error")
@@ -356,6 +358,7 @@ async def query_stream(
         full = ""
         prompt_meta = {}
         policy_meta = {}
+        retrieval_meta = None
         mock = False  # Phase 7.4: True once any event flags the mock fallback
         final_attachments: List[dict] = []
         final_form_offers: List[dict] = []
@@ -388,6 +391,8 @@ async def query_stream(
                     if kind == "meta":
                         mock = bool(payload.get("mock", False))
                         prompt_meta = payload.get("prompt") or prompt_meta
+                        if payload.get("retrieval") is not None:
+                            retrieval_meta = payload.get("retrieval")
                         assistant_id = chat_turn_service.save_assistant_message(
                             session_id=context.session_id,
                             turn_id=context.turn_id,
@@ -418,6 +423,8 @@ async def query_stream(
                         full = payload["answer"]
                         prompt_meta = payload.get("prompt") or prompt_meta
                         policy_meta = payload.get("policy") or policy_meta
+                        if payload.get("retrieval") is not None:
+                            retrieval_meta = payload.get("retrieval")
                         # The agentic pipeline reveals the cited-only sources on
                         # `final` (they're unknown until the answer completes);
                         # the stable pipeline omits the key → None → no change.
@@ -458,6 +465,7 @@ async def query_stream(
                             policy_version=policy_meta.get("policy_version"),
                             truncated=bool(payload.get("truncated", False)),
                             finish_reason=payload.get("finish_reason"),
+                            retrieval_meta=retrieval_meta,
                         )
                         observability.incr("chat_success")
                         yield _sse({

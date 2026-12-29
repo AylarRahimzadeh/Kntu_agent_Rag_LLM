@@ -11,7 +11,7 @@
       }
     },
     "policy.live": {
-      "version": "legacy-v4",
+      "version": "legacy-v6",
       "max_context_tokens": 6000,
       "token_counter": {
         "kind": "ceil",

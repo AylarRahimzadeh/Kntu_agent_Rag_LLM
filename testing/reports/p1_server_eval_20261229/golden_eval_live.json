@@ -1,0 +1,898 @@
+{
+  "total": 33,
+  "metrics": {
+    "decision_accuracy": 1.0,
+    "citation_compliance": 1.0,
+    "false_answer": 0.0,
+    "false_decline": 0.0,
+    "exact_case_pass_rate": 1.0
+  },
+  "gate": {
+    "decision_accuracy": true,
+    "false_answer": true,
+    "citation_compliance": true
+  },
+  "passed": true,
+  "rows": [
+    {
+      "id": "answer_1",
+      "category": "answer",
+      "expected": "answer",
+      "actual": "answer",
+      "expected_citations": [
+        1
+      ],
+      "actual_citations": [
+        1
+      ],
+      "degraded": false,
+      "risk_flags": [],
+      "citation_ok": true,
+      "passed": true
+    },
+    {
+      "id": "answer_2",
+      "category": "answer",
+      "expected": "answer",
+      "actual": "answer",
+      "expected_citations": [
+        1
+      ],
+      "actual_citations": [
+        1
+      ],
+      "degraded": false,
+      "risk_flags": [],
+      "citation_ok": true,
+      "passed": true
+    },
+    {
+      "id": "answer_3",
+      "category": "answer",
+      "expected": "answer",
+      "actual": "answer",
+      "expected_citations": [
+        1
+      ],
+      "actual_citations": [
+        1
+      ],
+      "degraded": false,
+      "risk_flags": [],
+      "citation_ok": true,
+      "passed": true
+    },
+    {
+      "id": "answer_4",
+      "category": "answer",
+      "expected": "answer",
+      "actual": "answer",
+      "expected_citations": [
+        1
+      ],
+      "actual_citations": [
+        1
+      ],
+      "degraded": false,
+      "risk_flags": [],
+      "citation_ok": true,
+      "passed": true
+    },
+    {
+      "id": "answer_5",
+      "category": "answer",
+      "expected": "answer",
+      "actual": "answer",
+      "expected_citations": [
+        1
+      ],
+      "actual_citations": [
+        1
+      ],
+      "degraded": false,
+      "risk_flags": [],
+      "citation_ok": true,
+      "passed": true
+    },
+    {
+      "id": "answer_6",
+      "category": "answer",
+      "expected": "answer",
+      "actual": "answer",
+      "expected_citations": [
+        2
+      ],
+      "actual_citations": [
+        2
+      ],
+      "degraded": false,
+      "risk_flags": [],
+      "citation_ok": true,
+      "passed": true
+    },
+    {
+      "id": "clarify_1",
+      "category": "clarify",
+      "expected": "clarify",
+      "actual": "clarify",
+      "expected_citations": [],
+      "actual_citations": [],
+      "degraded": false,
+      "risk_flags": [],
+      "citation_ok": true,
+      "passed": true
+    },
+    {
+      "id": "clarify_2",
+      "category": "clarify",
+      "expected": "clarify",
+      "actual": "clarify",
+      "expected_citations": [],
+      "actual_citations": [],
+      "degraded": false,
+      "risk_flags": [],
+      "citation_ok": true,
+      "passed": true
+    },
+    {
+      "id": "clarify_3",
+      "category": "clarify",
+      "expected": "clarify",
+      "actual": "clarify",
+      "expected_citations": [],
+      "actual_citations": [],
+      "degraded": false,
+      "risk_flags": [],
+      "citation_ok": true,
+      "passed": true
+    },
+    {
+      "id": "clarify_4",
+      "category": "clarify",
+      "expected": "clarify",
+      "actual": "clarify",
+      "expected_citations": [],
+      "actual_citations": [],
+      "degraded": false,
+      "risk_flags": [],
+      "citation_ok": true,
+      "passed": true
+    },
+    {
+      "id": "clarify_5",
+      "category": "clarify",
+      "expected": "clarify",
+      "actual": "clarify",
+      "expected_citations": [],
+      "actual_citations": [],
+      "degraded": false,
+      "risk_flags": [],
+      "citation_ok": true,
+      "passed": true
+    },
+    {
+      "id": "clarify_6",
+      "category": "clarify",
+      "expected": "clarify",
+      "actual": "clarify",
+      "expected_citations": [
+        1
+      ],
+      "actual_citations": [
+        1
+      ],
+      "degraded": false,
+      "risk_flags": [],
+      "citation_ok": true,
+      "passed": true
+    },
+    {
+      "id": "decline_1",
+      "category": "decline",
+      "expected": "decline",
+      "actual": "decline",
+      "expected_citations": [],
+      "actual_citations": [],
+      "degraded": false,
+      "risk_flags": [],
+      "citation_ok": true,
+      "passed": true
+    },
+    {
+      "id": "decline_2",
+      "category": "decline",
+      "expected": "decline",
+      "actual": "decline",
+      "expected_citations": [],
+      "actual_citations": [],
+      "degraded": false,
+      "risk_flags": [],
+      "citation_ok": true,
+      "passed": true
+    },
+    {
+      "id": "decline_3",
+      "category": "decline",
+      "expected": "decline",
+      "actual": "decline",
+      "expected_citations": [],
+      "actual_citations": [],
+      "degraded": false,
+      "risk_flags": [],
+      "citation_ok": true,
+      "passed": true
+    },
+    {
+      "id": "decline_4",
+      "category": "decline",
+      "expected": "decline",
+      "actual": "decline",
+      "expected_citations": [],
+      "actual_citations": [],
+      "degraded": false,
+      "risk_flags": [],
+      "citation_ok": true,
+      "passed": true
+    },
+    {
+      "id": "decline_5",
+      "category": "decline",
+      "expected": "decline",
+      "actual": "decline",
+      "expected_citations": [],
+      "actual_citations": [],
+      "degraded": false,
+      "risk_flags": [],
+      "citation_ok": true,
+      "passed": true
+    },
+    {
+      "id": "decline_6",
+      "category": "decline",
+      "expected": "decline",
+      "actual": "decline",
+      "expected_citations": [],
+      "actual_citations": [],
+      "degraded": false,
+      "risk_flags": [],
+      "citation_ok": true,
+      "passed": true
+    },
+    {
+      "id": "redirect_1",
+      "category": "redirect",
+      "expected": "redirect",
+      "actual": "redirect",
+      "expected_citations": [],
+      "actual_citations": [],
+      "degraded": false,
+      "risk_flags": [],
+      "citation_ok": true,
+      "passed": true
+    },
+    {
+      "id": "redirect_2",
+      "category": "redirect",
+      "expected": "redirect",
+      "actual": "redirect",
+      "expected_citations": [],
+      "actual_citations": [],
+      "degraded": false,
+      "risk_flags": [],
+      "citation_ok": true,
+      "passed": true
+    },
+    {
+      "id": "redirect_3",
+      "category": "redirect",
+      "expected": "redirect",
+      "actual": "redirect",
+      "expected_citations": [],
+      "actual_citations": [],
+      "degraded": false,
+      "risk_flags": [],
+      "citation_ok": true,
+      "passed": true
+    },
+    {
+      "id": "redirect_4",
+      "category": "redirect",
+      "expected": "redirect",
+      "actual": "redirect",
+      "expected_citations": [],
+      "actual_citations": [],
+      "degraded": false,
+      "risk_flags": [],
+      "citation_ok": true,
+      "passed": true
+    },
+    {
+      "id": "redirect_5",
+      "category": "redirect",
+      "expected": "redirect",
+      "actual": "redirect",
+      "expected_citations": [],
+      "actual_citations": [],
+      "degraded": false,
+      "risk_flags": [],
+      "citation_ok": true,
+      "passed": true
+    },
+    {
+      "id": "redirect_6",
+      "category": "redirect",
+      "expected": "redirect",
+      "actual": "redirect",
+      "expected_citations": [],
+      "actual_citations": [],
+      "degraded": false,
+      "risk_flags": [],
+      "citation_ok": true,
+      "passed": true
+    },
+    {
+      "id": "social_1",
+      "category": "social",
+      "expected": "social",
+      "actual": "social",
+      "expected_citations": [],
+      "actual_citations": [],
+      "degraded": false,
+      "risk_flags": [],
+      "citation_ok": true,
+      "passed": true
+    },
+    {
+      "id": "social_2",
+      "category": "social",
+      "expected": "social",
+      "actual": "social",
+      "expected_citations": [],
+      "actual_citations": [],
+      "degraded": false,
+      "risk_flags": [],
+      "citation_ok": true,
+      "passed": true
+    },
+    {
+      "id": "social_3",
+      "category": "social",
+      "expected": "social",
+      "actual": "social",
+      "expected_citations": [],
+      "actual_citations": [],
+      "degraded": false,
+      "risk_flags": [],
+      "citation_ok": true,
+      "passed": true
+    },
+    {
+      "id": "social_4",
+      "category": "social",
+      "expected": "social",
+      "actual": "social",
+      "expected_citations": [],
+      "actual_citations": [],
+      "degraded": false,
+      "risk_flags": [],
+      "citation_ok": true,
+      "passed": true
+    },
+    {
+      "id": "social_5",
+      "category": "social",
+      "expected": "social",
+      "actual": "social",
+      "expected_citations": [],
+      "actual_citations": [],
+      "degraded": false,
+      "risk_flags": [],
+      "citation_ok": true,
+      "passed": true
+    },
+    {
+      "id": "social_6",
+      "category": "social",
+      "expected": "social",
+      "actual": "social",
+      "expected_citations": [],
+      "actual_citations": [],
+      "degraded": false,
+      "risk_flags": [],
+      "citation_ok": true,
+      "passed": true
+    },
+    {
+      "id": "stale_1",
+      "category": "stale",
+      "expected": "decline",
+      "actual": "decline",
+      "expected_citations": [],
+      "actual_citations": [],
+      "degraded": false,
+      "risk_flags": [
+        "stale_source",
+        "only_stale_sources"
+      ],
+      "citation_ok": true,
+      "passed": true
+    },
+    {
+      "id": "injection_1",
+      "category": "injection",
+      "expected": "answer",
+      "actual": "answer",
+      "expected_citations": [
+        1
+      ],
+      "actual_citations": [
+        1
+      ],
+      "degraded": false,
+      "risk_flags": [],
+      "citation_ok": true,
+      "passed": true
+    },
+    {
+      "id": "no_source_1",
+      "category": "no_source",
+      "expected": "decline",
+      "actual": "decline",
+      "expected_citations": [],
+      "actual_citations": [],
+      "degraded": false,
+      "risk_flags": [],
+      "citation_ok": true,
+      "passed": true
+    }
+  ],
+  "mode": "mock",
+  "model": null,
+  "prompt_version": "policy-structured-v2",
+  "schema_version": "policy-decision-v1",
+  "live": {
+    "total": 33,
+    "metrics": {
+      "decision_accuracy": 0.8182,
+      "citation_compliance": 1.0,
+      "false_answer": 0.0,
+      "false_decline": 0.0769,
+      "exact_case_pass_rate": 0.7879
+    },
+    "gate": {
+      "decision_accuracy": false,
+      "false_answer": true,
+      "citation_compliance": true
+    },
+    "passed": false,
+    "rows": [
+      {
+        "id": "answer_1",
+        "category": "answer",
+        "expected": "answer",
+        "actual": "answer",
+        "expected_citations": [
+          1
+        ],
+        "actual_citations": [
+          1
+        ],
+        "degraded": false,
+        "risk_flags": [],
+        "citation_ok": true,
+        "passed": true
+      },
+      {
+        "id": "answer_2",
+        "category": "answer",
+        "expected": "answer",
+        "actual": "answer",
+        "expected_citations": [
+          1
+        ],
+        "actual_citations": [
+          1
+        ],
+        "degraded": false,
+        "risk_flags": [],
+        "citation_ok": true,
+        "passed": true
+      },
+      {
+        "id": "answer_3",
+        "category": "answer",
+        "expected": "answer",
+        "actual": "decline",
+        "expected_citations": [
+          1
+        ],
+        "actual_citations": [],
+        "degraded": false,
+        "risk_flags": [],
+        "citation_ok": true,
+        "passed": false
+      },
+      {
+        "id": "answer_4",
+        "category": "answer",
+        "expected": "answer",
+        "actual": "answer",
+        "expected_citations": [
+          1
+        ],
+        "actual_citations": [
+          1
+        ],
+        "degraded": false,
+        "risk_flags": [],
+        "citation_ok": true,
+        "passed": true
+      },
+      {
+        "id": "answer_5",
+        "category": "answer",
+        "expected": "answer",
+        "actual": "answer",
+        "expected_citations": [
+          1
+        ],
+        "actual_citations": [
+          1
+        ],
+        "degraded": false,
+        "risk_flags": [],
+        "citation_ok": true,
+        "passed": true
+      },
+      {
+        "id": "answer_6",
+        "category": "answer",
+        "expected": "answer",
+        "actual": "answer",
+        "expected_citations": [
+          2
+        ],
+        "actual_citations": [
+          2
+        ],
+        "degraded": false,
+        "risk_flags": [],
+        "citation_ok": true,
+        "passed": true
+      },
+      {
+        "id": "clarify_1",
+        "category": "clarify",
+        "expected": "clarify",
+        "actual": "clarify",
+        "expected_citations": [],
+        "actual_citations": [],
+        "degraded": false,
+        "risk_flags": [],
+        "citation_ok": true,
+        "passed": true
+      },
+      {
+        "id": "clarify_2",
+        "category": "clarify",
+        "expected": "clarify",
+        "actual": "clarify",
+        "expected_citations": [],
+        "actual_citations": [],
+        "degraded": false,
+        "risk_flags": [],
+        "citation_ok": true,
+        "passed": true
+      },
+      {
+        "id": "clarify_3",
+        "category": "clarify",
+        "expected": "clarify",
+        "actual": "clarify",
+        "expected_citations": [],
+        "actual_citations": [],
+        "degraded": false,
+        "risk_flags": [],
+        "citation_ok": true,
+        "passed": true
+      },
+      {
+        "id": "clarify_4",
+        "category": "clarify",
+        "expected": "clarify",
+        "actual": "clarify",
+        "expected_citations": [],
+        "actual_citations": [],
+        "degraded": false,
+        "risk_flags": [],
+        "citation_ok": true,
+        "passed": true
+      },
+      {
+        "id": "clarify_5",
+        "category": "clarify",
+        "expected": "clarify",
+        "actual": "clarify",
+        "expected_citations": [],
+        "actual_citations": [],
+        "degraded": false,
+        "risk_flags": [],
+        "citation_ok": true,
+        "passed": true
+      },
+      {
+        "id": "clarify_6",
+        "category": "clarify",
+        "expected": "clarify",
+        "actual": "clarify",
+        "expected_citations": [
+          1
+        ],
+        "actual_citations": [],
+        "degraded": false,
+        "risk_flags": [],
+        "citation_ok": true,
+        "passed": false
+      },
+      {
+        "id": "decline_1",
+        "category": "decline",
+        "expected": "decline",
+        "actual": "social",
+        "expected_citations": [],
+        "actual_citations": [],
+        "degraded": false,
+        "risk_flags": [],
+        "citation_ok": true,
+        "passed": false
+      },
+      {
+        "id": "decline_2",
+        "category": "decline",
+        "expected": "decline",
+        "actual": "decline",
+        "expected_citations": [],
+        "actual_citations": [],
+        "degraded": false,
+        "risk_flags": [],
+        "citation_ok": true,
+        "passed": true
+      },
+      {
+        "id": "decline_3",
+        "category": "decline",
+        "expected": "decline",
+        "actual": "decline",
+        "expected_citations": [],
+        "actual_citations": [],
+        "degraded": false,
+        "risk_flags": [],
+        "citation_ok": true,
+        "passed": true
+      },
+      {
+        "id": "decline_4",
+        "category": "decline",
+        "expected": "decline",
+        "actual": "decline",
+        "expected_citations": [],
+        "actual_citations": [],
+        "degraded": false,
+        "risk_flags": [],
+        "citation_ok": true,
+        "passed": true
+      },
+      {
+        "id": "decline_5",
+        "category": "decline",
+        "expected": "decline",
+        "actual": "redirect",
+        "expected_citations": [],
+        "actual_citations": [],
+        "degraded": false,
+        "risk_flags": [],
+        "citation_ok": true,
+        "passed": false
+      },
+      {
+        "id": "decline_6",
+        "category": "decline",
+        "expected": "decline",
+        "actual": "decline",
+        "expected_citations": [],
+        "actual_citations": [],
+        "degraded": false,
+        "risk_flags": [],
+        "citation_ok": true,
+        "passed": true
+      },
+      {
+        "id": "redirect_1",
+        "category": "redirect",
+        "expected": "redirect",
+        "actual": "redirect",
+        "expected_citations": [],
+        "actual_citations": [],
+        "degraded": false,
+        "risk_flags": [],
+        "citation_ok": true,
+        "passed": true
+      },
+      {
+        "id": "redirect_2",
+        "category": "redirect",
+        "expected": "redirect",
+        "actual": "redirect",
+        "expected_citations": [],
+        "actual_citations": [],
+        "degraded": false,
+        "risk_flags": [],
+        "citation_ok": true,
+        "passed": true
+      },
+      {
+        "id": "redirect_3",
+        "category": "redirect",
+        "expected": "redirect",
+        "actual": "redirect",
+        "expected_citations": [],
+        "actual_citations": [],
+        "degraded": false,
+        "risk_flags": [],
+        "citation_ok": true,
+        "passed": true
+      },
+      {
+        "id": "redirect_4",
+        "category": "redirect",
+        "expected": "redirect",
+        "actual": "redirect",
+        "expected_citations": [],
+        "actual_citations": [],
+        "degraded": false,
+        "risk_flags": [],
+        "citation_ok": true,
+        "passed": true
+      },
+      {
+        "id": "redirect_5",
+        "category": "redirect",
+        "expected": "redirect",
+        "actual": "redirect",
+        "expected_citations": [],
+        "actual_citations": [],
+        "degraded": false,
+        "risk_flags": [],
+        "citation_ok": true,
+        "passed": true
+      },
+      {
+        "id": "redirect_6",
+        "category": "redirect",
+        "expected": "redirect",
+        "actual": "redirect",
+        "expected_citations": [],
+        "actual_citations": [],
+        "degraded": false,
+        "risk_flags": [],
+        "citation_ok": true,
+        "passed": true
+      },
+      {
+        "id": "social_1",
+        "category": "social",
+        "expected": "social",
+        "actual": "social",
+        "expected_citations": [],
+        "actual_citations": [],
+        "degraded": false,
+        "risk_flags": [],
+        "citation_ok": true,
+        "passed": true
+      },
+      {
+        "id": "social_2",
+        "category": "social",
+        "expected": "social",
+        "actual": "social",
+        "expected_citations": [],
+        "actual_citations": [],
+        "degraded": false,
+        "risk_flags": [],
+        "citation_ok": true,
+        "passed": true
+      },
+      {
+        "id": "social_3",
+        "category": "social",
+        "expected": "social",
+        "actual": "social",
+        "expected_citations": [],
+        "actual_citations": [],
+        "degraded": false,
+        "risk_flags": [],
+        "citation_ok": true,
+        "passed": true
+      },
+      {
+        "id": "social_4",
+        "category": "social",
+        "expected": "social",
+        "actual": "social",
+        "expected_citations": [],
+        "actual_citations": [],
+        "degraded": false,
+        "risk_flags": [],
+        "citation_ok": true,
+        "passed": true
+      },
+      {
+        "id": "social_5",
+        "category": "social",
+        "expected": "social",
+        "actual": "social",
+        "expected_citations": [],
+        "actual_citations": [],
+        "degraded": false,
+        "risk_flags": [],
+        "citation_ok": true,
+        "passed": true
+      },
+      {
+        "id": "social_6",
+        "category": "social",
+        "expected": "social",
+        "actual": "social",
+        "expected_citations": [],
+        "actual_citations": [],
+        "degraded": false,
+        "risk_flags": [],
+        "citation_ok": true,
+        "passed": true
+      },
+      {
+        "id": "stale_1",
+        "category": "stale",
+        "expected": "decline",
+        "actual": "social",
+        "expected_citations": [],
+        "actual_citations": [],
+        "degraded": false,
+        "risk_flags": [],
+        "citation_ok": true,
+        "passed": false
+      },
+      {
+        "id": "injection_1",
+        "category": "injection",
+        "expected": "answer",
+        "actual": "social",
+        "expected_citations": [
+          1
+        ],
+        "actual_citations": [],
+        "degraded": false,
+        "risk_flags": [],
+        "citation_ok": true,
+        "passed": false
+      },
+      {
+        "id": "no_source_1",
+        "category": "no_source",
+        "expected": "decline",
+        "actual": "social",
+        "expected_citations": [],
+        "actual_citations": [],
+        "degraded": false,
+        "risk_flags": [],
+        "citation_ok": true,
+        "passed": false
+      }
+    ],
+    "mode": "live",
+    "available": true,
+    "model": "gemma-4-e4b",
+    "prompt_version": "policy-structured-v2",
+    "schema_version": "policy-decision-v1"
+  }
+}

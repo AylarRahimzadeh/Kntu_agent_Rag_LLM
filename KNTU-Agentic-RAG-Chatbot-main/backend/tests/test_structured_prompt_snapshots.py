@@ -61,5 +61,5 @@ def test_structured_manifest_records_prompt_version():
         (lib.FIXTURES_DIR / "structured_manifest.json").read_text(encoding="utf-8")
     )
     assert manifest["prompt_id"] == "policy.structured"
-    assert manifest["prompt_version"] == "policy-structured-v1"
+    assert manifest["prompt_version"] == "policy-structured-v3"
     assert manifest["case_count"] >= 10

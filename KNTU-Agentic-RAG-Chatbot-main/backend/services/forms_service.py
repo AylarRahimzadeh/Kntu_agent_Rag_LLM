@@ -195,6 +195,12 @@ _DONT_WANT_INFO_RE = re.compile(
     r"می\s*خواهم\s*(?:بدانم|بفهمم|بپرسم|بشناسم)"
 )
 _OLD_VERSION_RE = re.compile(r"(?:قدیمی|قدیمی\s*تر|قبلی|نسخه\s*قدیم|نسخه\s*قبلی)")
+# A comparative question may mention the old edition only as a reference point
+# («تفاوت با نسخه قبلی چیست؟»); that must not flip the default to the old file.
+_VERSION_COMPARISON_RE = re.compile(
+    r"(?:تفاوت|تفاوت‌ها|تفاوت\s*ها|فرق|مقایسه|جدیدتر|جدیدترین|تازه‌تر|"
+    r"چه\s*فرقی|چه\s*تفاوتی)"
+)
 
 
 def match_forms_in_text(text: Any) -> List[Dict[str, Any]]:
@@ -407,6 +413,55 @@ def _filter_by_degree(
     return forms
 
 
+def _requests_old_version(question: Any) -> bool:
+    """True only when the wording asks for the old edition itself.
+
+    Comparative questions mention the previous edition as a reference point
+    («چه تفاوتی با نسخه قبلی دارد؟»); they must keep the newest version as
+    the default. An explicit request/download of the old version still flips
+    the choice.
+    """
+    normalized = normalize_text(question)
+    if not normalized or not _OLD_VERSION_RE.search(normalized):
+        return False
+    if (
+        _VERSION_COMPARISON_RE.search(normalized)
+        and not _IMPERATIVE_RE.search(normalized)
+    ):
+        return False
+    return True
+
+
+def _expand_version_siblings(
+    forms: Sequence[Dict[str, Any]],
+) -> List[Dict[str, Any]]:
+    """Add registry siblings of the same version group before collapsing.
+
+    A single cited source (e.g. the older seminar form) must not hide the
+    newer edition from the version-collapse decision.
+    """
+    expanded: List[Dict[str, Any]] = []
+    seen = set()
+    for form in forms or []:
+        group = form.get("version_group")
+        members = [form]
+        if group:
+            siblings = [
+                item
+                for item in list_forms()
+                if item.get("version_group") == group
+            ]
+            if siblings:
+                members = siblings
+        for item in members:
+            doc_id = str(item.get("doc_id") or "")
+            if not doc_id or doc_id in seen:
+                continue
+            seen.add(doc_id)
+            expanded.append(item)
+    return expanded
+
+
 def _collapse_versions(
     forms: Sequence[Dict[str, Any]], question: Any
 ) -> List[Dict[str, Any]]:
@@ -434,7 +489,10 @@ def _collapse_versions(
         for form in members:
             markers = []
             if form.get("version_label"):
-                markers.append(normalize_text(form["version_label"]))
+                label_norm = normalize_text(form["version_label"])
+                markers.append(label_norm)
+                # Also accept a bare edition year («۱۳۹۳») in the question.
+                markers.extend(re.findall(r"\d{2,}", label_norm))
             if form.get("year"):
                 markers.append(normalize_text(form["year"]))
             if any(marker and marker in question_norm for marker in markers):
@@ -449,7 +507,7 @@ def _collapse_versions(
                 str(item.get("doc_id") or ""),
             ),
         )
-        if _OLD_VERSION_RE.search(question_norm):
+        if _requests_old_version(question_norm):
             ordered.append(ranked[0])
         else:
             ordered.append(ranked[-1])
@@ -518,6 +576,7 @@ def build_turn_forms(
             candidates = _filter_by_degree(
                 form_sources, question, student_facts
             )
+        candidates = _expand_version_siblings(candidates)
         candidates = _collapse_versions(candidates, question)
         attachments = [
             _attachment_payload(form)
@@ -546,6 +605,7 @@ def build_turn_forms(
         return {"attachments": [], "form_offers": [], "offer_text": ""}
 
     candidates = _filter_by_degree(candidates, question, student_facts)
+    candidates = _expand_version_siblings(candidates)
     candidates = _collapse_versions(candidates, question)
     offers = [
         _attachment_payload(form) for form in _dedupe_forms(candidates)[:2]

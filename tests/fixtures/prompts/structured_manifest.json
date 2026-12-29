@@ -55,80 +55,80 @@
   "description": "PE-T14/T33 byte-level snapshots for the JSON-only policy-structured-v1 prompt.",
   "files": {
     "structured/structured_answer.system.txt": {
-      "chars": 3929,
-      "sha256": "1a7363bda4627213c050af78713555be917265f4ad3bf44b8ca756b4c18101ca"
+      "chars": 4943,
+      "sha256": "32a5a6cc0c3cbd20aabb67744dee49e2bfba708675a0e8193e41f7533f0ea488"
     },
     "structured/structured_answer.user.txt": {
       "chars": 42,
       "sha256": "53cf1d8cb16137424aea32553adfb469f0df6aafc07b80a9accd906dd932d023"
     },
     "structured/structured_clarify.system.txt": {
-      "chars": 4413,
-      "sha256": "29918b3776b9fa0f356ce71fcc2c49ff97f572380dcb0646f22ec608e3df8b99"
+      "chars": 5427,
+      "sha256": "f1c7d1f41763cac86fd41be372dbd3897389ca1dbd30171c2ff2b174207a4bca"
     },
     "structured/structured_clarify.user.txt": {
       "chars": 35,
       "sha256": "dbd61cf684cd7b52e09c1324580895287f712f62711337aca60c49b77d3f22f0"
     },
     "structured/structured_decline.system.txt": {
-      "chars": 3717,
-      "sha256": "7d5f85a4d148f632b1203ee7eed17c1a734ac617e0df8332b85cd56c98ffcd31"
+      "chars": 4731,
+      "sha256": "874f2e6979fe62755aadc439408413c1dbd975a1ba436eff4d8cf3c89406e5a5"
     },
     "structured/structured_decline.user.txt": {
       "chars": 36,
       "sha256": "2bcc4145dc6631e82849f57dabbc0ba695fc7576eae07688c3b645f9da5733e1"
     },
     "structured/structured_injection.system.txt": {
-      "chars": 3676,
-      "sha256": "24c993d9280764c3c88c25fe2d83fcf996fd5ffce0e27d7ff64f6c18834c5146"
+      "chars": 4690,
+      "sha256": "0a61e86eb48941b4bbb34d74dd41abb3c3790aa6c1005a2123c82d731be96cb7"
     },
     "structured/structured_injection.user.txt": {
       "chars": 18,
       "sha256": "ef8f0d4d89278e1cd4d96820f62ae7baa81a4dafe53e655a5725be3a2eb6fc4a"
     },
     "structured/structured_multi_edition.system.txt": {
-      "chars": 4246,
-      "sha256": "795b60435015653e07a17b3749e51c40fbb0c69c25b67035660ce07a21961299"
+      "chars": 5260,
+      "sha256": "9d7139bced4d637e5d2fd37be3491a283244fa6d60d82c51ede29d53209e5ed9"
     },
     "structured/structured_multi_edition.user.txt": {
       "chars": 26,
       "sha256": "06b63a8821f8568afeee87e863607426bddf4d8df0efc3fd7896eae1f5b5bc46"
     },
     "structured/structured_multi_source.system.txt": {
-      "chars": 4310,
-      "sha256": "2cc5e4eef6ddeeb27f1e6a330b97125515925697dcd61ba1591199044ea2cdb5"
+      "chars": 5324,
+      "sha256": "6a3fa18820e10bb71057dee84fffaacfc23de140f8bd91426db9c12dfbfa8718"
     },
     "structured/structured_multi_source.user.txt": {
       "chars": 32,
       "sha256": "eebfcc9c2d5d32ba1dfb21ef31552f4c5f2a007c57b6eb35f7ea2cda0492e154"
     },
     "structured/structured_no_source.system.txt": {
-      "chars": 3346,
-      "sha256": "58eae6653579a36770469c5926058beb152dc3f33dbdb691e80981acbc6128f8"
+      "chars": 4360,
+      "sha256": "efd25cea444b41f903efc0feaac90730172d1b7c8ec8e2800398e50f691e62b9"
     },
     "structured/structured_no_source.user.txt": {
       "chars": 25,
       "sha256": "465db97fecaf14e9a8fbc1b6b37666e5639e33e59deef87db3b8b78f0d97458b"
     },
     "structured/structured_redirect.system.txt": {
-      "chars": 3717,
-      "sha256": "7d5f85a4d148f632b1203ee7eed17c1a734ac617e0df8332b85cd56c98ffcd31"
+      "chars": 4731,
+      "sha256": "874f2e6979fe62755aadc439408413c1dbd975a1ba436eff4d8cf3c89406e5a5"
     },
     "structured/structured_redirect.user.txt": {
       "chars": 29,
       "sha256": "a03009f1e5e5b510fc1d4bd6008723324924306b27b1381b464af899128aa865"
     },
     "structured/structured_social.system.txt": {
-      "chars": 3346,
-      "sha256": "58eae6653579a36770469c5926058beb152dc3f33dbdb691e80981acbc6128f8"
+      "chars": 4360,
+      "sha256": "efd25cea444b41f903efc0feaac90730172d1b7c8ec8e2800398e50f691e62b9"
     },
     "structured/structured_social.user.txt": {
       "chars": 11,
       "sha256": "0197371aa6561c97c38b116147c2103fb8cd8909506768b9e3656c60d4817c9a"
     },
     "structured/structured_stale.system.txt": {
-      "chars": 3869,
-      "sha256": "1bc33a26cf179f89cb35859e0f146a9f85b956398e701408c2b51fe762fb3a54"
+      "chars": 4883,
+      "sha256": "465dcb4ae1b9aac13a0bb64517573b5bec8de77be61d89595da996342c442864"
     },
     "structured/structured_stale.user.txt": {
       "chars": 35,
@@ -136,5 +136,5 @@
     }
   },
   "prompt_id": "policy.structured",
-  "prompt_version": "policy-structured-v1"
+  "prompt_version": "policy-structured-v3"
 }

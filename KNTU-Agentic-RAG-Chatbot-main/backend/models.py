@@ -230,6 +230,8 @@ class ChatTurn(Base):
     # PE-T24 truncation telemetry (nullable for legacy rows).
     truncated: Mapped[Optional[bool]] = mapped_column(Boolean, nullable=True)
     finish_reason: Mapped[Optional[str]] = mapped_column(String(32), nullable=True)
+    # P1: sanitized retrieval diagnostics (JSON text, nullable for legacy rows).
+    retrieval_meta: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
 
     __table_args__ = (
         Index("ix_chat_turns_session_status", "session_id", "status"),

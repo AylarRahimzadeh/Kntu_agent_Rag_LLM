@@ -7,7 +7,7 @@
 # مسیرهای سیستم‌فایل Kaggle
 # قانون کگل:
 #   /kaggle/input/  — فقط خواندنی (Read-Only)  ← اسناد و مدل‌های از پیش بارشده
-#   /kaggle/working/ — خواندنی/نوشتنی          ← خروجی‌ها، دیتابیس برداری، لاگ‌ها
+#   /var/lib/kntu/legacy/ — خواندنی/نوشتنی          ← خروجی‌ها، دیتابیس برداری، لاگ‌ها
 # -----------------------------------------------------------------------------
 paths:
   # مسیر پوشه‌ای که فایل‌های Markdown/PDF آیین‌نامه در آن قرار دارند
@@ -15,17 +15,17 @@ paths:
   documents_dir: "/kaggle/input/persian-regulations/documents"
 
   # مسیر ذخیره خروجی‌های نهایی (پاسخ‌ها، گزارش‌ها)
-  output_dir: "/kaggle/working/output"
+  output_dir: "/var/lib/kntu/legacy/output"
 
   # مسیر ذخیره لاگ‌های اجرا
-  logs_dir: "/kaggle/working/logs"
+  logs_dir: "/var/lib/kntu/legacy/logs"
 
   # مسیر ذخیره دیتابیس برداری (ChromaDB یا FAISS index)
-  vector_store_dir: "/kaggle/working/vector_store"
+  vector_store_dir: "/var/lib/kntu/legacy/vector_store"
 
   # مسیر کش مدل‌های HuggingFace (برای جلوگیری از دانلود مجدد)
   # در Kaggle می‌توان مدل را به عنوان Dataset اضافه کرد
-  model_cache_dir: "/kaggle/working/model_cache"
+  model_cache_dir: "/var/lib/kntu/legacy/model_cache"
 
 
 # -----------------------------------------------------------------------------
@@ -91,13 +91,13 @@ vector_store:
   backend: "chroma"           # chroma | faiss
 
   chroma:
-    persist_directory: "/kaggle/working/vector_store/chroma_db"
+    persist_directory: "/var/lib/kntu/legacy/vector_store/chroma_db"
     collection_name: "persian_rag"
     distance_metric: "cosine" # cosine | l2
 
   faiss:
-    index_path: "/kaggle/working/vector_store/faiss.index"
-    metadata_path: "/kaggle/working/vector_store/faiss_metadata.pkl"
+    index_path: "/var/lib/kntu/legacy/vector_store/faiss.index"
+    metadata_path: "/var/lib/kntu/legacy/vector_store/faiss_metadata.pkl"
     index_type: "Flat"        # Flat | IVF | HNSW
     metric: "cosine"          # cosine | l2
 
@@ -191,4 +191,4 @@ generation:
 logging:
   level: "INFO"               # DEBUG | INFO | WARNING | ERROR
   format: "%(asctime)s — %(name)s — %(levelname)s — %(message)s"
-  log_file: "/kaggle/working/logs/persian_rag.log"
+  log_file: "/var/lib/kntu/legacy/logs/persian_rag.log"
