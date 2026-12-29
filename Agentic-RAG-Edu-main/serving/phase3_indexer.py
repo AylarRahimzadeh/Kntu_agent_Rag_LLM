@@ -18,6 +18,7 @@ local ``scripts/build_phase3_index.py`` verification harness.
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 from typing import Callable, Iterable, Sequence
 
@@ -73,12 +74,49 @@ class Phase3Indexer:
         *,
         batch_size: int = 32,
         normalize_text: Callable[[str], str] | None = None,
+        include_hierarchy_path: bool | None = None,
+        hierarchy_path_style: str = "concise",
     ) -> None:
         self._store = store
         self._retriever = retriever
         self._embedder = embedder
         self._batch_size = max(1, int(batch_size))
         self._normalize = normalize_text or (lambda text: text)
+        env_style = hierarchy_path_style
+        if include_hierarchy_path is None:
+            # Reversible switch: default OFF preserves the exact legacy
+            # vector_text behaviour.  Set PHASE3_VECTOR_INCLUDE_HIERARCHY to
+            # "concise" (recommended by offline A/B) or "full"/"1"/"true"
+            # when indexing / A/B-ing the v3 corpus.
+            env = os.environ.get("PHASE3_VECTOR_INCLUDE_HIERARCHY", "0").strip().lower()
+            if env in ("0", "", "off", "false", "no"):
+                include_hierarchy_path = False
+            else:
+                include_hierarchy_path = True
+                if env in ("concise", "compact"):
+                    env_style = "concise"
+                elif env in ("full", "1", "true", "yes", "on"):
+                    env_style = "full"
+        self._include_hierarchy_path = bool(include_hierarchy_path)
+        self._hierarchy_path_style = (
+            "full" if str(env_style).lower() == "full" else "concise"
+        )
+
+    def _vector_hierarchy_path(self, record: dict) -> str:
+        path = str(record.get("hierarchy_path") or "").strip()
+        if not path:
+            return ""
+        if getattr(self, "_hierarchy_path_style", "concise") != "concise":
+            return path
+        segments = [part.strip() for part in path.split(">") if part.strip()]
+        kept = [
+            segment
+            for segment in segments
+            # Long synthetic table-header lists are useful metadata/display
+            # but add many repeated column tokens to every row embedding.
+            if not (segment.startswith("جدول:") and len(segment) > 55)
+        ]
+        return " > ".join(kept)
 
     # ------------------------------------------------------------------
     # Loading + mapping
@@ -125,6 +163,14 @@ class Phase3Indexer:
             parts.append(f"بند {_fa(clause_no)} ({clause_no})")
         if keywords:
             parts.append("کلیدواژه: " + "، ".join(str(k) for k in keywords[:12]))
+        if getattr(self, "_include_hierarchy_path", False):
+            breadcrumb = (
+                self._vector_hierarchy_path(record)
+                if hasattr(self, "_vector_hierarchy_path")
+                else str(record.get("hierarchy_path") or "").strip()
+            )
+            if breadcrumb:
+                parts.append(f"مسیر: {breadcrumb}")
         parts.append(str(record.get("text") or ""))
         return self._normalize("\n".join(parts))
 

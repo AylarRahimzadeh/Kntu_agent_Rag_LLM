@@ -110,6 +110,26 @@ def test_to_chunk_keeps_v2_metadata():
     assert "clauses" not in chunk.metadata
 
 
+def test_hierarchy_path_in_vector_text_is_opt_in_and_concise():
+    indexer = object.__new__(Phase3Indexer)
+    indexer._normalize = lambda text: text
+    # Legacy behaviour: no path in vector_text unless explicitly enabled.
+    assert "مسیر:" not in indexer.build_vector_text(V2_RECORD)
+    indexer._include_hierarchy_path = True
+    indexer._hierarchy_path_style = "full"
+    full = indexer.build_vector_text(
+        {**V2_RECORD, "hierarchy_path": "سند > ماده ۸ > جدول: ستون اول / ستون دوم / ستون سوم / ستون چهارم / ستون پنجم"}
+    )
+    assert "مسیر:" in full
+    assert "ستون پنجم" in full
+    indexer._hierarchy_path_style = "concise"
+    concise = indexer.build_vector_text(
+        {**V2_RECORD, "hierarchy_path": "سند > ماده ۸ > جدول: ستون اول / ستون دوم / ستون سوم / ستون چهارم / ستون پنجم"}
+    )
+    assert "مسیر: سند > ماده ۸" in concise
+    assert "ستون پنجم" not in concise
+
+
 def test_metadata_filter_supports_degree_expression():
     where = {
         "$and": [

@@ -1,0 +1,56 @@
+{
+  "run": "D:\\Thesis\\kntu-rag-release\\testing\\reports\\b2_b3_20261221_valid",
+  "scope": "semantic rescoring of the logged shadow decisions; raw files untouched",
+  "rubric": {
+    "decline": "persian refusal pattern / canonical abstention phrase with no citation",
+    "redirect": "explicit handoff to another university office with no citation",
+    "clarify": "no citation and no refusal/handoff pattern",
+    "answer": "contains at least one valid citation"
+  },
+  "n_items": 167,
+  "n_ok": 167,
+  "logged_original": {
+    "decision_accuracy_exact": 0.7485,
+    "decision_accuracy_answer_vs_non_answer": 0.8144,
+    "confusion": {
+      "answer": {
+        "clarify": 22,
+        "answer": 125
+      },
+      "decline": {
+        "clarify": 11,
+        "answer": 9
+      }
+    }
+  },
+  "rescored": {
+    "decision_accuracy_exact": 0.8024,
+    "decision_accuracy_answer_vs_non_answer": 0.8144,
+    "confusion": {
+      "answer": {
+        "decline": 20,
+        "answer": 125,
+        "clarify": 2
+      },
+      "decline": {
+        "decline": 9,
+        "redirect": 2,
+        "answer": 9
+      }
+    },
+    "decision_counts": {
+      "decline": 29,
+      "answer": 134,
+      "clarify": 2,
+      "redirect": 2
+    },
+    "expected_counts": {
+      "answer": 147,
+      "decline": 20
+    },
+    "handoff_redirect_ids": [
+      "q062",
+      "q031"
+    ]
+  }
+}

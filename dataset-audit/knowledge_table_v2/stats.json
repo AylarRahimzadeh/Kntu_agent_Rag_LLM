@@ -1,0 +1,7 @@
+{
+  "base_chunks": 1871,
+  "table_chunks": 2151,
+  "total_chunks": 4022,
+  "output": "D:\\Thesis\\kntu-rag-release\\dataset-audit\\knowledge_table_v2\\chunks_table.jsonl",
+  "sha256": "f31ca4409b45817f2ba4b795fa98062efb6afa0843174dc56e5a81595306ec8f"
+}

@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "university": "دانشگاه صنعتی خواجه‌نصیرالدین طوسی",
+    "faculty": "",
+    "department": "",
+    "degree": "پایان‌نامهٔ کارشناسی",
+    "field": "رشتهٔ مهندسی برق",
+    "title": "توسعه عامل هوشمند مبتنی بر معماری RAG جهت پاسخگویی به استعلامات آیین‌نامه‌ای دانشگاهی با رویکرد پردازش متون ترکیبی",
+    "author": "آیلار رحیم‌زاده",
+    "studentId": "40118543",
+    "supervisor": "دکتر امیرحسین نیکوفرد",
+    "advisor": "",
+    "date": "سال تحصیلی ۱۴۰۵",
+    "logo": ""
+  },
+  "fonts": {
+    "body": "B Nazanin",
+    "heading": "B Nazanin",
+    "title": "B Titr",
+    "latin": "Times New Roman",
+    "latinHeading": "Times New Roman",
+    "code": "Consolas"
+  },
+  "sizes": {
+    "body": 14,
+    "h1": 14,
+    "h2": 12,
+    "h3": 12,
+    "h4": 12,
+    "caption": 12,
+    "footnote": 10,
+    "table": 10,
+    "title": 18,
+    "pageNumber": 12
+  },
+  "page": {
+    "marginCm": {
+      "top": 2.5,
+      "bottom": 2.5,
+      "left": 2.5,
+      "right": 2.5,
+      "header": 1.25,
+      "footer": 1.25,
+      "gutter": 0.5
+    },
+    "lineSpacingCm": 1.0,
+    "firstLineIndentCm": 1.0,
+    "chapterPageBreak": true
+  },
+  "figures": {
+    "maxWidthPct": 0.82,
+    "captionCenterMaxChars": 72
+  },
+  "footer": {
+    "pageNumber": true,
+    "pageNumberPosition": "header"
+  }
+}

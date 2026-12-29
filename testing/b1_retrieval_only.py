@@ -29,6 +29,7 @@ from testing.b1_real_eval import (  # noqa: E402
     load_eval_doc_map,
     retrieval_metrics,
 )
+from testing.eval_manifest import collect_manifest, write_manifest  # noqa: E402
 
 DEFAULT_GOLD = ROOT / "testing" / "reports" / "b1_frozen_test_set_20261209" / "b1_production_kept.jsonl"
 
@@ -78,6 +79,14 @@ def main() -> int:
         records = [record for record in records if record.get("id") in wanted]
 
     args.out_dir.mkdir(parents=True, exist_ok=True)
+    manifest = collect_manifest(
+        args.gold,
+        stage="b1_retrieval_only",
+        engine_url=base_url,
+    )
+    manifest["top_k"] = args.top_k
+    manifest_path = write_manifest(args.out_dir, manifest)
+    print(f"manifest: {manifest_path}", flush=True)
     items: List[Dict[str, Any]] = []
     errors = 0
 
@@ -163,6 +172,9 @@ def main() -> int:
     summary = {
         "engine": base_url,
         "dataset": str(args.gold),
+        "dataset_sha256": manifest.get("dataset_sha256"),
+        "top_k": args.top_k,
+        "manifest": str(manifest_path),
         "n_total": len(records),
         "n_ok": len(ok),
         "errors": errors,

@@ -1,0 +1,69 @@
+{
+  "source_sufficiency": "D:\\Thesis\\kntu-rag-release\\testing\\reports\\b2_b3_20261221_valid\\c1_sufficiency.json",
+  "source_calibration": "D:\\Thesis\\kntu-rag-release\\testing\\reports\\b2_b3_20261221_valid\\c1_calibration.json",
+  "items": 134,
+  "positives": 125,
+  "negatives": 9,
+  "level_counts": {
+    "partial": 50,
+    "sufficient": 77,
+    "none": 7
+  },
+  "sufficient_on_positives_count": 77,
+  "partial_on_positives_count": 45,
+  "partial_on_positives_rate": 0.36,
+  "partial_on_negatives_count": 5,
+  "none_on_positives_count": 3,
+  "none_on_positives_rate": 0.024,
+  "none_on_negatives_count": 4,
+  "false_answer_count": 0,
+  "false_answer_rate": 0.0,
+  "false_decline_count": 3,
+  "false_decline_rate": 0.024,
+  "threshold_sweep": [
+    {
+      "min_confidence": 0.5,
+      "decision_accuracy": 0.6045,
+      "false_answer_rate": 0.0,
+      "false_decline_rate": 0.024,
+      "clarify_rate_on_positives": 0.36
+    },
+    {
+      "min_confidence": 0.6,
+      "decision_accuracy": 0.6716,
+      "false_answer_rate": 0.0,
+      "false_decline_rate": 0.024,
+      "clarify_rate_on_positives": 0.288
+    },
+    {
+      "min_confidence": 0.7,
+      "decision_accuracy": 0.6866,
+      "false_answer_rate": 0.0,
+      "false_decline_rate": 0.024,
+      "clarify_rate_on_positives": 0.272
+    },
+    {
+      "min_confidence": 0.8,
+      "decision_accuracy": 0.7687,
+      "false_answer_rate": 0.3333,
+      "false_decline_rate": 0.024,
+      "clarify_rate_on_positives": 0.184
+    },
+    {
+      "min_confidence": 0.9,
+      "decision_accuracy": 0.9328,
+      "false_answer_rate": 0.5556,
+      "false_decline_rate": 0.024,
+      "clarify_rate_on_positives": 0.008
+    },
+    {
+      "min_confidence": 1.0,
+      "decision_accuracy": 0.9478,
+      "false_answer_rate": 0.5556,
+      "false_decline_rate": 0.016,
+      "clarify_rate_on_positives": 0.0
+    }
+  ],
+  "ece_binary": 0.25,
+  "brier_binary": 0.1971
+}

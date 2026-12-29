@@ -1,0 +1,97 @@
+METADATA: {"kernelspec": {"language": "python", "display_name": "Python 3", "name": "python3"}, "language_info": {"name": "python", "version": "3.12.13", "mimetype": "text/x-python", "codemirror_mode": {"name": "ipython", "version": 3}, "pygments_lexer": "ipython3", "nbconvert_exporter": "python", "file_extension": ".py"}, "kaggle": {"accelerator": "none", "dataSources": [], "dockerImageVersionId": 28755, "isInternetEnabled": false, "language": "python", "sourceType": "notebook", "isGpuEnabled": false}}
+CELLS: 7
+
+========== CELL 0 [code] ==========
+!pip install "llama-cpp-python[server]" \
+    --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cu124 \
+    --no-cache-dir -q
+
+========== CELL 1 [code] ==========
+import llama_cpp
+print("llama_cpp version:", llama_cpp.__version__)
+
+========== CELL 2 [code] ==========
+from pathlib import Path
+
+dataset_root = "/kaggle/input/datasets/aidinsahneh2/gemma-4-e4b-it-q4/gemma-model"
+files = list(Path(dataset_root).rglob("*.gguf"))
+print("GGUF files found:")
+for f in files:
+    print(f"  {f}  ({Path(f).stat().st_size/1e9:.2f} GB)")
+
+MODEL_PATH = str(files[0])
+print("\nUsing:", MODEL_PATH)
+
+========== CELL 3 [code] ==========
+!pip install "pyngrok>=7.0" -q
+
+from kaggle_secrets import UserSecretsClient
+_sec = UserSecretsClient()
+NGROK_TOKEN = _sec.get_secret("NGROK_AUTH_TOKEN_GEN")   # ← اکانت دوم
+GEN_API_KEY = _sec.get_secret("KNTU_GEN_API_KEY")        # Kaggle Secrets → Add-ons → Secrets
+PORT = 8000
+print("Secrets loaded OK")
+
+========== CELL 4 [code] ==========
+import subprocess, sys, time, requests
+
+LOG = "/kaggle/working/gen_server.log"
+proc = subprocess.Popen(
+    [sys.executable, "-m", "llama_cpp.server",
+     "--model", MODEL_PATH,
+     "--n_gpu_layers", "-1",
+     "--n_ctx", "8192",
+     "--host", "127.0.0.1",
+     "--port", str(PORT),
+     "--api_key", GEN_API_KEY,
+     "--model_alias", "gemma-4-e4b"],
+    stdout=open(LOG, "w"), stderr=subprocess.STDOUT, text=True,
+)
+
+hdr = {"Authorization": f"Bearer {GEN_API_KEY}"}
+ready = False
+for i in range(120):
+    if proc.poll() is not None:
+        raise RuntimeError(f"Server crashed — check log below")
+    try:
+        if requests.get(f"http://127.0.0.1:{PORT}/v1/models", headers=hdr, timeout=3).ok:
+            ready = True
+            break
+    except Exception:
+        pass
+    if i % 5 == 0:
+        print(f"  waiting... {i*2}s")
+    time.sleep(2)
+
+print("\nServer ready:", ready)
+!tail -n 20 {LOG}
+
+========== CELL 5 [code] ==========
+from pyngrok import ngrok, conf
+conf.get_default().auth_token = NGROK_TOKEN
+ngrok.kill()
+public = ngrok.connect(PORT, "http").public_url
+print("PUBLIC URL:", public)
+print("\n=== این ۳ خط را در PowerShell لپ‌تاپ اجرا کن ===")
+print(f'$env:LMSTUDIO_BASE_URL = "{public}/v1"')
+print(f'$env:LMSTUDIO_API_KEY  = "{GEN_API_KEY}"')
+print(f'$env:LMSTUDIO_MODEL    = "gemma-4-e4b"')
+
+========== CELL 6 [code] ==========
+import json
+r = requests.post(
+    f"http://127.0.0.1:{PORT}/v1/chat/completions",
+    headers=hdr,
+    json={"model": "gemma-4-e4b",
+          "messages": [{"role": "user", "content": "به فارسی سلام کن."}],
+          "max_tokens": 64, "stream": True},
+    stream=True, timeout=60,
+)
+print("Status:", r.status_code)
+for line in r.iter_lines():
+    if line and line.startswith(b"data: "):
+        data = line[6:]
+        if data.strip() == b"[DONE]": break
+        delta = json.loads(data)["choices"][0]["delta"].get("content")
+        if delta: print(delta, end="", flush=True)
+print("\n--- Smoke test PASSED ---")

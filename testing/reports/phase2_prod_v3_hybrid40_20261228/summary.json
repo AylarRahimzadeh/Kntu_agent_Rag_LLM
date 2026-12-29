@@ -1,0 +1,12 @@
+{
+  "engine": "https://unsnap-reapply-confetti.ngrok-free.dev",
+  "dataset": "D:\\Thesis\\kntu-rag-release\\testing\\reports\\b1_frozen_test_set_20261209\\b1_production_167_reviewed.jsonl",
+  "top_k": 40,
+  "workers": 1,
+  "manifest": "testing\\reports\\phase2_prod_v3_hybrid40_20261228\\manifest.json",
+  "n_total": 167,
+  "n_ok": 167,
+  "errors": 0,
+  "elapsed_s": 24.2,
+  "avg_sources": 40.0
+}

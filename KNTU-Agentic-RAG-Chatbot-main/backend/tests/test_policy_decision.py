@@ -309,6 +309,46 @@ def test_postprocess_clarify():
     assert decision.followup_question is not None
 
 
+def test_postprocess_decline_from_persian_refusal_pattern():
+    decision = pd.decision_from_answer(
+        "در مستندات فعلی، اطلاعاتی در مورد امکان پرداخت قسط هزینه وجود ندارد.",
+        "آیا هزینه قابل تقسیط است؟",
+        num_sources=0,
+    )
+    assert decision.decision == "decline"
+    assert decision.degraded is False
+    assert "refusal_pattern" in decision.risk_flags
+
+
+def test_postprocess_decline_from_short_refusal_variant():
+    decision = pd.decision_from_answer(
+        "در مستندات موجود، اطلاعات دقیقی در مورد پیش‌نیاز این درس یافت نشد.",
+        "پیش‌نیاز درس چیست؟",
+        num_sources=0,
+    )
+    assert decision.decision == "decline"
+    assert "refusal_pattern" in decision.risk_flags
+
+
+def test_postprocess_cited_answer_is_not_downgraded_by_refusal_words():
+    decision = pd.decision_from_answer(
+        "این شرط در مستندات وجود ندارد [1].",
+        "آیا شرط مذکور الزامی است؟",
+        num_sources=1,
+    )
+    assert decision.decision == "answer"
+    assert decision.citations == [1]
+
+
+def test_postprocess_handoff_is_redirect():
+    decision = pd.decision_from_answer(
+        "برای اطلاعات مربوط به وام شهریه، لطفاً با واحد امور دانشجویی دانشگاه تماس بگیرید.",
+        "شرایط وام شهریه چیست؟",
+        num_sources=0,
+    )
+    assert decision.decision == "redirect"
+
+
 def test_shadow_prefers_json_envelope():
     decision = pd.shadow_decision(_json(VALID), "سوال", num_sources=2)
     assert decision.source == "model_json"

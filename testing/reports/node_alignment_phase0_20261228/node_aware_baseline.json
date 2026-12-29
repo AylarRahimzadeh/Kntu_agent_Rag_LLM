@@ -1,0 +1,309 @@
+{
+  "schema_version": "node-aware-phase0-v1",
+  "inputs": {
+    "gold": {
+      "path": "D:\\Thesis\\kntu-rag-release\\testing\\reports\\b1_frozen_test_set_20261209\\b1_production_167_reviewed.jsonl",
+      "sha256": "a7de7882cad0b89f4b7b6c01bdba9cf289c4e55497ca9259ec5bd5223d6185a5"
+    },
+    "doc_map": {
+      "path": "D:\\Thesis\\kntu-rag-release\\testing\\reports\\b1_frozen_test_set_20261209\\production_doc_map.json",
+      "sha256": "33b98afab063d296badea3cd03528bcd8997a49f7ee275377c7e9467c9581eaa"
+    },
+    "retrieval_run": {
+      "path": "D:\\Thesis\\kntu-rag-release\\testing\\reports\\b1_retrieval_table_engine_20261221",
+      "items_sha256": "b74f3f7b11d63e3b67ae023a4ecf8ad48e5e60d6a7458110b57c07bd6bead4d3"
+    },
+    "e2e_run": {
+      "path": "D:\\Thesis\\kntu-rag-release\\testing\\reports\\b2_b3_20261221_valid",
+      "items_sha256": "15a3e528808cca479d5637fa7c149346b14e3384f6950c819f2e8526ae92c83b"
+    }
+  },
+  "retrieval": {
+    "run": "D:\\Thesis\\kntu-rag-release\\testing\\reports\\b1_retrieval_table_engine_20261221",
+    "top_k_inferred": 10,
+    "n_items": 167,
+    "n_ok": 167,
+    "stored_top_k": 10,
+    "overall": {
+      "n": 147,
+      "doc_hit_at_1": 91,
+      "doc_hit_at_5": 110,
+      "doc_hit_at_stored_topk": 115,
+      "node_hit_at_1": 25,
+      "node_hit_at_5": 31,
+      "node_hit_at_stored_topk": 32,
+      "doc_hit_at_1_rate": 0.619,
+      "doc_hit_at_5_rate": 0.7483,
+      "doc_hit_at_stored_topk_rate": 0.7823,
+      "node_hit_at_1_rate": 0.1701,
+      "node_hit_at_5_rate": 0.2109,
+      "node_hit_at_stored_topk_rate": 0.2177
+    },
+    "by_table_flag": {
+      "table_20": {
+        "n": 20,
+        "doc_hit_at_1": 1,
+        "doc_hit_at_5": 3,
+        "doc_hit_at_stored_topk": 5,
+        "node_hit_at_1": 0,
+        "node_hit_at_5": 0,
+        "node_hit_at_stored_topk": 0,
+        "doc_hit_at_1_rate": 0.05,
+        "doc_hit_at_5_rate": 0.15,
+        "doc_hit_at_stored_topk_rate": 0.25,
+        "node_hit_at_1_rate": 0.0,
+        "node_hit_at_5_rate": 0.0,
+        "node_hit_at_stored_topk_rate": 0.0
+      },
+      "non_table_147": {
+        "n": 127,
+        "doc_hit_at_1": 90,
+        "doc_hit_at_5": 107,
+        "doc_hit_at_stored_topk": 110,
+        "node_hit_at_1": 25,
+        "node_hit_at_5": 31,
+        "node_hit_at_stored_topk": 32,
+        "doc_hit_at_1_rate": 0.7087,
+        "doc_hit_at_5_rate": 0.8425,
+        "doc_hit_at_stored_topk_rate": 0.8661,
+        "node_hit_at_1_rate": 0.1969,
+        "node_hit_at_5_rate": 0.2441,
+        "node_hit_at_stored_topk_rate": 0.252
+      }
+    },
+    "by_category": {
+      "conditional": {
+        "n": 10,
+        "doc_hit_at_1": 8,
+        "doc_hit_at_5": 8,
+        "doc_hit_at_stored_topk": 8,
+        "node_hit_at_1": 2,
+        "node_hit_at_5": 2,
+        "node_hit_at_stored_topk": 3,
+        "doc_hit_at_1_rate": 0.8,
+        "doc_hit_at_5_rate": 0.8,
+        "doc_hit_at_stored_topk_rate": 0.8,
+        "node_hit_at_1_rate": 0.2,
+        "node_hit_at_5_rate": 0.2,
+        "node_hit_at_stored_topk_rate": 0.3
+      },
+      "factual": {
+        "n": 29,
+        "doc_hit_at_1": 24,
+        "doc_hit_at_5": 26,
+        "doc_hit_at_stored_topk": 26,
+        "node_hit_at_1": 9,
+        "node_hit_at_5": 9,
+        "node_hit_at_stored_topk": 9,
+        "doc_hit_at_1_rate": 0.8276,
+        "doc_hit_at_5_rate": 0.8966,
+        "doc_hit_at_stored_topk_rate": 0.8966,
+        "node_hit_at_1_rate": 0.3103,
+        "node_hit_at_5_rate": 0.3103,
+        "node_hit_at_stored_topk_rate": 0.3103
+      },
+      "multi_hop": {
+        "n": 20,
+        "doc_hit_at_1": 17,
+        "doc_hit_at_5": 20,
+        "doc_hit_at_stored_topk": 20,
+        "node_hit_at_1": 4,
+        "node_hit_at_5": 7,
+        "node_hit_at_stored_topk": 7,
+        "doc_hit_at_1_rate": 0.85,
+        "doc_hit_at_5_rate": 1.0,
+        "doc_hit_at_stored_topk_rate": 1.0,
+        "node_hit_at_1_rate": 0.2,
+        "node_hit_at_5_rate": 0.35,
+        "node_hit_at_stored_topk_rate": 0.35
+      },
+      "numeric": {
+        "n": 88,
+        "doc_hit_at_1": 42,
+        "doc_hit_at_5": 56,
+        "doc_hit_at_stored_topk": 61,
+        "node_hit_at_1": 10,
+        "node_hit_at_5": 13,
+        "node_hit_at_stored_topk": 13,
+        "doc_hit_at_1_rate": 0.4773,
+        "doc_hit_at_5_rate": 0.6364,
+        "doc_hit_at_stored_topk_rate": 0.6932,
+        "node_hit_at_1_rate": 0.1136,
+        "node_hit_at_5_rate": 0.1477,
+        "node_hit_at_stored_topk_rate": 0.1477
+      }
+    }
+  },
+  "e2e": {
+    "run": "D:\\Thesis\\kntu-rag-release\\testing\\reports\\b2_b3_20261221_valid",
+    "n_items": 167,
+    "n_ok": 167,
+    "overall": {
+      "n": 147,
+      "answered": 125,
+      "doc_hit_cited": 99,
+      "node_hit_cited": 27,
+      "doc_hit_cited_rate": 0.6735,
+      "node_hit_cited_rate": 0.1837,
+      "node_hit_cited_rate_answered": 0.216,
+      "doc_hit_cited_rate_answered": 0.792,
+      "taxonomy": {
+        "refused_no_citation": 22,
+        "node_hit": 27,
+        "doc_hit_node_miss": 72,
+        "wrong_doc_answered": 26
+      },
+      "taxonomy_rates": {
+        "doc_hit_node_miss": 0.4898,
+        "node_hit": 0.1837,
+        "refused_no_citation": 0.1497,
+        "wrong_doc_answered": 0.1769
+      },
+      "negative_n": 20,
+      "negative_declined": 0,
+      "negative_decline_rate": 0.0,
+      "decision_confusion": {
+        "answer": {
+          "clarify": 22,
+          "answer": 125
+        },
+        "decline": {
+          "clarify": 11,
+          "answer": 9
+        }
+      }
+    },
+    "by_table_flag": {
+      "table_20": {
+        "n": 20,
+        "answered": 13,
+        "doc_hit_cited": 2,
+        "node_hit_cited": 0,
+        "doc_hit_cited_rate": 0.1,
+        "node_hit_cited_rate": 0.0,
+        "node_hit_cited_rate_answered": 0.0,
+        "doc_hit_cited_rate_answered": 0.1538,
+        "taxonomy": {
+          "doc_hit_node_miss": 2,
+          "wrong_doc_answered": 11,
+          "refused_no_citation": 7
+        },
+        "taxonomy_rates": {
+          "doc_hit_node_miss": 0.1,
+          "refused_no_citation": 0.35,
+          "wrong_doc_answered": 0.55
+        }
+      },
+      "non_table_147": {
+        "n": 127,
+        "answered": 112,
+        "doc_hit_cited": 97,
+        "node_hit_cited": 27,
+        "doc_hit_cited_rate": 0.7638,
+        "node_hit_cited_rate": 0.2126,
+        "node_hit_cited_rate_answered": 0.2411,
+        "doc_hit_cited_rate_answered": 0.8661,
+        "taxonomy": {
+          "refused_no_citation": 15,
+          "node_hit": 27,
+          "doc_hit_node_miss": 70,
+          "wrong_doc_answered": 15
+        },
+        "taxonomy_rates": {
+          "doc_hit_node_miss": 0.5512,
+          "node_hit": 0.2126,
+          "refused_no_citation": 0.1181,
+          "wrong_doc_answered": 0.1181
+        }
+      }
+    },
+    "by_category": {
+      "conditional": {
+        "n": 10,
+        "answered": 9,
+        "doc_hit_cited": 8,
+        "node_hit_cited": 2,
+        "doc_hit_cited_rate": 0.8,
+        "node_hit_cited_rate": 0.2,
+        "node_hit_cited_rate_answered": 0.2222,
+        "doc_hit_cited_rate_answered": 0.8889,
+        "taxonomy": {
+          "doc_hit_node_miss": 6,
+          "node_hit": 2,
+          "refused_no_citation": 1,
+          "wrong_doc_answered": 1
+        },
+        "taxonomy_rates": {
+          "doc_hit_node_miss": 0.6,
+          "node_hit": 0.2,
+          "refused_no_citation": 0.1,
+          "wrong_doc_answered": 0.1
+        }
+      },
+      "factual": {
+        "n": 29,
+        "answered": 24,
+        "doc_hit_cited": 23,
+        "node_hit_cited": 8,
+        "doc_hit_cited_rate": 0.7931,
+        "node_hit_cited_rate": 0.2759,
+        "node_hit_cited_rate_answered": 0.3333,
+        "doc_hit_cited_rate_answered": 0.9583,
+        "taxonomy": {
+          "refused_no_citation": 5,
+          "doc_hit_node_miss": 15,
+          "node_hit": 8,
+          "wrong_doc_answered": 1
+        },
+        "taxonomy_rates": {
+          "doc_hit_node_miss": 0.5172,
+          "node_hit": 0.2759,
+          "refused_no_citation": 0.1724,
+          "wrong_doc_answered": 0.0345
+        }
+      },
+      "multi_hop": {
+        "n": 20,
+        "answered": 18,
+        "doc_hit_cited": 18,
+        "node_hit_cited": 5,
+        "doc_hit_cited_rate": 0.9,
+        "node_hit_cited_rate": 0.25,
+        "node_hit_cited_rate_answered": 0.2778,
+        "doc_hit_cited_rate_answered": 1.0,
+        "taxonomy": {
+          "doc_hit_node_miss": 13,
+          "refused_no_citation": 2,
+          "node_hit": 5
+        },
+        "taxonomy_rates": {
+          "doc_hit_node_miss": 0.65,
+          "node_hit": 0.25,
+          "refused_no_citation": 0.1
+        }
+      },
+      "numeric": {
+        "n": 88,
+        "answered": 74,
+        "doc_hit_cited": 50,
+        "node_hit_cited": 12,
+        "doc_hit_cited_rate": 0.5682,
+        "node_hit_cited_rate": 0.1364,
+        "node_hit_cited_rate_answered": 0.1622,
+        "doc_hit_cited_rate_answered": 0.6757,
+        "taxonomy": {
+          "node_hit": 12,
+          "doc_hit_node_miss": 38,
+          "refused_no_citation": 14,
+          "wrong_doc_answered": 24
+        },
+        "taxonomy_rates": {
+          "doc_hit_node_miss": 0.4318,
+          "node_hit": 0.1364,
+          "refused_no_citation": 0.1591,
+          "wrong_doc_answered": 0.2727
+        }
+      }
+    }
+  }
+}

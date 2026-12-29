@@ -40,7 +40,7 @@ from typing import Any, AsyncIterator, Dict, List, Optional, Tuple
 import config
 from database import SessionLocal
 from models import ChatMessage
-from services import llm_client, observability, query_router, rag_remote, settings_service, system_events, token_budget
+from services import llm_client, node_rerank, observability, query_router, rag_remote, settings_service, system_events, token_budget
 from services.cache import MISS, TTLCache
 from agentic_v2 import citation_verifier as cv
 from agentic_v2 import evidence
@@ -310,6 +310,93 @@ async def _router_events(
     )
 
 
+def _node_aware_settings() -> Tuple[bool, int, bool, float, str]:
+    return (
+        bool(getattr(config, "NODE_AWARE_RETRIEVAL", False)),
+        max(1, int(getattr(config, "NODE_AWARE_POOL_K", 24) or 24)),
+        bool(getattr(config, "NODE_AWARE_PATH_CONTEXT", True)),
+        float(getattr(config, "NODE_AWARE_BOOST_ALPHA", 0.0) or 0.0),
+        str(getattr(config, "NODE_AWARE_DEDUP", "none") or "none").strip().lower(),
+    )
+
+
+async def _node_rerank_candidates(
+    question: str,
+    sources: List[Dict[str, Any]],
+    *,
+    top_k: int,
+    path_context: bool,
+    alpha: float,
+    dedup_mode: str,
+) -> Tuple[List[Dict[str, Any]], str]:
+    """Rank a candidate list with the remote cross-encoder (Phase 2 helper)."""
+    if not sources:
+        return [], "empty"
+    passages = [
+        node_rerank.build_passage(source, path_context=path_context)
+        for source in sources
+    ]
+    try:
+        data = await rag_remote.rerank([question], passages)
+        matrix = data.get("scores") or []
+        if not matrix or len(matrix[0]) != len(sources):
+            raise rag_remote.RemoteUnavailable("malformed /rerank response")
+        selected = node_rerank.rank_sources(
+            question,
+            sources,
+            matrix[0],
+            alpha=alpha,
+            top_k=top_k,
+            dedup_mode=dedup_mode,
+        )
+        return selected, "rerank"
+    except rag_remote.RemoteUnavailable as exc:
+        logger.warning(
+            "node-aware /rerank unavailable — using hybrid order for this turn: %s",
+            exc,
+        )
+        return list(sources[:top_k]), "fallback_hybrid"
+
+
+async def _node_aware_single_evidence(
+    question: str,
+    *,
+    per_search_budget: int,
+    rerank_k: int,
+    student_facts: Optional[dict],
+) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
+    """Node-aware single-turn retrieval: deep hybrid pool → path-aware rerank."""
+    from services import rag_service  # deferred → avoids circular import
+
+    _enabled, pool_k, path_context, alpha, dedup_mode = _node_aware_settings()
+    search_k = max(per_search_budget, pool_k, rerank_k)
+    primary, _steps, retrieval_meta = await rag_service._search_real(
+        question,
+        "rag",
+        top_k=search_k,
+        student_facts=student_facts,
+        rerank=False,
+    )
+    meta = dict(retrieval_meta or {})
+    meta.update(
+        {
+            "node_aware": True,
+            "node_aware_pool_k": search_k,
+            "node_aware_candidates": len(primary),
+        }
+    )
+    selected, status = await _node_rerank_candidates(
+        question,
+        primary,
+        top_k=rerank_k,
+        path_context=path_context,
+        alpha=alpha,
+        dedup_mode=dedup_mode,
+    )
+    meta["node_aware_rerank"] = status
+    return selected, meta
+
+
 async def collect_evidence(
     question: str,
     history: List[Dict[str, str]],
@@ -340,7 +427,27 @@ async def collect_evidence(
 
     condensed = await _condense(question, history) if history else None
 
+    node_aware, node_pool_k, node_path_context, node_boost_alpha, node_dedup = (
+        _node_aware_settings()
+    )
+
     if condensed is None:
+        if node_aware:
+            selected, retrieval_meta = await _node_aware_single_evidence(
+                question,
+                per_search_budget=per_search_budget,
+                rerank_k=rerank_k,
+                student_facts=student_facts,
+            )
+            return {
+                "sources": selected,
+                "condensed": None,
+                "fusion": "single",
+                "pool_size": int(
+                    retrieval_meta.get("node_aware_candidates", len(selected))
+                ),
+                "retrieval": retrieval_meta,
+            }
         # Single-arm turn: the engine's own reranked cut IS the evidence set;
         # apply the same quality floor + final cap.
         primary, _steps, retrieval_meta = await rag_service._search_real(
@@ -357,24 +464,26 @@ async def collect_evidence(
 
     logger.info("v2 condense: %r -> %r", question, condensed)
 
+    search_k = max(per_search_budget, node_pool_k) if node_aware else per_search_budget
+
     # 2) parallel dual search (raw arm is authoritative; condensed arm optional)
     async def _search_condensed():
         started = time.perf_counter()
         sources, _steps, _meta = await rag_service._search_real(
             condensed,
             "rag",
-            top_k=per_search_budget,
+            top_k=search_k,
             student_facts=student_facts,
             rerank=config.DUAL_RETRIEVAL_ENGINE_RERANK,
         )
         observability.log_stage(
             "search.condensed", time.perf_counter() - started,
-            top_k=per_search_budget,
+            top_k=search_k,
         )
         return sources
 
     primary_task = rag_service._search_real(
-        question, "rag", top_k=per_search_budget, student_facts=student_facts,
+        question, "rag", top_k=search_k, student_facts=student_facts,
         rerank=config.DUAL_RETRIEVAL_ENGINE_RERANK,
     )
     results = await asyncio.gather(
@@ -402,16 +511,39 @@ async def collect_evidence(
     if secondary:
         try:
             rerank_started = time.perf_counter()
-            data = await rag_remote.rerank(
-                [question, condensed], [s.get("excerpt") or "" for s in pool]
-            )
+            if node_aware:
+                passages = [
+                    node_rerank.build_passage(s, path_context=node_path_context)
+                    for s in pool
+                ]
+            else:
+                passages = [s.get("excerpt") or "" for s in pool]
+            data = await rag_remote.rerank([question, condensed], passages)
             observability.log_stage(
                 "rerank", time.perf_counter() - rerank_started, pool=len(pool)
             )
             matrix = data.get("scores") or []
             if len(matrix) != 2 or any(len(row) != len(pool) for row in matrix):
                 raise rag_remote.RemoteUnavailable("malformed /rerank response")
-            selected = fusion.anchored_select(pool, ann, matrix[0], matrix[1], rerank_k)
+            boosts = None
+            dedup_mode = "none"
+            if node_aware:
+                dedup_mode = node_dedup
+                if node_boost_alpha:
+                    intent = node_rerank.extract_node_intent(question)
+                    boosts = [
+                        node_boost_alpha * node_rerank.node_match_score(s, intent)
+                        for s in pool
+                    ]
+            selected = fusion.anchored_select(
+                pool,
+                ann,
+                matrix[0],
+                matrix[1],
+                rerank_k,
+                boosts=boosts,
+                dedup_mode=dedup_mode,
+            )
             mode = "anchored"
         except rag_remote.RemoteUnavailable as exc:
             system_events.record(
@@ -424,9 +556,23 @@ async def collect_evidence(
             mode = "rrf"
     else:
         # No second arm → effectively single-list; floor + cap on own scores.
-        selected = [
-            s for s in primary if float(s.get("score") or 0.0) >= fusion.TAU
-        ][:rerank_k]
+        if node_aware:
+            selected, status = await _node_rerank_candidates(
+                question,
+                primary,
+                top_k=rerank_k,
+                path_context=node_path_context,
+                alpha=node_boost_alpha,
+                dedup_mode=node_dedup,
+            )
+            if isinstance(retrieval_meta, dict):
+                retrieval_meta = dict(retrieval_meta)
+                retrieval_meta["node_aware"] = True
+                retrieval_meta["node_aware_rerank"] = status
+        else:
+            selected = [
+                s for s in primary if float(s.get("score") or 0.0) >= fusion.TAU
+            ][:rerank_k]
         mode = "single"
 
     return {

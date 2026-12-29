@@ -115,6 +115,8 @@ def anchored_select(
     *,
     alpha: float = ALPHA,
     tau: float = TAU,
+    boosts: List[float] | None = None,
+    dedup_mode: str = "none",
 ) -> List[Dict[str, Any]]:
     """Anchored Cross-Reranking selection (the primary fusion level).
 
@@ -124,11 +126,15 @@ def anchored_select(
 
     ``tau`` is accepted for API compatibility but intentionally ignored: the V2
     policy model now receives the full rerank_k evidence budget instead of being
-    starved by an aggressive quality floor.
+    starved by an aggressive quality floor.  ``boosts`` (Phase 2, optional)
+    adds a per-pool node-intent bonus before sorting; ``dedup_mode`` optionally
+    collapses exact duplicate excerpt/path sources while filling ``rerank_k``.
     """
     scored = []
     for i, src in enumerate(pool):
         s = alpha * float(sigma_raw[i]) + (1.0 - alpha) * float(sigma_condensed[i])
+        if boosts is not None and i < len(boosts):
+            s += float(boosts[i])
         scored.append((s, i, src))
 
     # Consensus tie-break inside near-equal score windows: provenance count,
@@ -144,10 +150,24 @@ def anchored_select(
     scored.sort(key=sort_key)
     selected = []
     limit = max(1, int(rerank_k))
-    for s, _i, src in scored[:limit]:
+    seen = set()
+    for s, _i, src in scored:
+        if dedup_mode and dedup_mode != "none":
+            from services import node_rerank
+            keys = []
+            if dedup_mode in ("text", "both"):
+                keys.append(("t", node_rerank.dedup_key(src, by_path=False)))
+            if dedup_mode in ("path", "both"):
+                keys.append(("p", node_rerank.dedup_key(src, by_path=True)))
+            if any(key in seen for key in keys):
+                continue
+            for key in keys:
+                seen.add(key)
         out = dict(src)
         out["score"] = round(min(1.0, max(0.0, s)), 3)
         selected.append(out)
+        if len(selected) >= limit:
+            break
     return selected
 
 

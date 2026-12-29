@@ -25,6 +25,7 @@ import json
 import math
 import os
 import re
+import sys
 import time
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Tuple
@@ -32,9 +33,13 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 import httpx
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 B1_DIR = ROOT / "testing" / "reports" / "b1_frozen_test_set_20261209"
 GOLD = B1_DIR / "gold_qa_b1_v2_candidate.jsonl"
 DOC_MAP = B1_DIR / "production_doc_map.json"
+
+from testing.eval_manifest import collect_manifest, write_manifest  # noqa: E402
 
 CITATION_RE = re.compile(r"\[([0-9\u06F0-\u06F9\u0660-\u0669]+)\]")
 _PERSIAN_DIGITS = str.maketrans(
@@ -306,6 +311,23 @@ def summarise(items: List[dict]) -> Dict[str, Any]:
     doc_hits = [item for item in ok if item.get("retrieval", {}).get("doc_hit")]
     node_known = [item for item in ok if item.get("retrieval", {}).get("node_hit") is not None]
     node_hits = [item for item in node_known if item["retrieval"]["node_hit"]]
+    positives = [item for item in ok if item.get("expected_decision") == "answer"]
+    positive_answered = [
+        item for item in positives if item.get("policy_decision") == "answer"
+    ]
+    positive_node_hits = [
+        item for item in positive_answered
+        if item.get("retrieval", {}).get("node_hit") is True
+    ]
+    positive_doc_hits = [
+        item for item in positives
+        if item.get("retrieval", {}).get("doc_hit")
+    ]
+    binary_correct = [
+        item for item in decisions
+        if (item.get("expected_decision") == "answer")
+        == (item.get("policy_decision") == "answer")
+    ]
     citations = [item for item in ok if item.get("citations", {}).get("citations")]
     compliant = [item for item in citations if item["citations"]["citation_compliance"]]
     judged = [item for item in ok if isinstance(item.get("judge"), dict) and "error" not in item["judge"]]
@@ -335,9 +357,29 @@ def summarise(items: List[dict]) -> Dict[str, Any]:
         "errors": total - len(ok),
         "mock_turns": sum(1 for item in ok if item.get("mock")),
         "decision_accuracy": round(len(correct) / len(decisions), 4) if decisions else None,
+        "decision_accuracy_answer_vs_non_answer": (
+            round(len(binary_correct) / len(decisions), 4) if decisions else None
+        ),
         "decision_n": len(decisions),
+        # Legacy key names retained; note that the evaluation loop records
+        # `sources` from the final response (cited/shown sources only), not the
+        # full retrieval candidate set. Use the explicit aliases below.
         "retrieval_doc_hit": round(len(doc_hits) / len(ok), 4) if ok else None,
         "retrieval_node_hit": round(len(node_hits) / len(node_known), 4) if node_known else None,
+        "cited_doc_hit_scope": "final cited/shown sources only; not retrieval candidate set",
+        "cited_doc_hit": round(len(doc_hits) / len(ok), 4) if ok else None,
+        "cited_doc_hit_n": len(doc_hits),
+        "cited_node_hit": round(len(node_hits) / len(node_known), 4) if node_known else None,
+        "cited_node_hit_n": len(node_hits),
+        "cited_node_hit_known_n": len(node_known),
+        "positive_doc_hit": (
+            round(len(positive_doc_hits) / len(positives), 4) if positives else None
+        ),
+        "positive_node_hit_answered": (
+            round(len(positive_node_hits) / len(positive_answered), 4)
+            if positive_answered else None
+        ),
+        "positive_answered_n": len(positive_answered),
         "citation_compliance": round(len(compliant) / len(citations), 4) if citations else None,
         "citation_n": len(citations),
         "with_citations": len(citations),
@@ -388,6 +430,16 @@ async def run(args: argparse.Namespace) -> int:
     if args.judge and not base:
         print("JUDGE BLOCKED: LMSTUDIO_BASE_URL is empty")
         return 2
+
+    manifest = collect_manifest(
+        args.gold,
+        stage="b1_real_eval",
+        engine_url=getattr(args, "engine_url", None),
+        backend_url=args.backend,
+        judge_model=(model if args.judge else None),
+    )
+    manifest_path = write_manifest(out_dir, manifest)
+    print(f"manifest: {manifest_path}", flush=True)
 
     filtered: List[dict] = []
     async with httpx.AsyncClient(
@@ -446,6 +498,7 @@ async def run(args: argparse.Namespace) -> int:
             "judge_model": model if args.judge else None,
             "judge_enabled": bool(args.judge),
             "sample": args.sample,
+            "manifest": str(manifest_path),
             "finished_at": time.strftime("%Y-%m-%dT%H:%M:%S"),
         }
     )
@@ -466,6 +519,11 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     parser.add_argument("--ids", default="", help="comma separated question ids")
     parser.add_argument("--all", action="store_true", help="run every B1 question")
     parser.add_argument("--judge", action="store_true", help="ask LM Studio for faithfulness/completeness")
+    parser.add_argument(
+        "--engine-url",
+        default=os.environ.get("RAG_REMOTE_URL", ""),
+        help="Engine base URL for manifest /health and /settings capture",
+    )
     parser.add_argument("--seed", type=int, default=20261212)
     args = parser.parse_args(argv)
     if not (args.all or args.sample or args.ids):

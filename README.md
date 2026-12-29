@@ -8,6 +8,15 @@ capacity analyses, and a simulation-only hardware extension.
 The web application runs **offline in mock mode** with no GPU, no external API, and no network. The
 full retrieval/generation stack is included and can be connected to a GPU host when needed.
 
+> **Canonical state (Phase 0-2, 2026-12-29):** the live corpus build is `phase3-v3-table`:
+> **1,871 base chunks** (`dataset-audit/knowledge_v3/chunks.jsonl`) plus **2,151 table chunks**,
+> delivered as **4,022 indexed chunks** in `dataset-audit/knowledge_table_v2/chunks_table.jsonl`.
+> Phase 2 node-aware retrieval/reranking is implemented in
+> `KNTU-Agentic-RAG-Chatbot-main/backend/services/node_rerank.py` and enabled through the
+> `NODE_AWARE_*` flags in `backend/.env` (see *Node-aware retrieval/reranking (Phase 2)* below).
+> The updated thesis draft is `payannameh_draft/Thesis_v2.md` (Word/PDF alongside it); older
+> 1,861-chunk artifacts and `Report/Thesis*` files are historical snapshots kept for comparison.
+
 ---
 
 ## Contents
@@ -16,18 +25,22 @@ full retrieval/generation stack is included and can be connected to a GPU host w
 |---|---|
 | `KNTU-Agentic-RAG-Chatbot-main/` | Product layer: FastAPI backend, React/Vite frontend, agentic policy pipeline, auth, admin console, tests |
 | `Agentic-RAG-Edu-main/` | Research engine: hierarchy-aware ingestion, adaptive chunking, hybrid retrieval, cross-encoder reranking, generation clients, evaluation harness |
-| `dataset-audit/` | Frozen corpus manifest, article/outline/chunk JSONL, gold questions, audit and evaluation reports, verification/export tools |
+| `dataset-audit/` | Frozen corpus manifest, historical `knowledge/` baseline + canonical Phase-1 `knowledge_v3/` and `knowledge_table_v2/` chunks, gold questions, audit and evaluation reports, verification/export tools |
 | `final_database/` | 183 source PDFs (the original regulation/bylaw/curriculum documents) |
 | `final_database_md/` | Markdown conversions of the corpus plus extracted images/assets |
-| `testing/` | Capacity, JMeter, and promptfoo harnesses plus the consolidated test reports |
+| `testing/` | Capacity, JMeter, and promptfoo harnesses plus the consolidated test reports (including Phase 0-2 reports) |
 | `project-audit/` | Architecture review, implementation status, risk register, professor-feedback gap analysis, phase reports, evidence |
 | `hardware/` | SystemVerilog UTF-8 decoder, Persian mapper/tokenizer, testbenches, synthesis/power scripts, Python tooling |
-| `Report/` | Full thesis PDF/Markdown and the hardware report |
-| `deploy/` | Optional PostgreSQL compose file for multi-worker deployment |
+| `payannameh_draft/` | Updated thesis draft for Phase 0-2 (`Thesis_v2.md`, `Thesis_v2.docx`, `Thesis_v2.pdf`, figures, build config) |
+| `Report/` | Earlier thesis PDF/Markdown and the hardware report (historical; current draft under `payannameh_draft/`) |
+| `deploy/` | Phase 1/2 deploy + rollback guides (`phase1_v3_20261228/`, `phase2_node_aware_20261229/`) and optional PostgreSQL compose file |
 
-The corpus contains **183 manifest records** (one duplicate is explicitly flagged), **182 unique
-documents**, **123 articles / 197 notes**, and **1,861 retrieval chunks**. Dataset size is about
-117 MB; the whole repository is about 150 MB.
+The canonical corpus (build `phase3-v3-table`) contains **183 manifest records** (one duplicate is
+explicitly flagged), **182 chunked documents**, **123 articles / 197 notes**, **1,871 base chunks**
+in `dataset-audit/knowledge_v3/chunks.jsonl`, and **2,151 table chunks**. The combined table-aware
+file `dataset-audit/knowledge_table_v2/chunks_table.jsonl` contains **4,022 chunks** (1,871 base +
+2,151 table). The earlier 1,861-chunk `dataset-audit/knowledge/chunks.jsonl` is retained only as a
+historical baseline for A/B comparisons.
 
 ---
 
@@ -50,7 +63,8 @@ Agentic-RAG-Edu engine                     Generation server
  cross-encoder reranking; GPU host)         Kaggle llama-cpp-python tunnel)
         ^
         |
-Frozen corpus: dataset-audit/knowledge/chunks.jsonl
+Frozen corpus: dataset-audit/knowledge_table_v2/chunks_table.jsonl
+               (phase3-v3-table: 4,022 chunks)
 ```
 
 If the engine or generation server is unreachable, the backend degrades transparently to a
@@ -65,9 +79,30 @@ redirect. It does not plan, loop, or select tools at run time. See
 `Agentic-RAG-Edu-main/docs/decisions/D5_agentic.md` and the component README for the design and
 evaluation.
 
+### Node-aware retrieval/reranking (Phase 2)
+
+`backend/services/node_rerank.py` adds opt-in node-aware retrieval and reranking on top of the
+evidence-first pipeline: a deeper hybrid candidate pool, compact hierarchy-path context sent to the
+remote cross-encoder, a small structural-intent boost (`NODE_AWARE_BOOST_ALPHA`), and
+hierarchy-path deduplication. The flags are documented in `backend/.env.example` (default off) and
+enabled in the local Phase 2 runtime as:
+
+```ini
+NODE_AWARE_RETRIEVAL=1
+NODE_AWARE_POOL_K=32
+NODE_AWARE_PATH_CONTEXT=1
+NODE_AWARE_BOOST_ALPHA=0.05
+NODE_AWARE_DEDUP=path
+```
+
+Deployment and one-line rollback (`NODE_AWARE_RETRIEVAL=0`, no reindex needed) are documented in
+`deploy/phase2_node_aware_20261229/README.md`; final retrieval-only A/B metrics and the pending
+Phase 2 end-to-end status are in `testing/reports/phase2_v3/PHASE2_REPORT.md` and
+`testing/reports/phase2_prod_v3_path32_alpha005_20261228/scorecard.md`.
+
 ---
 
-## Quick start — offline mock mode
+## Quick start - offline mock mode
 
 Prerequisites: Python 3.11 for the backend, Node.js 18+ (tested with Node 24), and PowerShell on
 Windows (the commands are portable to any shell with small adjustments).
@@ -124,8 +159,9 @@ The backend never loads a model. Start the engine on a GPU host (Kaggle T4/P100 
 machine) and point the backend at it:
 
 ```powershell
-# On the engine host — see Agentic-RAG-Edu-main/serving/kaggle_runbook.md
-$env:RAG_PHASE3_CHUNKS = "<repo>\dataset-audit\knowledge\chunks.jsonl"
+# On the engine host - see Agentic-RAG-Edu-main/serving/kaggle_runbook.md
+# Canonical Phase 1 table-aware corpus (4,022 chunks, build phase3-v3-table)
+$env:RAG_PHASE3_CHUNKS = "<repo>\dataset-audit\knowledge_table_v2\chunks_table.jsonl"
 $env:RAG_INDEX_SEED = "1"
 $env:RAG_DEVICE = "cuda"
 $env:RAG_SERVICE_API_KEY = "<shared-secret>"
@@ -141,7 +177,10 @@ RAG_REMOTE_API_KEY=<shared-secret>
 
 Generation is an OpenAI-compatible server (LM Studio at `http://localhost:1234/v1`, or the Kaggle
 `llama-cpp-python` server). Set `LMSTUDIO_BASE_URL`, `LMSTUDIO_MODEL`, and `LMSTUDIO_API_KEY` in the
-same `.env`. The engine seeds directly from the frozen `chunks.jsonl`; it does not re-chunk the PDFs.
+same `.env`. The engine seeds directly from the frozen table-aware `chunks_table.jsonl` (4,022
+chunks in build `phase3-v3-table`); it does not re-chunk the PDFs. For the production Kaggle
+deployment, follow `deploy/phase1_v3_20261228/README.md` with `PHASE3_VECTOR_INCLUDE_HIERARCHY=concise`
+and verify `GET /chunks/status?build_id=phase3-v3-table` returns `phase3_count = bm25_count = 4022`.
 No model weights, tunnels, or API keys are shipped in this repository.
 
 ---
@@ -155,23 +194,31 @@ Runtime layout (paths are resolved relative to the repository root by
 dataset-audit/
   manifest.csv                 one row per document, source of truth
   manifest_stats.json          counts by degree/type
-  knowledge/
+  knowledge/                   frozen base corpus + metadata (admin browser / historical baseline)
     articles.jsonl             article/note structure
     outline.jsonl              outline for non-article documents
-    chunks.jsonl               1,861 Phase-3 retrieval chunks
+    chunks.jsonl               1,861 chunks (pre-Phase-1 baseline)
     cross_refs.jsonl           cross-reference graph
     gold_questions.jsonl       gold questions used by the audit
     forms_registry.json        sidecar form metadata (aliases, degrees, versions)
     stats.json                 corpus counts
+  knowledge_v3/
+    chunks.jsonl               1,871 base chunks (Phase 1; hierarchy_path populated)
+  knowledge_table_v2/
+    chunks_table.jsonl         4,022 chunks = 1,871 base + 2,151 table chunks (phase3-v3-table)
   *.md                         audit, conversion, and phase reports
 final_database/                source PDFs, by degree/track
 final_database_md/             Markdown conversions + assets
 ```
 
-The admin document browser reads `manifest.csv`, `articles.jsonl`, `outline.jsonl`, `chunks.jsonl`,
-`final_database/`, and `final_database_md/`. The engine reads `chunks.jsonl` via
-`RAG_PHASE3_CHUNKS`. Metadata edits from the admin UI are written to the ignored sidecar
-`dataset-audit/knowledge/metadata_overrides.json`; the frozen files are never mutated.
+The admin document browser reads `manifest.csv`, `articles.jsonl`, `outline.jsonl`, the legacy
+1,861-chunk `knowledge/chunks.jsonl`, `final_database/`, and `final_database_md/`. The retrieval
+engine reads the canonical 4,022-chunk table-aware corpus
+`knowledge_table_v2/chunks_table.jsonl` via `RAG_PHASE3_CHUNKS` (build `phase3-v3-table`).
+Metadata edits from the admin UI are written to the ignored sidecar
+`dataset-audit/knowledge/metadata_overrides.json`; the frozen files are never mutated. Phase 0/1
+corpus validation and audit artifacts live under `testing/reports/node_alignment_phase0_20261228/`
+and `testing/reports/phase1_v3/`.
 
 ### Forms in chat
 
@@ -194,6 +241,7 @@ Run these from the repository root with the engine virtualenv active:
 python dataset-audit\verify_dataset.py          # coverage + integrity, read-only
 python dataset-audit\build_manifest.py          # rebuild manifest.csv from final_database*
 python dataset-audit\scan_duplicates.py         # duplicate/similarity audit
+python testing\build_phase1_corpus.py           # rebuild canonical knowledge_v3/ + knowledge_table_v2/
 python dataset-audit\phase3_build_index.py --embedder chroma
 python dataset-audit\phase3_verify.py           # local Chroma/BM25 acceptance checks
 python dataset-audit\phase3_5_export.py --preflight
@@ -201,8 +249,10 @@ python dataset-audit\build_knowledge_base.py --write
 ```
 
 `phase3_build_index.py` writes a local index under `dataset-audit/knowledge/phase3_index/` (ignored).
-The production index is built by the GPU engine from the same `chunks.jsonl`; it is not committed
-because it is model-dependent and reproducible.
+The production index is built by the GPU engine from the canonical table-aware chunk file
+`dataset-audit/knowledge_table_v2/chunks_table.jsonl` (4,022 chunks, `build_id="phase3-v3-table"`,
+`PHASE3_VECTOR_INCLUDE_HIERARCHY=concise`); it is not committed because it is model-dependent and
+reproducible. Deployment/rollback steps are in `deploy/phase1_v3_20261228/README.md`.
 
 The corpus is read-only at runtime. If you add or replace a regulation, rebuild `manifest.csv`, the
 Markdown layer, and `chunks.jsonl` through the documented scripts, then rebuild the engine index.
@@ -225,9 +275,15 @@ Markdown layer, and `chunks.jsonl` through the documented scripts, then rebuild 
 | `testing/reports/FINAL_TEST_REPORT.md` | Consolidated test results |
 | `testing/reports/HARDWARE_SIZING.md`, `MEMORY_PER_USER.md` | Resource sizing |
 | `dataset-audit/report.md`, `phase*_report.md`, `phase7_eval_*.md` | Corpus audit and retrieval evaluations |
+| `testing/reports/node_alignment_phase0_20261228/` | Phase 0 node-alignment audit (173 gold references; strict/canonical/alias) |
+| `testing/reports/phase1_v3/PHASE1_REPORT.md`, `PHASE1_PRODUCTION_AB.md` | Phase 1 v3 corpus/table index and production A/B results |
+| `testing/reports/phase2_v3/PHASE2_REPORT.md` | Phase 2 node-aware retrieval/reranking implementation and evaluation (e2e pending) |
+| `testing/reports/phase2_prod_v3_path32_alpha005_20261228/scorecard.md` | Final Phase 2 retrieval-only scorecard (147 positive / 20 negative questions) |
+| `deploy/phase1_v3_20261228/README.md`, `deploy/phase2_node_aware_20261229/README.md` | Corpus/index and Phase 2 deploy + rollback instructions |
+| `payannameh_draft/Thesis_v2.md` | Updated thesis draft for Phase 0-2 (Word/PDF alongside) |
 | `Agentic-RAG-Edu-main/evaluation/results/` | Retrieval/generation evaluation outputs |
 | `Agentic-RAG-Edu-main/experiments/phase0/` | Reproducible experiment manifests and per-question results |
-| `Report/Thesis_Full_Master.pdf` | Full thesis |
+| `Report/Thesis_Full_Master.pdf` | Earlier thesis snapshot (historical; latest draft in `payannameh_draft/Thesis_v2.*`) |
 | `Report/Hardware/Hardware_Report.pdf` | Hardware extension report |
 
 Historical working notes (handoffs, next-chat prompts, draft gold sets, old UI roadmaps) were removed
@@ -238,9 +294,15 @@ from this release; the reports and evidence above are the retained analyses.
 ## Tests
 
 ```powershell
-# Backend (25 test modules; some cover integration paths)
+# Backend (includes Phase 2 node-aware tests; 631 tests at the time of Phase 0-2)
 cd KNTU-Agentic-RAG-Chatbot-main\backend
 .\.venv\Scripts\python.exe -m pytest -q
+# If backend/.env has NODE_AWARE_RETRIEVAL=1 for the live Phase 2 runtime, force the
+# default-off baseline for tests while keeping the runtime config intact:
+# $env:NODE_AWARE_RETRIEVAL="0"; .\.venv\Scripts\python.exe -m pytest -q
+
+# Phase 0-2 evaluation/report harness tests (run from repository root)
+python -m pytest testing\tests -q
 
 # Frontend build + Playwright end-to-end suite
 cd KNTU-Agentic-RAG-Chatbot-main\frontend

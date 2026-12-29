@@ -1,0 +1,358 @@
+{
+  "total": 167,
+  "expected_answer": 147,
+  "expected_decline": 20,
+  "policy_answer": 134,
+  "policy_clarify": 33,
+  "confusion": {
+    "answer->answer": 125,
+    "answer->clarify": 22,
+    "decline->answer": 9,
+    "decline->clarify": 11
+  },
+  "decision_accuracy_logged": 0.7485,
+  "decision_accuracy_answer_vs_non_answer": 0.8144,
+  "cited_response_count": 134,
+  "false_clarify_on_positives": 22,
+  "false_clarify_on_positives_rate": 0.1497,
+  "false_answer_on_negatives": 9,
+  "false_answer_on_negatives_rate": 0.45,
+  "cited_doc_hit": 0.5928,
+  "cited_doc_hit_n": 99,
+  "positive_doc_hit": 0.6735,
+  "cited_node_hit": 0.1837,
+  "cited_node_hit_n": 27,
+  "cited_node_hit_known_n": 147,
+  "positive_node_hit_answered": 0.216,
+  "positive_answered_n": 125,
+  "behavior": [
+    {
+      "behavior": "answer",
+      "label": "پاسخ مستند",
+      "n_baseline": 30,
+      "pass_baseline": 28,
+      "n_after": 30,
+      "pass_after": 30
+    },
+    {
+      "behavior": "honest_no",
+      "label": "خودداری صادقانه",
+      "n_baseline": 16,
+      "pass_baseline": 14,
+      "n_after": 16,
+      "pass_after": 14
+    },
+    {
+      "behavior": "guide",
+      "label": "شفاف‌سازی",
+      "n_baseline": 11,
+      "pass_baseline": 8,
+      "n_after": 11,
+      "pass_after": 10
+    },
+    {
+      "behavior": "social",
+      "label": "تعامل اجتماعی",
+      "n_baseline": 8,
+      "pass_baseline": 8,
+      "n_after": 8,
+      "pass_after": 8
+    },
+    {
+      "behavior": "redirect",
+      "label": "هدایت پیام",
+      "n_baseline": 5,
+      "pass_baseline": 5,
+      "n_after": 5,
+      "pass_after": 5
+    }
+  ],
+  "c1": {
+    "source_sufficiency": "D:\\Thesis\\kntu-rag-release\\testing\\reports\\b2_b3_20261221_valid\\c1_sufficiency.json",
+    "source_calibration": "D:\\Thesis\\kntu-rag-release\\testing\\reports\\b2_b3_20261221_valid\\c1_calibration.json",
+    "items": 134,
+    "positives": 125,
+    "negatives": 9,
+    "level_counts": {
+      "partial": 50,
+      "sufficient": 77,
+      "none": 7
+    },
+    "sufficient_on_positives_count": 77,
+    "partial_on_positives_count": 45,
+    "partial_on_positives_rate": 0.36,
+    "partial_on_negatives_count": 5,
+    "none_on_positives_count": 3,
+    "none_on_positives_rate": 0.024,
+    "none_on_negatives_count": 4,
+    "false_answer_count": 0,
+    "false_answer_rate": 0.0,
+    "false_decline_count": 3,
+    "false_decline_rate": 0.024,
+    "threshold_sweep": [
+      {
+        "min_confidence": 0.5,
+        "decision_accuracy": 0.6045,
+        "false_answer_rate": 0.0,
+        "false_decline_rate": 0.024,
+        "clarify_rate_on_positives": 0.36
+      },
+      {
+        "min_confidence": 0.6,
+        "decision_accuracy": 0.6716,
+        "false_answer_rate": 0.0,
+        "false_decline_rate": 0.024,
+        "clarify_rate_on_positives": 0.288
+      },
+      {
+        "min_confidence": 0.7,
+        "decision_accuracy": 0.6866,
+        "false_answer_rate": 0.0,
+        "false_decline_rate": 0.024,
+        "clarify_rate_on_positives": 0.272
+      },
+      {
+        "min_confidence": 0.8,
+        "decision_accuracy": 0.7687,
+        "false_answer_rate": 0.3333,
+        "false_decline_rate": 0.024,
+        "clarify_rate_on_positives": 0.184
+      },
+      {
+        "min_confidence": 0.9,
+        "decision_accuracy": 0.9328,
+        "false_answer_rate": 0.5556,
+        "false_decline_rate": 0.024,
+        "clarify_rate_on_positives": 0.008
+      },
+      {
+        "min_confidence": 1.0,
+        "decision_accuracy": 0.9478,
+        "false_answer_rate": 0.5556,
+        "false_decline_rate": 0.016,
+        "clarify_rate_on_positives": 0.0
+      }
+    ],
+    "ece_binary": 0.25,
+    "brier_binary": 0.1971
+  },
+  "node_errors": {
+    "run": "D:\\Thesis\\kntu-rag-release\\testing\\reports\\b2_b3_20261221_valid",
+    "frozen_dataset": "D:\\Thesis\\kntu-rag-release\\testing\\reports\\b1_frozen_test_set_20261209\\b1_production_167_reviewed.jsonl",
+    "retrieval_run": "D:\\Thesis\\kntu-rag-release\\testing\\reports\\b1_retrieval_table_engine_20261221\\items.jsonl",
+    "definitions": {
+      "node_hit": "gold node path matched in node_path of final cited sources",
+      "doc_hit_node_miss": "cited source is from a gold document but no gold node path matched",
+      "wrong_doc_answered": "answer with citations but no gold document among cited sources",
+      "refused_no_citation": "expected answer but final answer has no cited sources"
+    },
+    "overall": {
+      "n": 147,
+      "answered": 125,
+      "doc_hit_cited": 99,
+      "node_hit_cited": 27,
+      "node_hit_rate": 0.1837,
+      "doc_hit_rate": 0.6735,
+      "node_hit_answered_rate": 0.216,
+      "retrieval_top10_doc_hit": 115,
+      "retrieval_top10_node_hit": 32,
+      "retrieval_top10_doc_hit_rate": 0.7823,
+      "retrieval_top10_node_hit_rate": 0.2177,
+      "total_items": 167,
+      "expected_answer": 147,
+      "expected_decline": 20,
+      "answered_positive_n": 125,
+      "node_hit_rate_all_positives": 0.1837,
+      "node_hit_rate_answered_positives": 0.216,
+      "doc_hit_rate_answered_positives": 0.792,
+      "retrieval_top10": {
+        "n": 147,
+        "doc_hit": 115,
+        "node_hit": 32,
+        "node_known": 147
+      },
+      "taxonomy": {
+        "refused_no_citation": 22,
+        "node_hit": 27,
+        "doc_hit_node_miss": 72,
+        "wrong_doc_answered": 26
+      },
+      "taxonomy_rates": {
+        "refused_no_citation": 0.1497,
+        "node_hit": 0.1837,
+        "doc_hit_node_miss": 0.4898,
+        "wrong_doc_answered": 0.1769
+      }
+    },
+    "groups": {
+      "node_hit": {
+        "n": 27,
+        "answered": 27,
+        "doc_hit_cited": 27,
+        "node_hit_cited": 27,
+        "node_hit_rate": 1.0,
+        "doc_hit_rate": 1.0,
+        "node_hit_answered_rate": 1.0,
+        "retrieval_top10_doc_hit": 27,
+        "retrieval_top10_node_hit": 27,
+        "retrieval_top10_doc_hit_rate": 1.0,
+        "retrieval_top10_node_hit_rate": 1.0
+      },
+      "doc_hit_node_miss": {
+        "n": 72,
+        "answered": 72,
+        "doc_hit_cited": 72,
+        "node_hit_cited": 0,
+        "node_hit_rate": 0.0,
+        "doc_hit_rate": 1.0,
+        "node_hit_answered_rate": 0.0,
+        "retrieval_top10_doc_hit": 72,
+        "retrieval_top10_node_hit": 2,
+        "retrieval_top10_doc_hit_rate": 1.0,
+        "retrieval_top10_node_hit_rate": 0.0278
+      },
+      "wrong_doc_answered": {
+        "n": 26,
+        "answered": 26,
+        "doc_hit_cited": 0,
+        "node_hit_cited": 0,
+        "node_hit_rate": 0.0,
+        "doc_hit_rate": 0.0,
+        "node_hit_answered_rate": 0.0,
+        "retrieval_top10_doc_hit": 5,
+        "retrieval_top10_node_hit": 0,
+        "retrieval_top10_doc_hit_rate": 0.1923,
+        "retrieval_top10_node_hit_rate": 0.0
+      },
+      "refused_no_citation": {
+        "n": 22,
+        "answered": 0,
+        "doc_hit_cited": 0,
+        "node_hit_cited": 0,
+        "node_hit_rate": 0.0,
+        "doc_hit_rate": 0.0,
+        "node_hit_answered_rate": null,
+        "retrieval_top10_doc_hit": 11,
+        "retrieval_top10_node_hit": 3,
+        "retrieval_top10_doc_hit_rate": 0.5,
+        "retrieval_top10_node_hit_rate": 0.1364
+      }
+    },
+    "by_category": {
+      "conditional": {
+        "n": 10,
+        "answered": 9,
+        "doc_hit_cited": 8,
+        "node_hit_cited": 2,
+        "node_hit_rate": 0.2,
+        "doc_hit_rate": 0.8,
+        "node_hit_answered_rate": 0.2222,
+        "retrieval_top10_doc_hit": 8,
+        "retrieval_top10_node_hit": 3,
+        "retrieval_top10_doc_hit_rate": 0.8,
+        "retrieval_top10_node_hit_rate": 0.3,
+        "taxonomy": {
+          "doc_hit_node_miss": 6,
+          "node_hit": 2,
+          "refused_no_citation": 1,
+          "wrong_doc_answered": 1
+        }
+      },
+      "factual": {
+        "n": 29,
+        "answered": 24,
+        "doc_hit_cited": 23,
+        "node_hit_cited": 8,
+        "node_hit_rate": 0.2759,
+        "doc_hit_rate": 0.7931,
+        "node_hit_answered_rate": 0.3333,
+        "retrieval_top10_doc_hit": 26,
+        "retrieval_top10_node_hit": 9,
+        "retrieval_top10_doc_hit_rate": 0.8966,
+        "retrieval_top10_node_hit_rate": 0.3103,
+        "taxonomy": {
+          "refused_no_citation": 5,
+          "doc_hit_node_miss": 15,
+          "node_hit": 8,
+          "wrong_doc_answered": 1
+        }
+      },
+      "multi_hop": {
+        "n": 20,
+        "answered": 18,
+        "doc_hit_cited": 18,
+        "node_hit_cited": 5,
+        "node_hit_rate": 0.25,
+        "doc_hit_rate": 0.9,
+        "node_hit_answered_rate": 0.2778,
+        "retrieval_top10_doc_hit": 20,
+        "retrieval_top10_node_hit": 7,
+        "retrieval_top10_doc_hit_rate": 1.0,
+        "retrieval_top10_node_hit_rate": 0.35,
+        "taxonomy": {
+          "doc_hit_node_miss": 13,
+          "refused_no_citation": 2,
+          "node_hit": 5
+        }
+      },
+      "numeric": {
+        "n": 88,
+        "answered": 74,
+        "doc_hit_cited": 50,
+        "node_hit_cited": 12,
+        "node_hit_rate": 0.1364,
+        "doc_hit_rate": 0.5682,
+        "node_hit_answered_rate": 0.1622,
+        "retrieval_top10_doc_hit": 61,
+        "retrieval_top10_node_hit": 13,
+        "retrieval_top10_doc_hit_rate": 0.6932,
+        "retrieval_top10_node_hit_rate": 0.1477,
+        "taxonomy": {
+          "node_hit": 12,
+          "doc_hit_node_miss": 38,
+          "refused_no_citation": 14,
+          "wrong_doc_answered": 24
+        }
+      }
+    },
+    "by_table_flag": {
+      "non_table_147": {
+        "n": 127,
+        "answered": 112,
+        "doc_hit_cited": 97,
+        "node_hit_cited": 27,
+        "node_hit_rate": 0.2126,
+        "doc_hit_rate": 0.7638,
+        "node_hit_answered_rate": 0.2411,
+        "retrieval_top10_doc_hit": 110,
+        "retrieval_top10_node_hit": 32,
+        "retrieval_top10_doc_hit_rate": 0.8661,
+        "retrieval_top10_node_hit_rate": 0.252,
+        "taxonomy": {
+          "refused_no_citation": 15,
+          "node_hit": 27,
+          "doc_hit_node_miss": 70,
+          "wrong_doc_answered": 15
+        }
+      },
+      "table_20": {
+        "n": 20,
+        "answered": 13,
+        "doc_hit_cited": 2,
+        "node_hit_cited": 0,
+        "node_hit_rate": 0.0,
+        "doc_hit_rate": 0.1,
+        "node_hit_answered_rate": 0.0,
+        "retrieval_top10_doc_hit": 5,
+        "retrieval_top10_node_hit": 0,
+        "retrieval_top10_doc_hit_rate": 0.25,
+        "retrieval_top10_node_hit_rate": 0.0,
+        "taxonomy": {
+          "doc_hit_node_miss": 2,
+          "wrong_doc_answered": 11,
+          "refused_no_citation": 7
+        }
+      }
+    }
+  }
+}

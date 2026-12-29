@@ -72,6 +72,9 @@ async def main(argv: Optional[List[str]] = None) -> int:
     false_answer = [row for row in negatives if row["level"] == "sufficient"]
     false_decline = [row for row in positives if row["level"] == "none"]
     partial_pos = [row for row in positives if row["level"] == "partial"]
+    partial_neg = [row for row in negatives if row["level"] == "partial"]
+    none_pos = [row for row in positives if row["level"] == "none"]
+    none_neg = [row for row in negatives if row["level"] == "none"]
 
     summary = {
         "prompt": {
@@ -86,7 +89,16 @@ async def main(argv: Optional[List[str]] = None) -> int:
         "false_answer_rate": round(len(false_answer) / len(negatives), 4) if negatives else None,
         "false_decline": len(false_decline),
         "false_decline_rate": round(len(false_decline) / len(positives), 4) if positives else None,
+        # Legacy count kept for backward compatibility; use the explicit
+        # *_count / *_rate fields below to avoid confusing total partial (50)
+        # with partial on positives (45/125 = 0.36).
         "partial_on_positives": len(partial_pos),
+        "partial_on_positives_count": len(partial_pos),
+        "partial_on_positives_rate": round(len(partial_pos) / len(positives), 4) if positives else None,
+        "partial_on_negatives_count": len(partial_neg),
+        "none_on_positives_count": len(none_pos),
+        "none_on_positives_rate": round(len(none_pos) / len(positives), 4) if positives else None,
+        "none_on_negatives_count": len(none_neg),
         "false_answer_ids": [row["id"] for row in false_answer],
         "false_decline_ids": [row["id"] for row in false_decline],
         "rows": rows,

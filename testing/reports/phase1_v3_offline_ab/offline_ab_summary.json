@@ -1,0 +1,1646 @@
+{
+  "metadata": {
+    "gold": "D:\\Thesis\\kntu-rag-release\\testing\\reports\\b1_frozen_test_set_20261209\\b1_production_167_reviewed.jsonl",
+    "doc_map": "D:\\Thesis\\kntu-rag-release\\testing\\reports\\b1_frozen_test_set_20261209\\production_doc_map.json",
+    "old_table": "D:\\Thesis\\kntu-rag-release\\dataset-audit\\knowledge_table\\chunks_table.jsonl",
+    "new_table": "D:\\Thesis\\kntu-rag-release\\dataset-audit\\knowledge_table_v2\\chunks_table.jsonl"
+  },
+  "variants": {
+    "A0": {
+      "n_positive": 147,
+      "corpus_chunks": 3491,
+      "include_hierarchy_in_vector": false,
+      "path_style": "full",
+      "overall": {
+        "n": 147,
+        "k1": {
+          "doc_hit": {
+            "count": 100,
+            "rate": 0.6803
+          },
+          "node_strict": {
+            "count": 27,
+            "rate": 0.1837
+          },
+          "node_canonical": {
+            "count": 27,
+            "rate": 0.1837
+          },
+          "node_alias": {
+            "count": 27,
+            "rate": 0.1837
+          }
+        },
+        "k5": {
+          "doc_hit": {
+            "count": 124,
+            "rate": 0.8435
+          },
+          "node_strict": {
+            "count": 33,
+            "rate": 0.2245
+          },
+          "node_canonical": {
+            "count": 33,
+            "rate": 0.2245
+          },
+          "node_alias": {
+            "count": 37,
+            "rate": 0.2517
+          }
+        },
+        "k10": {
+          "doc_hit": {
+            "count": 131,
+            "rate": 0.8912
+          },
+          "node_strict": {
+            "count": 34,
+            "rate": 0.2313
+          },
+          "node_canonical": {
+            "count": 34,
+            "rate": 0.2313
+          },
+          "node_alias": {
+            "count": 39,
+            "rate": 0.2653
+          }
+        }
+      },
+      "by_table_flag": {
+        "table_20": {
+          "n": 20,
+          "k1": {
+            "doc_hit": {
+              "count": 4,
+              "rate": 0.2
+            },
+            "node_strict": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "node_canonical": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "node_alias": {
+              "count": 0,
+              "rate": 0.0
+            }
+          },
+          "k5": {
+            "doc_hit": {
+              "count": 9,
+              "rate": 0.45
+            },
+            "node_strict": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "node_canonical": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "node_alias": {
+              "count": 3,
+              "rate": 0.15
+            }
+          },
+          "k10": {
+            "doc_hit": {
+              "count": 11,
+              "rate": 0.55
+            },
+            "node_strict": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "node_canonical": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "node_alias": {
+              "count": 3,
+              "rate": 0.15
+            }
+          }
+        },
+        "non_table_147": {
+          "n": 127,
+          "k1": {
+            "doc_hit": {
+              "count": 96,
+              "rate": 0.7559
+            },
+            "node_strict": {
+              "count": 27,
+              "rate": 0.2126
+            },
+            "node_canonical": {
+              "count": 27,
+              "rate": 0.2126
+            },
+            "node_alias": {
+              "count": 27,
+              "rate": 0.2126
+            }
+          },
+          "k5": {
+            "doc_hit": {
+              "count": 115,
+              "rate": 0.9055
+            },
+            "node_strict": {
+              "count": 33,
+              "rate": 0.2598
+            },
+            "node_canonical": {
+              "count": 33,
+              "rate": 0.2598
+            },
+            "node_alias": {
+              "count": 34,
+              "rate": 0.2677
+            }
+          },
+          "k10": {
+            "doc_hit": {
+              "count": 120,
+              "rate": 0.9449
+            },
+            "node_strict": {
+              "count": 34,
+              "rate": 0.2677
+            },
+            "node_canonical": {
+              "count": 34,
+              "rate": 0.2677
+            },
+            "node_alias": {
+              "count": 36,
+              "rate": 0.2835
+            }
+          }
+        }
+      },
+      "by_category": {
+        "conditional": {
+          "n": 10,
+          "k1": {
+            "doc_hit": {
+              "count": 6,
+              "rate": 0.6
+            },
+            "node_strict": {
+              "count": 1,
+              "rate": 0.1
+            },
+            "node_canonical": {
+              "count": 1,
+              "rate": 0.1
+            },
+            "node_alias": {
+              "count": 1,
+              "rate": 0.1
+            }
+          },
+          "k5": {
+            "doc_hit": {
+              "count": 9,
+              "rate": 0.9
+            },
+            "node_strict": {
+              "count": 3,
+              "rate": 0.3
+            },
+            "node_canonical": {
+              "count": 3,
+              "rate": 0.3
+            },
+            "node_alias": {
+              "count": 3,
+              "rate": 0.3
+            }
+          },
+          "k10": {
+            "doc_hit": {
+              "count": 9,
+              "rate": 0.9
+            },
+            "node_strict": {
+              "count": 4,
+              "rate": 0.4
+            },
+            "node_canonical": {
+              "count": 4,
+              "rate": 0.4
+            },
+            "node_alias": {
+              "count": 4,
+              "rate": 0.4
+            }
+          }
+        },
+        "factual": {
+          "n": 29,
+          "k1": {
+            "doc_hit": {
+              "count": 23,
+              "rate": 0.7931
+            },
+            "node_strict": {
+              "count": 9,
+              "rate": 0.3103
+            },
+            "node_canonical": {
+              "count": 9,
+              "rate": 0.3103
+            },
+            "node_alias": {
+              "count": 9,
+              "rate": 0.3103
+            }
+          },
+          "k5": {
+            "doc_hit": {
+              "count": 28,
+              "rate": 0.9655
+            },
+            "node_strict": {
+              "count": 11,
+              "rate": 0.3793
+            },
+            "node_canonical": {
+              "count": 11,
+              "rate": 0.3793
+            },
+            "node_alias": {
+              "count": 11,
+              "rate": 0.3793
+            }
+          },
+          "k10": {
+            "doc_hit": {
+              "count": 29,
+              "rate": 1.0
+            },
+            "node_strict": {
+              "count": 11,
+              "rate": 0.3793
+            },
+            "node_canonical": {
+              "count": 11,
+              "rate": 0.3793
+            },
+            "node_alias": {
+              "count": 11,
+              "rate": 0.3793
+            }
+          }
+        },
+        "multi_hop": {
+          "n": 20,
+          "k1": {
+            "doc_hit": {
+              "count": 15,
+              "rate": 0.75
+            },
+            "node_strict": {
+              "count": 7,
+              "rate": 0.35
+            },
+            "node_canonical": {
+              "count": 7,
+              "rate": 0.35
+            },
+            "node_alias": {
+              "count": 7,
+              "rate": 0.35
+            }
+          },
+          "k5": {
+            "doc_hit": {
+              "count": 18,
+              "rate": 0.9
+            },
+            "node_strict": {
+              "count": 7,
+              "rate": 0.35
+            },
+            "node_canonical": {
+              "count": 7,
+              "rate": 0.35
+            },
+            "node_alias": {
+              "count": 7,
+              "rate": 0.35
+            }
+          },
+          "k10": {
+            "doc_hit": {
+              "count": 20,
+              "rate": 1.0
+            },
+            "node_strict": {
+              "count": 7,
+              "rate": 0.35
+            },
+            "node_canonical": {
+              "count": 7,
+              "rate": 0.35
+            },
+            "node_alias": {
+              "count": 8,
+              "rate": 0.4
+            }
+          }
+        },
+        "numeric": {
+          "n": 88,
+          "k1": {
+            "doc_hit": {
+              "count": 56,
+              "rate": 0.6364
+            },
+            "node_strict": {
+              "count": 10,
+              "rate": 0.1136
+            },
+            "node_canonical": {
+              "count": 10,
+              "rate": 0.1136
+            },
+            "node_alias": {
+              "count": 10,
+              "rate": 0.1136
+            }
+          },
+          "k5": {
+            "doc_hit": {
+              "count": 69,
+              "rate": 0.7841
+            },
+            "node_strict": {
+              "count": 12,
+              "rate": 0.1364
+            },
+            "node_canonical": {
+              "count": 12,
+              "rate": 0.1364
+            },
+            "node_alias": {
+              "count": 16,
+              "rate": 0.1818
+            }
+          },
+          "k10": {
+            "doc_hit": {
+              "count": 73,
+              "rate": 0.8295
+            },
+            "node_strict": {
+              "count": 12,
+              "rate": 0.1364
+            },
+            "node_canonical": {
+              "count": 12,
+              "rate": 0.1364
+            },
+            "node_alias": {
+              "count": 16,
+              "rate": 0.1818
+            }
+          }
+        }
+      }
+    },
+    "A1": {
+      "n_positive": 147,
+      "corpus_chunks": 4022,
+      "include_hierarchy_in_vector": false,
+      "path_style": "full",
+      "overall": {
+        "n": 147,
+        "k1": {
+          "doc_hit": {
+            "count": 103,
+            "rate": 0.7007
+          },
+          "node_strict": {
+            "count": 53,
+            "rate": 0.3605
+          },
+          "node_canonical": {
+            "count": 69,
+            "rate": 0.4694
+          },
+          "node_alias": {
+            "count": 81,
+            "rate": 0.551
+          }
+        },
+        "k5": {
+          "doc_hit": {
+            "count": 128,
+            "rate": 0.8707
+          },
+          "node_strict": {
+            "count": 78,
+            "rate": 0.5306
+          },
+          "node_canonical": {
+            "count": 99,
+            "rate": 0.6735
+          },
+          "node_alias": {
+            "count": 114,
+            "rate": 0.7755
+          }
+        },
+        "k10": {
+          "doc_hit": {
+            "count": 138,
+            "rate": 0.9388
+          },
+          "node_strict": {
+            "count": 89,
+            "rate": 0.6054
+          },
+          "node_canonical": {
+            "count": 112,
+            "rate": 0.7619
+          },
+          "node_alias": {
+            "count": 125,
+            "rate": 0.8503
+          }
+        }
+      },
+      "by_table_flag": {
+        "table_20": {
+          "n": 20,
+          "k1": {
+            "doc_hit": {
+              "count": 6,
+              "rate": 0.3
+            },
+            "node_strict": {
+              "count": 5,
+              "rate": 0.25
+            },
+            "node_canonical": {
+              "count": 5,
+              "rate": 0.25
+            },
+            "node_alias": {
+              "count": 10,
+              "rate": 0.5
+            }
+          },
+          "k5": {
+            "doc_hit": {
+              "count": 11,
+              "rate": 0.55
+            },
+            "node_strict": {
+              "count": 14,
+              "rate": 0.7
+            },
+            "node_canonical": {
+              "count": 14,
+              "rate": 0.7
+            },
+            "node_alias": {
+              "count": 17,
+              "rate": 0.85
+            }
+          },
+          "k10": {
+            "doc_hit": {
+              "count": 16,
+              "rate": 0.8
+            },
+            "node_strict": {
+              "count": 16,
+              "rate": 0.8
+            },
+            "node_canonical": {
+              "count": 16,
+              "rate": 0.8
+            },
+            "node_alias": {
+              "count": 18,
+              "rate": 0.9
+            }
+          }
+        },
+        "non_table_147": {
+          "n": 127,
+          "k1": {
+            "doc_hit": {
+              "count": 97,
+              "rate": 0.7638
+            },
+            "node_strict": {
+              "count": 48,
+              "rate": 0.378
+            },
+            "node_canonical": {
+              "count": 64,
+              "rate": 0.5039
+            },
+            "node_alias": {
+              "count": 71,
+              "rate": 0.5591
+            }
+          },
+          "k5": {
+            "doc_hit": {
+              "count": 117,
+              "rate": 0.9213
+            },
+            "node_strict": {
+              "count": 64,
+              "rate": 0.5039
+            },
+            "node_canonical": {
+              "count": 85,
+              "rate": 0.6693
+            },
+            "node_alias": {
+              "count": 97,
+              "rate": 0.7638
+            }
+          },
+          "k10": {
+            "doc_hit": {
+              "count": 122,
+              "rate": 0.9606
+            },
+            "node_strict": {
+              "count": 73,
+              "rate": 0.5748
+            },
+            "node_canonical": {
+              "count": 96,
+              "rate": 0.7559
+            },
+            "node_alias": {
+              "count": 107,
+              "rate": 0.8425
+            }
+          }
+        }
+      },
+      "by_category": {
+        "conditional": {
+          "n": 10,
+          "k1": {
+            "doc_hit": {
+              "count": 6,
+              "rate": 0.6
+            },
+            "node_strict": {
+              "count": 1,
+              "rate": 0.1
+            },
+            "node_canonical": {
+              "count": 1,
+              "rate": 0.1
+            },
+            "node_alias": {
+              "count": 2,
+              "rate": 0.2
+            }
+          },
+          "k5": {
+            "doc_hit": {
+              "count": 9,
+              "rate": 0.9
+            },
+            "node_strict": {
+              "count": 3,
+              "rate": 0.3
+            },
+            "node_canonical": {
+              "count": 3,
+              "rate": 0.3
+            },
+            "node_alias": {
+              "count": 4,
+              "rate": 0.4
+            }
+          },
+          "k10": {
+            "doc_hit": {
+              "count": 9,
+              "rate": 0.9
+            },
+            "node_strict": {
+              "count": 5,
+              "rate": 0.5
+            },
+            "node_canonical": {
+              "count": 5,
+              "rate": 0.5
+            },
+            "node_alias": {
+              "count": 6,
+              "rate": 0.6
+            }
+          }
+        },
+        "factual": {
+          "n": 29,
+          "k1": {
+            "doc_hit": {
+              "count": 24,
+              "rate": 0.8276
+            },
+            "node_strict": {
+              "count": 10,
+              "rate": 0.3448
+            },
+            "node_canonical": {
+              "count": 18,
+              "rate": 0.6207
+            },
+            "node_alias": {
+              "count": 19,
+              "rate": 0.6552
+            }
+          },
+          "k5": {
+            "doc_hit": {
+              "count": 28,
+              "rate": 0.9655
+            },
+            "node_strict": {
+              "count": 13,
+              "rate": 0.4483
+            },
+            "node_canonical": {
+              "count": 22,
+              "rate": 0.7586
+            },
+            "node_alias": {
+              "count": 23,
+              "rate": 0.7931
+            }
+          },
+          "k10": {
+            "doc_hit": {
+              "count": 29,
+              "rate": 1.0
+            },
+            "node_strict": {
+              "count": 13,
+              "rate": 0.4483
+            },
+            "node_canonical": {
+              "count": 23,
+              "rate": 0.7931
+            },
+            "node_alias": {
+              "count": 24,
+              "rate": 0.8276
+            }
+          }
+        },
+        "multi_hop": {
+          "n": 20,
+          "k1": {
+            "doc_hit": {
+              "count": 15,
+              "rate": 0.75
+            },
+            "node_strict": {
+              "count": 9,
+              "rate": 0.45
+            },
+            "node_canonical": {
+              "count": 12,
+              "rate": 0.6
+            },
+            "node_alias": {
+              "count": 12,
+              "rate": 0.6
+            }
+          },
+          "k5": {
+            "doc_hit": {
+              "count": 18,
+              "rate": 0.9
+            },
+            "node_strict": {
+              "count": 10,
+              "rate": 0.5
+            },
+            "node_canonical": {
+              "count": 13,
+              "rate": 0.65
+            },
+            "node_alias": {
+              "count": 13,
+              "rate": 0.65
+            }
+          },
+          "k10": {
+            "doc_hit": {
+              "count": 20,
+              "rate": 1.0
+            },
+            "node_strict": {
+              "count": 12,
+              "rate": 0.6
+            },
+            "node_canonical": {
+              "count": 15,
+              "rate": 0.75
+            },
+            "node_alias": {
+              "count": 15,
+              "rate": 0.75
+            }
+          }
+        },
+        "numeric": {
+          "n": 88,
+          "k1": {
+            "doc_hit": {
+              "count": 58,
+              "rate": 0.6591
+            },
+            "node_strict": {
+              "count": 33,
+              "rate": 0.375
+            },
+            "node_canonical": {
+              "count": 38,
+              "rate": 0.4318
+            },
+            "node_alias": {
+              "count": 48,
+              "rate": 0.5455
+            }
+          },
+          "k5": {
+            "doc_hit": {
+              "count": 73,
+              "rate": 0.8295
+            },
+            "node_strict": {
+              "count": 52,
+              "rate": 0.5909
+            },
+            "node_canonical": {
+              "count": 61,
+              "rate": 0.6932
+            },
+            "node_alias": {
+              "count": 74,
+              "rate": 0.8409
+            }
+          },
+          "k10": {
+            "doc_hit": {
+              "count": 80,
+              "rate": 0.9091
+            },
+            "node_strict": {
+              "count": 59,
+              "rate": 0.6705
+            },
+            "node_canonical": {
+              "count": 69,
+              "rate": 0.7841
+            },
+            "node_alias": {
+              "count": 80,
+              "rate": 0.9091
+            }
+          }
+        }
+      }
+    },
+    "A2": {
+      "n_positive": 147,
+      "corpus_chunks": 4022,
+      "include_hierarchy_in_vector": true,
+      "path_style": "full",
+      "overall": {
+        "n": 147,
+        "k1": {
+          "doc_hit": {
+            "count": 104,
+            "rate": 0.7075
+          },
+          "node_strict": {
+            "count": 54,
+            "rate": 0.3673
+          },
+          "node_canonical": {
+            "count": 72,
+            "rate": 0.4898
+          },
+          "node_alias": {
+            "count": 86,
+            "rate": 0.585
+          }
+        },
+        "k5": {
+          "doc_hit": {
+            "count": 125,
+            "rate": 0.8503
+          },
+          "node_strict": {
+            "count": 78,
+            "rate": 0.5306
+          },
+          "node_canonical": {
+            "count": 97,
+            "rate": 0.6599
+          },
+          "node_alias": {
+            "count": 115,
+            "rate": 0.7823
+          }
+        },
+        "k10": {
+          "doc_hit": {
+            "count": 135,
+            "rate": 0.9184
+          },
+          "node_strict": {
+            "count": 90,
+            "rate": 0.6122
+          },
+          "node_canonical": {
+            "count": 115,
+            "rate": 0.7823
+          },
+          "node_alias": {
+            "count": 131,
+            "rate": 0.8912
+          }
+        }
+      },
+      "by_table_flag": {
+        "table_20": {
+          "n": 20,
+          "k1": {
+            "doc_hit": {
+              "count": 5,
+              "rate": 0.25
+            },
+            "node_strict": {
+              "count": 4,
+              "rate": 0.2
+            },
+            "node_canonical": {
+              "count": 4,
+              "rate": 0.2
+            },
+            "node_alias": {
+              "count": 10,
+              "rate": 0.5
+            }
+          },
+          "k5": {
+            "doc_hit": {
+              "count": 8,
+              "rate": 0.4
+            },
+            "node_strict": {
+              "count": 8,
+              "rate": 0.4
+            },
+            "node_canonical": {
+              "count": 8,
+              "rate": 0.4
+            },
+            "node_alias": {
+              "count": 15,
+              "rate": 0.75
+            }
+          },
+          "k10": {
+            "doc_hit": {
+              "count": 13,
+              "rate": 0.65
+            },
+            "node_strict": {
+              "count": 13,
+              "rate": 0.65
+            },
+            "node_canonical": {
+              "count": 13,
+              "rate": 0.65
+            },
+            "node_alias": {
+              "count": 18,
+              "rate": 0.9
+            }
+          }
+        },
+        "non_table_147": {
+          "n": 127,
+          "k1": {
+            "doc_hit": {
+              "count": 99,
+              "rate": 0.7795
+            },
+            "node_strict": {
+              "count": 50,
+              "rate": 0.3937
+            },
+            "node_canonical": {
+              "count": 68,
+              "rate": 0.5354
+            },
+            "node_alias": {
+              "count": 76,
+              "rate": 0.5984
+            }
+          },
+          "k5": {
+            "doc_hit": {
+              "count": 117,
+              "rate": 0.9213
+            },
+            "node_strict": {
+              "count": 70,
+              "rate": 0.5512
+            },
+            "node_canonical": {
+              "count": 89,
+              "rate": 0.7008
+            },
+            "node_alias": {
+              "count": 100,
+              "rate": 0.7874
+            }
+          },
+          "k10": {
+            "doc_hit": {
+              "count": 122,
+              "rate": 0.9606
+            },
+            "node_strict": {
+              "count": 77,
+              "rate": 0.6063
+            },
+            "node_canonical": {
+              "count": 102,
+              "rate": 0.8031
+            },
+            "node_alias": {
+              "count": 113,
+              "rate": 0.8898
+            }
+          }
+        }
+      },
+      "by_category": {
+        "conditional": {
+          "n": 10,
+          "k1": {
+            "doc_hit": {
+              "count": 7,
+              "rate": 0.7
+            },
+            "node_strict": {
+              "count": 1,
+              "rate": 0.1
+            },
+            "node_canonical": {
+              "count": 1,
+              "rate": 0.1
+            },
+            "node_alias": {
+              "count": 2,
+              "rate": 0.2
+            }
+          },
+          "k5": {
+            "doc_hit": {
+              "count": 9,
+              "rate": 0.9
+            },
+            "node_strict": {
+              "count": 3,
+              "rate": 0.3
+            },
+            "node_canonical": {
+              "count": 3,
+              "rate": 0.3
+            },
+            "node_alias": {
+              "count": 4,
+              "rate": 0.4
+            }
+          },
+          "k10": {
+            "doc_hit": {
+              "count": 9,
+              "rate": 0.9
+            },
+            "node_strict": {
+              "count": 4,
+              "rate": 0.4
+            },
+            "node_canonical": {
+              "count": 4,
+              "rate": 0.4
+            },
+            "node_alias": {
+              "count": 5,
+              "rate": 0.5
+            }
+          }
+        },
+        "factual": {
+          "n": 29,
+          "k1": {
+            "doc_hit": {
+              "count": 22,
+              "rate": 0.7586
+            },
+            "node_strict": {
+              "count": 9,
+              "rate": 0.3103
+            },
+            "node_canonical": {
+              "count": 17,
+              "rate": 0.5862
+            },
+            "node_alias": {
+              "count": 18,
+              "rate": 0.6207
+            }
+          },
+          "k5": {
+            "doc_hit": {
+              "count": 27,
+              "rate": 0.931
+            },
+            "node_strict": {
+              "count": 13,
+              "rate": 0.4483
+            },
+            "node_canonical": {
+              "count": 21,
+              "rate": 0.7241
+            },
+            "node_alias": {
+              "count": 22,
+              "rate": 0.7586
+            }
+          },
+          "k10": {
+            "doc_hit": {
+              "count": 29,
+              "rate": 1.0
+            },
+            "node_strict": {
+              "count": 15,
+              "rate": 0.5172
+            },
+            "node_canonical": {
+              "count": 25,
+              "rate": 0.8621
+            },
+            "node_alias": {
+              "count": 26,
+              "rate": 0.8966
+            }
+          }
+        },
+        "multi_hop": {
+          "n": 20,
+          "k1": {
+            "doc_hit": {
+              "count": 15,
+              "rate": 0.75
+            },
+            "node_strict": {
+              "count": 9,
+              "rate": 0.45
+            },
+            "node_canonical": {
+              "count": 13,
+              "rate": 0.65
+            },
+            "node_alias": {
+              "count": 13,
+              "rate": 0.65
+            }
+          },
+          "k5": {
+            "doc_hit": {
+              "count": 18,
+              "rate": 0.9
+            },
+            "node_strict": {
+              "count": 11,
+              "rate": 0.55
+            },
+            "node_canonical": {
+              "count": 13,
+              "rate": 0.65
+            },
+            "node_alias": {
+              "count": 13,
+              "rate": 0.65
+            }
+          },
+          "k10": {
+            "doc_hit": {
+              "count": 20,
+              "rate": 1.0
+            },
+            "node_strict": {
+              "count": 13,
+              "rate": 0.65
+            },
+            "node_canonical": {
+              "count": 18,
+              "rate": 0.9
+            },
+            "node_alias": {
+              "count": 18,
+              "rate": 0.9
+            }
+          }
+        },
+        "numeric": {
+          "n": 88,
+          "k1": {
+            "doc_hit": {
+              "count": 60,
+              "rate": 0.6818
+            },
+            "node_strict": {
+              "count": 35,
+              "rate": 0.3977
+            },
+            "node_canonical": {
+              "count": 41,
+              "rate": 0.4659
+            },
+            "node_alias": {
+              "count": 53,
+              "rate": 0.6023
+            }
+          },
+          "k5": {
+            "doc_hit": {
+              "count": 71,
+              "rate": 0.8068
+            },
+            "node_strict": {
+              "count": 51,
+              "rate": 0.5795
+            },
+            "node_canonical": {
+              "count": 60,
+              "rate": 0.6818
+            },
+            "node_alias": {
+              "count": 76,
+              "rate": 0.8636
+            }
+          },
+          "k10": {
+            "doc_hit": {
+              "count": 77,
+              "rate": 0.875
+            },
+            "node_strict": {
+              "count": 58,
+              "rate": 0.6591
+            },
+            "node_canonical": {
+              "count": 68,
+              "rate": 0.7727
+            },
+            "node_alias": {
+              "count": 82,
+              "rate": 0.9318
+            }
+          }
+        }
+      }
+    },
+    "A2c": {
+      "n_positive": 147,
+      "corpus_chunks": 4022,
+      "include_hierarchy_in_vector": true,
+      "path_style": "concise",
+      "overall": {
+        "n": 147,
+        "k1": {
+          "doc_hit": {
+            "count": 106,
+            "rate": 0.7211
+          },
+          "node_strict": {
+            "count": 55,
+            "rate": 0.3741
+          },
+          "node_canonical": {
+            "count": 73,
+            "rate": 0.4966
+          },
+          "node_alias": {
+            "count": 87,
+            "rate": 0.5918
+          }
+        },
+        "k5": {
+          "doc_hit": {
+            "count": 128,
+            "rate": 0.8707
+          },
+          "node_strict": {
+            "count": 86,
+            "rate": 0.585
+          },
+          "node_canonical": {
+            "count": 105,
+            "rate": 0.7143
+          },
+          "node_alias": {
+            "count": 120,
+            "rate": 0.8163
+          }
+        },
+        "k10": {
+          "doc_hit": {
+            "count": 137,
+            "rate": 0.932
+          },
+          "node_strict": {
+            "count": 92,
+            "rate": 0.6259
+          },
+          "node_canonical": {
+            "count": 117,
+            "rate": 0.7959
+          },
+          "node_alias": {
+            "count": 131,
+            "rate": 0.8912
+          }
+        }
+      },
+      "by_table_flag": {
+        "table_20": {
+          "n": 20,
+          "k1": {
+            "doc_hit": {
+              "count": 6,
+              "rate": 0.3
+            },
+            "node_strict": {
+              "count": 6,
+              "rate": 0.3
+            },
+            "node_canonical": {
+              "count": 6,
+              "rate": 0.3
+            },
+            "node_alias": {
+              "count": 11,
+              "rate": 0.55
+            }
+          },
+          "k5": {
+            "doc_hit": {
+              "count": 11,
+              "rate": 0.55
+            },
+            "node_strict": {
+              "count": 14,
+              "rate": 0.7
+            },
+            "node_canonical": {
+              "count": 14,
+              "rate": 0.7
+            },
+            "node_alias": {
+              "count": 18,
+              "rate": 0.9
+            }
+          },
+          "k10": {
+            "doc_hit": {
+              "count": 15,
+              "rate": 0.75
+            },
+            "node_strict": {
+              "count": 15,
+              "rate": 0.75
+            },
+            "node_canonical": {
+              "count": 15,
+              "rate": 0.75
+            },
+            "node_alias": {
+              "count": 18,
+              "rate": 0.9
+            }
+          }
+        },
+        "non_table_147": {
+          "n": 127,
+          "k1": {
+            "doc_hit": {
+              "count": 100,
+              "rate": 0.7874
+            },
+            "node_strict": {
+              "count": 49,
+              "rate": 0.3858
+            },
+            "node_canonical": {
+              "count": 67,
+              "rate": 0.5276
+            },
+            "node_alias": {
+              "count": 76,
+              "rate": 0.5984
+            }
+          },
+          "k5": {
+            "doc_hit": {
+              "count": 117,
+              "rate": 0.9213
+            },
+            "node_strict": {
+              "count": 72,
+              "rate": 0.5669
+            },
+            "node_canonical": {
+              "count": 91,
+              "rate": 0.7165
+            },
+            "node_alias": {
+              "count": 102,
+              "rate": 0.8031
+            }
+          },
+          "k10": {
+            "doc_hit": {
+              "count": 122,
+              "rate": 0.9606
+            },
+            "node_strict": {
+              "count": 77,
+              "rate": 0.6063
+            },
+            "node_canonical": {
+              "count": 102,
+              "rate": 0.8031
+            },
+            "node_alias": {
+              "count": 113,
+              "rate": 0.8898
+            }
+          }
+        }
+      },
+      "by_category": {
+        "conditional": {
+          "n": 10,
+          "k1": {
+            "doc_hit": {
+              "count": 7,
+              "rate": 0.7
+            },
+            "node_strict": {
+              "count": 1,
+              "rate": 0.1
+            },
+            "node_canonical": {
+              "count": 1,
+              "rate": 0.1
+            },
+            "node_alias": {
+              "count": 2,
+              "rate": 0.2
+            }
+          },
+          "k5": {
+            "doc_hit": {
+              "count": 9,
+              "rate": 0.9
+            },
+            "node_strict": {
+              "count": 3,
+              "rate": 0.3
+            },
+            "node_canonical": {
+              "count": 3,
+              "rate": 0.3
+            },
+            "node_alias": {
+              "count": 4,
+              "rate": 0.4
+            }
+          },
+          "k10": {
+            "doc_hit": {
+              "count": 9,
+              "rate": 0.9
+            },
+            "node_strict": {
+              "count": 4,
+              "rate": 0.4
+            },
+            "node_canonical": {
+              "count": 4,
+              "rate": 0.4
+            },
+            "node_alias": {
+              "count": 5,
+              "rate": 0.5
+            }
+          }
+        },
+        "factual": {
+          "n": 29,
+          "k1": {
+            "doc_hit": {
+              "count": 22,
+              "rate": 0.7586
+            },
+            "node_strict": {
+              "count": 9,
+              "rate": 0.3103
+            },
+            "node_canonical": {
+              "count": 17,
+              "rate": 0.5862
+            },
+            "node_alias": {
+              "count": 18,
+              "rate": 0.6207
+            }
+          },
+          "k5": {
+            "doc_hit": {
+              "count": 27,
+              "rate": 0.931
+            },
+            "node_strict": {
+              "count": 14,
+              "rate": 0.4828
+            },
+            "node_canonical": {
+              "count": 22,
+              "rate": 0.7586
+            },
+            "node_alias": {
+              "count": 23,
+              "rate": 0.7931
+            }
+          },
+          "k10": {
+            "doc_hit": {
+              "count": 29,
+              "rate": 1.0
+            },
+            "node_strict": {
+              "count": 15,
+              "rate": 0.5172
+            },
+            "node_canonical": {
+              "count": 25,
+              "rate": 0.8621
+            },
+            "node_alias": {
+              "count": 26,
+              "rate": 0.8966
+            }
+          }
+        },
+        "multi_hop": {
+          "n": 20,
+          "k1": {
+            "doc_hit": {
+              "count": 16,
+              "rate": 0.8
+            },
+            "node_strict": {
+              "count": 8,
+              "rate": 0.4
+            },
+            "node_canonical": {
+              "count": 12,
+              "rate": 0.6
+            },
+            "node_alias": {
+              "count": 12,
+              "rate": 0.6
+            }
+          },
+          "k5": {
+            "doc_hit": {
+              "count": 18,
+              "rate": 0.9
+            },
+            "node_strict": {
+              "count": 11,
+              "rate": 0.55
+            },
+            "node_canonical": {
+              "count": 13,
+              "rate": 0.65
+            },
+            "node_alias": {
+              "count": 13,
+              "rate": 0.65
+            }
+          },
+          "k10": {
+            "doc_hit": {
+              "count": 20,
+              "rate": 1.0
+            },
+            "node_strict": {
+              "count": 13,
+              "rate": 0.65
+            },
+            "node_canonical": {
+              "count": 18,
+              "rate": 0.9
+            },
+            "node_alias": {
+              "count": 18,
+              "rate": 0.9
+            }
+          }
+        },
+        "numeric": {
+          "n": 88,
+          "k1": {
+            "doc_hit": {
+              "count": 61,
+              "rate": 0.6932
+            },
+            "node_strict": {
+              "count": 37,
+              "rate": 0.4205
+            },
+            "node_canonical": {
+              "count": 43,
+              "rate": 0.4886
+            },
+            "node_alias": {
+              "count": 55,
+              "rate": 0.625
+            }
+          },
+          "k5": {
+            "doc_hit": {
+              "count": 74,
+              "rate": 0.8409
+            },
+            "node_strict": {
+              "count": 58,
+              "rate": 0.6591
+            },
+            "node_canonical": {
+              "count": 67,
+              "rate": 0.7614
+            },
+            "node_alias": {
+              "count": 80,
+              "rate": 0.9091
+            }
+          },
+          "k10": {
+            "doc_hit": {
+              "count": 79,
+              "rate": 0.8977
+            },
+            "node_strict": {
+              "count": 60,
+              "rate": 0.6818
+            },
+            "node_canonical": {
+              "count": 70,
+              "rate": 0.7955
+            },
+            "node_alias": {
+              "count": 82,
+              "rate": 0.9318
+            }
+          }
+        }
+      }
+    }
+  }
+}

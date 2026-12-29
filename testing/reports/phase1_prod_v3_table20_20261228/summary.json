@@ -1,0 +1,243 @@
+{
+  "engine": "https://unsnap-reapply-confetti.ngrok-free.dev",
+  "dataset": "testing\\reports\\b1_frozen_test_set_20261209\\b1_table_20.jsonl",
+  "top_k": 10,
+  "manifest": "testing\\reports\\phase1_prod_v3_table20_20261228\\manifest.json",
+  "n_total": 20,
+  "n_ok": 20,
+  "errors": 0,
+  "metrics": {
+    "overall": {
+      "n": 20,
+      "k1": {
+        "doc_hit": {
+          "count": 12,
+          "rate": 0.6
+        },
+        "node_strict": {
+          "count": 12,
+          "rate": 0.6
+        },
+        "node_canonical": {
+          "count": 12,
+          "rate": 0.6
+        },
+        "node_alias": {
+          "count": 14,
+          "rate": 0.7
+        }
+      },
+      "k5": {
+        "doc_hit": {
+          "count": 14,
+          "rate": 0.7
+        },
+        "node_strict": {
+          "count": 15,
+          "rate": 0.75
+        },
+        "node_canonical": {
+          "count": 15,
+          "rate": 0.75
+        },
+        "node_alias": {
+          "count": 16,
+          "rate": 0.8
+        }
+      },
+      "k10": {
+        "doc_hit": {
+          "count": 14,
+          "rate": 0.7
+        },
+        "node_strict": {
+          "count": 15,
+          "rate": 0.75
+        },
+        "node_canonical": {
+          "count": 15,
+          "rate": 0.75
+        },
+        "node_alias": {
+          "count": 16,
+          "rate": 0.8
+        }
+      }
+    },
+    "by_table_flag": {
+      "table_20": {
+        "n": 20,
+        "k1": {
+          "doc_hit": {
+            "count": 12,
+            "rate": 0.6
+          },
+          "node_strict": {
+            "count": 12,
+            "rate": 0.6
+          },
+          "node_canonical": {
+            "count": 12,
+            "rate": 0.6
+          },
+          "node_alias": {
+            "count": 14,
+            "rate": 0.7
+          }
+        },
+        "k5": {
+          "doc_hit": {
+            "count": 14,
+            "rate": 0.7
+          },
+          "node_strict": {
+            "count": 15,
+            "rate": 0.75
+          },
+          "node_canonical": {
+            "count": 15,
+            "rate": 0.75
+          },
+          "node_alias": {
+            "count": 16,
+            "rate": 0.8
+          }
+        },
+        "k10": {
+          "doc_hit": {
+            "count": 14,
+            "rate": 0.7
+          },
+          "node_strict": {
+            "count": 15,
+            "rate": 0.75
+          },
+          "node_canonical": {
+            "count": 15,
+            "rate": 0.75
+          },
+          "node_alias": {
+            "count": 16,
+            "rate": 0.8
+          }
+        }
+      },
+      "non_table_147": {
+        "n": 0,
+        "k1": {
+          "doc_hit": {
+            "count": 0,
+            "rate": null
+          },
+          "node_strict": {
+            "count": 0,
+            "rate": null
+          },
+          "node_canonical": {
+            "count": 0,
+            "rate": null
+          },
+          "node_alias": {
+            "count": 0,
+            "rate": null
+          }
+        },
+        "k5": {
+          "doc_hit": {
+            "count": 0,
+            "rate": null
+          },
+          "node_strict": {
+            "count": 0,
+            "rate": null
+          },
+          "node_canonical": {
+            "count": 0,
+            "rate": null
+          },
+          "node_alias": {
+            "count": 0,
+            "rate": null
+          }
+        },
+        "k10": {
+          "doc_hit": {
+            "count": 0,
+            "rate": null
+          },
+          "node_strict": {
+            "count": 0,
+            "rate": null
+          },
+          "node_canonical": {
+            "count": 0,
+            "rate": null
+          },
+          "node_alias": {
+            "count": 0,
+            "rate": null
+          }
+        }
+      }
+    },
+    "by_category": {
+      "numeric": {
+        "n": 20,
+        "k1": {
+          "doc_hit": {
+            "count": 12,
+            "rate": 0.6
+          },
+          "node_strict": {
+            "count": 12,
+            "rate": 0.6
+          },
+          "node_canonical": {
+            "count": 12,
+            "rate": 0.6
+          },
+          "node_alias": {
+            "count": 14,
+            "rate": 0.7
+          }
+        },
+        "k5": {
+          "doc_hit": {
+            "count": 14,
+            "rate": 0.7
+          },
+          "node_strict": {
+            "count": 15,
+            "rate": 0.75
+          },
+          "node_canonical": {
+            "count": 15,
+            "rate": 0.75
+          },
+          "node_alias": {
+            "count": 16,
+            "rate": 0.8
+          }
+        },
+        "k10": {
+          "doc_hit": {
+            "count": 14,
+            "rate": 0.7
+          },
+          "node_strict": {
+            "count": 15,
+            "rate": 0.75
+          },
+          "node_canonical": {
+            "count": 15,
+            "rate": 0.75
+          },
+          "node_alias": {
+            "count": 16,
+            "rate": 0.8
+          }
+        }
+      }
+    }
+  }
+}

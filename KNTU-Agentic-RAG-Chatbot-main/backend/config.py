@@ -309,6 +309,21 @@ DUAL_RETRIEVAL_ENGINE_RERANK = os.environ.get(
     "DUAL_RETRIEVAL_ENGINE_RERANK", "0"
 ).strip().lower() in ("1", "true", "yes", "on")
 
+# Phase 2 — opt-in node-aware retrieval/reranking (default OFF preserves the
+# Phase 1 behavior byte-for-byte).  When enabled, the agentic pipeline fetches
+# a deeper hybrid candidate pool, reranks it via the remote /rerank endpoint
+# with compact hierarchy-path context, and optionally applies a small node/entity
+# intent boost and exact duplicate suppression.
+NODE_AWARE_RETRIEVAL = os.environ.get(
+    "NODE_AWARE_RETRIEVAL", "0"
+).strip().lower() in ("1", "true", "yes", "on")
+NODE_AWARE_POOL_K = int(os.environ.get("NODE_AWARE_POOL_K", "32"))
+NODE_AWARE_PATH_CONTEXT = os.environ.get(
+    "NODE_AWARE_PATH_CONTEXT", "1"
+).strip().lower() in ("1", "true", "yes", "on")
+NODE_AWARE_BOOST_ALPHA = float(os.environ.get("NODE_AWARE_BOOST_ALPHA", "0.05"))
+NODE_AWARE_DEDUP = os.environ.get("NODE_AWARE_DEDUP", "path").strip().lower()
+
 # C1 — evidence sufficiency (LLM classifier over the retrieved sources).
 # The on/off gate is the supervisor setting `evidence_sufficiency_enabled`
 # (DEFAULT_RAG_SETTINGS below, persisted in rag_settings.json, editable from

@@ -24,6 +24,11 @@
 | `DETERMINISTIC_ROUTER_MODE` | `off` / `shadow` / `enforce` | متغیر محیطی؛ پیش‌فرض `enforce` | `agentic_v2/pipeline.py` و `services/rag_service.py` | مسیریاب قطعی C4: در `enforce` پیام‌های خالی/اجتماعی/خارج از حوزه/بدون منبع بدون فراخوانی LLM پاسخ داده می‌شوند؛ `shadow` فقط ثبت می‌کند | تغییر env + راه‌اندازی مجدد |
 | `CITATION_VERIFIER_MODE` | `off` / `log` | متغیر محیطی؛ پیش‌فرض `off` | `agentic_v2/pipeline.py` و `services/rag_service.py` | در `log` راستی‌آزمای C2 (`citation.verify`) بعد از تولید اجرا و فقط ثبت می‌شود؛ پاسخ و استنادها هرگز تغییر نمی‌کنند (مسیر پایدار و v2) | تغییر env + راه‌اندازی مجدد |
 | `DUAL_RETRIEVAL_ENGINE_RERANK` | `0`/`1` (بولین env) | متغیر محیطی؛ پیش‌فرض `0` | `config.py` → `agentic_v2/pipeline.py` (`collect_evidence`) | در حالت پیش‌فرض، دو شاخهٔ بازیابی ریرنک موتور را رد می‌کنند و مشتری یک `/rerank` دسته‌ای می‌فرستد؛ مقدار `1` ریرنک داخلی موتور را روی هر شاخه برمی‌گرداند (D1) | تغییر env + راه‌اندازی مجدد |
+| `NODE_AWARE_RETRIEVAL` | `0`/`1` (بولین env) | متغیر محیطی؛ پیش‌فرض `0` (رفتار فاز ۱ دقیقاً حفظ می‌شود) | `config.py` → `agentic_v2/pipeline.py` (`collect_evidence` / `_node_aware_single_evidence`) | فاز ۲: استخر عمیق‌تر hybrid (`NODE_AWARE_POOL_K`) سپس `/rerank` با زمینهٔ مسیر سلسله‌مراتبی و تقویت جزئی قصد گره/موجودیت؛ در نوبت‌های بدون تاریخچه و دارای تاریخچه | تغییر env به `0` + راه‌اندازی مجدد |
+| `NODE_AWARE_POOL_K` | عدد صحیح مثبت | متغیر محیطی؛ پیش‌فرض `32` | `agentic_v2/pipeline.py` | عمق استخر کاندیدهای hybrid که پیش از `/rerank` از موتور گرفته می‌شود | تغییر env + راه‌اندازی مجدد |
+| `NODE_AWARE_PATH_CONTEXT` | `0`/`1` | متغیر محیطی؛ پیش‌فرض `1` | `config.py` → `services/node_rerank.py::build_passage` | افزودن مسیر فشردهٔ گره به ابتدای متن ارسالی به `/rerank` (مسیر: ...) | `0` = فقط متن قطعه (رفتار قدیمی) |
+| `NODE_AWARE_BOOST_ALPHA` | عدد اعشاری ≥ ۰ | متغیر محیطی؛ پیش‌فرض `0.05` | `services/node_rerank.py::rank_sources` | وزن تقویت مبتنی بر تطابق صریح ماده/تبصره/بند/«درس X» با مسیر/متن کاندید | `0` = بدون تقویت |
+| `NODE_AWARE_DEDUP` | `none` / `text` / `path` / `both` | متغیر محیطی؛ پیش‌فرض `path` | `services/node_rerank.py::rank_sources` | حذف مسیرهای تکراری دقیق هنگام پرکردن سهمیهٔ نهایی تا شواهد تکراری جای منابع متمایز را نگیرند | تغییر env + راه‌اندازی مجدد |
 
 ## پرچم‌های حذف‌شده
 

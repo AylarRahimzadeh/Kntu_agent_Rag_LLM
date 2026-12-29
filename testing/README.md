@@ -161,3 +161,18 @@ powershell -NoProfile -File scripts\restore_db.ps1
 - `busy_timeout` در فایل SQLite ذخیره نمی‌شود؛ J07 آن را فقط به‌صورت اطلاعاتی ثبت می‌کند.
 - `POST /api/chat/stream` با HTTP Sampler معمولی تست نمی‌شود (بافر می‌کند). J05/J01 از JSR223 + `java.net.http.HttpClient` با **HTTP/1.1** استفاده می‌کنند (uvicorn درخواست h2c upgrade جاوا را با 400 رد می‌کند).
 - برای وزن ۷۰/۱۵/۱۰/۵ از `RandomController` با ۱۴/۳/۲/۱ فرزند استفاده شده (بدون نیاز به پلاگین).
+
+## ۵) سنجه و آزمایش‌های node-aware (فاز ۰ تا ۲)
+
+- کارت امتیاز چرخهٔ توسعه (k=1/4/5/10، strict/canonical/alias، تفکیک جدولی/دسته و diff برد/باخت):
+  ```powershell
+  python testing\node_scorecard.py --run testing\reports\<run> --baseline testing\reports\phase1_prod_v3_all167_20261228 --out-dir testing\reports\<scorecard>
+  ```
+- بازتولید آزمایش فاز ۲ روی سرور زنده (استخر hybrid ← امتیاز `/rerank` ← grid ← ساخت اجرای نهایی):
+  ```powershell
+  python testing\phase2_collect_candidates.py --out-dir testing\reports\phase2_prod_v3_hybrid40_20261228 --top-k 40 --workers 2
+  python testing\phase2_rerank_collect.py --pools-dir testing\reports\phase2_prod_v3_hybrid40_20261228 --out-dir testing\reports\phase2_prod_v3_rerank_pathprefix_20261228 --passage-mode path_prefix --skip-negatives --workers 3
+  python testing\phase2_ab_grid.py --pools-dir testing\reports\phase2_prod_v3_hybrid40_20261228 --rerank-dir testing\reports\phase2_prod_v3_rerank_pathprefix_20261228 --out-dir testing\reports\phase2_prod_v3_grid_pathprefix_20261228
+  python testing\phase2_score_rerank.py --pools-dir testing\reports\phase2_prod_v3_hybrid40_20261228 --rerank-dir testing\reports\phase2_prod_v3_rerank_pathprefix_20261228 --out-dir testing\reports\phase2_prod_v3_path32_alpha005_20261228 --pool-limit 32 --alpha 0.05 --dedup-path
+  ```
+- گزارش کامل فاز ۲: `testing/reports/phase2_v3/PHASE2_REPORT.md`.

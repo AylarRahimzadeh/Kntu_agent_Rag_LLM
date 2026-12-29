@@ -87,6 +87,54 @@ _REDIRECT_RE = re.compile(
     r"خارج\s+از\s+حوزه|فقط\s+در\s+حوزه|بی‌ربط|بی\s*ربط|موضوع\s+دانشگاه\s+نیست"
 )
 
+# Persian free-text refusal variants emitted by the live policy prompt
+# (rule 4 asks the model to say «در مستندات فعلی نیست», not the exact frozen
+# ABSTENTION_PHRASE).  Detection is intentionally limited to uncited answers so
+# a grounded answer that contains «وجود ندارد [1]» is never downgraded.
+_FA_NORMALIZE = str.maketrans({
+    "ي": "ی",
+    "ك": "ک",
+    "\u200c": " ",
+    "\u200e": " ",
+    "\u200f": " ",
+})
+_REFUSAL_PATTERNS = (
+    re.compile(
+        r"در\s+مستندات(?:\s+(?:فعلی|موجود|آموزشی))?"
+        r"[^.!؟?\n]{0,180}?"
+        r"(?:وجود\s+ندارد|وجود\s+ندارند|یافت\s+نشد|یافت\s+نشده|"
+        r"موجود\s+نیست|ارائه\s+نشده|در\s+دسترس\s+نیست|"
+        r"مشخص\s+نشده|ذکر\s+نشده|بیان\s+نشده|نیست)"
+    ),
+    re.compile(
+        r"(?:اطلاعاتی|اطلاعات|پاسخ|جواب|موردی|مطلبی)"
+        r"[^.!؟?\n]{0,140}?"
+        r"(?:وجود\s+ندارد|یافت\s+نشد|موجود\s+نیست|"
+        r"در\s+دسترس\s+نیست|ارائه\s+نشده|مشخص\s+نشده|"
+        r"ندارم|ندارد)"
+    ),
+    re.compile(
+        r"(?:پاسخ|اطلاعات)\s+این\s+(?:سوال|پرسش)"
+        r"[^.!؟?\n]{0,90}?"
+        r"(?:یافت\s+نشد|وجود\s+ندارد|موجود\s+نیست|در\s+دسترس\s+نیست)"
+    ),
+)
+_HANDOFF_RE = re.compile(
+    r"(?:با|به)\s+(?:واحد|اداره|دفتر|معاونت|امور\s+دانشجویی|آموزش\s+دانشکده)"
+    r"[^.!؟?\n]{0,120}?(?:تماس|مراجعه|پیگیری)|"
+    r"(?:تماس|مراجعه)\s+(?:بگیرد|بگیرید|بگیر|کنید|کن)"
+)
+
+
+def _normalize_fa_text(value: Any) -> str:
+    text = str(value or "").translate(_FA_NORMALIZE)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def _is_refusal_text(text: str) -> bool:
+    normalised = _normalize_fa_text(text)
+    return any(pattern.search(normalised) for pattern in _REFUSAL_PATTERNS)
+
 
 class PolicyDecision(BaseModel):
     """Canonical structured policy output (PP-T10 / PE-T20)."""
@@ -416,17 +464,21 @@ def decision_from_answer(
     if invalid:
         risk_flags.append("citation_out_of_range")
 
-    if prompt_registry.ABSTENTION_PHRASE in text:
+    has_exact_abstention = (
+        prompt_registry.ABSTENTION_PHRASE in text
+        or prompt_registry.ABSTENTION_PHRASE in _normalize_fa_text(text)
+    )
+    if has_exact_abstention or (_is_refusal_text(text) and not citations):
         decision = "decline"
         confidence = 0.8
-        risk_flags.append("abstention_phrase")
+        risk_flags.append("abstention_phrase" if has_exact_abstention else "refusal_pattern")
     elif citations:
         decision = "answer"
         confidence = min(0.9, 0.5 + 0.1 * len(citations))
     elif _SOCIAL_RE.search(question or "") and len(text) <= 240:
         decision = "social"
         confidence = 0.7
-    elif _REDIRECT_RE.search(text):
+    elif _REDIRECT_RE.search(text) or _HANDOFF_RE.search(_normalize_fa_text(text)):
         decision = "redirect"
         confidence = 0.6
     else:

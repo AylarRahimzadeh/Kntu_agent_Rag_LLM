@@ -1,0 +1,75 @@
+{
+  "total": 56,
+  "ok": 56,
+  "errors": 0,
+  "mock_turns": 0,
+  "decision_accuracy": 0.875,
+  "decision_accuracy_answer_vs_non_answer": 0.8929,
+  "decision_n": 56,
+  "retrieval_doc_hit": 0.6429,
+  "retrieval_node_hit": 0.4082,
+  "cited_doc_hit_scope": "final cited/shown sources only; not retrieval candidate set",
+  "cited_doc_hit": 0.6429,
+  "cited_doc_hit_n": 36,
+  "cited_node_hit": 0.4082,
+  "cited_node_hit_n": 20,
+  "cited_node_hit_known_n": 49,
+  "positive_doc_hit": 0.7347,
+  "positive_node_hit_answered": 0.4348,
+  "positive_answered_n": 46,
+  "citation_compliance": 1.0,
+  "citation_n": 49,
+  "with_citations": 49,
+  "judge_faithfulness": null,
+  "judge_completeness": null,
+  "judge_support": null,
+  "judge_n": 0,
+  "latency_p50_s": 16.4,
+  "latency_p95_s": 26.336,
+  "latency_p99_s": 29.461,
+  "confusion_expected_vs_actual": {
+    "answer": {
+      "answer": 46,
+      "decline": 3
+    },
+    "decline": {
+      "decline": 3,
+      "redirect": 1,
+      "answer": 3
+    }
+  },
+  "by_category": {
+    "factual": {
+      "n": 14,
+      "doc_hit": 9,
+      "correct": 13
+    },
+    "negative": {
+      "n": 7,
+      "doc_hit": 0,
+      "correct": 3
+    },
+    "numeric": {
+      "n": 29,
+      "doc_hit": 21,
+      "correct": 27
+    },
+    "conditional": {
+      "n": 1,
+      "doc_hit": 1,
+      "correct": 1
+    },
+    "multi_hop": {
+      "n": 5,
+      "doc_hit": 5,
+      "correct": 5
+    }
+  },
+  "dataset": "D:\\Thesis\\kntu-rag-release\\testing\\reports\\b1_frozen_test_set_20261209\\b1_production_167_reviewed.jsonl",
+  "backend": "http://127.0.0.1:8000",
+  "judge_model": null,
+  "judge_enabled": false,
+  "sample": 0,
+  "manifest": "D:\\Thesis\\kntu-rag-release\\testing\\reports\\phase1_prod_v3_e2e_all167_20261228\\parts\\part1\\manifest.json",
+  "finished_at": "2026-12-28T23:02:54"
+}
