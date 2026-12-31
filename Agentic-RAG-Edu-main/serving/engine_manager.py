@@ -611,6 +611,7 @@ class EngineManager:
             return {
                 "scores": matrix,
                 "model": self._settings.get("reranker_model"),
+                "backend": getattr(self._reranker, "backend", "torch"),
                 "boot_id": self._boot_id,
             }
 
@@ -863,6 +864,10 @@ class EngineManager:
             "boot_id": self._boot_id,
             "embedding_model": s.get("embedding_model"),
             "reranker_model": s.get("reranker_model") if self._reranker else None,
+            "reranker_backend": (
+                getattr(self._reranker, "backend", "torch")
+                if self._reranker else None
+            ),
             "collection": self.collection_for(s.get("embedding_model", "")),
             "indexed_chunks": count,
             "phase3_chunks": phase3_count,

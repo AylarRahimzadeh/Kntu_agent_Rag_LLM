@@ -26,6 +26,12 @@ langchain-text-splitters>=1.1.0
 
 # --- Retrieval ---
 rank-bm25==0.2.2
+# Optional ONNX/int8 reranker backend (RERANK_BACKEND=onnx_int8):
+# runtime needs onnxruntime; export/quantization tooling also needs onnx.
+# onnxruntime==1.32.0 is already installed on the CPU server; onnx is only
+# required while exporting/quantizing the SaforA model (see docs).
+# onnxruntime==1.32.0
+# onnx==1.17.0
 
 # --- Analysis / evaluation tables ---
 pandas==2.2.2

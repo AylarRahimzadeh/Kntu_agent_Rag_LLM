@@ -352,6 +352,116 @@ def _node_aware_settings() -> Tuple[bool, int, bool, float, str]:
     )
 
 
+def _adaptive_rerank_plan(decision: query_router.ComplexityDecision) -> Dict[str, Any]:
+    """Resolve the env-driven adaptive rerank budget for one turn.
+
+    When ``ADAPTIVE_RERANK_ENABLED`` is off the plan stays disabled and the
+    fixed Phase-2 pools are used unchanged.  The returned dict is also safe to
+    log / persist in ``retrieval_meta``.
+    """
+    enabled = bool(getattr(config, "ADAPTIVE_RERANK_ENABLED", False))
+    simple_k = max(1, int(getattr(config, "RERANK_SIMPLE_POOL_K", 8) or 8))
+    normal_k = max(1, int(getattr(config, "RERANK_NORMAL_POOL_K", 12) or 12))
+    complex_k = max(1, int(getattr(config, "RERANK_COMPLEX_POOL_K", 16) or 16))
+    dual_per_arm = max(
+        1, int(getattr(config, "RERANK_DUAL_MAX_PER_ARM", 8) or 8)
+    )
+    followup_self_k = max(
+        1, int(getattr(config, "RERANK_FOLLOWUP_SELF_POOL_K", 9) or 9)
+    )
+    if decision.history_dependency == "self_contained":
+        single_pool_k = followup_self_k
+    elif decision.complexity == "simple":
+        single_pool_k = simple_k
+    elif decision.complexity == "normal":
+        single_pool_k = normal_k
+    else:
+        single_pool_k = complex_k
+    return {
+        "enabled": enabled,
+        "complexity": decision.complexity,
+        "reasons": list(decision.reasons),
+        "table_intent": bool(decision.table_intent),
+        "history_dependency": decision.history_dependency,
+        "single_pool_k": single_pool_k,
+        "dual_per_arm_k": dual_per_arm,
+        "single_queries": 1,
+        "dual_queries": 2,
+        "two_stage": bool(
+            enabled and getattr(config, "ADAPTIVE_RERANK_TWO_STAGE_ENABLED", False)
+        ),
+    }
+
+
+def _attach_rerank_meta(
+    meta: Optional[Dict[str, Any]],
+    decision: query_router.ComplexityDecision,
+    plan: Dict[str, Any],
+    *,
+    pool_size: Optional[int] = None,
+    queries: Optional[int] = None,
+    elapsed_s: Optional[float] = None,
+    status: Optional[str] = None,
+    mode: Optional[str] = None,
+) -> Dict[str, Any]:
+    """Add deterministic decision + rerank budget telemetry to retrieval_meta."""
+    out = dict(meta or {})
+    out.update(
+        {
+            "complexity": decision.complexity,
+            "complexity_reasons": list(decision.reasons),
+            "table_intent": bool(decision.table_intent),
+            "history_dependency": decision.history_dependency,
+            "adaptive_rerank": bool(plan.get("enabled")),
+        }
+    )
+    if pool_size is not None:
+        out["rerank_pool"] = int(pool_size)
+    if queries is not None:
+        out["rerank_queries"] = int(queries)
+    if elapsed_s is not None:
+        out["rerank_ms"] = round(max(0.0, float(elapsed_s)) * 1000.0, 1)
+    if status is not None:
+        out["rerank_status"] = str(status)
+    budget: Dict[str, Any] = {
+        "mode": (
+            ("adaptive" if plan.get("enabled") else "fixed")
+            if mode is None
+            else mode
+        ),
+        "complexity": decision.complexity,
+        "reasons": list(decision.reasons),
+        "pool_k": plan.get("single_pool_k"),
+        "dual_per_arm_k": plan.get("dual_per_arm_k"),
+        "queries": queries,
+    }
+    if plan.get("two_stage"):
+        budget["two_stage"] = True
+    out["rerank_budget"] = budget
+    return out
+
+
+async def _node_rerank_score_list(
+    question: str,
+    sources: List[Dict[str, Any]],
+    *,
+    path_context: bool,
+) -> List[float]:
+    """Call the remote cross-encoder once and return raw scores per source."""
+    if not sources:
+        return []
+    passages = [
+        node_rerank.build_passage(source, path_context=path_context)
+        for source in sources
+    ]
+    rerank_question = query_expansion.expand_search_query(question)
+    data = await rag_remote.rerank([rerank_question], passages)
+    matrix = data.get("scores") or []
+    if not matrix or len(matrix[0]) != len(sources):
+        raise rag_remote.RemoteUnavailable("malformed /rerank response")
+    return [float(value) for value in matrix[0]]
+
+
 async def _node_rerank_candidates(
     question: str,
     sources: List[Dict[str, Any]],
@@ -364,20 +474,14 @@ async def _node_rerank_candidates(
     """Rank a candidate list with the remote cross-encoder (Phase 2 helper)."""
     if not sources:
         return [], "empty"
-    passages = [
-        node_rerank.build_passage(source, path_context=path_context)
-        for source in sources
-    ]
     try:
-        rerank_question = query_expansion.expand_search_query(question)
-        data = await rag_remote.rerank([rerank_question], passages)
-        matrix = data.get("scores") or []
-        if not matrix or len(matrix[0]) != len(sources):
-            raise rag_remote.RemoteUnavailable("malformed /rerank response")
+        scores = await _node_rerank_score_list(
+            question, sources, path_context=path_context
+        )
         selected = node_rerank.rank_sources(
             question,
             sources,
-            matrix[0],
+            scores,
             alpha=alpha,
             top_k=top_k,
             dedup_mode=dedup_mode,
@@ -397,12 +501,30 @@ async def _node_aware_single_evidence(
     per_search_budget: int,
     rerank_k: int,
     student_facts: Optional[dict],
+    adaptive_plan: Optional[Dict[str, Any]] = None,
+    decision: Optional[query_router.ComplexityDecision] = None,
 ) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
     """Node-aware single-turn retrieval: deep hybrid pool → path-aware rerank."""
     from services import rag_service  # deferred → avoids circular import
 
     _enabled, pool_k, path_context, alpha, dedup_mode = _node_aware_settings()
-    search_k = max(per_search_budget, pool_k, rerank_k)
+    two_stage = bool(
+        adaptive_plan
+        and adaptive_plan.get("enabled")
+        and adaptive_plan.get("two_stage")
+    )
+    complex_pool_k = max(1, int(getattr(config, "RERANK_COMPLEX_POOL_K", 20) or 20))
+    if adaptive_plan and adaptive_plan.get("enabled"):
+        target_pool = max(1, int(adaptive_plan.get("single_pool_k") or 8))
+        # Two-stage screening fetches the complex-depth pool upfront (the
+        # hybrid retriever already pulls the same dense/sparse depth), then
+        # scores a small prefix first and only expands on uncertainty.
+        cap_pool = max(target_pool, complex_pool_k) if two_stage else target_pool
+        search_k = max(rerank_k, cap_pool)
+    else:
+        target_pool = None
+        cap_pool = None
+        search_k = max(per_search_budget, pool_k, rerank_k)
     primary, _steps, retrieval_meta = await rag_service._search_real(
         question,
         "rag",
@@ -410,23 +532,131 @@ async def _node_aware_single_evidence(
         student_facts=student_facts,
         rerank=False,
     )
+    candidates = list(primary or [])
+    if cap_pool is not None:
+        # Hard cap the rerank candidate list to the adaptive budget.
+        candidates = candidates[:cap_pool]
     meta = dict(retrieval_meta or {})
     meta.update(
         {
             "node_aware": True,
             "node_aware_pool_k": search_k,
-            "node_aware_candidates": len(primary),
+            "node_aware_candidates": len(candidates),
         }
     )
-    selected, status = await _node_rerank_candidates(
-        question,
-        primary,
-        top_k=rerank_k,
-        path_context=path_context,
-        alpha=alpha,
-        dedup_mode=dedup_mode,
-    )
+    if decision is not None and adaptive_plan is not None:
+        meta = _attach_rerank_meta(
+            meta,
+            decision,
+            adaptive_plan,
+            pool_size=len(candidates) if not two_stage else min(
+                len(candidates),
+                max(1, int(getattr(config, "RERANK_TWO_STAGE_SCREEN_K", 6) or 6)),
+            ),
+            queries=1,
+            mode="adaptive" if adaptive_plan.get("enabled") else "fixed",
+        )
+
+    rerank_started = time.perf_counter()
+    two_stage_decision: Optional[str] = None
+    rerank_pool_used = len(candidates)
+    selected: List[Dict[str, Any]]
+    status: str
+    if two_stage and candidates:
+        screen_k = min(
+            len(candidates),
+            max(1, int(getattr(config, "RERANK_TWO_STAGE_SCREEN_K", 6) or 6)),
+        )
+        screen_sources = candidates[:screen_k]
+        try:
+            scores = await _node_rerank_score_list(
+                question, screen_sources, path_context=path_context
+            )
+            ordered = sorted(scores, reverse=True)
+            top_score = ordered[0] if ordered else 0.0
+            second_score = ordered[1] if len(ordered) > 1 else 0.0
+            gap = top_score - second_score
+            high = float(getattr(config, "RERANK_TWO_STAGE_HIGH_SCORE", 0.85))
+            min_gap = float(getattr(config, "RERANK_TWO_STAGE_GAP", 0.12))
+            if top_score >= high and gap >= min_gap:
+                used_sources = screen_sources
+                two_stage_decision = "short_circuit"
+            else:
+                rest = candidates[screen_k:]
+                if rest:
+                    scores = scores + await _node_rerank_score_list(
+                        question, rest, path_context=path_context
+                    )
+                used_sources = candidates
+                two_stage_decision = "expanded"
+            rerank_pool_used = len(used_sources)
+            selected = node_rerank.rank_sources(
+                question,
+                used_sources,
+                scores,
+                alpha=alpha,
+                top_k=rerank_k,
+                dedup_mode=dedup_mode,
+            )
+            status = "rerank"
+        except rag_remote.RemoteUnavailable as exc:
+            logger.warning(
+                "node-aware /rerank unavailable — using hybrid order for this turn: %s",
+                exc,
+            )
+            rerank_pool_used = len(screen_sources)
+            two_stage_decision = "fallback_hybrid"
+            selected = list(screen_sources[:rerank_k])
+            status = "fallback_hybrid"
+    else:
+        selected, status = await _node_rerank_candidates(
+            question,
+            candidates,
+            top_k=rerank_k,
+            path_context=path_context,
+            alpha=alpha,
+            dedup_mode=dedup_mode,
+        )
+    rerank_elapsed = time.perf_counter() - rerank_started
     meta["node_aware_rerank"] = status
+    if two_stage_decision:
+        meta["rerank_two_stage"] = two_stage_decision
+    if decision is not None and adaptive_plan is not None:
+        meta = _attach_rerank_meta(
+            meta,
+            decision,
+            adaptive_plan,
+            pool_size=rerank_pool_used,
+            queries=1,
+            elapsed_s=rerank_elapsed,
+            status=status,
+            mode="adaptive" if adaptive_plan.get("enabled") else "fixed",
+        )
+        if two_stage_decision:
+            meta["rerank_two_stage"] = two_stage_decision
+            meta["rerank_budget"]["two_stage_decision"] = two_stage_decision
+        observability.log_stage(
+            "rerank",
+            rerank_elapsed,
+            pool=rerank_pool_used,
+            queries=1,
+            complexity=decision.complexity,
+            adaptive=bool(adaptive_plan.get("enabled")),
+            status=status,
+            two_stage=two_stage_decision,
+        )
+    else:
+        meta["rerank_pool"] = rerank_pool_used
+        meta["rerank_queries"] = 1
+        meta["rerank_ms"] = round(rerank_elapsed * 1000.0, 1)
+        meta["rerank_status"] = status
+        observability.log_stage(
+            "rerank",
+            rerank_elapsed,
+            pool=rerank_pool_used,
+            queries=1,
+            status=status,
+        )
     return selected, meta
 
 
@@ -458,7 +688,22 @@ async def collect_evidence(
     per_search_budget = max(1, int(settings.get("retrieval_top_k", 8)))
     rerank_k = max(1, int(settings.get("rerank_top_k", 4)))
 
-    condensed = await _condense(question, history) if history else None
+    # Deterministic complexity decision (no LLM): drives the adaptive rerank
+    # budget when enabled, and is always recorded for observability.
+    complexity_decision = query_router.classify_rerank_complexity(question, history)
+    adaptive_plan = _adaptive_rerank_plan(complexity_decision)
+    adaptive_on = bool(adaptive_plan.get("enabled"))
+
+    # A self-contained follow-up needs no condensation / dual arm: one search
+    # arm + one rerank query on the small follow-up budget (8-10 candidates).
+    history_for_condense = history
+    if adaptive_on and complexity_decision.history_dependency == "self_contained":
+        history_for_condense = []
+    condensed = (
+        await _condense(question, history_for_condense)
+        if history_for_condense
+        else None
+    )
 
     node_aware, node_pool_k, node_path_context, node_boost_alpha, node_dedup = (
         _node_aware_settings()
@@ -483,6 +728,8 @@ async def collect_evidence(
                 per_search_budget=per_search_budget,
                 rerank_k=rerank_k,
                 student_facts=student_facts,
+                adaptive_plan=adaptive_plan,
+                decision=complexity_decision,
             )
             selected, retrieval_meta = _expand_curriculum(selected, retrieval_meta)
             return {
@@ -505,6 +752,13 @@ async def collect_evidence(
         selected, retrieval_meta = _expand_curriculum(
             qualified[:rerank_k], retrieval_meta
         )
+        if isinstance(retrieval_meta, dict):
+            retrieval_meta = _attach_rerank_meta(
+                retrieval_meta,
+                complexity_decision,
+                adaptive_plan,
+                mode="fixed" if not node_aware else None,
+            )
         return {
             "sources": selected,
             "condensed": None,
@@ -515,7 +769,12 @@ async def collect_evidence(
 
     logger.info("v2 condense: %r -> %r", question, condensed)
 
-    search_k = max(per_search_budget, node_pool_k) if node_aware else per_search_budget
+    if adaptive_on:
+        # Dependent follow-up / condensed turn: dual-arm budget is capped per
+        # arm (8+8 by default) while keeping the two anchored queries.
+        search_k = max(rerank_k, int(adaptive_plan.get("dual_per_arm_k") or 8))
+    else:
+        search_k = max(per_search_budget, node_pool_k) if node_aware else per_search_budget
 
     # 2) parallel dual search (raw arm is authoritative; condensed arm optional)
     async def _search_condensed():
@@ -557,11 +816,25 @@ async def collect_evidence(
 
     # 3) dedupe + provenance
     pool, ann = fusion.dedupe(primary, secondary)
+    if adaptive_on:
+        # Dependent follow-up dual-arm cap: max 2 * per-arm (8+8 default).
+        max_dual_pool = max(
+            1, int(adaptive_plan.get("dual_per_arm_k") or 8) * 2
+        )
+        if len(pool) > max_dual_pool:
+            pool = pool[:max_dual_pool]
+            ann = ann[:max_dual_pool]
 
     # 4) anchored cross-reranking (one batched call), 5) CW-RRF fallback
+    rerank_elapsed: Optional[float] = None
+    rerank_status: Optional[str] = None
+    rerank_queries_used = 0
+    rerank_pool_used = 0
     if secondary:
+        rerank_pool_used = len(pool)
+        rerank_queries_used = 2
+        rerank_started = time.perf_counter()
         try:
-            rerank_started = time.perf_counter()
             if node_aware:
                 passages = [
                     node_rerank.build_passage(s, path_context=node_path_context)
@@ -576,8 +849,15 @@ async def collect_evidence(
                 ],
                 passages,
             )
+            rerank_elapsed = time.perf_counter() - rerank_started
             observability.log_stage(
-                "rerank", time.perf_counter() - rerank_started, pool=len(pool)
+                "rerank",
+                rerank_elapsed,
+                pool=len(pool),
+                queries=2,
+                complexity=complexity_decision.complexity,
+                adaptive=adaptive_on,
+                status="rerank",
             )
             matrix = data.get("scores") or []
             if len(matrix) != 2 or any(len(row) != len(pool) for row in matrix):
@@ -607,7 +887,19 @@ async def collect_evidence(
             for item in selected:
                 item["retriever"] = rerank_label
             mode = "anchored"
+            rerank_status = "rerank"
         except rag_remote.RemoteUnavailable as exc:
+            rerank_elapsed = time.perf_counter() - rerank_started
+            rerank_status = "fallback_rrf"
+            observability.log_stage(
+                "rerank",
+                rerank_elapsed,
+                pool=len(pool),
+                queries=2,
+                complexity=complexity_decision.complexity,
+                adaptive=adaptive_on,
+                status="fallback_rrf",
+            )
             system_events.record(
                 "rerank_fallback_rrf",
                 "سطح دومِ هم‌جوشی (بازرتبه‌بندی متقاطع /rerank) در دسترس نبود — "
@@ -619,6 +911,9 @@ async def collect_evidence(
     else:
         # No second arm → effectively single-list; floor + cap on own scores.
         if node_aware:
+            rerank_pool_used = len(primary)
+            rerank_queries_used = 1
+            rerank_started = time.perf_counter()
             selected, status = await _node_rerank_candidates(
                 question,
                 primary,
@@ -626,6 +921,17 @@ async def collect_evidence(
                 path_context=node_path_context,
                 alpha=node_boost_alpha,
                 dedup_mode=node_dedup,
+            )
+            rerank_elapsed = time.perf_counter() - rerank_started
+            rerank_status = status
+            observability.log_stage(
+                "rerank",
+                rerank_elapsed,
+                pool=len(primary),
+                queries=1,
+                complexity=complexity_decision.complexity,
+                adaptive=adaptive_on,
+                status=status,
             )
             if isinstance(retrieval_meta, dict):
                 retrieval_meta = dict(retrieval_meta)
@@ -637,14 +943,25 @@ async def collect_evidence(
             ][:rerank_k]
         mode = "single"
 
-    if node_aware and isinstance(retrieval_meta, dict):
+    if isinstance(retrieval_meta, dict):
         retrieval_meta = dict(retrieval_meta)
-        retrieval_meta.setdefault("node_aware", True)
-        retrieval_meta.setdefault("node_aware_pool_k", search_k)
-        if mode == "anchored":
-            retrieval_meta.setdefault("node_aware_rerank", "rerank")
-        elif mode == "rrf":
-            retrieval_meta.setdefault("node_aware_rerank", "fallback_rrf")
+        if node_aware:
+            retrieval_meta.setdefault("node_aware", True)
+            retrieval_meta.setdefault("node_aware_pool_k", search_k)
+            if mode == "anchored":
+                retrieval_meta.setdefault("node_aware_rerank", "rerank")
+            elif mode == "rrf":
+                retrieval_meta.setdefault("node_aware_rerank", "fallback_rrf")
+        retrieval_meta = _attach_rerank_meta(
+            retrieval_meta,
+            complexity_decision,
+            adaptive_plan,
+            pool_size=rerank_pool_used or len(pool),
+            queries=rerank_queries_used,
+            elapsed_s=rerank_elapsed,
+            status=rerank_status,
+            mode="adaptive" if adaptive_on else "fixed",
+        )
     selected, retrieval_meta = _expand_curriculum(selected, retrieval_meta)
     return {
         "sources": selected,
@@ -709,10 +1026,10 @@ async def answer_events(
     from services import rag_service  # stable helpers (search/boot-resync, mock)
 
     # 0) short-term memory supplied by the turn context (no DB here)
-    history = list(history or [])
+    raw_history = list(history or [])
     # Self-contained questions do not carry prior turns into retrieval
     # condensation or the policy prompt; short/referential follow-ups do.
-    history = policy_history(question, history)
+    history = policy_history(question, raw_history)
     structured_mode = str(getattr(config, "STRUCTURED_POLICY_MODE", "shadow")).lower()
     if structured_mode not in ("off", "shadow", "enforce"):
         structured_mode = "shadow"
@@ -744,8 +1061,16 @@ async def answer_events(
     # 2) station 2 — dual retrieval + anchored cross-reranking (shared with
     #    the acceptance runner; see collect_evidence for the algorithm).
     try:
+        # With adaptive reranking enabled, let collect_evidence see the raw
+        # history so its deterministic classifier can distinguish a
+        # self-contained follow-up (single arm) from a dependent one (dual).
+        evidence_history = (
+            raw_history
+            if getattr(config, "ADAPTIVE_RERANK_ENABLED", False)
+            else history
+        )
         evidence = await collect_evidence(
-            question, history, student_facts=student_facts
+            question, evidence_history, student_facts=student_facts
         )
     except rag_remote.RemoteUnavailable:
         system_events.record(

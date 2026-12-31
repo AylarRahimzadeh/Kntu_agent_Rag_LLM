@@ -330,6 +330,41 @@ NODE_AWARE_PATH_CONTEXT = os.environ.get(
 NODE_AWARE_BOOST_ALPHA = float(os.environ.get("NODE_AWARE_BOOST_ALPHA", "0.05"))
 NODE_AWARE_DEDUP = os.environ.get("NODE_AWARE_DEDUP", "path").strip().lower()
 
+# Adaptive rerank budget (deterministic complexity classifier in query_router).
+# Default OFF preserves the fixed Phase-2 pools byte-for-byte.  Rollback = set
+# ADAPTIVE_RERANK_ENABLED=0 (or remove it) + restart kntu-backend.
+ADAPTIVE_RERANK_ENABLED = os.environ.get(
+    "ADAPTIVE_RERANK_ENABLED", "0"
+).strip().lower() in ("1", "true", "yes", "on")
+# Optional two-stage screening inside a single-arm node-aware rerank call:
+# score a small screening prefix first, short-circuit when the top score is
+# high and well separated, otherwise expand to the full pool.  Kept behind a
+# flag so the default adaptive behaviour is a single batched /rerank call.
+ADAPTIVE_RERANK_TWO_STAGE_ENABLED = os.environ.get(
+    "ADAPTIVE_RERANK_TWO_STAGE_ENABLED", "0"
+).strip().lower() in ("1", "true", "yes", "on")
+RERANK_SIMPLE_POOL_K = max(1, int(os.environ.get("RERANK_SIMPLE_POOL_K", "8")))
+RERANK_NORMAL_POOL_K = max(1, int(os.environ.get("RERANK_NORMAL_POOL_K", "12")))
+RERANK_COMPLEX_POOL_K = max(1, int(os.environ.get("RERANK_COMPLEX_POOL_K", "20")))
+RERANK_DUAL_MAX_PER_ARM = max(
+    1, int(os.environ.get("RERANK_DUAL_MAX_PER_ARM", "8"))
+)
+RERANK_FOLLOWUP_SELF_POOL_K = max(
+    1, int(os.environ.get("RERANK_FOLLOWUP_SELF_POOL_K", "9"))
+)
+RERANK_TWO_STAGE_SCREEN_K = max(
+    1, int(os.environ.get("RERANK_TWO_STAGE_SCREEN_K", "6"))
+)
+RERANK_TWO_STAGE_HIGH_SCORE = float(
+    os.environ.get("RERANK_TWO_STAGE_HIGH_SCORE", "0.85")
+)
+RERANK_TWO_STAGE_GAP = float(
+    os.environ.get("RERANK_TWO_STAGE_GAP", "0.12")
+)
+RERANK_TWO_STAGE_LOW_SCORE = float(
+    os.environ.get("RERANK_TWO_STAGE_LOW_SCORE", "0.35")
+)
+
 # C1 — evidence sufficiency (LLM classifier over the retrieved sources).
 # The on/off gate is the supervisor setting `evidence_sufficiency_enabled`
 # (DEFAULT_RAG_SETTINGS below, persisted in rag_settings.json, editable from

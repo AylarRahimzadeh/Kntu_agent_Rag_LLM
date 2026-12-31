@@ -1,0 +1,66 @@
+{
+  "1": {
+    "wall_s": 4.82,
+    "requests": [
+      {
+        "status": 200,
+        "elapsed_s": 4.82,
+        "mock": false,
+        "n_sources": 1,
+        "error": null
+      }
+    ]
+  },
+  "2": {
+    "wall_s": 7.2,
+    "requests": [
+      {
+        "status": 200,
+        "elapsed_s": 5.25,
+        "mock": false,
+        "n_sources": 1,
+        "error": null
+      },
+      {
+        "status": 200,
+        "elapsed_s": 7.2,
+        "mock": false,
+        "n_sources": 1,
+        "error": null
+      }
+    ]
+  },
+  "4": {
+    "wall_s": 16.28,
+    "requests": [
+      {
+        "status": 200,
+        "elapsed_s": 5.96,
+        "mock": false,
+        "n_sources": 1,
+        "error": null
+      },
+      {
+        "status": 200,
+        "elapsed_s": 10.91,
+        "mock": false,
+        "n_sources": 1,
+        "error": null
+      },
+      {
+        "status": 200,
+        "elapsed_s": 16.27,
+        "mock": false,
+        "n_sources": 3,
+        "error": null
+      },
+      {
+        "status": 200,
+        "elapsed_s": 15.65,
+        "mock": false,
+        "n_sources": 2,
+        "error": null
+      }
+    ]
+  }
+}
