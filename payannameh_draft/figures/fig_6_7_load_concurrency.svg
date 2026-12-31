@@ -1,0 +1,3088 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="710.071523pt" height="339.060797pt" viewBox="0 0 710.071523 339.060797" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2027-01-01T00:16:12.398156</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 339.060797 
+L 710.071523 339.060797 
+L 710.071523 -0 
+L 0 -0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 47.323047 315.144 
+L 341.541229 315.144 
+L 341.541229 54.576 
+L 47.323047 54.576 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="mf7c76eb3f9" d="M 0 0 
+L 0 3.5 
+" style="stroke: #263238; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#mf7c76eb3f9" x="89.54152" y="315.144" style="fill: #263238; stroke: #263238; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <!-- 1 درخواست -->
+      <g style="fill: #263238" transform="translate(64.793864 329.790484) scale(0.1 -0.1)">
+       <defs>
+        <path id="Tahoma-396" d="M 5997 0 
+L 5631 0 
+Q 5438 0 5206 103 
+Q 4975 206 4872 384 
+Q 4741 203 4494 101 
+Q 4247 0 3903 0 
+L 2578 0 
+Q 1428 0 858 406 
+Q 288 813 288 1569 
+Q 288 1797 314 1962 
+Q 341 2128 353 2188 
+L 891 2188 
+L 891 2156 
+Q 878 2109 842 1920 
+Q 806 1731 806 1606 
+Q 806 1391 898 1203 
+Q 991 1016 1200 881 
+Q 1428 731 1775 659 
+Q 2122 588 2584 588 
+Q 3038 588 3338 588 
+Q 3638 588 3763 588 
+Q 4200 588 4404 772 
+Q 4609 956 4609 1331 
+Q 4609 1416 4592 1519 
+Q 4575 1622 4569 1663 
+L 4569 1709 
+L 5100 1709 
+Q 5109 1653 5120 1504 
+Q 5131 1356 5131 1306 
+Q 5131 1006 5293 797 
+Q 5456 588 5772 588 
+L 5997 588 
+L 5997 0 
+z
+M 2618 2547 
+L 2156 2547 
+L 2156 3010 
+L 2618 3010 
+L 2618 2547 
+z
+M 3456 2547 
+L 2993 2547 
+L 2993 3010 
+L 3456 3010 
+L 3456 2547 
+z
+" transform="scale(0.015625)"/>
+        <path id="Tahoma-3b3" d="M 5925 1394 
+Q 5925 719 5614 350 
+Q 5303 -19 4744 -19 
+Q 4503 -19 4270 65 
+Q 4038 150 3922 294 
+Q 3747 147 3559 64 
+Q 3372 -19 3041 -19 
+Q 2663 -19 2394 106 
+Q 2125 231 1978 447 
+Q 1797 247 1578 123 
+Q 1359 0 1056 0 
+L -219 0 
+L -219 588 
+L 1222 588 
+Q 1431 588 1540 653 
+Q 1650 719 1691 825 
+Q 1731 931 1732 1054 
+Q 1734 1178 1734 1369 
+L 1734 1703 
+L 2253 1703 
+Q 2253 1109 2436 839 
+Q 2619 569 3041 569 
+Q 3384 569 3557 770 
+Q 3731 972 3731 1338 
+L 3731 1703 
+L 4250 1703 
+L 4250 1234 
+Q 4250 919 4389 744 
+Q 4528 569 4750 569 
+Q 5091 569 5250 772 
+Q 5409 975 5409 1434 
+L 5409 2241 
+L 5925 2241 
+L 5925 1394 
+z
+" transform="scale(0.015625)"/>
+        <path id="Tahoma-38d" d="M 1031 0 
+L 513 0 
+L 513 4863 
+L 1031 4863 
+L 1031 0 
+z
+" transform="scale(0.015625)"/>
+        <path id="Tahoma-3ee" d="M 2841 0 
+L 2291 0 
+Q 2184 -428 1920 -697 
+Q 1656 -966 1250 -1113 
+Q 884 -1247 571 -1286 
+Q 259 -1325 0 -1325 
+L 0 -738 
+Q 206 -738 462 -713 
+Q 719 -688 963 -616 
+Q 1297 -516 1472 -362 
+Q 1647 -209 1728 13 
+Q 1269 50 976 190 
+Q 684 331 509 534 
+Q 341 728 277 947 
+Q 213 1166 213 1344 
+Q 213 1813 517 2164 
+Q 822 2516 1203 2516 
+Q 1722 2516 2048 1975 
+Q 2375 1434 2375 588 
+L 2841 588 
+L 2841 0 
+z
+M 934 919 
+Q 1047 803 1264 709 
+Q 1481 616 1838 594 
+Q 1822 1219 1656 1572 
+Q 1491 1925 1241 1925 
+Q 1025 1925 887 1748 
+Q 750 1572 750 1363 
+Q 750 1272 781 1156 
+Q 813 1041 934 919 
+z
+M 2669 0 
+L 2669 0 
+z
+" transform="scale(0.015625)"/>
+        <path id="Tahoma-3a7" d="M 4000 1441 
+Q 3228 978 2020 489 
+Q 813 0 263 0 
+L -219 0 
+L -219 588 
+L 275 588 
+Q 709 588 1490 855 
+Q 2272 1122 2828 1409 
+Q 2556 1597 1968 1781 
+Q 1381 1966 756 1966 
+L 391 1966 
+L 391 2547 
+L 788 2547 
+Q 1363 2547 2047 2328 
+Q 2731 2109 3372 1709 
+L 4000 2028 
+L 4000 1441 
+z
+M 2050 3091 
+L 1588 3091 
+L 1588 3554 
+L 2050 3554 
+L 2050 3091 
+z
+" transform="scale(0.015625)"/>
+        <path id="Tahoma-3ad" d="M 2059 581 
+Q 2056 -9 1884 -378 
+Q 1713 -747 1272 -1000 
+Q 897 -1200 590 -1262 
+Q 284 -1325 0 -1325 
+L 0 -738 
+Q 203 -738 450 -698 
+Q 697 -659 963 -534 
+Q 1275 -369 1398 -108 
+Q 1522 153 1522 481 
+Q 1522 750 1417 1028 
+Q 1313 1306 1131 1575 
+L 1131 1613 
+L 1734 1613 
+Q 1856 1391 1957 1119 
+Q 2059 847 2059 581 
+z
+" transform="scale(0.015625)"/>
+        <path id="Tahoma-3a9" d="M 2016 2078 
+Q 2328 1791 2504 1523 
+Q 2681 1256 2681 1013 
+Q 2681 831 2609 640 
+Q 2538 450 2397 316 
+Q 2234 163 2003 81 
+Q 1772 0 1472 0 
+L 288 0 
+L 288 588 
+L 1466 588 
+Q 1794 588 1978 702 
+Q 2163 816 2163 1006 
+Q 2163 1138 2044 1298 
+Q 1925 1459 1734 1628 
+Q 1544 1800 1322 1962 
+Q 1100 2125 813 2316 
+L 813 2988 
+L 844 2988 
+Q 1056 2834 1420 2562 
+Q 1784 2291 2016 2078 
+z
+" transform="scale(0.015625)"/>
+        <path id="Tahoma-3" transform="scale(0.015625)"/>
+        <path id="Tahoma-14" d="M 2975 0 
+L 706 0 
+L 706 475 
+L 1550 475 
+L 1550 3594 
+L 706 3594 
+L 706 4019 
+Q 1184 4019 1411 4155 
+Q 1638 4291 1666 4669 
+L 2150 4669 
+L 2150 475 
+L 2975 475 
+L 2975 0 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#Tahoma-396"/>
+       <use xlink:href="#Tahoma-3b3" transform="translate(93.703125 0)"/>
+       <use xlink:href="#Tahoma-38d" transform="translate(191.703125 0)"/>
+       <use xlink:href="#Tahoma-3ee" transform="translate(215.828125 0)"/>
+       <use xlink:href="#Tahoma-3a7" transform="translate(260.21875 0)"/>
+       <use xlink:href="#Tahoma-3ad" transform="translate(326.140625 0)"/>
+       <use xlink:href="#Tahoma-3a9" transform="translate(362.328125 0)"/>
+       <use xlink:href="#Tahoma-3" transform="translate(409.109375 0)"/>
+       <use xlink:href="#Tahoma-14" transform="translate(440.359375 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#mf7c76eb3f9" x="194.432138" y="315.144" style="fill: #263238; stroke: #263238; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <!-- 2 درخواست -->
+      <g style="fill: #263238" transform="translate(169.684482 329.790484) scale(0.1 -0.1)">
+       <defs>
+        <path id="Tahoma-15" d="M 3213 0 
+L 341 0 
+L 341 653 
+Q 650 947 925 1215 
+Q 1200 1484 1463 1775 
+Q 1994 2359 2187 2711 
+Q 2381 3063 2381 3438 
+Q 2381 3631 2320 3778 
+Q 2259 3925 2153 4022 
+Q 2044 4116 1900 4162 
+Q 1756 4209 1584 4209 
+Q 1419 4209 1248 4167 
+Q 1078 4125 922 4063 
+Q 791 4009 669 3934 
+Q 547 3859 472 3806 
+L 438 3806 
+L 438 4469 
+Q 631 4566 976 4658 
+Q 1322 4750 1631 4750 
+Q 2281 4750 2650 4404 
+Q 3019 4059 3019 3469 
+Q 3019 3197 2955 2965 
+Q 2891 2734 2778 2538 
+Q 2663 2334 2500 2134 
+Q 2338 1934 2156 1741 
+Q 1863 1422 1502 1078 
+Q 1141 734 925 534 
+L 3213 534 
+L 3213 0 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#Tahoma-396"/>
+       <use xlink:href="#Tahoma-3b3" transform="translate(93.703125 0)"/>
+       <use xlink:href="#Tahoma-38d" transform="translate(191.703125 0)"/>
+       <use xlink:href="#Tahoma-3ee" transform="translate(215.828125 0)"/>
+       <use xlink:href="#Tahoma-3a7" transform="translate(260.21875 0)"/>
+       <use xlink:href="#Tahoma-3ad" transform="translate(326.140625 0)"/>
+       <use xlink:href="#Tahoma-3a9" transform="translate(362.328125 0)"/>
+       <use xlink:href="#Tahoma-3" transform="translate(409.109375 0)"/>
+       <use xlink:href="#Tahoma-15" transform="translate(440.359375 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#mf7c76eb3f9" x="299.322755" y="315.144" style="fill: #263238; stroke: #263238; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <!-- 4 درخواست -->
+      <g style="fill: #263238" transform="translate(274.575099 329.790484) scale(0.1 -0.1)">
+       <defs>
+        <path id="Tahoma-17" d="M 3334 1600 
+L 2781 1600 
+L 2781 0 
+L 2181 0 
+L 2181 1600 
+L 125 1600 
+L 125 2256 
+L 2206 4653 
+L 2781 4653 
+L 2781 2100 
+L 3334 2100 
+L 3334 1600 
+z
+M 2181 2100 
+L 2181 3919 
+L 613 2100 
+L 2181 2100 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#Tahoma-396"/>
+       <use xlink:href="#Tahoma-3b3" transform="translate(93.703125 0)"/>
+       <use xlink:href="#Tahoma-38d" transform="translate(191.703125 0)"/>
+       <use xlink:href="#Tahoma-3ee" transform="translate(215.828125 0)"/>
+       <use xlink:href="#Tahoma-3a7" transform="translate(260.21875 0)"/>
+       <use xlink:href="#Tahoma-3ad" transform="translate(326.140625 0)"/>
+       <use xlink:href="#Tahoma-3a9" transform="translate(362.328125 0)"/>
+       <use xlink:href="#Tahoma-3" transform="translate(409.109375 0)"/>
+       <use xlink:href="#Tahoma-17" transform="translate(440.359375 0)"/>
+      </g>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_4">
+      <path d="M 47.323047 315.144 
+L 341.541229 315.144 
+" clip-path="url(#p1462816ee0)" style="fill: none; stroke: #d9e1e8; stroke-opacity: 0.9; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_5">
+      <defs>
+       <path id="m132000fce0" d="M 0 0 
+L -3.5 0 
+" style="stroke: #263238; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m132000fce0" x="47.323047" y="315.144" style="fill: #263238; stroke: #263238; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <!-- 0.0 -->
+      <g style="fill: #263238" transform="translate(26.376172 318.967242) scale(0.1 -0.1)">
+       <defs>
+        <path id="Tahoma-13" d="M 3234 2328 
+Q 3234 1075 2870 489 
+Q 2506 -97 1747 -97 
+Q 978 -97 618 500 
+Q 259 1097 259 2322 
+Q 259 3581 623 4164 
+Q 988 4747 1747 4747 
+Q 2516 4747 2875 4144 
+Q 3234 3541 3234 2328 
+z
+M 2434 909 
+Q 2525 1141 2562 1494 
+Q 2600 1847 2600 2328 
+Q 2600 2806 2562 3159 
+Q 2525 3513 2431 3747 
+Q 2338 3984 2173 4107 
+Q 2009 4231 1747 4231 
+Q 1488 4231 1320 4107 
+Q 1153 3984 1056 3741 
+Q 963 3503 928 3140 
+Q 894 2778 894 2322 
+Q 894 1834 923 1506 
+Q 953 1178 1053 919 
+Q 1144 678 1311 548 
+Q 1478 419 1747 419 
+Q 2006 419 2173 542 
+Q 2341 666 2434 909 
+z
+" transform="scale(0.015625)"/>
+        <path id="Tahoma-11" d="M 1341 0 
+L 594 0 
+L 594 891 
+L 1341 891 
+L 1341 0 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#Tahoma-13"/>
+       <use xlink:href="#Tahoma-11" transform="translate(54.59375 0)"/>
+       <use xlink:href="#Tahoma-13" transform="translate(84.875 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_6">
+      <path d="M 47.323047 282.346038 
+L 341.541229 282.346038 
+" clip-path="url(#p1462816ee0)" style="fill: none; stroke: #d9e1e8; stroke-opacity: 0.9; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_7">
+      <g>
+       <use xlink:href="#m132000fce0" x="47.323047" y="282.346038" style="fill: #263238; stroke: #263238; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <!-- 2.5 -->
+      <g style="fill: #263238" transform="translate(26.376172 286.16928) scale(0.1 -0.1)">
+       <defs>
+        <path id="Tahoma-18" d="M 3159 1481 
+Q 3159 1144 3051 856 
+Q 2944 569 2750 359 
+Q 2553 147 2261 25 
+Q 1969 -97 1606 -97 
+Q 1272 -97 948 -23 
+Q 625 50 388 169 
+L 388 828 
+L 431 828 
+Q 503 775 637 708 
+Q 772 641 934 581 
+Q 1119 516 1272 480 
+Q 1425 444 1616 444 
+Q 1803 444 1981 511 
+Q 2159 578 2288 728 
+Q 2403 866 2464 1050 
+Q 2525 1234 2525 1484 
+Q 2525 1731 2458 1890 
+Q 2391 2050 2263 2153 
+Q 2128 2272 1933 2320 
+Q 1738 2369 1497 2369 
+Q 1244 2369 987 2330 
+Q 731 2291 578 2256 
+L 578 4653 
+L 3131 4653 
+L 3131 4106 
+L 1181 4106 
+L 1181 2869 
+Q 1294 2881 1403 2887 
+Q 1513 2894 1603 2894 
+Q 1959 2894 2206 2834 
+Q 2453 2775 2681 2603 
+Q 2913 2428 3036 2165 
+Q 3159 1903 3159 1481 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#Tahoma-15"/>
+       <use xlink:href="#Tahoma-11" transform="translate(54.59375 0)"/>
+       <use xlink:href="#Tahoma-18" transform="translate(84.875 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_8">
+      <path d="M 47.323047 249.548076 
+L 341.541229 249.548076 
+" clip-path="url(#p1462816ee0)" style="fill: none; stroke: #d9e1e8; stroke-opacity: 0.9; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_9">
+      <g>
+       <use xlink:href="#m132000fce0" x="47.323047" y="249.548076" style="fill: #263238; stroke: #263238; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <!-- 5.0 -->
+      <g style="fill: #263238" transform="translate(26.376172 253.371318) scale(0.1 -0.1)">
+       <use xlink:href="#Tahoma-18"/>
+       <use xlink:href="#Tahoma-11" transform="translate(54.59375 0)"/>
+       <use xlink:href="#Tahoma-13" transform="translate(84.875 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_10">
+      <path d="M 47.323047 216.750114 
+L 341.541229 216.750114 
+" clip-path="url(#p1462816ee0)" style="fill: none; stroke: #d9e1e8; stroke-opacity: 0.9; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_11">
+      <g>
+       <use xlink:href="#m132000fce0" x="47.323047" y="216.750114" style="fill: #263238; stroke: #263238; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <!-- 7.5 -->
+      <g style="fill: #263238" transform="translate(27.108984 220.573356) scale(0.1 -0.1)">
+       <defs>
+        <path id="Tahoma-1a" d="M 3263 3956 
+L 1250 0 
+L 584 0 
+L 2716 4106 
+L 309 4106 
+L 309 4653 
+L 3263 4653 
+L 3263 3956 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#Tahoma-1a"/>
+       <use xlink:href="#Tahoma-11" transform="translate(47.265625 0)"/>
+       <use xlink:href="#Tahoma-18" transform="translate(77.546875 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_12">
+      <path d="M 47.323047 183.952152 
+L 341.541229 183.952152 
+" clip-path="url(#p1462816ee0)" style="fill: none; stroke: #d9e1e8; stroke-opacity: 0.9; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_13">
+      <g>
+       <use xlink:href="#m132000fce0" x="47.323047" y="183.952152" style="fill: #263238; stroke: #263238; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <!-- 10.0 -->
+      <g style="fill: #263238" transform="translate(20.916797 187.775395) scale(0.1 -0.1)">
+       <use xlink:href="#Tahoma-14"/>
+       <use xlink:href="#Tahoma-13" transform="translate(54.59375 0)"/>
+       <use xlink:href="#Tahoma-11" transform="translate(109.1875 0)"/>
+       <use xlink:href="#Tahoma-13" transform="translate(139.46875 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_14">
+      <path d="M 47.323047 151.154191 
+L 341.541229 151.154191 
+" clip-path="url(#p1462816ee0)" style="fill: none; stroke: #d9e1e8; stroke-opacity: 0.9; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_15">
+      <g>
+       <use xlink:href="#m132000fce0" x="47.323047" y="151.154191" style="fill: #263238; stroke: #263238; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <!-- 12.5 -->
+      <g style="fill: #263238" transform="translate(20.916797 154.977433) scale(0.1 -0.1)">
+       <use xlink:href="#Tahoma-14"/>
+       <use xlink:href="#Tahoma-15" transform="translate(54.59375 0)"/>
+       <use xlink:href="#Tahoma-11" transform="translate(109.1875 0)"/>
+       <use xlink:href="#Tahoma-18" transform="translate(139.46875 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_16">
+      <path d="M 47.323047 118.356229 
+L 341.541229 118.356229 
+" clip-path="url(#p1462816ee0)" style="fill: none; stroke: #d9e1e8; stroke-opacity: 0.9; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_17">
+      <g>
+       <use xlink:href="#m132000fce0" x="47.323047" y="118.356229" style="fill: #263238; stroke: #263238; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <!-- 15.0 -->
+      <g style="fill: #263238" transform="translate(20.916797 122.179471) scale(0.1 -0.1)">
+       <use xlink:href="#Tahoma-14"/>
+       <use xlink:href="#Tahoma-18" transform="translate(54.59375 0)"/>
+       <use xlink:href="#Tahoma-11" transform="translate(109.1875 0)"/>
+       <use xlink:href="#Tahoma-13" transform="translate(139.46875 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_18">
+      <path d="M 47.323047 85.558267 
+L 341.541229 85.558267 
+" clip-path="url(#p1462816ee0)" style="fill: none; stroke: #d9e1e8; stroke-opacity: 0.9; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_19">
+      <g>
+       <use xlink:href="#m132000fce0" x="47.323047" y="85.558267" style="fill: #263238; stroke: #263238; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_11">
+      <!-- 17.5 -->
+      <g style="fill: #263238" transform="translate(21.649609 89.381509) scale(0.1 -0.1)">
+       <use xlink:href="#Tahoma-14"/>
+       <use xlink:href="#Tahoma-1a" transform="translate(54.59375 0)"/>
+       <use xlink:href="#Tahoma-11" transform="translate(101.859375 0)"/>
+       <use xlink:href="#Tahoma-18" transform="translate(132.140625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="text_12">
+     <!-- زمان کل دیوار (ثانیه) -->
+     <g style="fill: #263238" transform="translate(14.846484 226.418594) rotate(-90) scale(0.1 -0.1)">
+      <defs>
+       <path id="Tahoma-b" d="M 2219 -1288 
+L 1503 -1288 
+Q 959 -641 648 81 
+Q 338 803 338 1788 
+Q 338 2750 645 3483 
+Q 953 4216 1503 4863 
+L 2219 4863 
+L 2219 4831 
+Q 1966 4603 1736 4304 
+Q 1506 4006 1309 3609 
+Q 1122 3225 1005 2762 
+Q 888 2300 888 1788 
+Q 888 1253 1002 809 
+Q 1116 366 1309 -34 
+Q 1497 -419 1737 -730 
+Q 1978 -1041 2219 -1256 
+L 2219 -1288 
+z
+" transform="scale(0.015625)"/>
+       <path id="Tahoma-3ea" d="M 3675 0 
+L 3475 0 
+Q 3194 0 2973 106 
+Q 2753 213 2600 381 
+Q 2444 553 2364 767 
+Q 2284 981 2284 1191 
+Q 2122 1038 1861 931 
+Q 1600 825 1288 825 
+Q 831 825 543 1106 
+Q 256 1388 256 1838 
+Q 256 2153 403 2384 
+Q 550 2616 816 2772 
+Q 1075 2925 1459 3009 
+Q 1844 3094 2284 3116 
+L 2809 3144 
+L 2809 1453 
+Q 2809 1281 2837 1134 
+Q 2866 988 2944 863 
+Q 3022 734 3139 661 
+Q 3256 588 3463 588 
+L 3675 588 
+L 3675 0 
+z
+M 2284 1728 
+L 2284 2650 
+Q 1963 2634 1709 2587 
+Q 1456 2541 1269 2456 
+Q 1078 2369 970 2216 
+Q 863 2063 863 1844 
+Q 863 1644 995 1503 
+Q 1128 1363 1363 1363 
+Q 1603 1363 1870 1481 
+Q 2138 1600 2284 1728 
+z
+" transform="scale(0.015625)"/>
+       <path id="Tahoma-3f4" d="M 2247 0 
+L 1881 0 
+Q 1688 0 1455 103 
+Q 1222 206 1119 384 
+Q 1009 200 790 100 
+Q 572 0 366 0 
+L -219 0 
+L -219 588 
+L 225 588 
+Q 506 588 681 781 
+Q 856 975 856 1331 
+L 856 1709 
+L 1381 1709 
+L 1381 1331 
+Q 1381 994 1557 791 
+Q 1734 588 2022 588 
+L 2247 588 
+L 2247 0 
+z
+M 565 -969 
+L 103 -969 
+L 103 -506 
+L 565 -506 
+L 565 -969 
+z
+M 1403 -969 
+L 940 -969 
+L 940 -506 
+L 1403 -506 
+L 1403 -969 
+z
+" transform="scale(0.015625)"/>
+       <path id="Tahoma-3e7" d="M 1375 1416 
+Q 1375 750 1059 375 
+Q 744 0 191 0 
+L -219 0 
+L -219 588 
+L 206 588 
+Q 525 588 690 816 
+Q 856 1044 856 1453 
+L 856 2241 
+L 1375 2241 
+L 1375 1416 
+z
+M 1037 3025 
+L 575 3025 
+L 575 3488 
+L 1037 3488 
+L 1037 3025 
+z
+" transform="scale(0.015625)"/>
+       <path id="Tahoma-38e" d="M 1894 0 
+L 1697 0 
+Q 1119 0 816 392 
+Q 513 784 513 1416 
+L 513 4863 
+L 1031 4863 
+L 1031 1453 
+Q 1031 1281 1059 1134 
+Q 1088 988 1166 863 
+Q 1244 734 1361 661 
+Q 1478 588 1684 588 
+L 1894 588 
+L 1894 0 
+z
+M 1544 0 
+L 1544 0 
+z
+" transform="scale(0.015625)"/>
+       <path id="Tahoma-39b" d="M 1375 1416 
+Q 1375 750 1059 375 
+Q 744 0 191 0 
+L -219 0 
+L -219 588 
+L 206 588 
+Q 525 588 690 816 
+Q 856 1044 856 1453 
+L 856 2241 
+L 1375 2241 
+L 1375 1416 
+z
+M 475 3031 
+L 12 3031 
+L 12 3494 
+L 475 3494 
+L 475 3031 
+z
+M 1400 3031 
+L 937 3031 
+L 937 3494 
+L 1400 3494 
+L 1400 3031 
+z
+M 937 3684 
+L 475 3684 
+L 475 4147 
+L 937 4147 
+L 937 3684 
+z
+" transform="scale(0.015625)"/>
+       <path id="Tahoma-c" d="M 2113 1788 
+Q 2113 822 1803 90 
+Q 1494 -641 947 -1288 
+L 231 -1288 
+L 231 -1256 
+Q 472 -1041 715 -727 
+Q 959 -413 1141 -34 
+Q 1334 369 1448 817 
+Q 1563 1266 1563 1788 
+Q 1563 2303 1447 2762 
+Q 1331 3222 1141 3609 
+Q 950 3997 709 4306 
+Q 469 4616 231 4831 
+L 231 4863 
+L 947 4863 
+Q 1491 4216 1802 3487 
+Q 2113 2759 2113 1788 
+z
+" transform="scale(0.015625)"/>
+       <path id="Tahoma-4a8" d="M 1375 1416 
+Q 1375 750 1059 375 
+Q 744 0 191 0 
+L -219 0 
+L -219 588 
+L 206 588 
+Q 525 588 690 816 
+Q 856 1044 856 1453 
+L 856 2241 
+L 1375 2241 
+L 1375 1416 
+z
+M 521 -994 
+L 59 -994 
+L 59 -531 
+L 521 -531 
+L 521 -994 
+z
+M 1359 -994 
+L 896 -994 
+L 896 -531 
+L 1359 -531 
+L 1359 -994 
+z
+" transform="scale(0.015625)"/>
+       <path id="Tahoma-3de" d="M 4628 0 
+L 4263 0 
+Q 4147 0 4008 42 
+Q 3869 84 3756 153 
+L 3756 -6 
+Q 3756 -644 3275 -984 
+Q 2794 -1325 1875 -1325 
+Q 1009 -1325 648 -1020 
+Q 288 -716 288 38 
+Q 288 281 317 531 
+Q 347 781 353 825 
+L 891 825 
+L 891 794 
+Q 875 719 840 461 
+Q 806 203 806 44 
+Q 806 -181 848 -320 
+Q 891 -459 997 -550 
+Q 1119 -650 1334 -694 
+Q 1550 -738 1881 -738 
+Q 2522 -738 2880 -534 
+Q 3238 -331 3238 31 
+L 3238 4863 
+L 3756 4863 
+L 3756 1331 
+Q 3756 981 3936 784 
+Q 4116 588 4403 588 
+L 4628 588 
+L 4628 0 
+z
+M 4141 0 
+L 4141 0 
+z
+" transform="scale(0.015625)"/>
+       <path id="Tahoma-32f" d="M 2694 4166 
+L 947 3328 
+Q 847 3281 720 3211 
+Q 594 3141 594 3091 
+Q 594 3041 711 2937 
+Q 828 2834 978 2713 
+L 1813 2028 
+Q 2113 1781 2241 1548 
+Q 2369 1316 2369 1075 
+Q 2369 859 2297 656 
+Q 2225 453 2084 316 
+Q 1925 159 1692 79 
+Q 1459 0 1159 0 
+L -219 0 
+L -219 588 
+L 1153 588 
+Q 1500 588 1675 714 
+Q 1850 841 1850 1069 
+Q 1850 1209 1720 1395 
+Q 1591 1581 1216 1888 
+L 359 2591 
+Q 213 2713 106 2839 
+Q 0 2966 0 3116 
+Q 0 3334 176 3493 
+Q 353 3653 691 3816 
+L 2694 4781 
+L 2694 4166 
+z
+" transform="scale(0.015625)"/>
+       <path id="Tahoma-3e5" d="M 3950 1656 
+Q 3950 1206 3803 882 
+Q 3656 559 3409 356 
+Q 3166 156 2841 56 
+Q 2516 -44 2125 -44 
+Q 1753 -44 1417 53 
+Q 1081 150 831 356 
+Q 578 566 433 887 
+Q 288 1209 288 1656 
+Q 288 1972 327 2278 
+Q 366 2584 372 2625 
+L 941 2625 
+L 941 2572 
+Q 903 2450 854 2167 
+Q 806 1884 806 1650 
+Q 806 1150 1193 847 
+Q 1581 544 2113 544 
+Q 2644 544 3037 842 
+Q 3431 1141 3431 1650 
+Q 3431 1884 3382 2167 
+Q 3334 2450 3297 2572 
+L 3297 2625 
+L 3866 2625 
+Q 3872 2584 3911 2278 
+Q 3950 1972 3950 1656 
+z
+M 2356 3053 
+L 1894 3053 
+L 1894 3513 
+L 2356 3513 
+L 2356 3053 
+z
+" transform="scale(0.015625)"/>
+       <path id="Tahoma-3e3" d="M 2944 1056 
+Q 2944 578 2655 264 
+Q 2366 -50 1925 -50 
+Q 1650 -50 1387 76 
+Q 1125 203 953 441 
+Q 794 219 580 109 
+Q 366 0 31 0 
+L -219 0 
+L -219 588 
+L 44 588 
+Q 353 588 512 781 
+Q 672 975 691 1325 
+Q 716 1800 984 2106 
+Q 1253 2413 1691 2413 
+Q 1934 2413 2157 2319 
+Q 2381 2225 2559 2047 
+Q 2741 1866 2842 1614 
+Q 2944 1363 2944 1056 
+z
+M 2425 1025 
+Q 2425 1138 2389 1277 
+Q 2353 1416 2269 1544 
+Q 2184 1663 2062 1741 
+Q 1941 1819 1759 1819 
+Q 1597 1819 1495 1769 
+Q 1394 1719 1322 1631 
+Q 1266 1563 1237 1458 
+Q 1209 1353 1209 1247 
+Q 1209 1122 1253 1000 
+Q 1297 878 1384 769 
+Q 1475 659 1595 592 
+Q 1716 525 1888 525 
+Q 2141 525 2283 672 
+Q 2425 819 2425 1025 
+z
+" transform="scale(0.015625)"/>
+       <path id="Tahoma-3af" d="M 2059 581 
+Q 2056 -9 1884 -378 
+Q 1713 -747 1272 -1000 
+Q 897 -1200 590 -1262 
+Q 284 -1325 0 -1325 
+L 0 -738 
+Q 203 -738 450 -698 
+Q 697 -659 963 -534 
+Q 1275 -369 1398 -108 
+Q 1522 153 1522 481 
+Q 1522 750 1417 1028 
+Q 1313 1306 1131 1575 
+L 1131 1613 
+L 1734 1613 
+Q 1856 1391 1957 1119 
+Q 2059 847 2059 581 
+z
+M 1512 2350 
+L 1050 2350 
+L 1050 2813 
+L 1512 2813 
+L 1512 2350 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#Tahoma-b"/>
+      <use xlink:href="#Tahoma-3ea" transform="translate(38.28125 0)"/>
+      <use xlink:href="#Tahoma-3f4" transform="translate(95.703125 0)"/>
+      <use xlink:href="#Tahoma-3e7" transform="translate(130.8125 0)"/>
+      <use xlink:href="#Tahoma-38e" transform="translate(158.796875 0)"/>
+      <use xlink:href="#Tahoma-39b" transform="translate(188.390625 0)"/>
+      <use xlink:href="#Tahoma-c" transform="translate(216.375 0)"/>
+      <use xlink:href="#Tahoma-3" transform="translate(254.65625 0)"/>
+      <use xlink:href="#Tahoma-3ad" transform="translate(285.90625 0)"/>
+      <use xlink:href="#Tahoma-38d" transform="translate(322.09375 0)"/>
+      <use xlink:href="#Tahoma-3ee" transform="translate(346.21875 0)"/>
+      <use xlink:href="#Tahoma-4a8" transform="translate(390.609375 0)"/>
+      <use xlink:href="#Tahoma-3a9" transform="translate(418.59375 0)"/>
+      <use xlink:href="#Tahoma-3" transform="translate(465.375 0)"/>
+      <use xlink:href="#Tahoma-3de" transform="translate(496.625 0)"/>
+      <use xlink:href="#Tahoma-32f" transform="translate(568.9375 0)"/>
+      <use xlink:href="#Tahoma-3" transform="translate(616.9375 0)"/>
+      <use xlink:href="#Tahoma-3e5" transform="translate(648.1875 0)"/>
+      <use xlink:href="#Tahoma-38e" transform="translate(714.40625 0)"/>
+      <use xlink:href="#Tahoma-3e3" transform="translate(744 0)"/>
+      <use xlink:href="#Tahoma-3af" transform="translate(794.984375 0)"/>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 60.696601 315.144 
+L 118.38644 315.144 
+L 118.38644 251.909529 
+L 60.696601 251.909529 
+z
+" clip-path="url(#p1462816ee0)" style="fill: #2e75b6; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 165.587218 315.144 
+L 223.277058 315.144 
+L 223.277058 220.68587 
+L 165.587218 220.68587 
+z
+" clip-path="url(#p1462816ee0)" style="fill: #bf9000; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 270.477835 315.144 
+L 328.167675 315.144 
+L 328.167675 101.563672 
+L 270.477835 101.563672 
+z
+" clip-path="url(#p1462816ee0)" style="fill: #c55a11; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 47.323047 315.144 
+L 47.323047 54.576 
+" style="fill: none; stroke: #9aa7b2; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 47.323047 315.144 
+L 341.541229 315.144 
+" style="fill: none; stroke: #9aa7b2; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_13">
+    <!-- 4.82s -->
+    <g style="fill: #263238" transform="translate(78.844177 246.005896) scale(0.09 -0.09)">
+     <defs>
+      <path id="Tahoma-1b" d="M 2534 3569 
+Q 2534 3881 2325 4090 
+Q 2116 4300 1744 4300 
+Q 1403 4300 1186 4112 
+Q 969 3925 969 3606 
+Q 969 3375 1080 3215 
+Q 1191 3056 1413 2928 
+Q 1509 2875 1707 2781 
+Q 1906 2688 2069 2634 
+Q 2341 2844 2437 3064 
+Q 2534 3284 2534 3569 
+z
+M 2622 1238 
+Q 2622 1525 2509 1694 
+Q 2397 1863 2075 2038 
+Q 1969 2097 1792 2165 
+Q 1616 2234 1394 2328 
+Q 1134 2156 996 1904 
+Q 859 1653 859 1331 
+Q 859 909 1114 634 
+Q 1369 359 1753 359 
+Q 2147 359 2384 595 
+Q 2622 831 2622 1238 
+z
+M 1747 -106 
+Q 1400 -106 1115 -3 
+Q 831 100 631 294 
+Q 434 481 332 739 
+Q 231 997 231 1284 
+Q 231 1663 432 1980 
+Q 634 2297 1019 2484 
+L 1019 2503 
+Q 675 2703 509 2940 
+Q 344 3178 344 3534 
+Q 344 4059 741 4409 
+Q 1138 4759 1747 4759 
+Q 2381 4759 2764 4426 
+Q 3147 4094 3147 3575 
+Q 3147 3263 2964 2956 
+Q 2781 2650 2438 2478 
+L 2438 2459 
+Q 2844 2269 3053 1997 
+Q 3263 1725 3263 1297 
+Q 3263 700 2830 297 
+Q 2397 -106 1747 -106 
+z
+" transform="scale(0.015625)"/>
+      <path id="Tahoma-56" d="M 1369 -84 
+Q 1019 -84 714 9 
+Q 409 103 209 209 
+L 209 869 
+L 241 869 
+Q 316 809 417 737 
+Q 519 666 688 588 
+Q 838 519 1017 466 
+Q 1197 413 1391 413 
+Q 1531 413 1690 445 
+Q 1850 478 1928 528 
+Q 2038 600 2086 681 
+Q 2134 763 2134 925 
+Q 2134 1134 2020 1240 
+Q 1906 1347 1616 1419 
+Q 1503 1447 1322 1484 
+Q 1141 1522 988 1566 
+Q 588 1681 406 1923 
+Q 225 2166 225 2509 
+Q 225 2981 581 3278 
+Q 938 3575 1528 3575 
+Q 1819 3575 2112 3503 
+Q 2406 3431 2606 3322 
+L 2606 2694 
+L 2575 2694 
+Q 2350 2872 2073 2975 
+Q 1797 3078 1516 3078 
+Q 1225 3078 1025 2956 
+Q 825 2834 825 2588 
+Q 825 2369 944 2261 
+Q 1063 2153 1325 2084 
+Q 1456 2050 1617 2017 
+Q 1778 1984 1956 1941 
+Q 2344 1844 2539 1619 
+Q 2734 1394 2734 1006 
+Q 2734 781 2645 579 
+Q 2556 378 2384 234 
+Q 2197 78 1961 -3 
+Q 1725 -84 1369 -84 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#Tahoma-17"/>
+     <use xlink:href="#Tahoma-11" transform="translate(53.625 0)"/>
+     <use xlink:href="#Tahoma-1b" transform="translate(83.90625 0)"/>
+     <use xlink:href="#Tahoma-15" transform="translate(138.5 0)"/>
+     <use xlink:href="#Tahoma-56" transform="translate(193.09375 0)"/>
+    </g>
+   </g>
+   <g id="text_14">
+    <!-- 7.20s -->
+    <g style="fill: #263238" transform="translate(184.020966 214.782237) scale(0.09 -0.09)">
+     <use xlink:href="#Tahoma-1a"/>
+     <use xlink:href="#Tahoma-11" transform="translate(47.265625 0)"/>
+     <use xlink:href="#Tahoma-15" transform="translate(77.546875 0)"/>
+     <use xlink:href="#Tahoma-13" transform="translate(132.140625 0)"/>
+     <use xlink:href="#Tahoma-56" transform="translate(186.734375 0)"/>
+    </g>
+   </g>
+   <g id="text_15">
+    <!-- 16.28s -->
+    <g style="fill: #263238" transform="translate(286.125099 95.660039) scale(0.09 -0.09)">
+     <defs>
+      <path id="Tahoma-19" d="M 3284 1509 
+Q 3284 1150 3165 847 
+Q 3047 544 2847 341 
+Q 2638 125 2378 14 
+Q 2119 -97 1806 -97 
+Q 1491 -97 1233 9 
+Q 975 116 778 325 
+Q 538 578 402 1001 
+Q 266 1425 266 2044 
+Q 266 2650 391 3139 
+Q 516 3628 775 3991 
+Q 1028 4344 1428 4542 
+Q 1828 4741 2353 4741 
+Q 2509 4741 2643 4725 
+Q 2778 4709 2881 4675 
+L 2881 4078 
+L 2853 4078 
+Q 2769 4125 2609 4164 
+Q 2450 4203 2269 4203 
+Q 1688 4203 1330 3811 
+Q 972 3419 906 2647 
+Q 1128 2803 1362 2887 
+Q 1597 2972 1875 2972 
+Q 2147 2972 2351 2917 
+Q 2556 2863 2778 2697 
+Q 3034 2503 3159 2206 
+Q 3284 1909 3284 1509 
+z
+M 2650 1484 
+Q 2650 1772 2575 1965 
+Q 2500 2159 2331 2297 
+Q 2209 2397 2054 2428 
+Q 1900 2459 1738 2459 
+Q 1519 2459 1312 2393 
+Q 1106 2328 906 2203 
+Q 900 2134 897 2070 
+Q 894 2006 894 1909 
+Q 894 1425 989 1128 
+Q 1084 831 1225 678 
+Q 1359 531 1501 472 
+Q 1644 413 1809 413 
+Q 2184 413 2417 681 
+Q 2650 950 2650 1484 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#Tahoma-14"/>
+     <use xlink:href="#Tahoma-19" transform="translate(54.59375 0)"/>
+     <use xlink:href="#Tahoma-11" transform="translate(109.1875 0)"/>
+     <use xlink:href="#Tahoma-15" transform="translate(139.46875 0)"/>
+     <use xlink:href="#Tahoma-1b" transform="translate(194.0625 0)"/>
+     <use xlink:href="#Tahoma-56" transform="translate(248.65625 0)"/>
+    </g>
+   </g>
+   <g id="text_16">
+    <!-- زمان کل با درخواست‌های هم‌زمان -->
+    <g style="fill: #263238" transform="translate(117.550732 48.576) scale(0.11 -0.11)">
+     <defs>
+      <path id="Tahoma-3e2" d="M 3722 209 
+Q 3609 309 3531 411 
+Q 3453 513 3384 622 
+Q 3303 359 3051 154 
+Q 2800 -50 2431 -50 
+Q 2222 -50 2045 12 
+Q 1869 75 1731 172 
+Q 1597 269 1508 376 
+Q 1419 484 1369 588 
+Q 1150 -309 794 -728 
+Q 438 -1147 0 -1325 
+L 0 -678 
+Q 256 -566 476 -316 
+Q 697 -66 856 447 
+Q 947 725 1025 1084 
+Q 1103 1444 1238 1722 
+Q 1391 2050 1625 2231 
+Q 1859 2413 2194 2413 
+Q 2528 2413 2828 2234 
+Q 3128 2056 3297 1734 
+Q 3381 1575 3509 1339 
+Q 3638 1103 3731 966 
+Q 3850 794 3976 691 
+Q 4103 588 4238 588 
+L 4397 588 
+L 4397 0 
+L 4238 0 
+Q 4094 0 3959 59 
+Q 3825 119 3722 209 
+z
+M 2938 1025 
+Q 2938 1138 2902 1277 
+Q 2866 1416 2781 1544 
+Q 2697 1663 2575 1741 
+Q 2453 1819 2272 1819 
+Q 2019 1819 1870 1669 
+Q 1722 1519 1722 1294 
+Q 1722 972 1911 748 
+Q 2100 525 2400 525 
+Q 2653 525 2795 672 
+Q 2938 819 2938 1025 
+z
+M 3456 1056 
+L 3456 1056 
+z
+M 3781 0 
+L 3781 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="Tahoma-3eb" d="M 4019 1075 
+Q 4019 544 3726 272 
+Q 3434 0 2938 0 
+L -219 0 
+L -219 588 
+L 703 588 
+Q 653 703 604 886 
+Q 556 1069 556 1222 
+Q 556 1806 847 2125 
+Q 1138 2444 1606 2444 
+Q 2072 2444 2364 2130 
+Q 2656 1816 2656 1222 
+Q 2656 1056 2626 890 
+Q 2597 725 2534 588 
+L 2931 588 
+Q 3169 588 3334 719 
+Q 3500 850 3500 1069 
+Q 3500 1359 3364 1596 
+Q 3228 1834 2900 2209 
+Q 2553 2603 2331 2731 
+Q 2109 2859 1772 2859 
+L 1294 2859 
+L 1294 3450 
+L 1766 3450 
+Q 2119 3450 2481 3233 
+Q 2844 3016 3278 2516 
+Q 3650 2088 3834 1764 
+Q 4019 1441 4019 1075 
+z
+M 2138 1222 
+Q 2138 1522 1994 1689 
+Q 1850 1856 1606 1856 
+Q 1359 1856 1217 1692 
+Q 1075 1528 1075 1222 
+Q 1075 922 1219 755 
+Q 1363 588 1606 588 
+Q 1853 588 1995 752 
+Q 2138 916 2138 1222 
+z
+" transform="scale(0.015625)"/>
+      <path id="Tahoma-335" d="M 5306 2644 
+L 5275 2644 
+Q 5056 2778 4762 2879 
+Q 4469 2981 4116 2981 
+Q 3822 2981 3590 2856 
+Q 3359 2731 3359 2534 
+Q 3359 2369 3692 2237 
+Q 4025 2106 4288 2009 
+Q 4447 1950 4626 1864 
+Q 4806 1778 4925 1688 
+Q 5063 1588 5139 1472 
+Q 5216 1356 5216 1191 
+Q 5216 606 4459 303 
+Q 3703 0 2209 0 
+Q 1213 0 750 333 
+Q 288 666 288 1381 
+Q 288 1625 317 1869 
+Q 347 2113 353 2169 
+L 891 2169 
+L 891 2138 
+Q 881 2091 843 1827 
+Q 806 1563 806 1388 
+Q 806 950 1126 769 
+Q 1447 588 2216 588 
+Q 3469 588 4083 745 
+Q 4697 903 4697 1184 
+Q 4697 1328 4364 1453 
+Q 4031 1578 3769 1678 
+Q 3600 1744 3429 1828 
+Q 3259 1913 3131 2013 
+Q 3000 2116 2920 2245 
+Q 2841 2375 2841 2541 
+Q 2841 2947 3203 3253 
+Q 3566 3559 4122 3559 
+Q 4503 3559 4798 3484 
+Q 5094 3409 5306 3309 
+L 5306 2644 
+z
+" transform="scale(0.015625)"/>
+      <path id="Tahoma-391" d="M 1375 1416 
+Q 1375 750 1059 375 
+Q 744 0 191 0 
+L -219 0 
+L -219 588 
+L 206 588 
+Q 525 588 690 816 
+Q 856 1044 856 1453 
+L 856 2241 
+L 1375 2241 
+L 1375 1416 
+z
+M 944 -997 
+L 482 -997 
+L 482 -534 
+L 944 -534 
+L 944 -997 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#Tahoma-3e5"/>
+     <use xlink:href="#Tahoma-38e" transform="translate(66.21875 0)"/>
+     <use xlink:href="#Tahoma-3e3" transform="translate(95.8125 0)"/>
+     <use xlink:href="#Tahoma-3af" transform="translate(146.796875 0)"/>
+     <use xlink:href="#Tahoma-3" transform="translate(182.984375 0)"/>
+     <use xlink:href="#Tahoma-3e2" transform="translate(182.984375 0)"/>
+     <use xlink:href="#Tahoma-3eb" transform="translate(251.6875 0)"/>
+     <use xlink:href="#Tahoma-3" transform="translate(318.875 0)"/>
+     <use xlink:href="#Tahoma-335" transform="translate(350.125 0)"/>
+     <use xlink:href="#Tahoma-38e" transform="translate(437.328125 0)"/>
+     <use xlink:href="#Tahoma-3eb" transform="translate(466.921875 0)"/>
+     <use xlink:href="#Tahoma-3" transform="translate(534.109375 0)"/>
+     <use xlink:href="#Tahoma-396" transform="translate(534.109375 0)"/>
+     <use xlink:href="#Tahoma-3b3" transform="translate(627.8125 0)"/>
+     <use xlink:href="#Tahoma-38d" transform="translate(725.8125 0)"/>
+     <use xlink:href="#Tahoma-3ee" transform="translate(749.9375 0)"/>
+     <use xlink:href="#Tahoma-3a7" transform="translate(794.328125 0)"/>
+     <use xlink:href="#Tahoma-3ad" transform="translate(860.25 0)"/>
+     <use xlink:href="#Tahoma-3a9" transform="translate(896.4375 0)"/>
+     <use xlink:href="#Tahoma-3" transform="translate(943.21875 0)"/>
+     <use xlink:href="#Tahoma-38e" transform="translate(974.46875 0)"/>
+     <use xlink:href="#Tahoma-391" transform="translate(1004.0625 0)"/>
+     <use xlink:href="#Tahoma-3" transform="translate(1032.046875 0)"/>
+     <use xlink:href="#Tahoma-3de" transform="translate(1063.296875 0)"/>
+     <use xlink:href="#Tahoma-32f" transform="translate(1135.609375 0)"/>
+     <use xlink:href="#Tahoma-3" transform="translate(1183.609375 0)"/>
+     <use xlink:href="#Tahoma-3e5" transform="translate(1214.859375 0)"/>
+     <use xlink:href="#Tahoma-38e" transform="translate(1281.078125 0)"/>
+     <use xlink:href="#Tahoma-3e3" transform="translate(1310.671875 0)"/>
+     <use xlink:href="#Tahoma-3af" transform="translate(1361.65625 0)"/>
+    </g>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_8">
+    <path d="M 400.384865 315.144 
+L 694.603047 315.144 
+L 694.603047 54.576 
+L 400.384865 54.576 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_3">
+    <g id="xtick_4">
+     <g id="line2d_20">
+      <g>
+       <use xlink:href="#mf7c76eb3f9" x="413.758419" y="315.144" style="fill: #263238; stroke: #263238; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_17">
+      <!-- 1 هم‌زمان -->
+      <g style="fill: #263238" transform="translate(393.522481 329.790484) scale(0.1 -0.1)">
+       <use xlink:href="#Tahoma-3e5"/>
+       <use xlink:href="#Tahoma-38e" transform="translate(66.21875 0)"/>
+       <use xlink:href="#Tahoma-3e3" transform="translate(95.8125 0)"/>
+       <use xlink:href="#Tahoma-3af" transform="translate(146.796875 0)"/>
+       <use xlink:href="#Tahoma-3" transform="translate(182.984375 0)"/>
+       <use xlink:href="#Tahoma-3e2" transform="translate(182.984375 0)"/>
+       <use xlink:href="#Tahoma-3eb" transform="translate(251.6875 0)"/>
+       <use xlink:href="#Tahoma-3" transform="translate(318.875 0)"/>
+       <use xlink:href="#Tahoma-14" transform="translate(350.125 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_21">
+      <g>
+       <use xlink:href="#mf7c76eb3f9" x="539.92402" y="315.144" style="fill: #263238; stroke: #263238; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_18">
+      <!-- 2 هم‌زمان -->
+      <g style="fill: #263238" transform="translate(519.688082 329.790484) scale(0.1 -0.1)">
+       <use xlink:href="#Tahoma-3e5"/>
+       <use xlink:href="#Tahoma-38e" transform="translate(66.21875 0)"/>
+       <use xlink:href="#Tahoma-3e3" transform="translate(95.8125 0)"/>
+       <use xlink:href="#Tahoma-3af" transform="translate(146.796875 0)"/>
+       <use xlink:href="#Tahoma-3" transform="translate(182.984375 0)"/>
+       <use xlink:href="#Tahoma-3e2" transform="translate(182.984375 0)"/>
+       <use xlink:href="#Tahoma-3eb" transform="translate(251.6875 0)"/>
+       <use xlink:href="#Tahoma-3" transform="translate(318.875 0)"/>
+       <use xlink:href="#Tahoma-15" transform="translate(350.125 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_22">
+      <g>
+       <use xlink:href="#mf7c76eb3f9" x="666.089621" y="315.144" style="fill: #263238; stroke: #263238; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_19">
+      <!-- 4 هم‌زمان -->
+      <g style="fill: #263238" transform="translate(645.853684 329.790484) scale(0.1 -0.1)">
+       <use xlink:href="#Tahoma-3e5"/>
+       <use xlink:href="#Tahoma-38e" transform="translate(66.21875 0)"/>
+       <use xlink:href="#Tahoma-3e3" transform="translate(95.8125 0)"/>
+       <use xlink:href="#Tahoma-3af" transform="translate(146.796875 0)"/>
+       <use xlink:href="#Tahoma-3" transform="translate(182.984375 0)"/>
+       <use xlink:href="#Tahoma-3e2" transform="translate(182.984375 0)"/>
+       <use xlink:href="#Tahoma-3eb" transform="translate(251.6875 0)"/>
+       <use xlink:href="#Tahoma-3" transform="translate(318.875 0)"/>
+       <use xlink:href="#Tahoma-17" transform="translate(350.125 0)"/>
+      </g>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_4">
+    <g id="ytick_9">
+     <g id="line2d_23">
+      <path d="M 400.384865 315.144 
+L 694.603047 315.144 
+" clip-path="url(#pa29de2d62a)" style="fill: none; stroke: #d9e1e8; stroke-opacity: 0.9; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_24">
+      <g>
+       <use xlink:href="#m132000fce0" x="400.384865" y="315.144" style="fill: #263238; stroke: #263238; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_20">
+      <!-- 0.0 -->
+      <g style="fill: #263238" transform="translate(379.43799 318.967242) scale(0.1 -0.1)">
+       <use xlink:href="#Tahoma-13"/>
+       <use xlink:href="#Tahoma-11" transform="translate(54.59375 0)"/>
+       <use xlink:href="#Tahoma-13" transform="translate(84.875 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_10">
+     <g id="line2d_25">
+      <path d="M 400.384865 282.32588 
+L 694.603047 282.32588 
+" clip-path="url(#pa29de2d62a)" style="fill: none; stroke: #d9e1e8; stroke-opacity: 0.9; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_26">
+      <g>
+       <use xlink:href="#m132000fce0" x="400.384865" y="282.32588" style="fill: #263238; stroke: #263238; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_21">
+      <!-- 2.5 -->
+      <g style="fill: #263238" transform="translate(379.43799 286.149122) scale(0.1 -0.1)">
+       <use xlink:href="#Tahoma-15"/>
+       <use xlink:href="#Tahoma-11" transform="translate(54.59375 0)"/>
+       <use xlink:href="#Tahoma-18" transform="translate(84.875 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_11">
+     <g id="line2d_27">
+      <path d="M 400.384865 249.507759 
+L 694.603047 249.507759 
+" clip-path="url(#pa29de2d62a)" style="fill: none; stroke: #d9e1e8; stroke-opacity: 0.9; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_28">
+      <g>
+       <use xlink:href="#m132000fce0" x="400.384865" y="249.507759" style="fill: #263238; stroke: #263238; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_22">
+      <!-- 5.0 -->
+      <g style="fill: #263238" transform="translate(379.43799 253.331001) scale(0.1 -0.1)">
+       <use xlink:href="#Tahoma-18"/>
+       <use xlink:href="#Tahoma-11" transform="translate(54.59375 0)"/>
+       <use xlink:href="#Tahoma-13" transform="translate(84.875 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_12">
+     <g id="line2d_29">
+      <path d="M 400.384865 216.689639 
+L 694.603047 216.689639 
+" clip-path="url(#pa29de2d62a)" style="fill: none; stroke: #d9e1e8; stroke-opacity: 0.9; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_30">
+      <g>
+       <use xlink:href="#m132000fce0" x="400.384865" y="216.689639" style="fill: #263238; stroke: #263238; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_23">
+      <!-- 7.5 -->
+      <g style="fill: #263238" transform="translate(380.170803 220.512881) scale(0.1 -0.1)">
+       <use xlink:href="#Tahoma-1a"/>
+       <use xlink:href="#Tahoma-11" transform="translate(47.265625 0)"/>
+       <use xlink:href="#Tahoma-18" transform="translate(77.546875 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_13">
+     <g id="line2d_31">
+      <path d="M 400.384865 183.871518 
+L 694.603047 183.871518 
+" clip-path="url(#pa29de2d62a)" style="fill: none; stroke: #d9e1e8; stroke-opacity: 0.9; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_32">
+      <g>
+       <use xlink:href="#m132000fce0" x="400.384865" y="183.871518" style="fill: #263238; stroke: #263238; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_24">
+      <!-- 10.0 -->
+      <g style="fill: #263238" transform="translate(373.978615 187.69476) scale(0.1 -0.1)">
+       <use xlink:href="#Tahoma-14"/>
+       <use xlink:href="#Tahoma-13" transform="translate(54.59375 0)"/>
+       <use xlink:href="#Tahoma-11" transform="translate(109.1875 0)"/>
+       <use xlink:href="#Tahoma-13" transform="translate(139.46875 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_14">
+     <g id="line2d_33">
+      <path d="M 400.384865 151.053398 
+L 694.603047 151.053398 
+" clip-path="url(#pa29de2d62a)" style="fill: none; stroke: #d9e1e8; stroke-opacity: 0.9; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_34">
+      <g>
+       <use xlink:href="#m132000fce0" x="400.384865" y="151.053398" style="fill: #263238; stroke: #263238; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_25">
+      <!-- 12.5 -->
+      <g style="fill: #263238" transform="translate(373.978615 154.87664) scale(0.1 -0.1)">
+       <use xlink:href="#Tahoma-14"/>
+       <use xlink:href="#Tahoma-15" transform="translate(54.59375 0)"/>
+       <use xlink:href="#Tahoma-11" transform="translate(109.1875 0)"/>
+       <use xlink:href="#Tahoma-18" transform="translate(139.46875 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_15">
+     <g id="line2d_35">
+      <path d="M 400.384865 118.235277 
+L 694.603047 118.235277 
+" clip-path="url(#pa29de2d62a)" style="fill: none; stroke: #d9e1e8; stroke-opacity: 0.9; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_36">
+      <g>
+       <use xlink:href="#m132000fce0" x="400.384865" y="118.235277" style="fill: #263238; stroke: #263238; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_26">
+      <!-- 15.0 -->
+      <g style="fill: #263238" transform="translate(373.978615 122.05852) scale(0.1 -0.1)">
+       <use xlink:href="#Tahoma-14"/>
+       <use xlink:href="#Tahoma-18" transform="translate(54.59375 0)"/>
+       <use xlink:href="#Tahoma-11" transform="translate(109.1875 0)"/>
+       <use xlink:href="#Tahoma-13" transform="translate(139.46875 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_16">
+     <g id="line2d_37">
+      <path d="M 400.384865 85.417157 
+L 694.603047 85.417157 
+" clip-path="url(#pa29de2d62a)" style="fill: none; stroke: #d9e1e8; stroke-opacity: 0.9; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_38">
+      <g>
+       <use xlink:href="#m132000fce0" x="400.384865" y="85.417157" style="fill: #263238; stroke: #263238; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_27">
+      <!-- 17.5 -->
+      <g style="fill: #263238" transform="translate(374.711428 89.240399) scale(0.1 -0.1)">
+       <use xlink:href="#Tahoma-14"/>
+       <use xlink:href="#Tahoma-1a" transform="translate(54.59375 0)"/>
+       <use xlink:href="#Tahoma-11" transform="translate(101.859375 0)"/>
+       <use xlink:href="#Tahoma-18" transform="translate(132.140625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="text_28">
+     <!-- زمان هر درخواست (ثانیه) -->
+     <g style="fill: #263238" transform="translate(367.908303 237.329531) rotate(-90) scale(0.1 -0.1)">
+      <defs>
+       <path id="Tahoma-3ae" d="M 2669 0 
+L 2431 0 
+Q 2334 0 2215 29 
+Q 2097 59 2003 109 
+Q 1888 -341 1642 -636 
+Q 1397 -931 1072 -1088 
+Q 747 -1228 519 -1276 
+Q 291 -1325 0 -1325 
+L 0 -738 
+Q 203 -738 434 -698 
+Q 666 -659 931 -534 
+Q 1256 -369 1389 -114 
+Q 1522 141 1522 481 
+Q 1522 666 1472 848 
+Q 1422 1031 1359 1169 
+Q 1297 1306 1234 1411 
+Q 1172 1516 1131 1575 
+L 1131 1613 
+L 1734 1613 
+Q 1753 1578 1828 1409 
+Q 1903 1241 1959 1106 
+Q 2078 831 2228 709 
+Q 2378 588 2572 588 
+L 2669 588 
+L 2669 0 
+z
+M 2059 581 
+L 2059 581 
+z
+M 2316 0 
+L 2316 0 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#Tahoma-b"/>
+      <use xlink:href="#Tahoma-3ea" transform="translate(38.28125 0)"/>
+      <use xlink:href="#Tahoma-3f4" transform="translate(95.703125 0)"/>
+      <use xlink:href="#Tahoma-3e7" transform="translate(130.8125 0)"/>
+      <use xlink:href="#Tahoma-38e" transform="translate(158.796875 0)"/>
+      <use xlink:href="#Tahoma-39b" transform="translate(188.390625 0)"/>
+      <use xlink:href="#Tahoma-c" transform="translate(216.375 0)"/>
+      <use xlink:href="#Tahoma-3" transform="translate(254.65625 0)"/>
+      <use xlink:href="#Tahoma-396" transform="translate(285.90625 0)"/>
+      <use xlink:href="#Tahoma-3b3" transform="translate(379.609375 0)"/>
+      <use xlink:href="#Tahoma-38d" transform="translate(477.609375 0)"/>
+      <use xlink:href="#Tahoma-3ee" transform="translate(501.734375 0)"/>
+      <use xlink:href="#Tahoma-3a7" transform="translate(546.125 0)"/>
+      <use xlink:href="#Tahoma-3ad" transform="translate(612.046875 0)"/>
+      <use xlink:href="#Tahoma-3a9" transform="translate(648.234375 0)"/>
+      <use xlink:href="#Tahoma-3" transform="translate(695.015625 0)"/>
+      <use xlink:href="#Tahoma-3ae" transform="translate(726.265625 0)"/>
+      <use xlink:href="#Tahoma-3eb" transform="translate(767.96875 0)"/>
+      <use xlink:href="#Tahoma-3" transform="translate(835.15625 0)"/>
+      <use xlink:href="#Tahoma-3e5" transform="translate(866.40625 0)"/>
+      <use xlink:href="#Tahoma-38e" transform="translate(932.625 0)"/>
+      <use xlink:href="#Tahoma-3e3" transform="translate(962.21875 0)"/>
+      <use xlink:href="#Tahoma-3af" transform="translate(1013.203125 0)"/>
+     </g>
+    </g>
+   </g>
+   <g id="patch_9">
+    <path d="M 400.384865 315.144 
+L 400.384865 54.576 
+" style="fill: none; stroke: #9aa7b2; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 400.384865 315.144 
+L 694.603047 315.144 
+" style="fill: none; stroke: #9aa7b2; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="PathCollection_1">
+    <defs>
+     <path id="m45caffbf62" d="M 0 4.1833 
+C 1.109424 4.1833 2.173559 3.742521 2.95804 2.95804 
+C 3.742521 2.173559 4.1833 1.109424 4.1833 0 
+C 4.1833 -1.109424 3.742521 -2.173559 2.95804 -2.95804 
+C 2.173559 -3.742521 1.109424 -4.1833 0 -4.1833 
+C -1.109424 -4.1833 -2.173559 -3.742521 -2.95804 -2.95804 
+C -3.742521 -2.173559 -4.1833 -1.109424 -4.1833 0 
+C -4.1833 1.109424 -3.742521 2.173559 -2.95804 2.95804 
+C -2.173559 3.742521 -1.109424 4.1833 0 4.1833 
+z
+" style="stroke: #ffffff"/>
+    </defs>
+    <g clip-path="url(#pa29de2d62a)">
+     <use xlink:href="#m45caffbf62" x="413.758419" y="251.870664" style="fill: #2e75b6; stroke: #ffffff"/>
+    </g>
+   </g>
+   <g id="text_29">
+    <!-- 4.8 -->
+    <g style="fill: #263238" transform="translate(420.066699 247.276127) scale(0.08 -0.08)">
+     <use xlink:href="#Tahoma-17"/>
+     <use xlink:href="#Tahoma-11" transform="translate(53.625 0)"/>
+     <use xlink:href="#Tahoma-1b" transform="translate(83.90625 0)"/>
+    </g>
+   </g>
+   <g id="PathCollection_2">
+    <defs>
+     <path id="mdc2e3d1c9c" d="M 0 4.1833 
+C 1.109424 4.1833 2.173559 3.742521 2.95804 2.95804 
+C 3.742521 2.173559 4.1833 1.109424 4.1833 0 
+C 4.1833 -1.109424 3.742521 -2.173559 2.95804 -2.95804 
+C 2.173559 -3.742521 1.109424 -4.1833 0 -4.1833 
+C -1.109424 -4.1833 -2.173559 -3.742521 -2.95804 -2.95804 
+C -3.742521 -2.173559 -4.1833 -1.109424 -4.1833 0 
+C -4.1833 1.109424 -3.742521 2.173559 -2.95804 2.95804 
+C -2.173559 3.742521 -1.109424 4.1833 0 4.1833 
+z
+" style="stroke: #ffffff"/>
+    </defs>
+    <g clip-path="url(#pa29de2d62a)">
+     <use xlink:href="#mdc2e3d1c9c" x="524.784148" y="246.225947" style="fill: #bf9000; stroke: #ffffff"/>
+     <use xlink:href="#mdc2e3d1c9c" x="555.063892" y="220.627813" style="fill: #bf9000; stroke: #ffffff"/>
+    </g>
+   </g>
+   <g id="text_30">
+    <!-- 5.2 -->
+    <g style="fill: #263238" transform="translate(531.092428 241.63141) scale(0.08 -0.08)">
+     <use xlink:href="#Tahoma-18"/>
+     <use xlink:href="#Tahoma-11" transform="translate(54.59375 0)"/>
+     <use xlink:href="#Tahoma-15" transform="translate(84.875 0)"/>
+    </g>
+   </g>
+   <g id="text_31">
+    <!-- 7.2 -->
+    <g style="fill: #263238" transform="translate(561.372172 216.033276) scale(0.08 -0.08)">
+     <use xlink:href="#Tahoma-1a"/>
+     <use xlink:href="#Tahoma-11" transform="translate(47.265625 0)"/>
+     <use xlink:href="#Tahoma-15" transform="translate(77.546875 0)"/>
+    </g>
+   </g>
+   <g id="PathCollection_3">
+    <defs>
+     <path id="m624b3cd03f" d="M 0 4.1833 
+C 1.109424 4.1833 2.173559 3.742521 2.95804 2.95804 
+C 3.742521 2.173559 4.1833 1.109424 4.1833 0 
+C 4.1833 -1.109424 3.742521 -2.173559 2.95804 -2.95804 
+C 2.173559 -3.742521 1.109424 -4.1833 0 -4.1833 
+C -1.109424 -4.1833 -2.173559 -3.742521 -2.95804 -2.95804 
+C -3.742521 -2.173559 -4.1833 -1.109424 -4.1833 0 
+C -4.1833 1.109424 -3.742521 2.173559 -2.95804 2.95804 
+C -2.173559 3.742521 -1.109424 4.1833 0 4.1833 
+z
+" style="stroke: #ffffff"/>
+    </defs>
+    <g clip-path="url(#pa29de2d62a)">
+     <use xlink:href="#m624b3cd03f" x="650.949749" y="236.905601" style="fill: #c55a11; stroke: #ffffff"/>
+     <use xlink:href="#m624b3cd03f" x="661.042997" y="171.925722" style="fill: #c55a11; stroke: #ffffff"/>
+     <use xlink:href="#m624b3cd03f" x="671.136245" y="101.563672" style="fill: #c55a11; stroke: #ffffff"/>
+     <use xlink:href="#m624b3cd03f" x="681.229493" y="109.702566" style="fill: #c55a11; stroke: #ffffff"/>
+    </g>
+   </g>
+   <g id="text_32">
+    <!-- 6.0 -->
+    <g style="fill: #263238" transform="translate(657.258029 232.311064) scale(0.08 -0.08)">
+     <use xlink:href="#Tahoma-19"/>
+     <use xlink:href="#Tahoma-11" transform="translate(54.59375 0)"/>
+     <use xlink:href="#Tahoma-13" transform="translate(84.875 0)"/>
+    </g>
+   </g>
+   <g id="text_33">
+    <!-- 10.9 -->
+    <g style="fill: #263238" transform="translate(667.351277 167.331186) scale(0.08 -0.08)">
+     <defs>
+      <path id="Tahoma-1c" d="M 2600 2741 
+Q 2600 3216 2512 3514 
+Q 2425 3813 2272 3975 
+Q 2134 4125 1993 4181 
+Q 1853 4238 1684 4238 
+Q 1300 4238 1072 3963 
+Q 844 3688 844 3166 
+Q 844 2872 919 2681 
+Q 994 2491 1163 2353 
+Q 1281 2256 1431 2223 
+Q 1581 2191 1753 2191 
+Q 1953 2191 2184 2261 
+Q 2416 2331 2588 2447 
+Q 2591 2494 2595 2570 
+Q 2600 2647 2600 2741 
+z
+M 209 3141 
+Q 209 3500 326 3797 
+Q 444 4094 647 4309 
+Q 841 4516 1120 4631 
+Q 1400 4747 1688 4747 
+Q 2009 4747 2270 4639 
+Q 2531 4531 2722 4328 
+Q 2963 4072 3095 3656 
+Q 3228 3241 3228 2606 
+Q 3228 2028 3098 1511 
+Q 2969 994 2716 653 
+Q 2447 291 2070 100 
+Q 1694 -91 1141 -91 
+Q 1016 -91 875 -77 
+Q 734 -63 613 -25 
+L 613 572 
+L 644 572 
+Q 722 528 887 487 
+Q 1053 447 1225 447 
+Q 1838 447 2188 850 
+Q 2538 1253 2584 2003 
+Q 2334 1834 2107 1756 
+Q 1881 1678 1616 1678 
+Q 1356 1678 1143 1734 
+Q 931 1791 716 1953 
+Q 466 2144 337 2436 
+Q 209 2728 209 3141 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#Tahoma-14"/>
+     <use xlink:href="#Tahoma-13" transform="translate(54.59375 0)"/>
+     <use xlink:href="#Tahoma-11" transform="translate(109.1875 0)"/>
+     <use xlink:href="#Tahoma-1c" transform="translate(139.46875 0)"/>
+    </g>
+   </g>
+   <g id="text_34">
+    <!-- 16.3 -->
+    <g style="fill: #263238" transform="translate(677.444525 96.969135) scale(0.08 -0.08)">
+     <defs>
+      <path id="Tahoma-16" d="M 1597 4209 
+Q 1428 4209 1259 4168 
+Q 1091 4128 928 4063 
+Q 778 4000 667 3931 
+Q 556 3863 469 3803 
+L 431 3803 
+L 431 4463 
+Q 634 4572 982 4661 
+Q 1331 4750 1647 4750 
+Q 1963 4750 2198 4686 
+Q 2434 4622 2625 4488 
+Q 2831 4338 2936 4125 
+Q 3041 3913 3041 3628 
+Q 3041 3244 2787 2953 
+Q 2534 2663 2181 2584 
+L 2181 2541 
+Q 2328 2513 2495 2444 
+Q 2663 2375 2806 2241 
+Q 2950 2106 3040 1895 
+Q 3131 1684 3131 1381 
+Q 3131 1066 3023 802 
+Q 2916 538 2719 334 
+Q 2516 122 2228 12 
+Q 1941 -97 1575 -97 
+Q 1225 -97 881 -12 
+Q 538 72 303 191 
+L 303 850 
+L 347 850 
+Q 544 706 875 575 
+Q 1206 444 1538 444 
+Q 1728 444 1920 505 
+Q 2113 566 2241 703 
+Q 2366 841 2431 1006 
+Q 2497 1172 2497 1425 
+Q 2497 1678 2423 1840 
+Q 2350 2003 2219 2097 
+Q 2088 2191 1908 2227 
+Q 1728 2263 1519 2263 
+L 1253 2263 
+L 1253 2781 
+L 1459 2781 
+Q 1881 2781 2145 2981 
+Q 2409 3181 2409 3563 
+Q 2409 3738 2340 3864 
+Q 2272 3991 2166 4066 
+Q 2047 4147 1903 4178 
+Q 1759 4209 1597 4209 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#Tahoma-14"/>
+     <use xlink:href="#Tahoma-19" transform="translate(54.59375 0)"/>
+     <use xlink:href="#Tahoma-11" transform="translate(109.1875 0)"/>
+     <use xlink:href="#Tahoma-16" transform="translate(139.46875 0)"/>
+    </g>
+   </g>
+   <g id="text_35">
+    <!-- 15.7 -->
+    <g style="fill: #263238" transform="translate(687.537773 105.108029) scale(0.08 -0.08)">
+     <use xlink:href="#Tahoma-14"/>
+     <use xlink:href="#Tahoma-18" transform="translate(54.59375 0)"/>
+     <use xlink:href="#Tahoma-11" transform="translate(109.1875 0)"/>
+     <use xlink:href="#Tahoma-1a" transform="translate(137.078125 0)"/>
+    </g>
+   </g>
+   <g id="text_36">
+    <g id="patch_11">
+     <path d="M 554.845011 76.985048 
+L 688.718683 76.985048 
+Q 691.693683 76.985048 691.693683 74.010048 
+L 691.693683 64.99872 
+Q 691.693683 62.02372 688.718683 62.02372 
+L 554.845011 62.02372 
+Q 551.870011 62.02372 551.870011 64.99872 
+L 551.870011 74.010048 
+Q 551.870011 76.985048 554.845011 76.985048 
+z
+" style="fill: #edf7ed; stroke: #a5d6a7; stroke-linejoin: miter"/>
+    </g>
+    <!-- همهٔ درخواست‌ها: ۲۰۰ و mock=false -->
+    <g style="fill: #263238" transform="translate(554.845011 72.250282) scale(0.085 -0.085)">
+     <defs>
+      <path id="Tahoma-50" d="M 4388 0 
+L 4388 2019 
+Q 4388 2259 4369 2464 
+Q 4350 2669 4291 2784 
+Q 4228 2909 4112 2968 
+Q 3997 3028 3800 3028 
+Q 3619 3028 3411 2917 
+Q 3203 2806 2981 2597 
+Q 2984 2544 2989 2470 
+Q 2994 2397 2994 2297 
+L 2994 0 
+L 2406 0 
+L 2406 2019 
+Q 2406 2259 2387 2464 
+Q 2369 2669 2309 2784 
+Q 2247 2909 2131 2968 
+Q 2016 3028 1819 3028 
+Q 1628 3028 1418 2909 
+Q 1209 2791 1013 2606 
+L 1013 0 
+L 425 0 
+L 425 3491 
+L 1013 3491 
+L 1013 3103 
+Q 1244 3334 1470 3461 
+Q 1697 3588 1969 3588 
+Q 2278 3588 2517 3447 
+Q 2756 3306 2881 2984 
+Q 3147 3281 3400 3434 
+Q 3653 3588 3950 3588 
+Q 4175 3588 4359 3517 
+Q 4544 3447 4681 3291 
+Q 4822 3131 4898 2893 
+Q 4975 2656 4975 2297 
+L 4975 0 
+L 4388 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="Tahoma-52" d="M 3297 1744 
+Q 3297 863 2872 383 
+Q 2447 -97 1741 -97 
+Q 1013 -97 595 398 
+Q 178 894 178 1744 
+Q 178 2619 608 3103 
+Q 1038 3588 1741 3588 
+Q 2447 3588 2872 3105 
+Q 3297 2622 3297 1744 
+z
+M 2691 1744 
+Q 2691 2422 2444 2751 
+Q 2197 3081 1741 3081 
+Q 1281 3081 1032 2751 
+Q 784 2422 784 1744 
+Q 784 1088 1032 748 
+Q 1281 409 1741 409 
+Q 2194 409 2442 742 
+Q 2691 1075 2691 1744 
+z
+" transform="scale(0.015625)"/>
+      <path id="Tahoma-46" d="M 1813 -78 
+Q 1453 -78 1153 33 
+Q 853 144 638 369 
+Q 422 594 303 936 
+Q 184 1278 184 1741 
+Q 184 2200 307 2534 
+Q 431 2869 638 3097 
+Q 844 3325 1151 3448 
+Q 1459 3572 1813 3572 
+Q 2100 3572 2367 3490 
+Q 2634 3409 2844 3303 
+L 2844 2644 
+L 2809 2644 
+Q 2747 2697 2648 2765 
+Q 2550 2834 2409 2906 
+Q 2288 2969 2122 3016 
+Q 1956 3063 1803 3063 
+Q 1347 3063 1070 2717 
+Q 794 2372 794 1741 
+Q 794 1122 1061 776 
+Q 1328 431 1803 431 
+Q 2091 431 2350 550 
+Q 2609 669 2809 856 
+L 2844 856 
+L 2844 197 
+Q 2756 156 2625 98 
+Q 2494 41 2388 13 
+Q 2238 -31 2119 -54 
+Q 2000 -78 1813 -78 
+z
+" transform="scale(0.015625)"/>
+      <path id="Tahoma-4e" d="M 3319 0 
+L 2547 0 
+L 1244 1684 
+L 1013 1459 
+L 1013 0 
+L 425 0 
+L 425 4863 
+L 1013 4863 
+L 1013 2016 
+L 2394 3491 
+L 3125 3491 
+L 1691 2031 
+L 3319 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="Tahoma-20" d="M 4056 2444 
+L 600 2444 
+L 600 2944 
+L 4056 2944 
+L 4056 2444 
+z
+M 4056 1131 
+L 600 1131 
+L 600 1631 
+L 4056 1631 
+L 4056 1131 
+z
+" transform="scale(0.015625)"/>
+      <path id="Tahoma-49" d="M 2263 4300 
+L 2231 4300 
+Q 2153 4328 2006 4354 
+Q 1859 4381 1744 4381 
+Q 1372 4381 1214 4214 
+Q 1056 4047 1056 3609 
+L 1056 3491 
+L 2028 3491 
+L 2028 3003 
+L 1075 3003 
+L 1075 0 
+L 488 0 
+L 488 3003 
+L 91 3003 
+L 91 3491 
+L 488 3491 
+L 488 3606 
+Q 488 4238 791 4566 
+Q 1094 4894 1659 4894 
+Q 1822 4894 1978 4876 
+Q 2134 4859 2263 4838 
+L 2263 4300 
+z
+" transform="scale(0.015625)"/>
+      <path id="Tahoma-44" d="M 2375 859 
+L 2375 1828 
+Q 2166 1809 1845 1776 
+Q 1525 1744 1328 1684 
+Q 1094 1613 941 1464 
+Q 788 1316 788 1050 
+Q 788 750 956 597 
+Q 1125 444 1450 444 
+Q 1728 444 1953 564 
+Q 2178 684 2375 859 
+z
+M 2375 372 
+Q 2303 319 2183 223 
+Q 2063 128 1950 72 
+Q 1794 -9 1648 -53 
+Q 1503 -97 1241 -97 
+Q 1025 -97 831 -15 
+Q 638 66 491 213 
+Q 350 356 265 567 
+Q 181 778 181 1013 
+Q 181 1375 334 1629 
+Q 488 1884 819 2034 
+Q 1113 2169 1513 2220 
+Q 1913 2272 2375 2297 
+L 2375 2409 
+Q 2375 2616 2312 2742 
+Q 2250 2869 2138 2938 
+Q 2025 3009 1862 3032 
+Q 1700 3056 1528 3056 
+Q 1325 3056 1050 2995 
+Q 775 2934 500 2819 
+L 466 2819 
+L 466 3416 
+Q 628 3463 931 3519 
+Q 1234 3575 1531 3575 
+Q 1891 3575 2137 3519 
+Q 2384 3463 2581 3316 
+Q 2772 3172 2865 2944 
+Q 2959 2716 2959 2388 
+L 2959 0 
+L 2375 0 
+L 2375 372 
+z
+" transform="scale(0.015625)"/>
+      <path id="Tahoma-4f" d="M 1025 0 
+L 438 0 
+L 438 4863 
+L 1025 4863 
+L 1025 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="Tahoma-48" d="M 1941 -81 
+Q 1106 -81 645 389 
+Q 184 859 184 1725 
+Q 184 2578 631 3083 
+Q 1078 3588 1800 3588 
+Q 2125 3588 2375 3494 
+Q 2625 3400 2813 3200 
+Q 3000 3000 3100 2711 
+Q 3200 2422 3200 2003 
+L 3200 1684 
+L 781 1684 
+Q 781 1075 1087 753 
+Q 1394 431 1934 431 
+Q 2128 431 2314 475 
+Q 2500 519 2650 588 
+Q 2809 659 2918 726 
+Q 3028 794 3100 853 
+L 3134 853 
+L 3134 213 
+Q 3031 172 2878 111 
+Q 2725 50 2603 16 
+Q 2431 -31 2292 -56 
+Q 2153 -81 1941 -81 
+z
+M 2628 2134 
+Q 2622 2372 2572 2544 
+Q 2522 2716 2428 2834 
+Q 2325 2966 2164 3034 
+Q 2003 3103 1766 3103 
+Q 1531 3103 1367 3033 
+Q 1203 2963 1069 2828 
+Q 938 2691 869 2523 
+Q 800 2356 781 2134 
+L 2628 2134 
+z
+" transform="scale(0.015625)"/>
+      <path id="Tahoma-3ed" d="M 2375 581 
+Q 2375 0 2156 -406 
+Q 1938 -813 1503 -1019 
+Q 1106 -1191 750 -1258 
+Q 394 -1325 0 -1325 
+L 0 -738 
+Q 353 -738 654 -686 
+Q 956 -634 1225 -531 
+Q 1525 -394 1681 -153 
+Q 1838 88 1838 481 
+Q 1794 453 1639 403 
+Q 1484 353 1350 353 
+Q 813 353 513 639 
+Q 213 925 213 1344 
+Q 213 1819 520 2167 
+Q 828 2516 1203 2516 
+Q 1722 2516 2048 1975 
+Q 2375 1434 2375 581 
+z
+M 1797 1063 
+Q 1797 1150 1759 1295 
+Q 1722 1441 1644 1591 
+Q 1575 1722 1469 1823 
+Q 1363 1925 1241 1925 
+Q 1025 1925 887 1748 
+Q 750 1572 750 1363 
+Q 750 1178 920 1059 
+Q 1091 941 1375 941 
+Q 1509 941 1628 983 
+Q 1747 1025 1797 1063 
+z
+" transform="scale(0.015625)"/>
+      <path id="Tahoma-2fb" d="M 3334 3622 
+Q 3078 3466 2745 3384 
+Q 2413 3303 1997 3303 
+Q 1791 3303 1597 3347 
+Q 1403 3391 1313 3419 
+L 1631 2859 
+Q 1834 2506 1928 2164 
+Q 2022 1822 2022 1338 
+L 2022 0 
+L 1503 0 
+L 1503 1338 
+Q 1503 1800 1383 2125 
+Q 1263 2450 1050 2822 
+L 206 4300 
+L 744 4300 
+Q 884 4181 1239 4029 
+Q 1594 3878 1991 3878 
+Q 2438 3878 2772 4011 
+Q 3106 4144 3303 4288 
+L 3334 4288 
+L 3334 3622 
+z
+" transform="scale(0.015625)"/>
+      <path id="Tahoma-2f9" d="M 2644 2059 
+L 1856 1269 
+L 1050 2075 
+L 1844 2859 
+L 2644 2059 
+z
+" transform="scale(0.015625)"/>
+      <path id="Tahoma-1d" d="M 1506 2600 
+L 759 2600 
+L 759 3491 
+L 1506 3491 
+L 1506 2600 
+z
+M 1506 0 
+L 759 0 
+L 759 891 
+L 1506 891 
+L 1506 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="Tahoma-4f6" d="M 1325 4985 
+L 275 4985 
+L 275 5278 
+L 506 5278 
+Q 431 5319 382 5409 
+Q 334 5500 334 5597 
+Q 334 5797 481 5947 
+Q 628 6097 878 6097 
+Q 1044 6097 1123 6078 
+Q 1203 6060 1234 6047 
+L 1234 5732 
+L 1216 5732 
+Q 1172 5750 1067 5776 
+Q 963 5803 884 5803 
+Q 747 5803 678 5747 
+Q 609 5691 609 5597 
+Q 609 5457 753 5367 
+Q 897 5278 1094 5278 
+L 1325 5278 
+L 1325 4985 
+z
+" transform="scale(0.015625)"/>
+      <path id="Tahoma-3e4" d="M 2553 166 
+Q 2431 66 2290 8 
+Q 2150 -50 1938 -50 
+Q 1619 -50 1361 95 
+Q 1103 241 953 441 
+Q 831 247 597 123 
+Q 363 0 -194 0 
+L -219 0 
+L -219 588 
+L 31 588 
+Q 325 588 489 758 
+Q 653 928 691 1319 
+Q 713 1553 775 1737 
+Q 838 1922 963 2084 
+Q 1081 2234 1267 2323 
+Q 1453 2413 1706 2413 
+Q 2084 2413 2379 2202 
+Q 2675 1991 2866 1569 
+Q 3063 1134 3305 861 
+Q 3547 588 3738 588 
+L 3884 588 
+L 3884 0 
+L 3750 0 
+Q 3516 0 3298 139 
+Q 3081 278 2872 616 
+Q 2825 500 2744 375 
+Q 2663 250 2553 166 
+z
+M 2425 1019 
+Q 2425 1344 2240 1581 
+Q 2056 1819 1772 1819 
+Q 1506 1819 1357 1673 
+Q 1209 1528 1209 1288 
+Q 1209 981 1404 753 
+Q 1600 525 1894 525 
+Q 2131 525 2278 669 
+Q 2425 813 2425 1019 
+z
+M 2944 1056 
+L 2944 1056 
+z
+M 3263 0 
+L 3263 0 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#Tahoma-50"/>
+     <use xlink:href="#Tahoma-52" transform="translate(83.984375 0)"/>
+     <use xlink:href="#Tahoma-46" transform="translate(138.28125 0)"/>
+     <use xlink:href="#Tahoma-4e" transform="translate(184.421875 0)"/>
+     <use xlink:href="#Tahoma-20" transform="translate(234.234375 0)"/>
+     <use xlink:href="#Tahoma-49" transform="translate(306.984375 0)"/>
+     <use xlink:href="#Tahoma-44" transform="translate(337.609375 0)"/>
+     <use xlink:href="#Tahoma-4f" transform="translate(390.09375 0)"/>
+     <use xlink:href="#Tahoma-56" transform="translate(412.953125 0)"/>
+     <use xlink:href="#Tahoma-48" transform="translate(457.578125 0)"/>
+     <use xlink:href="#Tahoma-3" transform="translate(510.21875 0)"/>
+     <use xlink:href="#Tahoma-3ed" transform="translate(541.46875 0)"/>
+     <use xlink:href="#Tahoma-3" transform="translate(583.171875 0)"/>
+     <use xlink:href="#Tahoma-2fb" transform="translate(614.421875 0)"/>
+     <use xlink:href="#Tahoma-2f9" transform="translate(671.59375 0)"/>
+     <use xlink:href="#Tahoma-2f9" transform="translate(728.765625 0)"/>
+     <use xlink:href="#Tahoma-3" transform="translate(785.9375 0)"/>
+     <use xlink:href="#Tahoma-1d" transform="translate(817.1875 0)"/>
+     <use xlink:href="#Tahoma-38e" transform="translate(852.546875 0)"/>
+     <use xlink:href="#Tahoma-3eb" transform="translate(882.140625 0)"/>
+     <use xlink:href="#Tahoma-3" transform="translate(949.328125 0)"/>
+     <use xlink:href="#Tahoma-396" transform="translate(949.328125 0)"/>
+     <use xlink:href="#Tahoma-3b3" transform="translate(1043.03125 0)"/>
+     <use xlink:href="#Tahoma-38d" transform="translate(1141.03125 0)"/>
+     <use xlink:href="#Tahoma-3ee" transform="translate(1165.15625 0)"/>
+     <use xlink:href="#Tahoma-3a7" transform="translate(1209.546875 0)"/>
+     <use xlink:href="#Tahoma-3ad" transform="translate(1275.46875 0)"/>
+     <use xlink:href="#Tahoma-3a9" transform="translate(1311.65625 0)"/>
+     <use xlink:href="#Tahoma-3" transform="translate(1358.4375 0)"/>
+     <use xlink:href="#Tahoma-4f6" transform="translate(1398.765625 -9.953125)"/>
+     <use xlink:href="#Tahoma-3ea" transform="translate(1389.6875 0)"/>
+     <use xlink:href="#Tahoma-3e4" transform="translate(1447.109375 0)"/>
+     <use xlink:href="#Tahoma-3eb" transform="translate(1507.796875 0)"/>
+    </g>
+   </g>
+   <g id="text_37">
+    <!-- پراکندگی زمان تک‌درخواست‌ها -->
+    <g style="fill: #263238" transform="translate(478.44919 48.576) scale(0.11 -0.11)">
+     <defs>
+      <path id="Tahoma-32e" d="M 6194 0 
+L 5825 0 
+Q 5578 0 5343 89 
+Q 5109 178 4953 341 
+Q 4794 166 4558 83 
+Q 4322 0 4006 0 
+L 2559 0 
+Q 1416 0 852 406 
+Q 288 813 288 1569 
+Q 288 1813 317 1980 
+Q 347 2147 353 2188 
+L 891 2188 
+L 891 2156 
+Q 872 2088 839 1909 
+Q 806 1731 806 1606 
+Q 806 1384 895 1201 
+Q 984 1019 1197 881 
+Q 1406 741 1729 664 
+Q 2053 588 2559 588 
+L 4000 588 
+Q 4353 588 4525 717 
+Q 4697 847 4697 1069 
+Q 4697 1203 4526 1398 
+Q 4356 1594 4000 1888 
+L 3144 2591 
+Q 2997 2713 2890 2839 
+Q 2784 2966 2784 3116 
+Q 2784 3316 2950 3480 
+Q 3116 3644 3475 3816 
+L 5478 4781 
+L 5478 4166 
+L 3731 3328 
+Q 3631 3281 3504 3211 
+Q 3378 3141 3378 3091 
+Q 3378 3041 3495 2937 
+Q 3613 2834 3763 2713 
+L 4594 2028 
+Q 4934 1750 5075 1533 
+Q 5216 1316 5216 1075 
+Q 5216 1066 5216 1055 
+Q 5216 1044 5216 1031 
+Q 5216 828 5383 708 
+Q 5550 588 5813 588 
+L 6194 588 
+L 6194 0 
+z
+M 5913 0 
+L 5913 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="Tahoma-397" d="M 1375 1416 
+Q 1375 750 1059 375 
+Q 744 0 191 0 
+L -219 0 
+L -219 588 
+L 206 588 
+Q 525 588 690 816 
+Q 856 1044 856 1453 
+L 856 2241 
+L 1375 2241 
+L 1375 1416 
+z
+M 475 3031 
+L 13 3031 
+L 13 3494 
+L 475 3494 
+L 475 3031 
+z
+M 1313 3031 
+L 850 3031 
+L 850 3494 
+L 1313 3494 
+L 1313 3031 
+z
+" transform="scale(0.015625)"/>
+      <path id="Tahoma-336" d="M 6381 0 
+L 6356 0 
+Q 6128 0 5953 72 
+Q 5778 144 5631 269 
+Q 5481 397 5365 553 
+Q 5250 709 5153 863 
+Q 5069 997 4956 1176 
+Q 4844 1356 4753 1459 
+Q 4647 1581 4523 1654 
+Q 4400 1728 4250 1728 
+Q 4009 1728 3886 1631 
+Q 3763 1534 3763 1434 
+Q 3763 1341 3933 1198 
+Q 4103 1056 4225 956 
+Q 4447 772 4565 611 
+Q 4684 450 4684 294 
+Q 4684 -347 4079 -686 
+Q 3475 -1025 2209 -1025 
+Q 1222 -1025 755 -689 
+Q 288 -353 288 372 
+Q 288 619 317 856 
+Q 347 1094 353 1147 
+L 891 1147 
+L 891 1113 
+Q 881 1063 843 809 
+Q 806 556 806 378 
+Q 806 -56 1122 -245 
+Q 1438 -434 2216 -434 
+Q 3188 -434 3677 -265 
+Q 4166 -97 4166 269 
+Q 4166 397 4009 526 
+Q 3853 656 3706 769 
+Q 3447 963 3345 1120 
+Q 3244 1278 3244 1441 
+Q 3244 1759 3531 2037 
+Q 3819 2316 4250 2316 
+Q 4456 2316 4620 2241 
+Q 4784 2166 4916 2047 
+Q 5038 1938 5163 1766 
+Q 5288 1594 5378 1450 
+Q 5463 1319 5584 1137 
+Q 5706 956 5800 856 
+Q 5922 728 6045 658 
+Q 6169 588 6344 588 
+L 6381 588 
+L 6381 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="Tahoma-333" d="M 2694 4166 
+L 944 3328 
+Q 844 3281 719 3211 
+Q 594 3141 594 3091 
+Q 594 3034 725 2923 
+Q 856 2813 978 2713 
+L 1809 2028 
+Q 2109 1781 2237 1548 
+Q 2366 1316 2366 1075 
+Q 2366 859 2294 656 
+Q 2222 453 2081 316 
+Q 1922 159 1689 79 
+Q 1456 0 1156 0 
+L -219 0 
+L -219 588 
+L 1150 588 
+Q 1531 588 1689 727 
+Q 1847 866 1847 1069 
+Q 1847 1209 1715 1395 
+Q 1584 1581 1213 1888 
+L 356 2591 
+Q 213 2709 105 2837 
+Q -3 2966 -3 3116 
+Q -3 3306 123 3456 
+Q 250 3606 688 3816 
+L 2694 4781 
+L 2694 4166 
+z
+M 2572 5094 
+L 38 3828 
+L 38 4141 
+L 2572 5409 
+L 2572 5094 
+z
+" transform="scale(0.015625)"/>
+      <path id="Tahoma-3aa" d="M 3494 0 
+L 3322 0 
+Q 3009 0 2773 117 
+Q 2538 234 2394 447 
+Q 2194 225 1961 112 
+Q 1728 0 1472 0 
+Q 1019 0 634 0 
+Q 250 0 219 0 
+L 219 588 
+L 1447 588 
+Q 1634 588 1778 638 
+Q 1922 688 2003 775 
+Q 2078 859 2108 950 
+Q 2138 1041 2138 1141 
+Q 2138 1172 2123 1240 
+Q 2109 1309 2088 1394 
+L 1600 3041 
+L 2209 3041 
+L 2631 1550 
+Q 2681 1372 2747 1165 
+Q 2813 959 2869 856 
+Q 2941 731 3044 659 
+Q 3147 588 3309 588 
+L 3494 588 
+L 3494 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="Tahoma-3e8" d="M 2247 0 
+L 1881 0 
+Q 1688 0 1455 103 
+Q 1222 206 1119 384 
+Q 1009 200 790 100 
+Q 572 0 366 0 
+L -219 0 
+L -219 588 
+L 225 588 
+Q 506 588 681 781 
+Q 856 975 856 1331 
+L 856 1709 
+L 1381 1709 
+L 1381 1331 
+Q 1381 994 1557 791 
+Q 1734 588 2022 588 
+L 2247 588 
+L 2247 0 
+z
+M 1225 2541 
+L 763 2541 
+L 763 3004 
+L 1225 3004 
+L 1225 2541 
+z
+" transform="scale(0.015625)"/>
+      <path id="Tahoma-321" d="M 1375 1416 
+Q 1375 750 1059 375 
+Q 744 0 191 0 
+L -219 0 
+L -219 588 
+L 206 588 
+Q 525 588 690 816 
+Q 856 1044 856 1453 
+L 856 2241 
+L 1375 2241 
+L 1375 1416 
+z
+M 391 -669 
+L -72 -669 
+L -72 -206 
+L 391 -206 
+L 391 -669 
+z
+M 1316 -669 
+L 853 -669 
+L 853 -206 
+L 1316 -206 
+L 1316 -669 
+z
+M 853 -1322 
+L 391 -1322 
+L 391 -859 
+L 853 -859 
+L 853 -1322 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#Tahoma-38e"/>
+     <use xlink:href="#Tahoma-3eb" transform="translate(29.59375 0)"/>
+     <use xlink:href="#Tahoma-3" transform="translate(96.78125 0)"/>
+     <use xlink:href="#Tahoma-396" transform="translate(96.78125 0)"/>
+     <use xlink:href="#Tahoma-3b3" transform="translate(190.484375 0)"/>
+     <use xlink:href="#Tahoma-38d" transform="translate(288.484375 0)"/>
+     <use xlink:href="#Tahoma-3ee" transform="translate(312.609375 0)"/>
+     <use xlink:href="#Tahoma-3a7" transform="translate(357 0)"/>
+     <use xlink:href="#Tahoma-3ad" transform="translate(422.921875 0)"/>
+     <use xlink:href="#Tahoma-3a9" transform="translate(459.109375 0)"/>
+     <use xlink:href="#Tahoma-3" transform="translate(505.890625 0)"/>
+     <use xlink:href="#Tahoma-32e" transform="translate(505.890625 0)"/>
+     <use xlink:href="#Tahoma-397" transform="translate(602.671875 0)"/>
+     <use xlink:href="#Tahoma-3" transform="translate(630.65625 0)"/>
+     <use xlink:href="#Tahoma-3e5" transform="translate(661.90625 0)"/>
+     <use xlink:href="#Tahoma-38e" transform="translate(728.125 0)"/>
+     <use xlink:href="#Tahoma-3e3" transform="translate(757.71875 0)"/>
+     <use xlink:href="#Tahoma-3af" transform="translate(808.703125 0)"/>
+     <use xlink:href="#Tahoma-3" transform="translate(844.890625 0)"/>
+     <use xlink:href="#Tahoma-336" transform="translate(876.140625 0)"/>
+     <use xlink:href="#Tahoma-333" transform="translate(975.84375 0)"/>
+     <use xlink:href="#Tahoma-3aa" transform="translate(1023.84375 0)"/>
+     <use xlink:href="#Tahoma-3e8" transform="translate(1078.4375 0)"/>
+     <use xlink:href="#Tahoma-32f" transform="translate(1113.546875 0)"/>
+     <use xlink:href="#Tahoma-38d" transform="translate(1161.546875 0)"/>
+     <use xlink:href="#Tahoma-3ae" transform="translate(1185.671875 0)"/>
+     <use xlink:href="#Tahoma-321" transform="translate(1227.375 0)"/>
+    </g>
+   </g>
+  </g>
+  <g id="text_38">
+   <!-- آزمون بار کوچک روی سرور ۴ هسته‌ای: ۱، ۲ و ۴ درخواست هم‌زمان با پرسش‌های متفاوت -->
+   <g style="fill: #263238" transform="translate(138.778047 17.769375) scale(0.12 -0.12)">
+    <defs>
+     <path id="Tahoma-395" d="M 2584 550 
+Q 3050 550 3394 622 
+Q 3738 694 3966 844 
+Q 4178 984 4268 1165 
+Q 4359 1347 4359 1569 
+Q 4359 1666 4325 1852 
+Q 4291 2038 4275 2119 
+L 4275 2150 
+L 4813 2150 
+Q 4828 2047 4853 1873 
+Q 4878 1700 4878 1528 
+Q 4878 772 4311 367 
+Q 3744 -38 2578 -38 
+Q 1428 -38 858 368 
+Q 288 775 288 1528 
+Q 288 1700 313 1873 
+Q 338 2047 353 2150 
+L 891 2150 
+L 891 2119 
+Q 875 2038 840 1852 
+Q 806 1666 806 1569 
+Q 806 1347 895 1164 
+Q 984 981 1200 844 
+Q 1428 694 1775 622 
+Q 2122 550 2584 550 
+z
+M 2403 2547 
+L 1941 2547 
+L 1941 3010 
+L 2403 3010 
+L 2403 2547 
+z
+M 3241 2547 
+L 2778 2547 
+L 2778 3010 
+L 3241 3010 
+L 3241 2547 
+z
+" transform="scale(0.015625)"/>
+     <path id="Tahoma-3d4" d="M 3225 0 
+L 2713 0 
+Q 2416 0 2125 83 
+Q 1834 166 1600 281 
+Q 1341 159 1086 79 
+Q 831 0 481 0 
+L -219 0 
+L -219 588 
+L 494 588 
+Q 738 588 892 623 
+Q 1047 659 1081 666 
+Q 1059 678 987 723 
+Q 916 769 819 872 
+Q 719 975 637 1131 
+Q 556 1288 556 1484 
+Q 556 1963 842 2284 
+Q 1128 2606 1581 2606 
+Q 2013 2606 2316 2287 
+Q 2619 1969 2619 1491 
+Q 2619 1294 2542 1131 
+Q 2466 969 2366 866 
+Q 2269 763 2203 717 
+Q 2138 672 2113 659 
+Q 2169 638 2348 613 
+Q 2528 588 2700 588 
+L 3225 588 
+L 3225 0 
+z
+M 1847 1069 
+Q 1953 1159 2026 1251 
+Q 2100 1344 2100 1484 
+Q 2100 1684 1956 1846 
+Q 1813 2009 1581 2009 
+Q 1366 2009 1220 1851 
+Q 1075 1694 1075 1484 
+Q 1075 1366 1158 1258 
+Q 1241 1150 1334 1072 
+Q 1438 988 1503 948 
+Q 1569 909 1594 897 
+Q 1622 913 1689 952 
+Q 1756 991 1847 1069 
+z
+M 1844 3200 
+L 1382 3200 
+L 1382 3663 
+L 1844 3663 
+L 1844 3200 
+z
+" transform="scale(0.015625)"/>
+     <path id="Tahoma-398" d="M 2247 0 
+L 1881 0 
+Q 1688 0 1455 103 
+Q 1222 206 1119 384 
+Q 1009 200 790 100 
+Q 572 0 366 0 
+L -219 0 
+L -219 588 
+L 225 588 
+Q 506 588 681 781 
+Q 856 975 856 1331 
+L 856 1709 
+L 1381 1709 
+L 1381 1331 
+Q 1381 994 1557 791 
+Q 1734 588 2022 588 
+L 2247 588 
+L 2247 0 
+z
+M 809 2547 
+L 347 2547 
+L 347 3010 
+L 809 3010 
+L 809 2547 
+z
+M 1647 2547 
+L 1184 2547 
+L 1184 3010 
+L 1647 3010 
+L 1647 2547 
+z
+" transform="scale(0.015625)"/>
+     <path id="Tahoma-3b6" d="M 8294 0 
+L 7922 0 
+Q 7725 0 7489 114 
+Q 7253 228 7144 403 
+Q 6994 197 6773 89 
+Q 6553 -19 6234 -19 
+Q 5994 -19 5761 65 
+Q 5528 150 5416 294 
+Q 5238 147 5050 64 
+Q 4863 -19 4531 -19 
+Q 4297 -19 4084 40 
+Q 3872 100 3756 184 
+Q 3709 -447 3192 -886 
+Q 2675 -1325 1919 -1325 
+Q 1556 -1325 1250 -1234 
+Q 944 -1144 731 -950 
+Q 519 -756 403 -447 
+Q 288 -138 288 288 
+Q 288 600 327 906 
+Q 366 1213 372 1253 
+L 941 1253 
+L 941 1203 
+Q 906 1088 856 805 
+Q 806 522 806 281 
+Q 806 -203 1082 -470 
+Q 1359 -738 1919 -738 
+Q 2566 -738 2902 -397 
+Q 3238 -56 3238 622 
+Q 3238 884 3222 1245 
+Q 3206 1606 3200 1703 
+L 3756 1703 
+Q 3756 1063 3948 816 
+Q 4141 569 4531 569 
+Q 4875 569 5048 770 
+Q 5222 972 5222 1338 
+L 5222 1703 
+L 5741 1703 
+L 5741 1234 
+Q 5741 909 5881 739 
+Q 6022 569 6241 569 
+Q 6591 569 6745 773 
+Q 6900 978 6900 1434 
+L 6900 2241 
+L 7419 2241 
+L 7419 1428 
+Q 7419 994 7583 791 
+Q 7747 588 8063 588 
+L 8294 588 
+L 8294 0 
+z
+M 7744 0 
+L 7744 0 
+z
+M 4247 2503 
+L 3784 2503 
+L 3784 2966 
+L 4247 2966 
+L 4247 2503 
+z
+M 5172 2503 
+L 4709 2503 
+L 4709 2966 
+L 5172 2966 
+L 5172 2503 
+z
+M 4709 3156 
+L 4247 3156 
+L 4247 3619 
+L 4709 3619 
+L 4709 3156 
+z
+" transform="scale(0.015625)"/>
+     <path id="Tahoma-30a" d="M 2625 3431 
+Q 2822 3431 3001 3468 
+Q 3181 3506 3303 3578 
+L 3334 3578 
+L 3334 2975 
+Q 3247 2941 2994 2897 
+Q 2741 2853 2484 2853 
+Q 2259 2853 1939 2928 
+Q 1619 3003 1484 3097 
+L 1631 2853 
+Q 1853 2481 1937 2143 
+Q 2022 1806 2022 1338 
+L 2022 0 
+L 1503 0 
+L 1503 1338 
+Q 1503 1800 1383 2125 
+Q 1263 2450 1050 2822 
+L 206 4300 
+L 763 4300 
+L 788 4256 
+Q 944 3981 1294 3736 
+Q 1644 3491 2069 3431 
+Q 1950 3484 1878 3593 
+Q 1806 3703 1806 3816 
+Q 1806 4084 2001 4259 
+Q 2197 4434 2541 4434 
+Q 2734 4434 2896 4393 
+Q 3059 4353 3103 4341 
+L 3103 3944 
+L 3084 3944 
+Q 3003 3978 2845 4025 
+Q 2688 4072 2534 4072 
+Q 2356 4072 2265 3987 
+Q 2175 3903 2175 3788 
+Q 2175 3634 2303 3532 
+Q 2431 3431 2625 3431 
+z
+" transform="scale(0.015625)"/>
+     <path id="Tahoma-2ec" d="M 769 684 
+Q 769 994 881 1192 
+Q 994 1391 1138 1516 
+Q 1259 1622 1368 1667 
+Q 1478 1713 1503 1722 
+L 1503 1294 
+Q 1481 1288 1437 1270 
+Q 1394 1253 1325 1194 
+Q 1263 1141 1205 1022 
+Q 1147 903 1147 722 
+L 1509 722 
+L 1509 0 
+L 769 0 
+L 769 684 
+z
+" transform="scale(0.015625)"/>
+     <path id="Tahoma-2fa" d="M 2322 0 
+L 1806 0 
+L 1806 1503 
+Q 1806 2113 1747 2394 
+Q 1688 2675 1522 3053 
+L 984 4300 
+L 1563 4300 
+L 2094 3091 
+Q 2269 2684 2295 2407 
+Q 2322 2131 2322 1503 
+L 2322 0 
+z
+" transform="scale(0.015625)"/>
+     <path id="Tahoma-3b4" d="M 5650 403 
+Q 5491 181 5264 81 
+Q 5038 -19 4744 -19 
+Q 4503 -19 4270 65 
+Q 4038 150 3922 294 
+Q 3747 147 3559 64 
+Q 3372 -19 3041 -19 
+Q 2663 -19 2394 106 
+Q 2125 231 1978 447 
+Q 1769 216 1551 108 
+Q 1334 0 1056 0 
+L -219 0 
+L -219 588 
+L 1031 588 
+Q 1241 588 1380 653 
+Q 1519 719 1594 825 
+Q 1675 941 1704 1077 
+Q 1734 1213 1734 1369 
+L 1734 1703 
+L 2253 1703 
+Q 2253 1113 2434 841 
+Q 2616 569 3041 569 
+Q 3384 569 3557 770 
+Q 3731 972 3731 1338 
+L 3731 1703 
+L 4250 1703 
+L 4250 1234 
+Q 4250 913 4389 741 
+Q 4528 569 4750 569 
+Q 5103 569 5253 775 
+Q 5403 981 5403 1434 
+L 5403 2241 
+L 5925 2241 
+L 5925 1331 
+Q 5925 991 6098 789 
+Q 6272 588 6566 588 
+L 6791 588 
+L 6791 0 
+L 6425 0 
+Q 6228 0 5993 114 
+Q 5759 228 5650 403 
+z
+M 6272 0 
+L 6272 0 
+z
+" transform="scale(0.015625)"/>
+     <path id="Tahoma-329" d="M 4000 1441 
+Q 3228 978 2020 489 
+Q 813 0 263 0 
+L -219 0 
+L -219 588 
+L 275 588 
+Q 709 588 1490 855 
+Q 2272 1122 2828 1409 
+Q 2556 1597 1968 1781 
+Q 1381 1966 756 1966 
+L 391 1966 
+L 391 2547 
+L 788 2547 
+Q 1363 2547 2047 2328 
+Q 2731 2109 3372 1709 
+L 4000 2028 
+L 4000 1441 
+z
+M 2729 -463 
+L 2266 -463 
+L 2266 0 
+L 2729 0 
+L 2729 -463 
+z
+M 3654 -463 
+L 3191 -463 
+L 3191 0 
+L 3654 0 
+L 3654 -463 
+z
+M 3191 -1116 
+L 2729 -1116 
+L 2729 -653 
+L 3191 -653 
+L 3191 -1116 
+z
+" transform="scale(0.015625)"/>
+     <path id="Tahoma-381" d="M 1031 0 
+L 513 0 
+L 513 4863 
+L 1031 4863 
+L 1031 0 
+z
+M 1597 5318 
+Q 1538 5272 1417 5211 
+Q 1297 5150 1138 5150 
+Q 1016 5150 777 5246 
+Q 538 5343 419 5343 
+Q 316 5343 172 5265 
+Q 28 5187 -41 5143 
+L -41 5459 
+Q 13 5503 155 5570 
+Q 297 5637 419 5637 
+Q 528 5637 773 5542 
+Q 1019 5447 1138 5447 
+Q 1272 5447 1414 5518 
+Q 1556 5590 1597 5625 
+L 1597 5318 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#Tahoma-395"/>
+    <use xlink:href="#Tahoma-3ed" transform="translate(80.71875 0)"/>
+    <use xlink:href="#Tahoma-38e" transform="translate(122.421875 0)"/>
+    <use xlink:href="#Tahoma-3d4" transform="translate(152.015625 0)"/>
+    <use xlink:href="#Tahoma-398" transform="translate(202.40625 0)"/>
+    <use xlink:href="#Tahoma-3e3" transform="translate(237.515625 0)"/>
+    <use xlink:href="#Tahoma-3" transform="translate(288.5 0)"/>
+    <use xlink:href="#Tahoma-335" transform="translate(319.75 0)"/>
+    <use xlink:href="#Tahoma-38e" transform="translate(406.953125 0)"/>
+    <use xlink:href="#Tahoma-3eb" transform="translate(436.546875 0)"/>
+    <use xlink:href="#Tahoma-3" transform="translate(503.734375 0)"/>
+    <use xlink:href="#Tahoma-3b6" transform="translate(503.734375 0)"/>
+    <use xlink:href="#Tahoma-3b3" transform="translate(633.234375 0)"/>
+    <use xlink:href="#Tahoma-3ae" transform="translate(731.234375 0)"/>
+    <use xlink:href="#Tahoma-321" transform="translate(772.9375 0)"/>
+    <use xlink:href="#Tahoma-3" transform="translate(800.921875 0)"/>
+    <use xlink:href="#Tahoma-38e" transform="translate(832.171875 0)"/>
+    <use xlink:href="#Tahoma-391" transform="translate(861.765625 0)"/>
+    <use xlink:href="#Tahoma-3" transform="translate(889.75 0)"/>
+    <use xlink:href="#Tahoma-3e5" transform="translate(921 0)"/>
+    <use xlink:href="#Tahoma-38e" transform="translate(987.21875 0)"/>
+    <use xlink:href="#Tahoma-3e3" transform="translate(1016.8125 0)"/>
+    <use xlink:href="#Tahoma-3af" transform="translate(1067.796875 0)"/>
+    <use xlink:href="#Tahoma-3" transform="translate(1103.984375 0)"/>
+    <use xlink:href="#Tahoma-3e2" transform="translate(1103.984375 0)"/>
+    <use xlink:href="#Tahoma-3eb" transform="translate(1172.6875 0)"/>
+    <use xlink:href="#Tahoma-3" transform="translate(1239.875 0)"/>
+    <use xlink:href="#Tahoma-396" transform="translate(1271.125 0)"/>
+    <use xlink:href="#Tahoma-3b3" transform="translate(1364.828125 0)"/>
+    <use xlink:href="#Tahoma-38d" transform="translate(1462.828125 0)"/>
+    <use xlink:href="#Tahoma-3ee" transform="translate(1486.953125 0)"/>
+    <use xlink:href="#Tahoma-3a7" transform="translate(1531.34375 0)"/>
+    <use xlink:href="#Tahoma-3ad" transform="translate(1597.265625 0)"/>
+    <use xlink:href="#Tahoma-3a9" transform="translate(1633.453125 0)"/>
+    <use xlink:href="#Tahoma-3" transform="translate(1680.234375 0)"/>
+    <use xlink:href="#Tahoma-30a" transform="translate(1711.484375 0)"/>
+    <use xlink:href="#Tahoma-3" transform="translate(1768.65625 0)"/>
+    <use xlink:href="#Tahoma-3ed" transform="translate(1799.90625 0)"/>
+    <use xlink:href="#Tahoma-3" transform="translate(1841.609375 0)"/>
+    <use xlink:href="#Tahoma-2fb" transform="translate(1872.859375 0)"/>
+    <use xlink:href="#Tahoma-3" transform="translate(1930.03125 0)"/>
+    <use xlink:href="#Tahoma-2ec" transform="translate(1961.28125 0)"/>
+    <use xlink:href="#Tahoma-2fa" transform="translate(1996.6875 0)"/>
+    <use xlink:href="#Tahoma-3" transform="translate(2053.859375 0)"/>
+    <use xlink:href="#Tahoma-1d" transform="translate(2085.109375 0)"/>
+    <use xlink:href="#Tahoma-335" transform="translate(2120.46875 0)"/>
+    <use xlink:href="#Tahoma-38d" transform="translate(2207.671875 0)"/>
+    <use xlink:href="#Tahoma-3" transform="translate(2231.796875 0)"/>
+    <use xlink:href="#Tahoma-3ea" transform="translate(2231.796875 0)"/>
+    <use xlink:href="#Tahoma-398" transform="translate(2289.21875 0)"/>
+    <use xlink:href="#Tahoma-3b4" transform="translate(2324.328125 0)"/>
+    <use xlink:href="#Tahoma-3eb" transform="translate(2430.4375 0)"/>
+    <use xlink:href="#Tahoma-3" transform="translate(2497.625 0)"/>
+    <use xlink:href="#Tahoma-30a" transform="translate(2528.875 0)"/>
+    <use xlink:href="#Tahoma-3" transform="translate(2586.046875 0)"/>
+    <use xlink:href="#Tahoma-3ad" transform="translate(2617.296875 0)"/>
+    <use xlink:href="#Tahoma-3ed" transform="translate(2653.484375 0)"/>
+    <use xlink:href="#Tahoma-3ae" transform="translate(2695.1875 0)"/>
+    <use xlink:href="#Tahoma-3b3" transform="translate(2736.890625 0)"/>
+    <use xlink:href="#Tahoma-3" transform="translate(2834.890625 0)"/>
+    <use xlink:href="#Tahoma-335" transform="translate(2866.140625 0)"/>
+    <use xlink:href="#Tahoma-3ed" transform="translate(2953.34375 0)"/>
+    <use xlink:href="#Tahoma-3ad" transform="translate(2995.046875 0)"/>
+    <use xlink:href="#Tahoma-3" transform="translate(3031.234375 0)"/>
+    <use xlink:href="#Tahoma-32e" transform="translate(3062.484375 0)"/>
+    <use xlink:href="#Tahoma-329" transform="translate(3159.265625 0)"/>
+    <use xlink:href="#Tahoma-3ee" transform="translate(3225.1875 0)"/>
+    <use xlink:href="#Tahoma-32f" transform="translate(3269.578125 0)"/>
+    <use xlink:href="#Tahoma-3" transform="translate(3317.578125 0)"/>
+    <use xlink:href="#Tahoma-3ad" transform="translate(3348.828125 0)"/>
+    <use xlink:href="#Tahoma-38e" transform="translate(3385.015625 0)"/>
+    <use xlink:href="#Tahoma-391" transform="translate(3414.609375 0)"/>
+    <use xlink:href="#Tahoma-3" transform="translate(3442.59375 0)"/>
+    <use xlink:href="#Tahoma-3e5" transform="translate(3473.84375 0)"/>
+    <use xlink:href="#Tahoma-3ee" transform="translate(3540.0625 0)"/>
+    <use xlink:href="#Tahoma-3e3" transform="translate(3584.453125 0)"/>
+    <use xlink:href="#Tahoma-3af" transform="translate(3635.4375 0)"/>
+    <use xlink:href="#Tahoma-381" transform="translate(3671.625 0)"/>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p1462816ee0">
+   <rect x="47.323047" y="54.576" width="294.218182" height="260.568"/>
+  </clipPath>
+  <clipPath id="pa29de2d62a">
+   <rect x="400.384865" y="54.576" width="294.218182" height="260.568"/>
+  </clipPath>
+ </defs>
+</svg>
