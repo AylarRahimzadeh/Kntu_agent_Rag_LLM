@@ -1,0 +1,24 @@
+{"id": "factual-q001", "type": "factual", "question": "شرایط واحدی و معدلی لازم برای تغییر رشتهٔ داخلی چیست؟", "seed_question": null, "source_id": "q001"}
+{"id": "factual-q002", "type": "factual", "question": "یک دانشجو در کل دورهٔ تحصیل چند بار اجازهٔ عوض‌کردن رشته را دارد؟", "seed_question": null, "source_id": "q002"}
+{"id": "factual-q014", "type": "factual", "question": "اگر در جلسهٔ امتحان تلفن همراه همراهم باشد چه می‌شود؟", "seed_question": null, "source_id": "q014"}
+{"id": "numeric-q003", "type": "numeric", "question": "سقف ظرفیت پذیرش متقاضیان تغییر رشته در هر رشته چقدر است؟", "seed_question": null, "source_id": "q003"}
+{"id": "numeric-q013", "type": "numeric", "question": "اگر در یک درس بیش از حد مجاز در کلاس غایب باشم چه اتفاقی می‌افتد؟", "seed_question": null, "source_id": "q013"}
+{"id": "numeric-q015", "type": "numeric", "question": "در صورت اثبات تقلب در امتحان چه نمره‌ای ثبت می‌شود؟", "seed_question": null, "source_id": "q015"}
+{"id": "multi_hop-q004", "type": "multi_hop", "question": "در چه بازهٔ زمانی و با چه پیش‌شرط حضوری می‌توان درخواست تغییر رشته داد؟", "seed_question": null, "source_id": "q004"}
+{"id": "multi_hop-q018", "type": "multi_hop", "question": "در چه صورتی می‌توانم کل ترم را حذف کنم؟", "seed_question": null, "source_id": "q018"}
+{"id": "multi_hop-q036", "type": "multi_hop", "question": "آزمون جامع دکتری در چه نیمسالی برگزار می‌شود و پیش‌نیاز ورود به آن چیست؟", "seed_question": null, "source_id": "q036"}
+{"id": "conditional-q023", "type": "conditional", "question": "چطور می‌توانم به‌عنوان استعداد درخشان وارد مقطع بالاتر شوم؟", "seed_question": null, "source_id": "q023"}
+{"id": "conditional-q030", "type": "conditional", "question": "چه تسهیلات سنواتی برای دانشجوی شاهد و ایثارگر در نظر گرفته شده است؟", "seed_question": null, "source_id": "q030"}
+{"id": "conditional-q046", "type": "conditional", "question": "یک دانشجوی کارشناسی با چه شرایطی می‌تواند دستیار آموزشی شود؟", "seed_question": null, "source_id": "q046"}
+{"id": "table-b1v2-table-001", "type": "table", "question": "درس «ریاضی ۱» در برنامه پیشنهادی دروس مشترک چند واحد است؟", "seed_question": null, "source_id": "b1v2-table-001"}
+{"id": "table-b1v2-table-002", "type": "table", "question": "درس «مدارهای الکتریکی ۱» در چه نیم‌سالی پیشنهاد شده و چند واحد است؟", "seed_question": null, "source_id": "b1v2-table-002"}
+{"id": "table-b1v2-table-003", "type": "table", "question": "پیش‌نیاز درس «معادلات دیفرانسیل» چیست؟", "seed_question": null, "source_id": "b1v2-table-003"}
+{"id": "simple-1", "type": "simple", "question": "معدل ورود به دوره کهاد چقدره؟", "seed_question": null}
+{"id": "simple-2", "type": "simple", "question": "مرخصی زایمان چقدر است؟", "seed_question": null}
+{"id": "simple-3", "type": "simple", "question": "مدت مجاز تحصیل من چقدر است؟", "seed_question": null}
+{"id": "self-1", "type": "followup_self", "question": "معدل ورود به دوره کهاد چقدره؟", "seed_question": "شرایط و سقف مجاز مرخصی تحصیلی چیست؟"}
+{"id": "self-2", "type": "followup_self", "question": "آیا برای ورود به دوره کهاد آزمون ورودی جداگانه برگزار می‌شود؟", "seed_question": "حداقل واحد لازم برای فارغ‌التحصیلی دوره کارشناسی چقدر است؟"}
+{"id": "self-3", "type": "followup_self", "question": "مدت انجام پروژه کارشناسی چقدر است؟", "seed_question": "دانشجوی مشروط چه محدودیت‌هایی دارد؟"}
+{"id": "dep-1", "type": "followup_dep", "question": "شرایطش چیه؟", "seed_question": "شرایط و سقف مجاز مرخصی تحصیلی چیست؟"}
+{"id": "dep-2", "type": "followup_dep", "question": "معدلش چقدره؟", "seed_question": "آیین‌نامه دوره کهاد چه شرایطی برای ورود دارد؟"}
+{"id": "dep-3", "type": "followup_dep", "question": "مهلتش چقدره؟", "seed_question": "نحوه و مهلت حذف اضطراری درس چگونه است؟"}

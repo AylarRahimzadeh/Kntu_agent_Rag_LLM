@@ -181,3 +181,28 @@ systemctl restart kntu-engine
   `RERANK_ONNX_MODEL=safora/reranker-xlm-roberta-large`,
   `RERANK_ONNX_INTRA_OP_THREADS=4`, `RERANK_ONNX_INTER_OP_THREADS=1`,
   `RERANK_BATCH_SIZE=2`.
+
+## ۱۰) نمودارهای زمان پاسخ به تفکیک نوع سوال
+
+داده‌های اندازه‌گیری زنده (۲۴ نمونه، ۳ پرسش از هر نوع؛ شامل ۱۵ پرسش B1 از
+دسته‌های factual/numeric/multi_hop/conditional/table، ۳ پرسش کوتاه ساده و
+۶ سناریوی ادامه‌دار): [`response_time_by_type.json`](./response_time_by_type.json)
+و [`timing_samples.jsonl`](./timing_samples.jsonl). خلاصهٔ میانه‌ها:
+
+| نوع سوال | n | زمان زنده (میانه) | بازیابی (میانه) | rerank (میانه) |
+| :--- | ---: | ---: | ---: | ---: |
+| ساده (adaptive) | 3 | 5.94s | 2.68s | 1.08s |
+| واقعیت‌محور (factual) | 3 | 8.48s | 6.82s | 4.12s |
+| عددی (numeric) | 3 | 9.83s | 6.93s | 5.33s |
+| شرطی (conditional) | 3 | 10.79s | 7.70s | 6.44s |
+| چندمرحله‌ای (multi-hop) | 3 | 12.00s | 8.12s | 6.51s |
+| جدولی (table-20) | 3 | 9.08s | 6.69s | 5.17s |
+| ادامه‌دار خودکفا | 3 | 5.21s | 3.02s | 1.62s |
+| ادامه‌دار وابسته | 3 | 21.98s | 14.51s | 6.73s |
+
+نمودارها در `payannameh_draft/figures/` (PNG + SVG):
+- `fig_6_9_response_time_by_question_type` — زمان پاسخ زنده به تفکیک نوع سوال
+- `fig_6_10_response_time_components` — سهم rerank / سایر بازیابی / تولید پاسخ
+- `fig_6_11_rerank_time_by_type` — توزیع زمان rerank (ONNX) روی ۱۴۷ پرسش B1 به تفکیک دسته و پیچیدگی
+
+اسکریپت بازتولید: `testing/generate_response_time_figures.py`.
