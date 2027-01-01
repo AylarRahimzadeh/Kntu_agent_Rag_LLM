@@ -251,3 +251,19 @@ systemctl restart kntu-engine
 | ادامه‌دار خودکفا (۲ نمونه) | میانه 5.21s | 8.0s (نوسان نمونهٔ کوچک؛ مسیر تک‌بازویی تغییری نکرد) |
 
 همهٔ پاسخ‌ها `status=200`, `mock=false`, `decision=answer` بودند.
+
+## ۱۲) نمودارها و دیاگرام‌های آکادمیک روند تسریع (فیگورهای پایان‌نامه)
+
+- `fig_6_12_followup_fastpath_diagram` — دیاگرام معماری fast-path ادامه‌دار
+  (سه مسیر خودکفا / وابسته کوتاه-ضمیرمحور / وابسته با موضوع صریح + هم‌پوشانی
+  condensation و rerank نهایی ONNX)
+- `fig_6_13_followup_latency_trend` — روند کاهش میانهٔ زمان پاسخ (۱۱۶٫۳s ←
+  ۲۲٫۰s ← ۸٫۱s؛ تسریع کل ×۱۴٫۳) + تفکیک سهم rerank / جستجو-فشرده‌سازی /
+  تولید پاسخ در سه سناریو (`fastpath_components.json`)
+- `fig_6_14_followup_quality_latency_pareto` — مرز کیفیت–زمان در ۳۱ سناریوی
+  چندنوبتی (خط پایه، نسخهٔ تهاجمی ردشده، fast-path نهایی انتخاب‌شده)
+- `fig_6_15_followup_paired_before_after` — مقایسهٔ جفت‌شدهٔ سه سناریوی زندهٔ
+  ادامه‌دار وابسته قبل/بعد از fast-path (۲۲٫۰s→۸٫۱s، ۲۳٫۷s→۱۳٫۸s، ۱۷٫۱s→۵٫۵s)
+
+همه در `payannameh_draft/figures/` با فرمت PNG و SVG ذخیره شده‌اند؛ اسکریپت
+بازتولید: `testing/generate_followup_fastpath_figures.py`.

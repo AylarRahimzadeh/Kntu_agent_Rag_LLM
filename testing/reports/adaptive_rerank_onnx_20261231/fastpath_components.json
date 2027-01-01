@@ -1,0 +1,38 @@
+[
+  {
+    "id": "dep-1",
+    "question": "شرایطش چیه؟",
+    "retrieval_s": 6.88,
+    "rerank_ms": 1416.0,
+    "rerank_pool": 9,
+    "rerank_queries": 1,
+    "followup_mode": "condensed_single",
+    "condense_overlapped": false,
+    "fusion": "single",
+    "condensed": "شرایط و سقف مجاز مرخصی تحصیلی چیست؟"
+  },
+  {
+    "id": "dep-2",
+    "question": "معدلش چقدره؟",
+    "retrieval_s": 3.79,
+    "rerank_ms": 1391.8,
+    "rerank_pool": 9,
+    "rerank_queries": 1,
+    "followup_mode": "condensed_single",
+    "condense_overlapped": false,
+    "fusion": "single",
+    "condensed": "معدل مورد نیاز برای ورود به آیین‌نامه دوره کهاد چقدر است؟"
+  },
+  {
+    "id": "dep-3",
+    "question": "مهلتش چقدره؟",
+    "retrieval_s": 4.03,
+    "rerank_ms": 1308.6,
+    "rerank_pool": 9,
+    "rerank_queries": 1,
+    "followup_mode": "condensed_single",
+    "condense_overlapped": false,
+    "fusion": "single",
+    "condensed": "مهلت حذف اضطراری درس چقدر است؟"
+  }
+]
