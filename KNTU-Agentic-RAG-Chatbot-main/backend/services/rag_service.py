@@ -418,6 +418,41 @@ def _match_degree(value: object) -> Optional[str]:
     return None
 
 
+def _degrees_from_query(question: Optional[str]) -> List[str]:
+    """Return every degree explicitly mentioned in the question, in order.
+
+    Longest labels are matched first and their spans are masked, so
+    «کارشناسی ارشد» is only counted as ``master`` and never also as
+    ``bachelor``.  Repeated mentions collapse to one entry.
+    """
+    text = _normalise_degree_text(question)
+    if not text:
+        return []
+    occupied: List[tuple[int, int]] = []
+    matches: List[tuple[int, str]] = []
+    for label, degree in sorted(
+        _DEGREE_LABELS, key=lambda item: len(item[0]), reverse=True
+    ):
+        normalised_label = _normalise_degree_text(label)
+        if not normalised_label:
+            continue
+        start = 0
+        while True:
+            index = text.find(normalised_label, start)
+            if index < 0:
+                break
+            end = index + len(normalised_label)
+            if all(end <= used_start or index >= used_end for used_start, used_end in occupied):
+                occupied.append((index, end))
+                matches.append((index, degree))
+            start = index + 1
+    degrees: List[str] = []
+    for _index, degree in sorted(matches, key=lambda item: item[0]):
+        if degree not in degrees:
+            degrees.append(degree)
+    return degrees
+
+
 def _degree_from_query(question: Optional[str]) -> Optional[str]:
     """Extract an explicit degree from the user's question."""
     return _match_degree(question)
@@ -426,7 +461,14 @@ def _degree_from_query(question: Optional[str]) -> Optional[str]:
 def _resolve_degree(
     question: Optional[str], student_facts: Optional[dict]
 ) -> Optional[str]:
-    """Query wins over the profile; no evidence means no degree filter."""
+    """Query wins over the profile; no evidence means no degree filter.
+
+    A question that explicitly names more than one degree (for example
+    «کارشناسی ارشد و کارشناسی») is multi-degree: no single-degree filter is
+    imposed, and the profile must not narrow it either.
+    """
+    if len(_degrees_from_query(question)) > 1:
+        return None
     return _degree_from_query(question) or _degree_from_facts(student_facts)
 
 
@@ -489,9 +531,16 @@ async def _search_real(
     and the fallback is marked in ``retrieval_meta`` and on every source.  A
     non-zero but short result is kept as-is so a master student is never shown
     a bachelor-only regulation just to fill the top-k.
+
+    Multi-degree questions («کارشناسی ارشد و کارشناسی») deliberately skip the
+    single-degree filter (search runs with ``status=current`` only) and record
+    the detected degrees in ``retrieval_meta`` instead of imposing one.
     """
+    query_degrees = _degrees_from_query(question)
+    degree_multi = len(query_degrees) > 1
     degree = _resolve_degree(question, student_facts)
     filters = _degree_filter(degree) if degree else {"status": "current"}
+    degree_candidates = query_degrees or ([degree] if degree else [])
     search_question = query_expansion.expand_search_query(question)
 
     async def _call_search(filters_: dict) -> Dict[str, Any]:
@@ -517,13 +566,15 @@ async def _search_real(
     sources = _coerce_sources(data.get("sources"))
     retrieval_meta: Dict[str, Any] = {
         "degree": degree,
+        "degree_multi": degree_multi,
+        "degree_candidates": degree_candidates,
         "filters_applied": filters,
         "filter_fallback": False,
         "filtered_count": len(sources),
         "query_expanded": search_question != question,
     }
 
-    if degree and not sources:
+    if degree and not degree_multi and not sources:
         fallback_filters = {"status": "current"}
         fallback_started = time.perf_counter()
         data = await _call_search(fallback_filters)

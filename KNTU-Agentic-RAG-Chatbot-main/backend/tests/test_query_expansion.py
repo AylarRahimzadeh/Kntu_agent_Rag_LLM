@@ -33,6 +33,56 @@ def test_plain_question_is_not_rewritten():
     assert query_expansion.expansion_terms(question) == []
 
 
+def test_gpa_and_probation_phrases_expand_to_regulation_wording():
+    question = "معدل مشروطی برای کارشناسی ارشد و کارشناسی چیست"
+    expanded = query_expansion.expand_search_query(question)
+    assert expanded.startswith(question)
+    assert query_expansion.expansion_terms(question) == [
+        "میانگین",
+        "نمرات",
+        "قابل قبول",
+        "مشروط",
+    ]
+    assert expanded == question + " میانگین نمرات قابل قبول مشروط"
+
+
+def test_gpa_alone_does_not_add_probation_specific_phrase():
+    question = "معدل ورود به دوره کهاد چقدره؟"
+    assert query_expansion.expansion_terms(question) == ["میانگین"]
+
+
+def test_arabic_letters_zwnj_and_digits_are_folded_for_matching():
+    question = "مشروطي ۱ و معدل\u200cکل چیست؟"
+    assert query_expansion.expansion_terms(question) == [
+        "میانگین",
+        "نمرات",
+        "قابل قبول",
+        "مشروط",
+    ]
+
+
+def test_existing_canonical_variant_is_not_duplicated():
+    question = "معدل و میانگین و نمرات قابل قبول و مشروطی و مشروط چیست؟"
+    assert query_expansion.expansion_terms(question) == []
+    assert query_expansion.expand_search_query(question) == question
+
+
+def test_partially_present_variant_is_not_added_again():
+    question = "معدل و مشروطی و قابل قبول چیست؟"
+    terms = query_expansion.expansion_terms(question)
+    assert "قابل قبول" not in terms
+    assert terms == ["میانگین", "نمرات", "مشروط"]
+
+
+def test_word_already_present_is_not_duplicated_even_with_inflection():
+    # «مشروط» is present as a whole word; only «میانگین» should be added.
+    question = "معدل در حالت مشروط چیست؟"
+    assert query_expansion.expansion_terms(question) == ["میانگین"]
+    # «میانگین» is present as a whole word; only «مشروط» should be added.
+    question = "میانگین در حالت مشروطی چیست؟"
+    assert query_expansion.expansion_terms(question) == ["مشروط"]
+
+
 def test_search_real_sends_expanded_query_to_remote(monkeypatch):
     captured = {}
 

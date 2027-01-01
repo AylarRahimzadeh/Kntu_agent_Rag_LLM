@@ -146,7 +146,7 @@ def test_adaptive_simple_uses_small_pool_and_one_query(monkeypatch):
     ]
     assert len(rerank_calls) == 1
     queries, passages = rerank_calls[0]
-    assert queries == ["معدل ورود به دوره کهاد چقدره؟"]
+    assert queries == ["معدل ورود به دوره کهاد چقدره؟ میانگین"]
     assert len(passages) == 8
     meta = result["retrieval"]
     assert meta["complexity"] == "simple"
