@@ -110,85 +110,131 @@ TYPE_COLORS = {
 }
 
 
-def main() -> int:
-    results = load_json(REPORT / "response_time_by_type.json")
-    ok = [r for r in results if r.get("ok") and r.get("live_total_s") is not None]
-    by_type = {t: [r for r in ok if r.get("type") == t] for t in TYPE_ORDER}
-    present = [t for t in TYPE_ORDER if by_type[t]]
+def _b1_groups(rows):
+    """Split the 167 B1 questions into non-overlapping question types."""
+    groups = [
+        ("factual", "واقعیت‌محور (factual)", "#4472c4"),
+        ("numeric", "عددی (numeric)", GOLD_C),
+        ("conditional", "شرطی (conditional)", "#8064a2"),
+        ("multi_hop", "چندمرحله‌ای (multi-hop)", ORANGE),
+        ("table", "جدولی (table-20)", "#2f9e9e"),
+        ("negative", "منفی / خارج از شواهد", GRAY),
+    ]
+    out = []
+    for key, label, color in groups:
+        if key == "table":
+            picked = [r for r in rows if r.get("table_based")]
+        else:
+            picked = [
+                r for r in rows
+                if not r.get("table_based") and r.get("category") == key
+            ]
+        if picked:
+            out.append((key, label, color, picked))
+    return out
 
-    # ── 1. Live total response time by question type ────────────────────────
-    fig, ax = plt.subplots(figsize=(10.6, 5.8))
-    y_positions = np.arange(len(present))
-    for pos, t in enumerate(present):
-        rows = by_type[t]
-        vals = [r["live_total_s"] for r in rows]
-        med = statistics.median(vals)
-        lo, hi = min(vals), max(vals)
-        color = TYPE_COLORS[t]
-        ax.barh(pos, med, height=0.55, color=color, edgecolor="white", alpha=0.92, zorder=2)
-        ax.errorbar(
-            med, pos,
-            xerr=[[max(0.0, med - lo)], [max(0.0, hi - med)]],
-            fmt="none", ecolor=DARK, elinewidth=1.3, capsize=4, zorder=3,
+
+def main() -> int:
+    # Full 167-question B1 live benchmark (n=167, 147 positives + 20 negatives)
+    b1_live_path = REPORT / "b1_167_live.json"
+    if not b1_live_path.exists():
+        raise SystemExit(f"missing {b1_live_path} — run the full B1 live benchmark first")
+    b1_rows = [r for r in load_json(b1_live_path) if r.get("ok")]
+    b1_groups = _b1_groups(b1_rows)
+    n_total = sum(len(g[3]) for g in b1_groups)
+
+    # ── 1. Live total response time by question type (all 167 B1) ───────────
+    fig, ax = plt.subplots(figsize=(11.4, 5.9))
+    positions = np.arange(len(b1_groups))
+    box_data = [[r["elapsed_s"] for r in g[3]] for g in b1_groups]
+    bp = ax.boxplot(
+        box_data, positions=positions, vert=False, widths=0.52,
+        patch_artist=True, showfliers=False,
+        medianprops=dict(color=DARK, linewidth=1.8),
+        whiskerprops=dict(color="#607d8b"), capprops=dict(color="#607d8b"),
+    )
+    rng = np.random.default_rng(11)
+    for pos, (box, (key, label, color, rows)) in enumerate(zip(bp["boxes"], b1_groups)):
+        box.set_facecolor(color)
+        box.set_alpha(0.26)
+        box.set_edgecolor(color)
+        vals = np.array([r["elapsed_s"] for r in rows])
+        jitter = rng.uniform(-0.16, 0.16, len(vals))
+        ax.scatter(vals, np.full(len(vals), pos) + jitter, s=9, color=color,
+                   alpha=0.32, edgecolor="none", zorder=3)
+        med = float(np.median(vals))
+        mean = float(np.mean(vals))
+        ax.text(
+            float(np.max(vals)) + 1.1, pos,
+            f"میانه {med:.1f}s | میانگین {mean:.1f}s | n={len(vals)}",
+            va="center", fontsize=8.2, color=DARK,
         )
-        jitter = np.linspace(-0.13, 0.13, len(vals)) if len(vals) > 1 else np.array([0.0])
-        ax.scatter(vals, np.full(len(vals), pos) + jitter, s=42, color="white",
-                   edgecolor=DARK, linewidth=1.1, zorder=4)
-        ax.text(hi + 0.35, pos, f"میانه {med:.1f}s  (n={len(vals)})", va="center",
-                fontsize=8.7, color=DARK)
-    ax.set_yticks(y_positions)
-    ax.set_yticklabels([TYPE_LABELS[t] for t in present], fontsize=10)
+    ax.set_yticks(positions)
+    ax.set_yticklabels([g[1] for g in b1_groups], fontsize=9.5)
     ax.invert_yaxis()
     ax.set_xlabel("زمان پاسخ زنده از ارسال درخواست تا دریافت پاسخ کامل (ثانیه)")
-    ax.set_title("زمان پاسخ‌دهی زنده به تفکیک نوع سوال", fontsize=12.5, pad=10)
-    ax.set_xlim(0, max(max(r["live_total_s"] for r in by_type[t]) for t in present) * 1.28)
+    ax.set_title(
+        f"توزیع زمان پاسخ زنده در {n_total} پرسش مجموعهٔ B1 به تفکیک نوع سوال",
+        fontsize=12.3, pad=10,
+    )
+    ax.set_xlim(0, max(max(v) for v in box_data) * 1.42)
     style_axes(ax, grid_axis="x")
-    fig.text(0.5, -0.04, "میله‌ها میانهٔ ۳ پرسش نمونه از هر نوع؛ خطوط بازهٔ کمینه–بیشینه و نقاط، اجراهای فردی هستند.",
-             ha="center", fontsize=8.5, color="#555555")
+    fig.text(
+        0.5, -0.04,
+        "اجرای زندهٔ کامل روی دامنه (۱۴۷ پرسش مثبت + ۲۰ پرسش منفی)؛ جعبه = چارک‌ها، خط = میانه، "
+        "نقاط = تک‌تک پرسش‌ها (همهٔ پاسخ‌ها status=200 و mock=false).",
+        ha="center", fontsize=8.3, color="#555555",
+    )
     save(fig, "fig_6_9_response_time_by_question_type")
 
-    # ── 2. Response-time component breakdown by type ────────────────────────
-    fig, ax = plt.subplots(figsize=(10.6, 5.8))
-    rerank_med, other_med, gen_med, live_med = [], [], [], []
-    for t in present:
-        rows = by_type[t]
-        rerank_vals, other_vals, gen_vals = [], [], []
+    # ── 2. Mean response-time split: rerank vs rest (all 167 B1) ─────────────
+    fig, ax = plt.subplots(figsize=(11.4, 5.9))
+    rerank_mean, other_mean, total_mean = [], [], []
+    for _key, _label, _color, rows in b1_groups:
+        rr_vals, other_vals, total_vals = [], [], []
         for r in rows:
-            rr = (r.get("rerank_ms") or 0.0) / 1000.0
-            ret = float(r.get("retrieval_s") or 0.0)
-            live = float(r.get("live_total_s") or 0.0)
-            rerank_vals.append(min(rr, ret))
-            other_vals.append(max(0.0, ret - rr))
-            gen_vals.append(max(0.0, live - ret))
-        rerank_med.append(statistics.median(rerank_vals))
-        other_med.append(statistics.median(other_vals))
-        gen_med.append(statistics.median(gen_vals))
-        live_med.append(statistics.median([r["live_total_s"] for r in rows]))
-    y = np.arange(len(present))
-    left = np.zeros(len(present))
+            total = float(r["elapsed_s"])
+            rr = min(total, (r.get("rerank_ms") or 0.0) / 1000.0)
+            rr_vals.append(rr)
+            other_vals.append(max(0.0, total - rr))
+            total_vals.append(total)
+        rerank_mean.append(float(np.mean(rr_vals)))
+        other_mean.append(float(np.mean(other_vals)))
+        total_mean.append(float(np.mean(total_vals)))
+    y = np.arange(len(b1_groups))
+    left = np.zeros(len(b1_groups))
     for vals, color, label in [
-        (rerank_med, ORANGE, "rerank (ONNX/int8)"),
-        (other_med, LIGHT_BLUE, "جستجو/فشرده‌سازی پرسش"),
-        (gen_med, GREEN, "تولید پاسخ (LLM و شبکه)"),
+        (rerank_mean, ORANGE, "rerank (ONNX/int8)"),
+        (other_mean, LIGHT_BLUE, "سایر مراحل (جستجو، فشرده‌سازی، تولید پاسخ و شبکه)"),
     ]:
-        bars = ax.barh(y, vals, left=left, height=0.58, color=color, edgecolor="white", label=label, zorder=2)
-        for i, (val, start) in enumerate(zip(vals, left)):
-            if val >= 0.8:
+        vals_arr = np.asarray(vals)
+        ax.barh(y, vals_arr, left=left, height=0.56, color=color,
+                edgecolor="white", label=label, zorder=3)
+        for i, (val, start) in enumerate(zip(vals_arr, left)):
+            if val >= 0.9:
                 ax.text(start + val / 2, y[i], f"{val:.1f}", ha="center", va="center",
-                        fontsize=7.8, color="white" if color in (ORANGE, GREEN) else DARK)
-        left = left + np.asarray(vals)
-    for i, total in enumerate(live_med):
-        ax.text(left[i] + 0.35, y[i], f"کل: {total:.1f}s", va="center", fontsize=8.7, color=DARK)
+                        fontsize=7.8, color="white" if color == ORANGE else DARK)
+        left = left + vals_arr
+    for i, total in enumerate(total_mean):
+        ax.text(left[i] + 0.35, y[i], f"میانگین کل: {total:.1f}s",
+                va="center", fontsize=8.5, color=DARK)
     ax.set_yticks(y)
-    ax.set_yticklabels([TYPE_LABELS[t] for t in present], fontsize=10)
+    ax.set_yticklabels([g[1] for g in b1_groups], fontsize=9.5)
     ax.invert_yaxis()
-    ax.set_xlabel("زمان (ثانیه)")
-    ax.set_title("ترکیب زمان پاسخ: rerank، سایر مراحل بازیابی و تولید پاسخ", fontsize=12.5, pad=10)
-    ax.set_xlim(0, max(left) * 1.25)
+    ax.set_xlabel("میانگین زمان پاسخ زنده (ثانیه)")
+    ax.set_title(
+        f"سهم rerank از میانگین زمان پاسخ زنده در {n_total} پرسش B1",
+        fontsize=12.3, pad=10,
+    )
+    ax.set_xlim(0, max(total_mean) * 1.42)
     style_axes(ax, grid_axis="x")
-    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.13), ncol=3, frameon=False, fontsize=8.5)
-    fig.text(0.5, -0.22, "مقادیر میانهٔ نمونه‌ها؛ «سایر بازیابی» = زمان کل بازیابی منهای rerank؛ «تولید پاسخ» = زمان زنده منهای زمان بازیابی (تقریبی).",
-             ha="center", fontsize=8.3, color="#555555")
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.13), ncol=2, frameon=False, fontsize=8.4)
+    fig.text(
+        0.5, -0.22,
+        "مقادیر میانگین کل ۱۶۷ پرسش؛ «سایر مراحل» = زمان زنده منهای rerank (شامل جستجو، فشرده‌سازی، "
+        "تولید پاسخ LLM و سربارهٔ شبکه) و از روی زمان‌های اندازه‌گیری‌شدهٔ همان پرسش‌ها محاسبه شده است.",
+        ha="center", fontsize=8.1, color="#555555",
+    )
     save(fig, "fig_6_10_response_time_components")
 
     # ── 3. ONNX /rerank duration on all 147 B1 positives by type ────────────

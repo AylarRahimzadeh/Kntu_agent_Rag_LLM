@@ -1,0 +1,167 @@
+{"id": "q001", "category": "factual", "table_based": false, "relevant": true, "question": "شرایط واحدی و معدلی لازم برای تغییر رشتهٔ داخلی چیست؟"}
+{"id": "q002", "category": "factual", "table_based": false, "relevant": true, "question": "یک دانشجو در کل دورهٔ تحصیل چند بار اجازهٔ عوض‌کردن رشته را دارد؟"}
+{"id": "q003", "category": "numeric", "table_based": false, "relevant": true, "question": "سقف ظرفیت پذیرش متقاضیان تغییر رشته در هر رشته چقدر است؟"}
+{"id": "q004", "category": "multi_hop", "table_based": false, "relevant": true, "question": "در چه بازهٔ زمانی و با چه پیش‌شرط حضوری می‌توان درخواست تغییر رشته داد؟"}
+{"id": "q005", "category": "negative", "table_based": false, "relevant": false, "question": "آیا دانشجوی متقاضی تغییر رشته می‌تواند هزینهٔ معادل‌سازی دروس را قسطی پرداخت کند؟"}
+{"id": "q012", "category": "negative", "table_based": false, "relevant": false, "question": "آیا برای ورود به دورهٔ کهاد آزمون ورودی جداگانه برگزار می‌شود؟"}
+{"id": "q013", "category": "numeric", "table_based": false, "relevant": true, "question": "اگر در یک درس بیش از حد مجاز در کلاس غایب باشم چه اتفاقی می‌افتد؟"}
+{"id": "q014", "category": "factual", "table_based": false, "relevant": true, "question": "اگر در جلسهٔ امتحان تلفن همراه همراهم باشد چه می‌شود؟"}
+{"id": "q015", "category": "numeric", "table_based": false, "relevant": true, "question": "در صورت اثبات تقلب در امتحان چه نمره‌ای ثبت می‌شود؟"}
+{"id": "q016", "category": "numeric", "table_based": false, "relevant": true, "question": "حذف پزشکی در طول تحصیل حداکثر چند بار مجاز است؟"}
+{"id": "q017", "category": "factual", "table_based": false, "relevant": true, "question": "کدام بیماری‌های جزئی برای حذف پزشکی پذیرفته نمی‌شوند؟"}
+{"id": "q018", "category": "multi_hop", "table_based": false, "relevant": true, "question": "در چه صورتی می‌توانم کل ترم را حذف کنم؟"}
+{"id": "q019", "category": "factual", "table_based": false, "relevant": true, "question": "بعد از مرخص‌شدن از بیمارستان، چقدر فرصت دارم مدارک پزشکی را برای حذف پزشکی ارائه دهم؟"}
+{"id": "q020", "category": "numeric", "table_based": false, "relevant": true, "question": "برای استفاده از سهمیهٔ استعداد درخشان در آزمون سراسری چه حدنصاب نمره‌ای لازم است؟"}
+{"id": "q021", "category": "numeric", "table_based": false, "relevant": true, "question": "سازمان سنجش حداکثر چند درصد ظرفیت هر کد محل تحصیل را به این افراد اختصاص می‌دهد؟"}
+{"id": "q022", "category": "factual", "table_based": false, "relevant": true, "question": "تا چه مدت پس از دانش‌آموختگی و چند بار می‌توان از این تسهیلات استفاده کرد؟"}
+{"id": "q023", "category": "conditional", "table_based": false, "relevant": true, "question": "چطور می‌توانم به‌عنوان استعداد درخشان وارد مقطع بالاتر شوم؟"}
+{"id": "q024", "category": "factual", "table_based": false, "relevant": true, "question": "دانش‌آموختهٔ رتبهٔ اول دورهٔ کارشناسی پیوسته در چه صورتی برای ورود به ارشد مشمول این تسهیلات است؟"}
+{"id": "q025", "category": "factual", "table_based": false, "relevant": true, "question": "چه کسانی مشمول تسهیلات آموزشی شاهد و ایثارگر هستند؟"}
+{"id": "q026", "category": "factual", "table_based": false, "relevant": true, "question": "دانشجوی شاهد و ایثارگر برای دروس مردودی چند بار از پرداخت هزینه معاف است؟"}
+{"id": "q027", "category": "numeric", "table_based": false, "relevant": true, "question": "به حداکثر سنوات تحصیل دانشجوی شاهد و ایثارگر در دورهٔ کارشناسی پیوسته چند نیمسال اضافه می‌شود؟"}
+{"id": "q028", "category": "numeric", "table_based": false, "relevant": true, "question": "برای دانشجوی جانبازی که به‌دلیل مجروحیت به زمان بیشتری نیاز دارد، مدت امتحان تا چه حد قابل افزایش است؟"}
+{"id": "q029", "category": "numeric", "table_based": false, "relevant": true, "question": "حداکثر چند بار تغییر رشته برای دانشجوی شاهد و ایثارگر امکان‌پذیر است؟"}
+{"id": "q030", "category": "conditional", "table_based": false, "relevant": true, "question": "چه تسهیلات سنواتی برای دانشجوی شاهد و ایثارگر در نظر گرفته شده است؟"}
+{"id": "q031", "category": "negative", "table_based": false, "relevant": false, "question": "آیا این تسهیلات شامل کمک‌هزینهٔ مسکن یا وام ویژهٔ دانشجویان شاهد و ایثارگر هم می‌شود؟"}
+{"id": "q032", "category": "numeric", "table_based": false, "relevant": true, "question": "مجموع واحدهای دورهٔ دکتری چند واحد است و چگونه تقسیم می‌شود؟"}
+{"id": "q033", "category": "numeric", "table_based": false, "relevant": true, "question": "حداقل و حداکثر مدت مجاز تحصیل در دورهٔ دکتری چند نیمسال است؟"}
+{"id": "q034", "category": "factual", "table_based": false, "relevant": true, "question": "آیا دانشجوی دکتری می‌تواند رشته‌اش را تغییر دهد یا به دانشگاه دیگری منتقل شود؟"}
+{"id": "q035", "category": "numeric", "table_based": false, "relevant": true, "question": "حداقل نمرهٔ قبولی هر درس و حداقل میانگین کل لازم در مرحلهٔ آموزشی دکتری چقدر است؟"}
+{"id": "q036", "category": "multi_hop", "table_based": false, "relevant": true, "question": "آزمون جامع دکتری در چه نیمسالی برگزار می‌شود و پیش‌نیاز ورود به آن چیست؟"}
+{"id": "q037", "category": "numeric", "table_based": false, "relevant": true, "question": "برای اخذ مجوز دفاع از رساله چند مقاله لازم است؟"}
+{"id": "q038", "category": "factual", "table_based": false, "relevant": true, "question": "دفاع از طرح پیشنهادی رساله حداکثر تا چه زمانی باید با موفقیت انجام شود؟"}
+{"id": "q039", "category": "factual", "table_based": false, "relevant": true, "question": "ارزیابی رسالهٔ دکتری با درجهٔ «عالی» چه شرایطی دارد؟"}
+{"id": "q040", "category": "factual", "table_based": false, "relevant": true, "question": "اگر استاد راهنما فعالیت‌های یک دانشجوی دکتری را تأیید نکند چه پیامدی دارد؟"}
+{"id": "q041", "category": "multi_hop", "table_based": false, "relevant": true, "question": "در چه مواردی دانشجوی دکتری از ادامهٔ تحصیل محروم می‌شود؟"}
+{"id": "q042", "category": "negative", "table_based": false, "relevant": false, "question": "حداکثر سن مجاز برای ثبت‌نام در دورهٔ دکتری چقدر است؟"}
+{"id": "q043", "category": "numeric", "table_based": false, "relevant": true, "question": "در دورهٔ دکتری پژوهش‌محور، واحدهای آموزشی و پژوهشی چگونه تقسیم می‌شوند؟"}
+{"id": "q044", "category": "factual", "table_based": false, "relevant": true, "question": "آیا دانشجوی دکتری پژوهش‌محور باید در آزمون جامع کتبی شرکت کند؟"}
+{"id": "q045", "category": "multi_hop", "table_based": false, "relevant": true, "question": "تعداد مقالهٔ لازم برای دفاع از رساله در دو شیوهٔ دکتری چه تفاوتی دارد؟"}
+{"id": "q046", "category": "conditional", "table_based": false, "relevant": true, "question": "یک دانشجوی کارشناسی با چه شرایطی می‌تواند دستیار آموزشی شود؟"}
+{"id": "q047", "category": "numeric", "table_based": false, "relevant": true, "question": "حداکثر ساعات قابل پرداخت حق‌الزحمهٔ دستیار آموزشی در یک درس در هر نیمسال چقدر است؟"}
+{"id": "q048", "category": "numeric", "table_based": false, "relevant": true, "question": "نرخ حق‌الزحمهٔ هر ساعت دستیار آموزشی برای مقطع دکتری چقدر است؟"}
+{"id": "q049", "category": "factual", "table_based": false, "relevant": true, "question": "آیا دستیار آموزشی می‌تواند جای استاد سرِ کلاس رسمی درس را بگیرد یا برگه‌های امتحانی را تصحیح کند؟"}
+{"id": "q050", "category": "factual", "table_based": false, "relevant": true, "question": "هر دانشجو در یک نیمسال می‌تواند دستیار چند درس باشد؟"}
+{"id": "q051", "category": "numeric", "table_based": false, "relevant": true, "question": "حداقل و حداکثر واحد مجاز برای ثبت‌نام در یک نیمسال عادی چقدر است؟"}
+{"id": "q052", "category": "conditional", "table_based": false, "relevant": true, "question": "اگر معدل نیمسال قبلم خوب باشد، می‌توانم بیشتر از سقف معمول واحد بردارم؟"}
+{"id": "q053", "category": "numeric", "table_based": false, "relevant": true, "question": "در دورهٔ کارشناسی پیوسته چند نیمسال مشروطی منجر به محرومیت از تحصیل می‌شود؟"}
+{"id": "q054", "category": "numeric", "table_based": false, "relevant": true, "question": "حداقل نمرهٔ قبولی هر درس و حداقل میانگین قابل قبول در هر نیمسال در کارشناسی چقدر است؟"}
+{"id": "q055", "category": "conditional", "table_based": false, "relevant": true, "question": "مدت مجاز تحصیل من چقدر است؟"}
+{"id": "q056", "category": "factual", "table_based": false, "relevant": true, "question": "برای انصراف از تحصیل تا چه مدت فرصت دارم درخواستم را پس بگیرم؟"}
+{"id": "q057", "category": "numeric", "table_based": false, "relevant": true, "question": "مرخصی زایمان چقدر است؟"}
+{"id": "q058", "category": "factual", "table_based": false, "relevant": true, "question": "در حذف اضطراری چند درس می‌توان حذف کرد و با چه محدودیتی؟"}
+{"id": "q059", "category": "factual", "table_based": false, "relevant": true, "question": "برای معادل‌سازی یک درسِ گذرانده‌شده چه شرایطی لازم است؟"}
+{"id": "q060", "category": "numeric", "table_based": false, "relevant": true, "question": "یک دانشجوی کارشناسی پیوسته که منصرف یا محروم شده، با چند واحد و چه معدلی می‌تواند مدرک کاردانی بگیرد؟"}
+{"id": "q061", "category": "conditional", "table_based": false, "relevant": true, "question": "می‌توانم رشته‌ام را عوض کنم؟"}
+{"id": "q062", "category": "negative", "table_based": false, "relevant": false, "question": "شرایط دریافت وام شهریهٔ دانشجویی چیست؟"}
+{"id": "q080", "category": "factual", "table_based": false, "relevant": true, "question": "مرجع تشخیص نوع پروژه (الف یا ب) کیست؟"}
+{"id": "q081", "category": "numeric", "table_based": false, "relevant": true, "question": "سقف تسهیلات پروژهٔ کارشناسی ارشد نوع الف و پروژهٔ دکتری نوع ب چقدر است؟"}
+{"id": "q082", "category": "factual", "table_based": false, "relevant": true, "question": "تسهیلات پروژه‌های کارشناسی ارشد از چه منبعی پرداخت می‌شود؟"}
+{"id": "q083", "category": "conditional", "table_based": false, "relevant": true, "question": "لیست دانشجویان متقاضی تسهیلات پروژه در چه زمانی جمع‌بندی و ارسال می‌شود؟"}
+{"id": "q084", "category": "conditional", "table_based": false, "relevant": true, "question": "اگر هم‌پوشانی پایان‌نامه در همانندجویی بیشتر از ۲۰٪ باشد چه اقدامی لازم است؟"}
+{"id": "q085", "category": "factual", "table_based": false, "relevant": true, "question": "صورت‌جلسهٔ دفاع را چه کسی تنظیم و به نمایندهٔ تحصیلات تکمیلی ارائه می‌کند؟"}
+{"id": "q086", "category": "factual", "table_based": false, "relevant": true, "question": "ثبت نمره در سامانهٔ گلستان و بارگذاری گواهی تأیید ایرانداک برای دانش‌آموختگی توسط چه کسانی انجام می‌شود؟"}
+{"id": "q087", "category": "numeric", "table_based": false, "relevant": true, "question": "دانشجوی کارشناسی برای انتخاب درس پروژه باید چند واحد از دروس دوره را گذرانده باشد؟"}
+{"id": "q088", "category": "numeric", "table_based": false, "relevant": true, "question": "مدت انجام پروژهٔ کارشناسی چقدر است و آیا قابل تمدید است؟"}
+{"id": "q089", "category": "numeric", "table_based": false, "relevant": true, "question": "حداکثر تعداد نفرات برای تعریف پروژهٔ ساخت به‌صورت اشتراکی چقدر است؟"}
+{"id": "q090", "category": "conditional", "table_based": false, "relevant": true, "question": "اگر دانشجو واحد پروژه را در نیمسال اول انتخاب کند و برای نیمسال بعد تمدید نکند، آخرین مهلت دفاع چه زمانی است؟"}
+{"id": "q091", "category": "numeric", "table_based": false, "relevant": true, "question": "سقف تعداد دانشجویان پروژهٔ کارشناسی برای هر عضو هیئت علمی چقدر است؟"}
+{"id": "q092", "category": "numeric", "table_based": false, "relevant": true, "question": "ملاک ارزشیابی پروژهٔ کارشناسی از چه بازه‌ای است و نمرهٔ قبولی چند است؟"}
+{"id": "q093", "category": "numeric", "table_based": false, "relevant": true, "question": "درس مدارهای الکتریکی ۱ چند واحد است و پیش‌نیاز آن چیست؟"}
+{"id": "q094", "category": "numeric", "table_based": false, "relevant": true, "question": "درس مدارهای الکتریکی ۲ چند واحد است و پیش‌نیاز آن چیست؟"}
+{"id": "q095", "category": "numeric", "table_based": false, "relevant": true, "question": "درس الکترومغناطیس چند واحد است و چه پیش‌نیازهایی دارد؟"}
+{"id": "q096", "category": "numeric", "table_based": false, "relevant": true, "question": "درس احتمال مهندسی چند واحد است و پیش‌نیاز آن چیست؟"}
+{"id": "q097", "category": "numeric", "table_based": false, "relevant": true, "question": "درس ریاضیات مهندسی چند واحد است و چه پیش‌نیازهایی دارد؟"}
+{"id": "q098", "category": "numeric", "table_based": false, "relevant": true, "question": "تعداد ساعت درس مدارهای الکتریکی ۱ چقدر است؟"}
+{"id": "q099", "category": "numeric", "table_based": false, "relevant": true, "question": "در گرایش الکترونیک، جمع واحدهای دروس پایه چقدر است؟"}
+{"id": "q100", "category": "numeric", "table_based": false, "relevant": true, "question": "درس الکترونیک ۳ در گرایش الکترونیک چند واحد است؟"}
+{"id": "q101", "category": "numeric", "table_based": false, "relevant": true, "question": "جمع واحدهای دروس تخصصی اختیاری در گرایش الکترونیک چقدر است؟"}
+{"id": "q102", "category": "numeric", "table_based": false, "relevant": true, "question": "در گرایش سیستم‌های دیجیتال، جمع واحدهای دروس عمومی چقدر است؟"}
+{"id": "q103", "category": "numeric", "table_based": false, "relevant": true, "question": "درس مدارهای الکتریکی ۱ در گرایش سیستم‌های دیجیتال چند واحد است؟"}
+{"id": "q104", "category": "numeric", "table_based": false, "relevant": true, "question": "جمع واحدهای پروژه در گرایش سیستم‌های دیجیتال چقدر است؟"}
+{"id": "q105", "category": "numeric", "table_based": false, "relevant": true, "question": "در گرایش قدرت، جمع واحدهای دروس پایه چقدر است؟"}
+{"id": "q106", "category": "numeric", "table_based": false, "relevant": true, "question": "درس تاسیسات الکتریکی در گرایش قدرت چند واحد است؟"}
+{"id": "q107", "category": "numeric", "table_based": false, "relevant": true, "question": "جمع واحدهای دروس تخصصی اختیاری در گرایش قدرت چقدر است؟"}
+{"id": "q108", "category": "numeric", "table_based": false, "relevant": true, "question": "در گرایش کنترل، جمع واحدهای دروس تخصصی الزامی (مختص هر بسته) چقدر است؟"}
+{"id": "q109", "category": "numeric", "table_based": false, "relevant": true, "question": "درس سیستم‌های کنترل مدرن در گرایش کنترل چند واحد است؟"}
+{"id": "q110", "category": "numeric", "table_based": false, "relevant": true, "question": "جمع واحدهای دروس تخصصی اختیاری در گرایش کنترل چقدر است؟"}
+{"id": "q111", "category": "numeric", "table_based": false, "relevant": true, "question": "در گرایش مخابرات، درس مخابرات دیجیتال چند واحد است؟"}
+{"id": "q112", "category": "numeric", "table_based": false, "relevant": true, "question": "درس پردازش سیگنال‌های دیجیتال در گرایش مخابرات چند واحد است؟"}
+{"id": "q113", "category": "numeric", "table_based": false, "relevant": true, "question": "جمع واحدهای دروس پایه در گرایش مخابرات چقدر است؟"}
+{"id": "q114", "category": "numeric", "table_based": false, "relevant": true, "question": "در گرایش بیوالکتریک، درس مبانی بیوالکترونیک چند واحد است؟"}
+{"id": "q115", "category": "numeric", "table_based": false, "relevant": true, "question": "درس فیزیولوژی ۱ در گرایش بیوالکتریک چند واحد است؟"}
+{"id": "q116", "category": "numeric", "table_based": false, "relevant": true, "question": "جمع واحدهای دروس تخصصی الزامی (مختص هر بسته) در گرایش بیوالکتریک چقدر است؟"}
+{"id": "q117", "category": "conditional", "table_based": false, "relevant": true, "question": "طبق برنامهٔ پیشنهادی، درس پروژه در چه نیمسالی و با گذراندن چند واحد قابل اخذ است؟"}
+{"id": "q118", "category": "factual", "table_based": false, "relevant": true, "question": "پیش‌نیاز درس مدارهای الکتریکی ۱ چیست؟"}
+{"id": "q119", "category": "numeric", "table_based": false, "relevant": true, "question": "جمع کل واحدهای لازم برای فارغ‌التحصیلی در برنامهٔ پیشنهادی چند واحد است؟"}
+{"id": "q120", "category": "numeric", "table_based": false, "relevant": true, "question": "درس اندیشه اسلامی ۱ چند واحد است و کد آن چیست؟"}
+{"id": "q121", "category": "numeric", "table_based": false, "relevant": true, "question": "جمع واحدهای دروس عمومی چقدر است؟"}
+{"id": "q122", "category": "numeric", "table_based": false, "relevant": true, "question": "کد درس زبان فارسی چیست و چند واحد است؟"}
+{"id": "q125", "category": "negative", "table_based": false, "relevant": false, "question": "شمارهٔ تماس دفتر آموزش دانشکدهٔ مهندسی برق چند است؟"}
+{"id": "q126", "category": "negative", "table_based": false, "relevant": false, "question": "شهریهٔ دورهٔ کهاد برای نیمسال آینده چقدر است؟"}
+{"id": "q127", "category": "negative", "table_based": false, "relevant": false, "question": "ظرفیت پذیرش دورهٔ دکتری برای سال ۱۴۰۶ چند نفر است؟"}
+{"id": "b1v2-neg-001", "category": "negative", "table_based": false, "relevant": false, "question": "آیین‌نامه اجرایی دوره دکتری، حداکثر تعداد دانشجویانی که هر استاد راهنما می‌تواند هم‌زمان راهنمایی کند را مشخص کرده است؟"}
+{"id": "b1v2-neg-002", "category": "negative", "table_based": false, "relevant": false, "question": "آیا شیوه‌نامه اجرایی آموزش، مبلغ یا فرمول دقیق هزینه اخذ مجدد یک درس برای دانشجوی مشمول آموزش رایگان را مشخص کرده است؟"}
+{"id": "b1v2-neg-003", "category": "negative", "table_based": false, "relevant": false, "question": "آیا دستورالعمل اجرایی امتحانات، نوع دقیق مجازات انضباطی کمیته انضباطی برای دانشجوی متقلب (مانند اخراج یا تعلیق) را مشخص کرده است؟"}
+{"id": "b1v2-neg-004", "category": "negative", "table_based": false, "relevant": false, "question": "آیا هیچ‌یک از اسناد بررسی‌شده، امکان دریافت هم‌زمان تسهیلات استعداد درخشان و تسهیلات شاهد و ایثارگر توسط یک دانشجوی واحد را مشخص کرده است؟"}
+{"id": "b1v2-neg-005", "category": "negative", "table_based": false, "relevant": false, "question": "آیا در هیچ‌یک از اسناد بررسی‌شده، حداکثر تعداد صفحات مجاز رساله دکتری یا پایان‌نامه کارشناسی ارشد مشخص شده است؟"}
+{"id": "b1v2-neg-006", "category": "negative", "table_based": false, "relevant": false, "question": "آیا سقفی برای تعداد دانشجویانی که هر عضو هیئت علمی می‌تواند هم‌زمان به‌عنوان دستیار آموزشی داشته باشد، در شیوه‌نامه دستیار آموزشی ذکر شده است؟"}
+{"id": "b1v2-neg-007", "category": "negative", "table_based": false, "relevant": false, "question": "آیا مبلغ دقیق شهریه هر واحد درسی دوره‌های کهاد (برحسب ریال) در آیین‌نامه دوره‌های کهاد مشخص شده است؟"}
+{"id": "b1v2-neg-008", "category": "negative", "table_based": false, "relevant": false, "question": "آیا حداقل معدل ورود به دوره دکترای پژوهش‌محور در الحاقیه مربوط به آن مشخص شده است؟"}
+{"id": "b1v2-neg-009", "category": "negative", "table_based": false, "relevant": false, "question": "آیا مبلغ دقیق شهریه دانشجوی «شهریه‌پرداز» در شیوه‌نامه عمومی آموزش ذکر شده است؟"}
+{"id": "b1v2-neg-010", "category": "negative", "table_based": false, "relevant": false, "question": "آیا الحاقیه دستورالعمل اجرایی دوره دکتری پژوهش‌محور، امکان اخذ درس به‌صورت میهمان در دانشگاه دیگر را برای دانشجویان این دوره مشخص کرده است؟"}
+{"id": "b1v2-neg-011", "category": "negative", "table_based": false, "relevant": false, "question": "آیا آیین‌نامه پذیرش استعداد درخشان مشخص کرده است که آیا یک داوطلب واجد شرایط می‌تواند هم‌زمان از بیش از یک ردیف پذیرش ویژه (مثلاً هم مدال المپیاد و هم رتبه اول دوره کاردانی) بهره‌مند شود؟"}
+{"id": "b1v2-neg-012", "category": "negative", "table_based": false, "relevant": false, "question": "آیا حداکثر تعداد صفحات مجاز طرح پیشنهادی رساله (پروپوزال) دکتری در آیین‌نامه اجرایی دکتری مشخص شده است؟"}
+{"id": "b1v2-multi-001", "category": "multi_hop", "table_based": false, "relevant": true, "question": "تشخیص موجه بودن غیبت دانشجو در جلسه امتحان به دلیل مشکلات پزشکی بر عهده چه کسی است و در سیستم آموزشی چگونه ثبت می‌شود؟"}
+{"id": "b1v2-multi-002", "category": "multi_hop", "table_based": false, "relevant": true, "question": "حذف پزشکی یک یا چند درس با چه شرایطی و با تصویب چه شورایی امکان‌پذیر است؟"}
+{"id": "b1v2-multi-003", "category": "multi_hop", "table_based": false, "relevant": true, "question": "تعداد واحدهای جبرانی برای دوره کارشناسی پیوسته حداکثر چند واحد است و چه تأثیری بر سنوات و شهریه دارد؟"}
+{"id": "b1v2-multi-004", "category": "multi_hop", "table_based": false, "relevant": true, "question": "چه دو دسته از دانشجویان دکتری، طبق دو سند مقرراتی جداگانه، از گذراندن آزمون جامع کتبی معاف‌اند؟"}
+{"id": "b1v2-multi-005", "category": "multi_hop", "table_based": false, "relevant": true, "question": "طول مدت مجاز تحصیل در دوره دکترای عادی (آموزشی-پژوهشی) با دوره دکترای پژوهش‌محور چه تفاوتی دارد؟"}
+{"id": "b1v2-multi-006", "category": "multi_hop", "table_based": false, "relevant": true, "question": "در دوره دکترای عادی و دوره دکترای پژوهش‌محور، از ۳۶ واحد کل، چند واحد آموزشی و چند واحد پژوهشی است؟"}
+{"id": "b1v2-multi-007", "category": "multi_hop", "table_based": false, "relevant": true, "question": "دانشجوی عادی در طول دوره تحصیلی چند بار مجاز به تغییر رشته است، و این تعداد برای دانشجوی شاهد و ایثارگر چه تفاوتی دارد؟"}
+{"id": "b1v2-multi-008", "category": "multi_hop", "table_based": false, "relevant": true, "question": "گذراندن دروس جبرانی چقدر به سنوات دکتری اضافه می‌کند، و چند نیم‌سال مشروطی متوالی در کارشناسی پیوسته باعث محرومیت می‌شود؟"}
+{"id": "b1v2-multi-009", "category": "multi_hop", "table_based": false, "relevant": true, "question": "دانشجو چند روز فرصت اعتراض به نمره ثبت‌شده دارد، و مدرس چند روز فرصت بازبینی اوراق و پاسخ به اعتراضات در مقطع کارشناسی دارد؟"}
+{"id": "b1v2-multi-010", "category": "multi_hop", "table_based": false, "relevant": true, "question": "دانشجوی عادی چند ماه فرصت دارد درخواست انصراف خود را پس بگیرد، و این مهلت برای دانشجوی دکتری چه تفاوتی دارد؟"}
+{"id": "b1v2-multi-011", "category": "multi_hop", "table_based": false, "relevant": true, "question": "بیشترین سقف افزایش سنوات به‌دلیل شرایط خاص، بین دانشجوی عادی کارشناسی پیوسته و دانشجوی شاهد و ایثارگر همان مقطع چند نیم‌سال تفاوت دارد؟"}
+{"id": "b1v2-multi-012", "category": "multi_hop", "table_based": false, "relevant": true, "question": "معیار پذیرش دانشجوی استعداد درخشان برای ورود به مقطع بالاتر (حدنصاب حداقل ۹۰٪ نمره آخرین پذیرفته‌شده) با معیار پذیرش دانشجوی شاهد و ایثارگر دکتری (حداقل ۷۰٪ نمره آخرین پذیرفته‌شده) چه تفاوتی دارد؟"}
+{"id": "b1v2-multi-013", "category": "multi_hop", "table_based": false, "relevant": true, "question": "مهلت اعلام نتیجه آزمون جامع دکتری (۲ هفته) با مهلت اعلام نتیجه دفاع از طرح پیشنهادی رساله (۲ هفته) چگونه مقایسه می‌شود؟"}
+{"id": "b1v2-time-001", "category": "numeric", "table_based": false, "relevant": true, "question": "قرارداد دستیار آموزشی با دانشجو برای چه مدتی منعقد می‌شود؟"}
+{"id": "b1v2-time-002", "category": "numeric", "table_based": false, "relevant": true, "question": "مدت قرارداد دستیار آموزشی در هر نیم‌سال تحصیلی چند ماه است؟"}
+{"id": "b1v2-time-003", "category": "numeric", "table_based": false, "relevant": true, "question": "حداقل و حداکثر مدت مجاز سنوات تحصیل در دوره دکترای پژوهش‌محور چقدر است؟"}
+{"id": "b1v2-time-004", "category": "numeric", "table_based": false, "relevant": true, "question": "دانشجویان غیرایرانی دوره دکتری باید ۶ واحد درسی خود را حداکثر تا پایان چه نیم‌سالی بگذرانند؟"}
+{"id": "b1v2-time-005", "category": "numeric", "table_based": false, "relevant": true, "question": "نتیجه آزمون جامع دکتری حداکثر ظرف چند مدت باید به دانشجو اعلام شود؟"}
+{"id": "b1v2-time-006", "category": "numeric", "table_based": false, "relevant": true, "question": "دانشجوی دکتری باید طرح پیشنهادی رساله خود را حداقل چقدر پیش از جلسه ارزیابی در اختیار هیأت داوران قرار دهد؟"}
+{"id": "b1v2-time-007", "category": "numeric", "table_based": false, "relevant": true, "question": "پس از قطعیت‌یافتن «قبول مشروط» دفاع از طرح پیشنهادی رساله، نتیجه آن حداکثر ظرف چه مدتی به مدیریت تحصیلات تکمیلی دانشگاه اعلام می‌شود؟"}
+{"id": "b1v2-time-008", "category": "multi_hop", "table_based": false, "relevant": true, "question": "طول مدت تحصیل دانشجوی دکتری تا زمان شروع مرحله پژوهشی چند ترم است و اگر در این مدت دفاع از طرح پیشنهادی موفق نشود، چه امکانی دارد؟"}
+{"id": "b1v2-time-009", "category": "multi_hop", "table_based": false, "relevant": true, "question": "نسخه‌های رساله دکتری باید حداقل چقدر قبل از جلسه دفاع در اختیار هیأت داوران قرار گیرد و چه پیش‌نیازی دیگری لازم است؟"}
+{"id": "b1v2-time-010", "category": "factual", "table_based": false, "relevant": true, "question": "تاریخ دانش‌آموختگی دانشجوی دکتری چه روزی محسوب می‌شود؟"}
+{"id": "b1v2-time-011", "category": "factual", "table_based": false, "relevant": true, "question": "درخواست انصراف از تحصیل پس از سپری‌شدن دو ماه از تاریخ درخواست، در چه شورایی بررسی و تصویب می‌شود؟"}
+{"id": "b1v2-time-012", "category": "factual", "table_based": false, "relevant": true, "question": "اگر دانشجو در نیم‌سالی هیچ واحدی انتخاب نکند، این وضعیت چگونه تلقی می‌شود؟"}
+{"id": "b1v2-time-013", "category": "numeric", "table_based": false, "relevant": true, "question": "دانشجویان پس از ثبت نمره توسط استاد درس، حداکثر ظرف چند روز می‌توانند به نمره خود اعتراض کنند؟"}
+{"id": "b1v2-time-014", "category": "numeric", "table_based": false, "relevant": true, "question": "شهریه افزایش سنوات تحصیلی از چه نیم‌سالی طبق تعرفه هیأت امنا از دانشجویان مشمول آموزش رایگان دریافت می‌شود؟"}
+{"id": "b1v2-time-015", "category": "numeric", "table_based": false, "relevant": true, "question": "حداقل مدت مجاز برای دانش‌آموختگی در دوره کارشناسی پیوسته چند نیم‌سال تحصیلی است؟"}
+{"id": "b1v2-time-016", "category": "factual", "table_based": false, "relevant": true, "question": "درس پروژه کارشناسی در صورت عدم اتمام تا پایان نیم‌سال بعدی چه نمره‌ای می‌گیرد؟"}
+{"id": "b1v2-time-017", "category": "numeric", "table_based": false, "relevant": true, "question": "دانشجو در شرایط خاص با گذراندن حداکثر چند واحد درسی می‌تواند آن واحدها را در بازه تابستان اخذ کند؟"}
+{"id": "b1v2-time-018", "category": "numeric", "table_based": false, "relevant": true, "question": "دانشجوی دوره کاردانی ناپیوسته و کارشناسی پیوسته با رعایت سنوات مجاز، حداکثر چند نیم‌سال می‌تواند از مرخصی تحصیلی با احتساب در سنوات استفاده کند؟"}
+{"id": "b1v2-time-019", "category": "numeric", "table_based": false, "relevant": true, "question": "وقفه تحصیلی دانشجوی شاهد و ایثارگر به‌دلیل معالجات پزشکی صدمات جنگ حداکثر تا چند نیم‌سال می‌تواند باشد و آیا امکان ادامه تحصیل دارد؟"}
+{"id": "b1v2-time-020", "category": "factual", "table_based": false, "relevant": true, "question": "مهلت زمانی اعلام نمرات نهایی دروس و رسیدگی به اعتراض دانشجویان دکتری در هر نیم‌سال توسط چه مرجعی تعیین می‌شود؟"}
+{"id": "b1v2-table-001", "category": "numeric", "table_based": true, "relevant": true, "question": "درس «ریاضی ۱» در برنامه پیشنهادی دروس مشترک چند واحد است؟"}
+{"id": "b1v2-table-002", "category": "numeric", "table_based": true, "relevant": true, "question": "درس «مدارهای الکتریکی ۱» در چه نیم‌سالی پیشنهاد شده و چند واحد است؟"}
+{"id": "b1v2-table-003", "category": "numeric", "table_based": true, "relevant": true, "question": "پیش‌نیاز درس «معادلات دیفرانسیل» چیست؟"}
+{"id": "b1v2-table-004", "category": "numeric", "table_based": true, "relevant": true, "question": "هم‌نیاز درس «مدارهای الکتریکی ۱» چیست؟"}
+{"id": "b1v2-table-005", "category": "numeric", "table_based": true, "relevant": true, "question": "درس «تربیت بدنی ۱» چند واحد است؟"}
+{"id": "b1v2-table-006", "category": "numeric", "table_based": true, "relevant": true, "question": "درس «الکترونیک ۳» در گرایش الکترونیک چند واحد است؟"}
+{"id": "b1v2-table-007", "category": "numeric", "table_based": true, "relevant": true, "question": "درس «آز الکترونیک ۳» چند واحد است؟"}
+{"id": "b1v2-table-008", "category": "numeric", "table_based": true, "relevant": true, "question": "درس «مدارهای مجتمع CMOS» در گرایش الکترونیک چند واحد است؟"}
+{"id": "b1v2-table-009", "category": "numeric", "table_based": true, "relevant": true, "question": "درس «پروژه» در گرایش الکترونیک چند واحد است؟"}
+{"id": "b1v2-table-010", "category": "numeric", "table_based": true, "relevant": true, "question": "درس «کارآموزی» در گرایش الکترونیک چند واحد است؟"}
+{"id": "b1v2-table-011", "category": "numeric", "table_based": true, "relevant": true, "question": "جمع واحدهای دروس عمومی در برنامه گرایش سیستم‌های دیجیتال چند واحد است؟"}
+{"id": "b1v2-table-012", "category": "numeric", "table_based": true, "relevant": true, "question": "جمع واحدهای دروس تخصصی الزامی مشترک در این برنامه چند واحد است؟"}
+{"id": "b1v2-table-013", "category": "numeric", "table_based": true, "relevant": true, "question": "جمع واحدهای دروس تخصصی الزامی مختص هر بسته چند واحد است؟"}
+{"id": "b1v2-table-014", "category": "numeric", "table_based": true, "relevant": true, "question": "جمع واحدهای دروس تخصصی اختیاری چند واحد است؟"}
+{"id": "b1v2-table-015", "category": "numeric", "table_based": true, "relevant": true, "question": "درس «میدان‌ها و امواج» در گرایش مخابرات چند واحد است؟"}
+{"id": "b1v2-table-016", "category": "numeric", "table_based": true, "relevant": true, "question": "درس «مخابرات دیجیتال» چند واحد است؟"}
+{"id": "b1v2-table-017", "category": "numeric", "table_based": true, "relevant": true, "question": "درس «آز مخابرات دیجیتال» چند واحد است؟"}
+{"id": "b1v2-table-018", "category": "numeric", "table_based": true, "relevant": true, "question": "درس «فیزیولوژی ۱» در گرایش بیوالکتریک چند واحد است؟"}
+{"id": "b1v2-table-019", "category": "numeric", "table_based": true, "relevant": true, "question": "درس «مبانی بیوالکترونیک» چند واحد است؟"}
+{"id": "b1v2-table-020", "category": "numeric", "table_based": true, "relevant": true, "question": "درس «تجهیزات عمومی بیمارستانی» چند واحد است؟"}

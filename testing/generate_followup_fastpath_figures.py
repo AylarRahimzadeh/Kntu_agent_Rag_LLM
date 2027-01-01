@@ -199,8 +199,9 @@ add_arrow(ax, (85, 38.5), (72, 18.8), connectionstyle="arc3,rad=-0.08")
 
 ax.text(
     50, 3.2,
-    "نتیجه بر ۳۱ سناریوی مثبت چندنوبتی: doc_hit@4 از ۸۰٫۶۵٪ به ۸۳٫۸۷٪ و میانگین زمان بازیابی از ۱۳٫۰۵s به ۱۰٫۳۸s؛\n"
-    "میانهٔ زمان پاسخ زندهٔ ادامه‌دار وابسته از ۲۱٫۹۸s به ۸٫۱۴s کاهش یافت.",
+    "ارزیابی کامل روی ۳۱ سناریوی مثبت چندنوبتی: doc_hit@4 از ۸۰٫۶۵٪ به ۸۳٫۸۷٪، strict@4 بدون تغییر، "
+    "و میانگین زمان بازیابی از ۱۳٫۰۵s به ۱۰٫۳۸s؛\n"
+    "بدون افت کیفیت (۳۰ سناریو ثابت یا بهتر، ۱ سناریو بهبود یافته)؛ فلگ‌ها قابل rollback هستند.",
     ha="center", va="center", fontsize=8.4, color="#37474f",
     bbox=dict(boxstyle="round,pad=0.55", facecolor="#f7fafc", edgecolor="#cfd8dc"),
 )
@@ -208,91 +209,88 @@ fig.suptitle("معماری fast-path برای پرسش‌های ادامه‌د�
 save(fig, "fig_6_12_followup_fastpath_diagram")
 
 
-# ── 2. Optimization-stage trend + component decomposition ────────────────────
-# pre-fastpath component means (dependent follow-ups)
-pre_total_mean = statistics.mean(r["live_total_s"] for r in dep_pre_rows)
-pre_ret_mean = statistics.mean(r["retrieval_s"] for r in dep_pre_rows)
-pre_rr_mean = statistics.mean((r.get("rerank_ms") or 0) / 1000.0 for r in dep_pre_rows)
-pre_other_mean = max(0.0, pre_ret_mean - pre_rr_mean)
-pre_gen_mean = statistics.mean(
-    max(0.0, float(r["live_total_s"]) - float(r["retrieval_s"])) for r in dep_pre_rows
+# ── 2. Optimization-stage trend + retrieval component decomposition (n=31) ───
+base_rows = ab_final["baseline"]["rows"]
+final_rows = ab_final["fastpath2"]["rows"]
+base_sum = ab_final["baseline"]["summary"]
+final_sum = ab_final["fastpath2"]["summary"]
+agg_sum = ab_v1["fastpath"]["summary"]
+
+base_total_mean = statistics.mean(float(r["elapsed_s"]) for r in base_rows)
+final_total_mean = statistics.mean(float(r["elapsed_s"]) for r in final_rows)
+base_rr_mean = statistics.mean((r.get("rerank_ms") or 0) / 1000.0 for r in base_rows)
+final_rr_mean = statistics.mean((r.get("rerank_ms") or 0) / 1000.0 for r in final_rows)
+base_other_mean = statistics.mean(
+    max(0.0, float(r["elapsed_s"]) - (r.get("rerank_ms") or 0) / 1000.0) for r in base_rows
 )
-# after fast-path component means (paired live totals + direct retrieval components)
-after_live_by_id = {r["id"]: float(r["elapsed_s"]) for r in dep_after_rows}
-after_total_mean = statistics.mean(after_live_by_id.values())
-after_ret_mean = statistics.mean(float(r["retrieval_s"]) for r in fast_comp)
-after_rr_mean = statistics.mean(float(r.get("rerank_ms") or 0) / 1000.0 for r in fast_comp)
-after_other_mean = max(0.0, after_ret_mean - after_rr_mean)
-after_gen_mean = statistics.mean(
-    max(0.0, after_live_by_id[r["id"]] - float(r["retrieval_s"])) for r in fast_comp
+final_other_mean = statistics.mean(
+    max(0.0, float(r["elapsed_s"]) - (r.get("rerank_ms") or 0) / 1000.0) for r in final_rows
 )
 
-fig, axes = plt.subplots(1, 2, figsize=(13.4, 5.6), gridspec_kw={"width_ratios": [1, 1.15]})
+fig, axes = plt.subplots(1, 2, figsize=(13.4, 5.6), gridspec_kw={"width_ratios": [1.05, 1]})
 ax = axes[0]
-stages = [BASELINE_DEP_LABEL, PRE_DEP_LABEL, FINAL_DEP_LABEL]
-medians = [BASELINE_DEP_MEDIAN, pre_total_median, after_total_median]
-colors = ["#90a4ae", BLUE, GREEN]
-y = np.arange(len(stages))
-bars = ax.barh(y, medians, height=0.50, color=colors, edgecolor="white", zorder=3)
-for bar, val in zip(bars, medians):
-    ax.text(val * 1.12, bar.get_y() + bar.get_height() / 2,
-            f"{val:.1f}s", va="center", fontsize=9.5, color=DARK, fontweight="bold")
+stages = [
+    "خط پایه (dual-arm)",
+    "fast-path تهاجمی (ردشده)",
+    "fast-path نهایی (انتخابی)",
+]
+means = [base_sum["mean_elapsed_s"], agg_sum["mean_elapsed_s"], final_sum["mean_elapsed_s"]]
+doc_hits = [base_sum["doc_hit"] * 100, agg_sum["doc_hit"] * 100, final_sum["doc_hit"] * 100]
+colors = [GRAY, "#f2c6a0", GREEN]
+y = np.arange(3)
+bars = ax.barh(y, means, height=0.50, color=colors, edgecolor="white", zorder=3)
+for i, (bar, val, doc) in enumerate(zip(bars, means, doc_hits)):
+    ax.text(val + 0.25, bar.get_y() + bar.get_height() / 2,
+            f"{val:.2f}s  |  doc_hit {doc:.2f}٪", va="center", fontsize=8.8,
+            color=DARK, fontweight="bold")
 ax.set_yticks(y)
 ax.set_yticklabels(stages, fontsize=9)
 ax.invert_yaxis()
-ax.set_xscale("log")
-ax.set_xlim(5, 260)
-ax.set_xlabel("میانهٔ زمان پاسخ زنده (ثانیه، مقیاس لگاریتمی)")
-ax.set_title("روند کاهش زمان پاسخ ادامه‌دار وابسته", fontsize=11, pad=10)
+ax.set_xlim(0, 22.0)
+ax.set_xlabel("میانگین زمان بازیابی (ثانیه، n=۳۱ سناریو)")
+ax.set_title("روند تکامل طراحی fast-path", fontsize=11, pad=10)
 style_axes(ax, grid_axis="x")
-# speedup annotations
-ax.text(BASELINE_DEP_MEDIAN * 0.95, 0.55,
-        f"×{BASELINE_DEP_MEDIAN / pre_total_median:.1f}", ha="right", va="center",
-        fontsize=9, color="#455a64", fontweight="bold")
-ax.text(pre_total_median * 0.95, 1.55,
-        f"×{pre_total_median / after_total_median:.1f}", ha="right", va="center",
-        fontsize=9, color=GREEN, fontweight="bold")
-ax.text(0.97, 0.06,
-        f"کل: ×{BASELINE_DEP_MEDIAN / after_total_median:.1f}",
-        transform=ax.transAxes, ha="right", va="bottom", fontsize=9.5,
-        color=GREEN, fontweight="bold",
-        bbox=dict(boxstyle="round,pad=0.35", facecolor=PALE_GREEN, edgecolor="#a5d6a7"))
+ax.annotate("", xy=(final_sum["mean_elapsed_s"], 2), xytext=(base_sum["mean_elapsed_s"], 0),
+            arrowprops=dict(arrowstyle="->", color=GREEN, lw=1.2, ls="--", alpha=0.6,
+                            connectionstyle="arc3,rad=-0.18"))
+ax.text(0.97, 0.06, "انتخاب نهایی: سریع‌تر و دقیق‌تر از خط پایه",
+        transform=ax.transAxes, ha="right", va="bottom", fontsize=8.3, color=GREEN,
+        bbox=dict(boxstyle="round,pad=0.32", facecolor=PALE_GREEN, edgecolor="#a5d6a7"))
 
 ax = axes[1]
 components = [
-    ("rerank (ONNX/int8)", [pre_rr_mean, after_rr_mean], ORANGE),
-    ("جستجو / فشرده‌سازی / سرباره", [pre_other_mean, after_other_mean], LIGHT_BLUE),
-    ("تولید پاسخ (LLM و شبکه)", [pre_gen_mean, after_gen_mean], GREEN),
+    ("rerank (ONNX/int8)", [base_rr_mean, final_rr_mean], ORANGE),
+    ("جستجو / فشرده‌سازی / سرباره", [base_other_mean, final_other_mean], LIGHT_BLUE),
 ]
-labels = ["قبل: adaptive + ONNX", "بعد: + fast-path"]
+labels = ["خط پایه (dual-arm)", "fast-path نهایی"]
 y2 = np.arange(2)
 left = np.zeros(2)
 for name, vals, color in components:
     vals = np.asarray(vals)
-    bars = ax.barh(y2, vals, left=left, height=0.50, color=color, edgecolor="white",
-                   label=name, zorder=3)
+    ax.barh(y2, vals, left=left, height=0.46, color=color, edgecolor="white",
+            label=name, zorder=3)
     for i, (val, start) in enumerate(zip(vals, left)):
         if val >= 0.9:
-            ax.text(start + val / 2, y2[i], f"{val:.1f}", ha="center", va="center",
-                    fontsize=8, color="white" if color in (ORANGE, GREEN) else DARK)
+            ax.text(start + val / 2, y2[i], f"{val:.2f}", ha="center", va="center",
+                    fontsize=8, color="white" if color == ORANGE else DARK)
     left = left + vals
-for i, total in enumerate([pre_total_mean, after_total_mean]):
-    ax.text(left[i] + 0.35, y2[i], f"میانگین کل: {total:.1f}s", va="center",
+for i, total in enumerate([base_total_mean, final_total_mean]):
+    ax.text(left[i] + 0.25, y2[i], f"میانگین کل: {total:.2f}s", va="center",
             fontsize=8.8, color=DARK)
 ax.set_yticks(y2)
 ax.set_yticklabels(labels, fontsize=9)
 ax.invert_yaxis()
-ax.set_xlim(0, max(left) * 1.30)
-ax.set_xlabel("میانگین زمان (ثانیه)")
-ax.set_title("تفکیک سهم مراحل (میانگین ۳ سناریو)", fontsize=11, pad=10)
+ax.set_xlim(0, max(left) * 1.33)
+ax.set_xlabel("میانگین زمان بازیابی (ثانیه)")
+ax.set_title("تفکیک سهم rerank و سایر مراحل بازیابی (n=۳۱)", fontsize=11, pad=10)
 style_axes(ax, grid_axis="x")
 handles, labels_ = ax.get_legend_handles_labels()
 fig.legend(handles, labels_, loc="lower center", bbox_to_anchor=(0.5, -0.02),
-           ncol=3, frameon=False, fontsize=8)
-fig.suptitle("اثر زنجیرهٔ بهینه‌سازی بر زمان پاسخ پرسش‌های ادامه‌دار وابسته", fontsize=12.5, y=1.02)
+           ncol=2, frameon=False, fontsize=8.2)
+fig.suptitle("اثر زنجیرهٔ بهینه‌سازی بر زمان بازیابی پرسش‌های چندنوبتی", fontsize=12.5, y=1.02)
 fig.text(0.5, -0.12,
-         "خط پایه: اندازه‌گیری زندهٔ اولیه (PyTorch، pool=12)؛ قبل: ۳ سناریوی ادامه‌دار وابسته با adaptive+ONNX؛ "
-         "بعد: همان سناریوها با fast-path (کوئری condensed تک‌بازویی و هم‌پوشانی condensation).",
+         "همهٔ نتایج از A/B کامل روی ۳۱ سناریوی مثبت مجموعهٔ چندنوبتی استخراج شده‌اند (نه نمونهٔ موردی)؛ "
+         "زمان‌ها شامل فشرده‌سازی پرسش و بازیابی است و تولید پاسخ در هر دو حالت یکسان است.",
          ha="center", fontsize=8, color="#555555")
 save(fig, "fig_6_13_followup_latency_trend")
 
@@ -351,36 +349,93 @@ fig.text(0.5, -0.05,
 save(fig, "fig_6_14_followup_quality_latency_pareto")
 
 
-# ── 4. Paired before/after for the 3 dependent live scenarios ───────────────
-pre_by_id = {r["id"]: r for r in dep_pre_rows}
-before_scores = [pre_by_id[r["id"]]["live_total_s"] for r in dep_after_rows]
-after_scores = [float(r["elapsed_s"]) for r in dep_after_rows]
-names = ["سناریوی ۱\n(مرخصی تحصیلی)", "سناریوی ۲\n(کهاد)", "سناریوی ۳\n(حذف اضطراری)"]
-fig, ax = plt.subplots(figsize=(9.8, 4.8))
-y = np.arange(len(names))
+# ── 4. Paired before/after across ALL 31 multi-turn scenarios ───────────────
+base_by_id = {r["id"]: r for r in ab_final["baseline"]["rows"]}
+final_by_id = {r["id"]: r for r in ab_final["fastpath2"]["rows"]}
+paired_ids = [rid for rid in base_by_id if rid in final_by_id]
+before_scores = np.array([float(base_by_id[i]["elapsed_s"]) for i in paired_ids])
+after_scores = np.array([float(final_by_id[i]["elapsed_s"]) for i in paired_ids])
+deltas = before_scores - after_scores
+rng = np.random.default_rng(42)
+boot_means = [
+    float(np.mean(rng.choice(deltas, size=len(deltas), replace=True)))
+    for _ in range(4000)
+]
+ci_low, ci_high = np.percentile(boot_means, [2.5, 97.5])
+n_improved = int(np.sum(deltas > 0.05))
+n_worse = int(np.sum(deltas < -0.05))
+n_same = len(deltas) - n_improved - n_worse
+
+fig, axes = plt.subplots(1, 2, figsize=(12.6, 5.1), gridspec_kw={"width_ratios": [1, 1.15]})
+ax = axes[0]
+positions = [0, 1]
+box = ax.boxplot([before_scores, after_scores], positions=positions, widths=0.46,
+                 patch_artist=True, showfliers=False,
+                 medianprops=dict(color=DARK, linewidth=1.8),
+                 whiskerprops=dict(color="#607d8b"), capprops=dict(color="#607d8b"))
+for patch, color in zip(box["boxes"], [GRAY, GREEN]):
+    patch.set_facecolor(color)
+    patch.set_alpha(0.28)
+    patch.set_edgecolor(color)
+rng_x = np.random.default_rng(7)
 for i, (b, a) in enumerate(zip(before_scores, after_scores)):
-    ax.plot([a, b], [i, i], color="#cfd8dc", linewidth=3.0, zorder=2)
-    ax.scatter(b, i, s=90, color=GRAY, edgecolor="white", zorder=4)
-    ax.scatter(a, i, s=110, color=GREEN, edgecolor="white", zorder=5)
-    ax.text(b + 0.25, i + 0.12, f"{b:.1f}s", fontsize=8.8, color="#455a64", va="bottom")
-    ax.text(a - 0.25, i - 0.16, f"{a:.1f}s", fontsize=8.8, color=GREEN, ha="right", va="top", fontweight="bold")
-    ax.text((a + b) / 2, i + 0.16, f"×{b / a:.1f}", ha="center", fontsize=8.5, color=DARK)
-ax.axvline(pre_total_median, color=GRAY, linestyle=":", linewidth=1.1, alpha=0.8)
-ax.axvline(after_total_median, color=GREEN, linestyle=":", linewidth=1.1, alpha=0.8)
-ax.text(pre_total_median, -0.48, f"میانه قبل: {pre_total_median:.1f}s",
-        ha="center", va="bottom", fontsize=8, color="#546e7a")
-ax.text(after_total_median, -0.48, f"میانه بعد: {after_total_median:.1f}s",
-        ha="center", va="bottom", fontsize=8, color=GREEN)
-ax.set_yticks(y)
-ax.set_yticklabels(names, fontsize=9.5)
-ax.set_ylim(2.65, -0.85)
-ax.set_xlabel("زمان پاسخ زنده (ثانیه)")
-ax.set_title("مقایسهٔ جفت‌شدهٔ زمان پاسخ ادامه‌دار وابسته: قبل و بعد از fast-path", fontsize=11.5, pad=10)
-ax.set_xlim(0, max(before_scores) * 1.14)
-style_axes(ax, grid_axis="x")
-fig.text(0.5, -0.09,
-         "نقاط خاکستری: adaptive+ONNX پیش از fast-path؛ نقاط سبز: بعد از فعال‌سازی fast-path؛ "
-         "اعداد بالای خطوط ضریب تسریع هر سناریو است.",
-         ha="center", fontsize=8.2, color="#555555")
+    jitter = rng_x.uniform(-0.08, 0.08, 2)
+    ax.plot([0 + jitter[0], 1 + jitter[1]], [b, a], color="#b0bec5", linewidth=0.45, alpha=0.55, zorder=1)
+    ax.scatter(0 + jitter[0], b, s=16, color=GRAY, alpha=0.65, edgecolor="none", zorder=3)
+    ax.scatter(1 + jitter[1], a, s=16, color=GREEN, alpha=0.65, edgecolor="none", zorder=3)
+ax.set_xticks(positions)
+ax.set_xticklabels(["خط پایه (dual-arm)", "fast-path نهایی"], fontsize=9)
+ax.set_ylabel("زمان بازیابی هر سناریو (ثانیه)")
+ax.set_title(f"توزیع زوجی زمان بازیابی (n={len(paired_ids)})", fontsize=11, pad=10)
+ylim_top = max(before_scores) * 1.26
+ax.text(0, ylim_top * 0.90,
+        f"میانه {np.median(before_scores):.2f}s\nمیانگین {np.mean(before_scores):.2f}s",
+        ha="center", fontsize=8, color="#455a64",
+        bbox=dict(boxstyle="round,pad=0.25", facecolor="white", edgecolor="none", alpha=0.8))
+ax.text(1, ylim_top * 0.90,
+        f"میانه {np.median(after_scores):.2f}s\nمیانگین {np.mean(after_scores):.2f}s",
+        ha="center", fontsize=8, color="#1b5e20",
+        bbox=dict(boxstyle="round,pad=0.25", facecolor="white", edgecolor="none", alpha=0.8))
+ax.set_ylim(0, ylim_top)
+style_axes(ax, grid_axis="y")
+
+ax = axes[1]
+cat_order = ["coreference", "topic_pivot", "cumulative", "comparative"]
+cat_labels = {
+    "coreference": "ارجاع / ضمیر",
+    "topic_pivot": "چرخش موضوع",
+    "cumulative": "تجمعی",
+    "comparative": "مقایسه‌ای",
+}
+cat_before, cat_after, cat_n = [], [], []
+for cat in cat_order:
+    ids = [i for i in paired_ids if base_by_id[i]["category"] == cat]
+    cat_before.append(float(np.mean([base_by_id[i]["elapsed_s"] for i in ids])) if ids else 0.0)
+    cat_after.append(float(np.mean([final_by_id[i]["elapsed_s"] for i in ids])) if ids else 0.0)
+    cat_n.append(len(ids))
+x = np.arange(len(cat_order))
+width = 0.34
+bars1 = ax.bar(x - width / 2, cat_before, width=width, color=GRAY, edgecolor="white", label="خط پایه")
+bars2 = ax.bar(x + width / 2, cat_after, width=width, color=GREEN, edgecolor="white", label="fast-path نهایی")
+for bars, vals in ((bars1, cat_before), (bars2, cat_after)):
+    for bar, val in zip(bars, vals):
+        ax.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + 0.25,
+                f"{val:.1f}", ha="center", fontsize=7.8, color=DARK)
+ax.set_xticks(x)
+ax.set_xticklabels([f"{cat_labels[c]}\n(n={n})" for c, n in zip(cat_order, cat_n)], fontsize=8.5)
+ax.set_ylabel("میانگین زمان بازیابی (ثانیه)")
+ax.set_title("به تفکیک دستهٔ سناریو", fontsize=11, pad=10)
+ax.set_ylim(0, max(cat_before) * 1.22)
+style_axes(ax, grid_axis="y")
+ax.legend(loc="upper right", frameon=False, fontsize=8)
+
+fig.suptitle("مقایسهٔ جفت‌شدهٔ زمان بازیابی در ۳۱ سناریوی چندنوبتی: قبل و بعد از fast-path", fontsize=12.2, y=1.02)
+fig.text(
+    0.5, -0.07,
+    f"کاهش میانگین: {np.mean(deltas):.2f}s (بازهٔ اطمینان ۹۵٪ بوت‌استرپ: {ci_low:.2f}–{ci_high:.2f}s)؛ "
+    f"کاهش میانه: {np.median(deltas):.2f}s؛ {n_improved} سناریو بهتر، {n_same} بدون تغییر، {n_worse} بدتر.\n"
+    "زمان‌ها زمان بازیابی (شامل فشرده‌سازی پرسش) هستند؛ تولید پاسخ در هر دو حالت یکسان است.",
+    ha="center", fontsize=8, color="#555555",
+)
 save(fig, "fig_6_15_followup_paired_before_after")
 print("done")
