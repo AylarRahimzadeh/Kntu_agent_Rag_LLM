@@ -336,6 +336,138 @@ def test_two_stage_expands_when_scores_are_close(monkeypatch):
     assert meta["rerank_pool"] == 8
 
 
+def test_elliptical_dependent_followup_uses_condensed_single_arm(monkeypatch):
+    _adaptive(
+        monkeypatch,
+        ADAPTIVE_FOLLOWUP_SINGLE_ARM=True,
+        RERANK_FOLLOWUP_SINGLE_POOL_K=9,
+    )
+    search_calls: list[dict] = []
+    rerank_calls: list[tuple] = []
+    condensed = "شرایط و سقف مجاز مرخصی تحصیلی چیست"
+
+    async def fake_condense(question, history):
+        return condensed
+
+    async def fake_search_real(
+        question, agent_mode, top_k=None, student_facts=None, rerank=None
+    ):
+        search_calls.append({"question": question, "top_k": top_k, "rerank": rerank})
+        return [_source(i) for i in range(12)], None, {}
+
+    async def fake_rerank(queries, passages):
+        rerank_calls.append((list(queries), list(passages)))
+        return {"scores": [[0.4] * len(passages)]}
+
+    monkeypatch.setattr(pipeline, "_condense", fake_condense)
+    monkeypatch.setattr(rag_service, "_search_real", fake_search_real)
+    monkeypatch.setattr(pipeline.rag_remote, "rerank", fake_rerank)
+
+    result = asyncio.run(
+        pipeline.collect_evidence(
+            "شرایطش چیه؟",
+            [{"role": "user", "content": "شرایط و سقف مجاز مرخصی تحصیلی چیست؟"}],
+        )
+    )
+    assert search_calls == [
+        {"question": condensed, "top_k": 9, "rerank": False}
+    ]
+    assert len(rerank_calls) == 1
+    queries, passages = rerank_calls[0]
+    assert queries == [condensed]
+    assert len(passages) == 9
+    meta = result["retrieval"]
+    assert result["fusion"] == "single"
+    assert result["condensed"] == condensed
+    assert meta["followup_mode"] == "condensed_single"
+    assert meta["retrieval_query"] == "condensed"
+    assert meta["rerank_pool"] == 9
+    assert meta["rerank_queries"] == 1
+
+
+def test_informative_dependent_followup_stays_dual_arm(monkeypatch):
+    _adaptive(monkeypatch, ADAPTIVE_FOLLOWUP_SINGLE_ARM=True)
+    search_calls: list[dict] = []
+    rerank_calls: list[tuple] = []
+
+    async def fake_condense(question, history):
+        return "واحدهای تابستان در سنوات و شهریه چگونه محاسبه می‌شوند"
+
+    async def fake_search_real(
+        question, agent_mode, top_k=None, student_facts=None, rerank=None
+    ):
+        search_calls.append({"question": question, "top_k": top_k})
+        if question == "واحدهای تابستان هم جزوش حساب میشه؟":
+            return [_source(i) for i in range(top_k or 8)], None, {}
+        return [_source(i + 20) for i in range(top_k or 8)], None, {}
+
+    async def fake_rerank(queries, passages):
+        rerank_calls.append((list(queries), list(passages)))
+        return {"scores": [[0.5] * len(passages), [0.4] * len(passages)]}
+
+    monkeypatch.setattr(pipeline, "_condense", fake_condense)
+    monkeypatch.setattr(rag_service, "_search_real", fake_search_real)
+    monkeypatch.setattr(pipeline.rag_remote, "rerank", fake_rerank)
+
+    result = asyncio.run(
+        pipeline.collect_evidence(
+            "واحدهای تابستان هم جزوش حساب میشه؟",
+            [{"role": "user", "content": "سؤال قبلی درباره تابستان"}],
+        )
+    )
+    assert [call["top_k"] for call in search_calls] == [8, 8]
+    assert len(rerank_calls) == 1
+    assert len(rerank_calls[0][0]) == 2
+    assert result["fusion"] == "anchored"
+    assert result["retrieval"]["followup_mode"] == "dual_anchored"
+
+
+def test_overlap_condense_with_raw_search(monkeypatch):
+    _adaptive(monkeypatch, ADAPTIVE_FOLLOWUP_OVERLAP_CONDENSE=True)
+    search_started = asyncio.Event()
+    condensed = "شرایط و سقف مجاز مرخصی تحصیلی چیست"
+    search_calls: list[dict] = []
+    rerank_calls: list[tuple] = []
+
+    async def fake_condense(question, history):
+        # If the raw search was not started before/during condense this times out.
+        await asyncio.wait_for(search_started.wait(), timeout=1.0)
+        return condensed
+
+    async def fake_search_real(
+        question, agent_mode, top_k=None, student_facts=None, rerank=None
+    ):
+        search_calls.append({"question": question, "top_k": top_k})
+        search_started.set()
+        if question == "شرایطش چیه؟":
+            return [_source(i) for i in range(top_k or 8)], None, {}
+        return [_source(i + 20) for i in range(top_k or 8)], None, {}
+
+    async def fake_rerank(queries, passages):
+        rerank_calls.append((list(queries), list(passages)))
+        return {"scores": [[0.5] * len(passages), [0.4] * len(passages)]}
+
+    monkeypatch.setattr(pipeline, "_condense", fake_condense)
+    monkeypatch.setattr(rag_service, "_search_real", fake_search_real)
+    monkeypatch.setattr(pipeline.rag_remote, "rerank", fake_rerank)
+
+    result = asyncio.run(
+        pipeline.collect_evidence(
+            "شرایطش چیه؟",
+            [{"role": "user", "content": "شرایط و سقف مجاز مرخصی تحصیلی چیست؟"}],
+        )
+    )
+    assert {call["question"] for call in search_calls} == {
+        "شرایطش چیه؟", condensed
+    }
+    assert len(rerank_calls) == 1
+    assert len(rerank_calls[0][0]) == 2
+    assert result["fusion"] == "anchored"
+    meta = result["retrieval"]
+    assert meta["followup_mode"] == "dual_anchored"
+    assert meta["condense_overlapped"] is True
+
+
 def test_fixed_mode_records_rerank_telemetry_without_changing_pool(monkeypatch):
     _adaptive(monkeypatch, ADAPTIVE_RERANK_ENABLED=False, NODE_AWARE_POOL_K=5)
     search_calls: list[dict] = []

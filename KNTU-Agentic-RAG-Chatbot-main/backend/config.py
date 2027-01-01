@@ -352,6 +352,21 @@ RERANK_DUAL_MAX_PER_ARM = max(
 RERANK_FOLLOWUP_SELF_POOL_K = max(
     1, int(os.environ.get("RERANK_FOLLOWUP_SELF_POOL_K", "9"))
 )
+# Fast path for truly dependent but elliptically worded follow-ups (e.g.
+# «شرایطش چیه؟»): retrieve and rerank with the condensed query only (one arm,
+# one rerank query) instead of dual-arm anchored scoring. Default OFF preserves
+# the existing dual-arm behaviour. Rollback = 0 + restart kntu-backend.
+ADAPTIVE_FOLLOWUP_SINGLE_ARM = os.environ.get(
+    "ADAPTIVE_FOLLOWUP_SINGLE_ARM", "0"
+).strip().lower() in ("1", "true", "yes", "on")
+# Overlap the condensation LLM call with the raw-question retrieval arm on
+# dual-arm follow-ups (same candidates/queries, lower wall-clock latency).
+ADAPTIVE_FOLLOWUP_OVERLAP_CONDENSE = os.environ.get(
+    "ADAPTIVE_FOLLOWUP_OVERLAP_CONDENSE", "0"
+).strip().lower() in ("1", "true", "yes", "on")
+RERANK_FOLLOWUP_SINGLE_POOL_K = max(
+    1, int(os.environ.get("RERANK_FOLLOWUP_SINGLE_POOL_K", "9"))
+)
 RERANK_TWO_STAGE_SCREEN_K = max(
     1, int(os.environ.get("RERANK_TWO_STAGE_SCREEN_K", "6"))
 )

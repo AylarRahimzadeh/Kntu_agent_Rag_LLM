@@ -35,6 +35,9 @@ mirrors `policy_history`:
 | `RERANK_COMPLEX_POOL_K` | `20` | Candidates for `complex`/table/multi-part (1 query; 16–20 range). |
 | `RERANK_DUAL_MAX_PER_ARM` | `8` | Per-arm search cap for dependent follow-ups (2 queries, max 16 pool). |
 | `RERANK_FOLLOWUP_SELF_POOL_K` | `9` | Candidates for self-contained follow-ups (1 arm / 1 query). |
+| `ADAPTIVE_FOLLOWUP_SINGLE_ARM` | `0` | Elliptical dependent follow-ups (e.g. «شرایطش چیه؟»): search and rerank with the condensed query only (1 arm / 1 query). Explicit-topic follow-ups stay dual-arm. |
+| `RERANK_FOLLOWUP_SINGLE_POOL_K` | `9` | Candidate pool for the condensed-only follow-up fast path. |
+| `ADAPTIVE_FOLLOWUP_OVERLAP_CONDENSE` | `0` | Start the raw-arm retrieval concurrently with the condensation LLM call on dual-arm follow-ups (same queries/candidates, lower wall-clock latency). |
 | `ADAPTIVE_RERANK_TWO_STAGE_ENABLED` | `0` | Optional screening prefix: score `RERANK_TWO_STAGE_SCREEN_K` first; short-circuit when top score `>= RERANK_TWO_STAGE_HIGH_SCORE` and top-1/top-2 gap `>= RERANK_TWO_STAGE_GAP`; otherwise expand to the full complex-depth pool. |
 | `RERANK_TWO_STAGE_SCREEN_K` | `6` | Screening prefix size when two-stage is enabled. |
 | `RERANK_TWO_STAGE_HIGH_SCORE` | `0.85` | Confidence threshold for short-circuit. |
@@ -54,12 +57,20 @@ and persist in `retrieval_meta` (and therefore `chat_turns.retrieval_meta`):
 - `rerank_budget` (`mode=fixed|adaptive`, chosen pool/dual limits, optional
   `two_stage_decision`)
 - `rerank_two_stage` when two-stage screening is enabled
+- `followup_mode` (`single` / `self_contained_single` / `condensed_single` /
+  `dual_anchored` / `dual_fallback`), `retrieval_query` (`condensed` on the
+  fast path), and `condense_overlapped` on dual-arm follow-ups
 
 ### Rollback
 
 ```bash
 # Backend only: restore fixed Phase-2 behaviour
 sed -i 's/^ADAPTIVE_RERANK_ENABLED=.*/ADAPTIVE_RERANK_ENABLED=0/' /etc/kntu/backend.env
+systemctl restart kntu-backend
+
+# Roll back only the follow-up fast path (keep adaptive budgets + ONNX):
+sed -i 's/^ADAPTIVE_FOLLOWUP_SINGLE_ARM=.*/ADAPTIVE_FOLLOWUP_SINGLE_ARM=0/' /etc/kntu/backend.env
+sed -i 's/^ADAPTIVE_FOLLOWUP_OVERLAP_CONDENSE=.*/ADAPTIVE_FOLLOWUP_OVERLAP_CONDENSE=0/' /etc/kntu/backend.env
 systemctl restart kntu-backend
 ```
 

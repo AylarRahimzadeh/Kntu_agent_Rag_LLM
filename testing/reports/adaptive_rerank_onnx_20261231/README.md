@@ -206,3 +206,48 @@ systemctl restart kntu-engine
 - `fig_6_11_rerank_time_by_type` — توزیع زمان rerank (ONNX) روی ۱۴۷ پرسش B1 به تفکیک دسته و پیچیدگی
 
 اسکریپت بازتولید: `testing/generate_response_time_figures.py`.
+
+## ۱۱) Fast-path پرسش‌های ادامه‌دار وابسته (فعال‌شده)
+
+تغییرات پیاده‌سازی‌شده در `backend/services/query_router.py` و
+`backend/agentic_v2/pipeline.py`:
+
+- `is_elliptical_followup`: تشخیص قطعی follow-upهای واقعاً کوتاه/ضمیرمحور
+  (مثل «شرایطش چیه؟»، «مهلتش چقدره؟»، «معدلش چقدره؟» و «اگه ردش بشم چی میشه؟»)
+  برای استفاده از **فقط کوئری condensed** با یک بازوی جستجو، یک کوئری rerank
+  و استخر ۹ کاندیدی؛ topic-pivotهایی که موضوع جدید صریح دارند روی مسیر
+  dual-arm ۸+۸ می‌مانند.
+- `ADAPTIVE_FOLLOWUP_OVERLAP_CONDENSE`: در dual-armها جستجوی بازوی خام هم‌زمان
+  با فراخوانی LLM فشرده‌سازی شروع می‌شود (همان کوئری‌ها و کاندیدها، فقط
+  هم‌پوشانی زمان).
+- فلگ‌های فعال روی سرور: `ADAPTIVE_FOLLOWUP_SINGLE_ARM=1`،
+  `ADAPTIVE_FOLLOWUP_OVERLAP_CONDENSE=1`، `RERANK_FOLLOWUP_SINGLE_POOL_K=9`.
+
+### A/B کیفیت و زمان (۳۱ سناریوی مثبت چندنوبتی، بازیابی زنده)
+
+فایل: [`followup_fastpath_ab.json`](./followup_fastpath_ab.json)
+
+| حالت | doc_hit | strict@4 | canonical | alias@4 | میانگین بازیابی | میانهٔ بازیابی | dual / single |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
+| فعلی (dual-arm همه) | 0.8065 | 0.2903 | 0.5161 | 0.5806 | 13.05s | 14.83s | 27 / 4 |
+| fast-path جدید | 0.8387 | 0.2903 | 0.5484 | 0.6129 | 10.38s | 10.59s | 23 / 8 |
+
+- هیچ افت کیفیتی رخ نداد؛ تنها تفاوت معنادار `mt008` بود که از no-hit به
+  alias-hit تبدیل شد (`doc_hit +3.22pp`, `canonical +3.22pp`, `alias +3.22pp`).
+- نسخهٔ اولیهٔ قاعده (تهاجمی‌تر) سه topic-pivot را اشتباه single-arm می‌کرد و
+  `doc_hit` را ~۳pp پایین می‌آورد؛ بنابراین رد و قاعده محدود به follow-upهای
+  کوتاه/ضمیرمحور شد (آستانهٔ content token ≤ ۲ و طول ≤ ۲۴ کاراکتر).
+- ۲۳ dual-arm باقی‌مانده overlap خوردند؛ `rerank_ms` میانگین از `7664ms` به
+  `6982ms` رسید.
+
+### اندازه‌گیری زندهٔ بعد از فعال‌سازی
+
+فایل: [`live_fastpath.json`](./live_fastpath.json) — پنج follow-up (۳ وابسته +
+۲ خودکفا) روی دامنه:
+
+| نوع | قبل از fast-path | بعد از فعال‌سازی |
+| :--- | ---: | ---: |
+| ادامه‌دار وابسته (۳ نمونه) | میانه 21.98s (بازه 17.1–23.7s) | **میانه 8.14s (بازه 5.49–13.80s)** |
+| ادامه‌دار خودکفا (۲ نمونه) | میانه 5.21s | 8.0s (نوسان نمونهٔ کوچک؛ مسیر تک‌بازویی تغییری نکرد) |
+
+همهٔ پاسخ‌ها `status=200`, `mock=false`, `decision=answer` بودند.

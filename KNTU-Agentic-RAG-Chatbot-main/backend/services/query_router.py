@@ -55,6 +55,47 @@ _NON_POSSESSIVE_SH = {
 _HISTORY_POSSESSIVE_RE = re.compile(r"(?<![\w])([آ-یa-zA-Z]{3,}ش)(?![\w])")
 _HISTORY_CONTINUATION_RE = re.compile(r"^\s*(?:و|یا|پس|اما|ولی|در\s*ضمن)\s+")
 
+# Tokens that carry no standalone retrieval topic in a follow-up question.
+# Used only to decide whether a dependent follow-up is elliptical enough to
+# retrieve with the condensed query alone (single arm / single rerank query).
+_FOLLOWUP_FILLER = {
+    "از", "به", "با", "در", "را", "که", "و", "یا", "هم", "تا", "برای",
+    "این", "آن", "همان", "همین", "دیگر", "دیگه", "همون", "بعد", "قبل",
+    "پس", "اما", "ولی", "چه", "چند", "چقدر", "چقدره", "چیست", "چیه",
+    "آیا", "کدام", "کدوم", "چگونه", "چطور", "چطوره", "چطوری", "چرا",
+    "است", "هست", "باشد", "شود", "میشود", "می‌شود", "میشه", "می‌شه",
+    "باید", "بکنم", "کنم", "دارد", "دارند", "بود", "کرد", "کند", "شده",
+    "مورد", "باره", "درباره", "لطفا", "لطفاً", "یک", "او", "من", "ما",
+    "شما", "آنها", "اینها", "چیکار", "چیکار", "یعنی", "حالا", "الان",
+}
+_FOLLOWUP_TOKEN_RE = re.compile(r"[آ-یA-Za-z0-9]+")
+
+
+def is_elliptical_followup(question: Any) -> bool:
+    """True when a dependent follow-up's raw wording is mostly referential.
+
+    Such turns (e.g. «شرایطش چیه؟», «مهلتش چقدره؟», «و برای ارشد چطوره؟»)
+    should retrieve with the condensed standalone query only: one search arm
+    and one rerank query.  Turns with an explicit new topic (e.g. «واحدهای
+    تابستان هم جزوش حساب میشه؟») stay on the dual-arm anchored path.
+    """
+    text = normalize_question(question)
+    if not text:
+        return False
+    if len(text) <= 24:
+        return True
+    content = [
+        token
+        for token in _FOLLOWUP_TOKEN_RE.findall(text)
+        if len(token) >= 2
+        and token not in _FOLLOWUP_FILLER
+        and not _INTERROGATIVE_RE.fullmatch(token)
+    ]
+    # Keep explicit topic pivots (e.g. «و دورهٔ دکترای پژوهش‌محور چطور؟»,
+    # «و برای دستیار آموزشی شدن چه معدلی...») on the dual-arm path; they
+    # carry a new domain topic that benefits from the raw arm.
+    return len(content) <= 2
+
 _TABLE_LIKE_RE = re.compile(
     r"جمع\s+واحد|چند\s+واحد|تعداد\s+واحد|واحد\s+است|واحد\s+را|"
     r"پیش\s*نیاز|پیشنیاز|هم\s*نیاز|همنیاز|"
@@ -383,6 +424,7 @@ __all__ = [
     "classify_question",
     "classify_rerank_complexity",
     "decision_for_route",
+    "is_elliptical_followup",
     "is_enforced",
     "normalize_question",
     "policy_metadata",

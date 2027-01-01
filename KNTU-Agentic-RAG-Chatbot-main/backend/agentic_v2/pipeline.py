@@ -693,21 +693,64 @@ async def collect_evidence(
     complexity_decision = query_router.classify_rerank_complexity(question, history)
     adaptive_plan = _adaptive_rerank_plan(complexity_decision)
     adaptive_on = bool(adaptive_plan.get("enabled"))
+    node_aware, node_pool_k, node_path_context, node_boost_alpha, node_dedup = (
+        _node_aware_settings()
+    )
 
     # A self-contained follow-up needs no condensation / dual arm: one search
     # arm + one rerank query on the small follow-up budget (8-10 candidates).
     history_for_condense = history
     if adaptive_on and complexity_decision.history_dependency == "self_contained":
         history_for_condense = []
-    condensed = (
-        await _condense(question, history_for_condense)
-        if history_for_condense
-        else None
+    followup_single_arm = bool(
+        adaptive_on
+        and node_aware
+        and history_for_condense
+        and complexity_decision.history_dependency == "dependent"
+        and getattr(config, "ADAPTIVE_FOLLOWUP_SINGLE_ARM", False)
+        and query_router.is_elliptical_followup(question)
     )
+    overlap_condense = bool(
+        history_for_condense
+        and getattr(config, "ADAPTIVE_FOLLOWUP_OVERLAP_CONDENSE", False)
+    )
+    if adaptive_on:
+        dual_search_k = max(
+            rerank_k, int(adaptive_plan.get("dual_per_arm_k") or 8)
+        )
+    else:
+        dual_search_k = (
+            max(per_search_budget, node_pool_k) if node_aware else per_search_budget
+        )
 
-    node_aware, node_pool_k, node_path_context, node_boost_alpha, node_dedup = (
-        _node_aware_settings()
-    )
+    # Start the raw-arm search concurrently with the condensation LLM call on
+    # dual-arm follow-ups (same queries/candidates, lower wall-clock time).
+    raw_prefetch_task: Optional[Any] = None
+    if overlap_condense and not followup_single_arm:
+        raw_prefetch_task = asyncio.create_task(
+            rag_service._search_real(
+                question,
+                "rag",
+                top_k=dual_search_k,
+                student_facts=student_facts,
+                rerank=config.DUAL_RETRIEVAL_ENGINE_RERANK,
+            )
+        )
+    try:
+        condensed = (
+            await _condense(question, history_for_condense)
+            if history_for_condense
+            else None
+        )
+    except BaseException:
+        if raw_prefetch_task is not None:
+            if not raw_prefetch_task.done():
+                raw_prefetch_task.cancel()
+            try:
+                await raw_prefetch_task
+            except BaseException:
+                pass
+        raise
 
     def _expand_curriculum(
         selected: List[Dict[str, Any]],
@@ -721,7 +764,45 @@ async def collect_evidence(
             retrieval_meta["curriculum_expand"] = meta
         return expanded, retrieval_meta
 
+    if followup_single_arm and condensed is not None:
+        # Elliptical dependent follow-up: the condensed query is the standalone
+        # information-bearing query; retrieve + rerank once on the small pool.
+        branch_plan = dict(adaptive_plan)
+        branch_plan["single_pool_k"] = max(
+            1, int(getattr(config, "RERANK_FOLLOWUP_SINGLE_POOL_K", 9) or 9)
+        )
+        selected, retrieval_meta = await _node_aware_single_evidence(
+            condensed,
+            per_search_budget=per_search_budget,
+            rerank_k=rerank_k,
+            student_facts=student_facts,
+            adaptive_plan=branch_plan,
+            decision=complexity_decision,
+        )
+        retrieval_meta = dict(retrieval_meta or {})
+        retrieval_meta["followup_mode"] = "condensed_single"
+        retrieval_meta["retrieval_query"] = "condensed"
+        retrieval_meta["condense_overlapped"] = False
+        selected, retrieval_meta = _expand_curriculum(selected, retrieval_meta)
+        return {
+            "sources": selected,
+            "condensed": condensed,
+            "fusion": "single",
+            "pool_size": int(
+                retrieval_meta.get("node_aware_candidates", len(selected))
+            ),
+            "retrieval": retrieval_meta,
+        }
+
     if condensed is None:
+        if raw_prefetch_task is not None:
+            if not raw_prefetch_task.done():
+                raw_prefetch_task.cancel()
+            try:
+                await raw_prefetch_task
+            except (asyncio.CancelledError, Exception):
+                pass
+            raw_prefetch_task = None
         if node_aware:
             selected, retrieval_meta = await _node_aware_single_evidence(
                 question,
@@ -731,6 +812,17 @@ async def collect_evidence(
                 adaptive_plan=adaptive_plan,
                 decision=complexity_decision,
             )
+            if isinstance(retrieval_meta, dict):
+                retrieval_meta = dict(retrieval_meta)
+                retrieval_meta.setdefault(
+                    "followup_mode",
+                    (
+                        "self_contained_single"
+                        if complexity_decision.history_dependency
+                        == "self_contained"
+                        else "single"
+                    ),
+                )
             selected, retrieval_meta = _expand_curriculum(selected, retrieval_meta)
             return {
                 "sources": selected,
@@ -769,12 +861,9 @@ async def collect_evidence(
 
     logger.info("v2 condense: %r -> %r", question, condensed)
 
-    if adaptive_on:
-        # Dependent follow-up / condensed turn: dual-arm budget is capped per
-        # arm (8+8 by default) while keeping the two anchored queries.
-        search_k = max(rerank_k, int(adaptive_plan.get("dual_per_arm_k") or 8))
-    else:
-        search_k = max(per_search_budget, node_pool_k) if node_aware else per_search_budget
+    # Dependent follow-up / condensed turn: dual-arm budget is capped per arm
+    # (8+8 by default) while keeping the two anchored queries.
+    search_k = dual_search_k
 
     # 2) parallel dual search (raw arm is authoritative; condensed arm optional)
     async def _search_condensed():
@@ -792,9 +881,14 @@ async def collect_evidence(
         )
         return sources
 
-    primary_task = rag_service._search_real(
-        question, "rag", top_k=search_k, student_facts=student_facts,
-        rerank=config.DUAL_RETRIEVAL_ENGINE_RERANK,
+    overlap_used = raw_prefetch_task is not None
+    primary_task = (
+        raw_prefetch_task
+        if raw_prefetch_task is not None
+        else rag_service._search_real(
+            question, "rag", top_k=search_k, student_facts=student_facts,
+            rerank=config.DUAL_RETRIEVAL_ENGINE_RERANK,
+        )
     )
     results = await asyncio.gather(
         primary_task, _search_condensed(), return_exceptions=True
@@ -962,6 +1056,10 @@ async def collect_evidence(
             status=rerank_status,
             mode="adaptive" if adaptive_on else "fixed",
         )
+        retrieval_meta["followup_mode"] = (
+            "dual_anchored" if mode == "anchored" else "dual_fallback"
+        )
+        retrieval_meta["condense_overlapped"] = bool(overlap_used)
     selected, retrieval_meta = _expand_curriculum(selected, retrieval_meta)
     return {
         "sources": selected,
